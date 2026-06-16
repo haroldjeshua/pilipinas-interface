@@ -1,12 +1,10 @@
+import Link from "next/link";
+
 export default function Home() {
 	return (
-		<main className="min-h-dvh bg-white flex flex-col items-center justify-center px-6 py-16">
+		<main className="min-h-dvh flex flex-col items-center justify-center px-6 py-16" style={{ backgroundColor: "var(--ph-surface-page)", color: "var(--ph-text-primary)" }}>
 			{/* PH flag colors as accent — provisional */}
 			<div className="flex gap-1.5 mb-8" aria-hidden="true">
-				{/*<span className="size-3 rounded-full bg-ph-blue" />
-        <span className="size-3 rounded-full bg-ph-yellow" />
-        <span className="size-3 rounded-full bg-ph-red" />*/}
-
 				<svg
 					width={100}
 					height={100}
@@ -46,25 +44,37 @@ export default function Home() {
 				</svg>
 			</div>
 
-			<h1 className="text-4xl font-semibold text-gray-900 mb-3 text-pretty text-center">
+			<h1 className="text-4xl font-semibold mb-3 text-pretty text-center">
 				Pilipinas Interface
 			</h1>
 
-			<p className="text-lg text-gray-500 mb-8 text-balance text-center max-w-md">
+			<p className="text-base mb-8 text-balance text-center max-w-md" style={{ color: "var(--ph-text-secondary)" }}>
 				A design and frontend foundation for Filipino builders
 			</p>
 
-			<span className="block w-12 h-px bg-gray-200 mb-8" />
+			<span className="block w-12 h-px mb-8" style={{ backgroundColor: "var(--ph-border-default)" }} />
 
-			<p className="text-sm text-gray-400 text-center max-w-sm leading-relaxed text-pretty">
+			<p className="text-sm text-center max-w-sm leading-relaxed text-pretty" style={{ color: "var(--ph-text-tertiary)" }}>
 				Colors, typography, interaction patterns, foundational components and
 				documented thinking — so the next Filipino builder doesn&apos;t start
 				from zero.
 			</p>
 
-			<div className="mt-12">
-				<span className="inline-flex items-center gap-2 text-xs text-gray-400">
-					<span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+			<nav className="mt-12 flex gap-8 text-xs font-medium" style={{ color: "var(--ph-text-tertiary)" }}>
+				<Link href="/research" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
+					Research
+				</Link>
+				<Link href="/patterns" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
+					Patterns
+				</Link>
+				<Link href="/tokens" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
+					Tokens
+				</Link>
+			</nav>
+
+			<div className="mt-8">
+				<span className="inline-flex items-center gap-2 text-xs" style={{ color: "var(--ph-text-tertiary)" }}>
+					<span className="size-1.5 rounded-full" style={{ backgroundColor: "var(--ph-status-success)" }} />
 					Building in public
 				</span>
 			</div>
