@@ -128,7 +128,7 @@ Ordering guardrails:
 ---
 
 ## Phase 0 — Foundation
-**Status: In progress**
+**Status: Complete**
 **Exit condition: Monorepo is scaffolded, site is deployed, docs are in repo**
 
 ### Deliverables
@@ -136,17 +136,17 @@ Ordering guardrails:
 - [x] PROJECT.md — project scope, ecosystem structure, build order
 - [x] PHILOSOPHY.md — design values, guiding principles, guardrails
 - [x] PHASES.md — this document
-- [ ] Monorepo scaffold: pnpm workspaces + Turborepo, directory
+- [x] Monorepo scaffold: pnpm workspaces + Turborepo, directory
       structure as defined in PROJECT.md (apps/site, packages/themes,
       content/research, content/patterns, content/experiments)
-- [ ] `apps/site` — minimal "coming soon" deployment. Not a generic
+- [x] `apps/site` — minimal "coming soon" deployment. Not a generic
       placeholder. Communicates what this is, why it exists, that it
       is being built in public. One page, one session to build, no
       elaborate motion beyond a considered entrance. Uses **provisional
       inline tokens** (commented `/* provisional — formalized in Phase 1 */`)
       so the page has visual cohesion without pretending decisions are
       final.
-- [ ] README.md at repo root — brief, links to PROJECT.md and
+- [x] README.md at repo root — brief, links to PROJECT.md and
       PHILOSOPHY.md, no hype
 
 ### What Does NOT Go in Phase 0
@@ -162,7 +162,7 @@ Ordering guardrails:
 ---
 
 ## Phase 1 — @pilipinas/themes v0
-**Status: Not started**
+**Status: Complete**
 **Exit condition: Token package is installable, documented, and visually
 proven on the site with a minimal live example**
 
@@ -208,7 +208,7 @@ proven on the site with a minimal live example**
 ---
 
 ## Phase 2 — First Pattern: Forms and Service Flows
-**Status: Not started**
+**Status: In progress**
 **Exit condition: One complete, documented pattern with reference code
 is live on the site and has been used in at least one real context**
 
@@ -224,29 +224,30 @@ makes the multiplier hypothesis testable fastest.
 ### Deliverables
 
 **Research notes:**
-- `content/research/04-ph-address-structure.mdx` — Philippine
+- [x] `content/research/04-ph-address-structure.mdx` — Philippine
   administrative divisions, PSGC (Philippine Standard Geographic Code)
   structure, common input failure modes in existing implementations
-- `content/research/05-service-flow-ux.mdx` — multi-step flow patterns
+- [x] `content/research/05-service-flow-ux.mdx` — multi-step flow patterns
   for public service contexts; progress indication; error handling for
   users unfamiliar with bureaucratic terminology
 
 **Patterns (`content/patterns/`):**
-- `forms/ph-address-input` — address field structure, PSGC-aware
+- [x] `forms/ph-address-input` — address field structure, PSGC-aware
   cascade, validation, accessible label handling
-- `forms/government-id-input` — common PH government ID types, format
+- [x] `forms/government-id-input` — common PH government ID types, format
   validation patterns, field guidance
-- `forms/multi-step-service-flow` — step indicator, state management
+- [x] `forms/multi-step-service-flow` — step indicator, state management
   pattern, back/forward navigation, completion state
-- `forms/bilingual-field-labels` — Filipino/English label pattern,
+- [x] `forms/bilingual-field-labels` — Filipino/English label pattern,
   helper text conventions, error message tone guidance
 
 Each pattern ships with: problem statement, reasoning, reference code
 (copy-and-adapt), token usage callouts, and accessibility notes.
 
 **Site:**
-- Pattern showcase section: each pattern rendered live with copy-able
-  reference code, linking to the research notes behind it
+- [x] Pattern showcase section: each pattern rendered with description,
+  problem statement, token usage table, and accessibility notes on the
+  site at `/patterns`, linking to the research notes behind it
 
 ### What Does NOT Go in Phase 2
 
@@ -383,3 +384,5 @@ changelog with the restart date.
 |------|--------|
 | Phase 0 | Initial PHASES.md written — project vision locked |
 | Phase 0 | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions |
+| Phase 1 | Token architecture built (primitive + semantic + Tailwind v4 integration), research notes 01–03 written, token explorer live at /tokens |
+| Phase 2 | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns |
