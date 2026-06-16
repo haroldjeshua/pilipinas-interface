@@ -1,0 +1,385 @@
+# Pilipinas Interface — PHASES.md
+
+## How to Use This Document
+
+This document governs what gets built, when, and in what order. It also
+contains the guardrail framework — the process for deciding whether a new
+idea belongs in Pilipinas Interface at all, and if so, where and when.
+
+Read the guardrail section first. It is more important than the phase
+plan. The phase plan tells you what to build next. The guardrails tell
+you what NOT to build — which, for a long-term open-source project run
+by one person with limited time, is the harder and more important
+discipline.
+
+---
+
+## The Guardrail Framework
+
+Before any new idea enters a phase, a backlog, or even a content
+directory, it must pass through this filter in order. Stop at the first
+"no."
+
+### Gate 1 — Is it for builders or for citizens?
+
+Pilipinas Interface builds foundations for people who make digital things.
+It does not build products for end users.
+
+- "A token system designers can adopt" → builders. ✓
+- "A font directory other devs can reference" → builders. ✓
+- "A disaster alert dashboard citizens can check" → citizens. ✗
+  (belongs to a project built *with* Pilipinas Interface, not in it)
+- "An election results display" → citizens. ✗
+  (the *pattern* for displaying election results → builders ✓;
+   an actual live election display → citizens ✗)
+
+The distinction is: **the pattern belongs here; the product using the
+pattern does not.**
+
+### Gate 2 — Does it need to be "kept running"?
+
+If the idea requires live data, a backend, scheduled updates, or ongoing
+operational responsibility to remain useful — it is an application, not
+a foundation. Applications belong to the projects built on top of
+Pilipinas Interface.
+
+- CSS token package → no upkeep beyond versioned releases. ✓
+- MDX research note → no upkeep. ✓
+- Filipino font directory (static, links to authors' URLs) → periodic
+  curation, but no backend, no live data dependency. Marginal — flag it.
+- Public transit information pattern → the *pattern* needs no upkeep. ✓
+  An actual transit feed integration → live data dependency. ✗
+
+### Gate 3 — Does it belong inside Pilipinas Interface, or alongside it?
+
+Some ideas are legitimate foundation-layer work but are scoped enough
+to warrant their own project — a companion or spin-off — rather than
+living inside this monorepo and competing for attention with core phases.
+
+Ask: does this idea have its own distinct audience path, its own visual
+identity, its own release cadence? If yes — name it, park it in the
+**companion project backlog** (bottom of this document), and revisit
+after Phase 2 is stable. It can eventually live under the Pilipinas
+Interface umbrella without being inside this repo.
+
+Example: a Filipino free fonts directory is a legitimate resource for
+Filipino builders. But it has its own browsing UI, its own curation
+scope, and its own maintenance burden. It belongs in the companion
+backlog, not in a package here. The typography insight it produces
+belongs in `content/research/` now, feeding `@pilipinas/themes`
+typography guidance.
+
+### Gate 4 — Is this the right phase for it?
+
+Even ideas that pass Gates 1–3 can be premature. The rule: no new
+content layer or package is created before the phase that precedes it
+has shipped something real and testable.
+
+- No `@pilipinas/patterns` package before at least one pattern is fully
+  documented, has reference code, and has been used in at least one real
+  context (internal or external).
+- No `content/experiments/` items promoted to `content/patterns/` before
+  they have a documented problem statement and reasoning — not just code.
+- No new research notes that don't connect to a current or next phase
+  deliverable (exception: notes that directly feed an imminent token or
+  pattern decision).
+
+### The "Fresh Idea" Protocol
+
+When a new idea arrives mid-phase (which will happen constantly):
+
+1. Write it down immediately — one sentence, in the **idea inbox** at
+   the bottom of this document.
+2. Do not open a new branch, file, or package for it yet.
+3. At the start of the next natural break (end of a phase, end of a
+   session), run it through Gates 1–4.
+4. Route it to: current phase, next phase, companion backlog, or discard.
+5. If it passes but you're mid-phase: it waits. The current phase is
+   the current phase.
+
+The inbox exists so that ideas don't get lost AND don't interrupt flow.
+Both losses are real. The inbox solves both.
+
+---
+
+## Dependency Order
+
+The ecosystem follows a conceptual dependency chain:
+
+```
+Research → Tokens → Patterns → Templates
+```
+
+Each layer can inform the one before it (patterns may reveal missing
+tokens; research may be written alongside token work), but nothing gets
+*build* in a downstream layer before the upstream layer is stable enough
+to build on.
+
+Ordering guardrails:
+- **Tokens are not finalized** before research notes establish baseline
+  constraints (device realities, outdoor contrast, typography needs).
+- **Patterns are not created** before the tokens they depend on exist
+  and are proven in use on the site.
+- **Templates are not created** before at least 2–3 patterns exist and
+  have been used together in a real context.
+- **Packages are not created** before the patterns they would package
+  have stabilized through documented use.
+
+---
+
+## Phase 0 — Foundation
+**Status: In progress**
+**Exit condition: Monorepo is scaffolded, site is deployed, docs are in repo**
+
+### Deliverables
+
+- [x] PROJECT.md — project scope, ecosystem structure, build order
+- [x] PHILOSOPHY.md — design values, guiding principles, guardrails
+- [x] PHASES.md — this document
+- [ ] Monorepo scaffold: pnpm workspaces + Turborepo, directory
+      structure as defined in PROJECT.md (apps/site, packages/themes,
+      content/research, content/patterns, content/experiments)
+- [ ] `apps/site` — minimal "coming soon" deployment. Not a generic
+      placeholder. Communicates what this is, why it exists, that it
+      is being built in public. One page, one session to build, no
+      elaborate motion beyond a considered entrance. Uses **provisional
+      inline tokens** (commented `/* provisional — formalized in Phase 1 */`)
+      so the page has visual cohesion without pretending decisions are
+      final.
+- [ ] README.md at repo root — brief, links to PROJECT.md and
+      PHILOSOPHY.md, no hype
+
+### What Does NOT Go in Phase 0
+
+- No formal token architecture — the `@pilipinas/themes` package goes
+  in Phase 1. Inline provisional tokens are allowed on the coming-soon
+  page as a temporary scaffold.
+- No component or pattern work
+- No content beyond the foundational docs above
+- No social/community infrastructure (Discord, Twitter presence, etc.)
+  — build first, announce when there is something to show
+
+---
+
+## Phase 1 — @pilipinas/themes v0
+**Status: Not started**
+**Exit condition: Token package is installable, documented, and visually
+proven on the site with a minimal live example**
+
+### Deliverables
+
+**Research notes (write before code):**
+- `content/research/01-filipino-digital-context.mdx` — device realities,
+  connectivity, browser/OS distribution for Filipino users. This note
+  sets the baseline constraints every token decision is made against.
+- `content/research/02-color-contrast-outdoor.mdx` — contrast ratios
+  for outdoor tropical light conditions; why WCAG minimums are a floor,
+  not a target.
+- `content/research/03-typography-filipino-english.mdx` — type scale,
+  line height, and font guidance for bilingual Filipino/English
+  interfaces. Seeds the typography section of `@pilipinas/themes`.
+
+**Token architecture (`packages/themes/`):**
+- Primitive layer: color ramps (neutral, brand, status), spacing scale,
+  type scale, radii, motion duration/easing values
+- Semantic layer: surface/background roles, text hierarchy roles,
+  border/divider roles, status roles (info/success/warning/error),
+  urgency/alert roles calibrated for PH emergency context, trust/
+  verification indicator roles
+- Theme provider: CSS Custom Property output, light and dark mode,
+  `data-ph-theme` attribute override hook for future sector theming
+- TypeScript types for token contracts
+- Tailwind v4 integration (CSS variable-based, not config-based)
+
+**Site (`apps/site`):**
+- Token explorer page: live visual proof of the primitive and semantic
+  layers. Not a full Storybook — a single, well-designed page showing
+  the color system, type scale, and spacing in use.
+- First research note published (the digital context note above)
+
+### What Does NOT Go in Phase 1
+
+- No component patterns yet — tokens first, patterns second
+- No `@pilipinas/patterns` package created — premature
+- No agency or sector-specific overrides yet — generic semantic layer
+  first, sector overrides are a Phase 3+ concern
+- No icon system — deferred to companion backlog
+
+---
+
+## Phase 2 — First Pattern: Forms and Service Flows
+**Status: Not started**
+**Exit condition: One complete, documented pattern with reference code
+is live on the site and has been used in at least one real context**
+
+### Why Forms First
+
+Forms and service flows have the highest utility across the widest range
+of builders in the Philippines: students, startups, nonprofits, civic
+tech, internal tools. A Filipino address input alone (barangay →
+municipality/city → province → region) solves a real, unsolved problem
+that every builder in this ecosystem has hit. This is the pattern that
+makes the multiplier hypothesis testable fastest.
+
+### Deliverables
+
+**Research notes:**
+- `content/research/04-ph-address-structure.mdx` — Philippine
+  administrative divisions, PSGC (Philippine Standard Geographic Code)
+  structure, common input failure modes in existing implementations
+- `content/research/05-service-flow-ux.mdx` — multi-step flow patterns
+  for public service contexts; progress indication; error handling for
+  users unfamiliar with bureaucratic terminology
+
+**Patterns (`content/patterns/`):**
+- `forms/ph-address-input` — address field structure, PSGC-aware
+  cascade, validation, accessible label handling
+- `forms/government-id-input` — common PH government ID types, format
+  validation patterns, field guidance
+- `forms/multi-step-service-flow` — step indicator, state management
+  pattern, back/forward navigation, completion state
+- `forms/bilingual-field-labels` — Filipino/English label pattern,
+  helper text conventions, error message tone guidance
+
+Each pattern ships with: problem statement, reasoning, reference code
+(copy-and-adapt), token usage callouts, and accessibility notes.
+
+**Site:**
+- Pattern showcase section: each pattern rendered live with copy-able
+  reference code, linking to the research notes behind it
+
+### What Does NOT Go in Phase 2
+
+- No Tier 2 patterns (public status/alerts) yet — complete Tier 1 first
+- No `@pilipinas/patterns` package — still documenting, not packaging
+- No data visualization patterns — deferred to Phase 3+
+- No templates — premature until multiple patterns exist to compose from
+
+---
+
+## Phase 3 — Pattern Expansion and Community Foundation
+**Status: Not started**
+**Exit condition: At least three pattern categories are documented;
+contribution guidelines exist; at least one external contributor has
+submitted or adapted a pattern**
+
+### Deliverables
+
+**Tier 2 patterns — public status and information:**
+- `patterns/status/disaster-alert` — urgency levels, visual hierarchy
+  for emergency information, PAGASA/NDRRMC naming conventions reference
+- `patterns/status/service-availability` — government service open/
+  closed/limited status; holiday and suspension patterns
+- `patterns/status/public-announcement` — layout pattern for official
+  announcements, date/source attribution, notice vs. advisory distinction
+
+**Research notes:**
+- `content/research/06-urgency-signaling-ph.mdx` — how Filipinos receive
+  and respond to emergency information; signal vs. noise calibration;
+  typhoon/disaster communication patterns
+- `content/research/07-public-info-ia.mdx` — information architecture
+  for public-facing government content; reading patterns; scan vs. read
+  contexts
+
+**Community infrastructure:**
+- CONTRIBUTING.md — how to submit a pattern, what a pattern requires
+  (problem statement, reasoning, reference code, research citation)
+- Pattern review criteria: what makes a pattern ready to publish vs.
+  still experimental
+- Acknowledgments system for contributors
+
+**Site:**
+- Experiments section live: a place for published-but-not-yet-patterns
+  work that signals the project is active and evolving
+
+### What Does NOT Go in Phase 3
+
+- No `@pilipinas/charts` or `@pilipinas/maps` packages — deferred until
+  a pattern in one of those categories has proven demand through use
+- No templates — still premature
+- No sector-specific overrides in `@pilipinas/themes` until at least one
+  external team has tried to adapt the base theme and hit a real blocker
+
+---
+
+## Phase 4 — Registry, Templates, and Open Release
+**Status: Not started**
+**Exit condition: Project is fully public, has a contribution pipeline,
+and at least one external project has shipped something using it**
+
+### Deliverables
+
+- Pattern registry: shadcn-style, where patterns can be browsed and
+  their reference code copied directly from the site
+- `@pilipinas/templates` v0: first two or three full scaffolds composing
+  themes + patterns for common project shapes (nonprofit microsite,
+  barangay info page, public announcement site)
+- Full docs site: research index, pattern catalogue, token explorer,
+  experiments, changelog
+- Formal open-source release: LICENSE, versioned packages on npm,
+  contribution pipeline stable
+
+---
+
+## Companion Project Backlog
+
+Ideas that passed Gates 1–3 but belong alongside Pilipinas Interface
+rather than inside it. These are named and parked — not abandoned, not
+prioritized. Revisit after Phase 2 is stable.
+
+### Filipino Free Fonts Directory
+
+A curated, browsable directory of free fonts made by Filipino designers
+and type foundries. Links out to authors' own pages/repositories — no
+hosting of font files. Free tier only (no grifting, no aggregating paid
+fonts). For Filipino builders and designers who need a reference that
+isn't Google Fonts. Typography insights from curation feed back into
+`content/research/03-typography-filipino-english.mdx`.
+
+**Why companion, not core:** Has its own browsing UI, curation scope,
+and maintenance pattern separate from the token/pattern work.
+**Working name:** `tipong-pinoy` or `filipino-type` — TBD.
+**Earliest viable start:** After Phase 1 research notes are written
+(the typography research directly informs curation criteria).
+
+---
+
+## Idea Inbox
+
+*Drop new ideas here as they arrive. Do not open files or branches for
+them yet. Review at next natural break and route through Gates 1–4.*
+
+| Idea | Date noted | Gate result | Routed to |
+|------|------------|-------------|-----------|
+| Filipino free fonts directory | Phase 0 | Companion | Companion backlog ↑ |
+
+---
+
+## Health Check
+
+This is a solo project. No deadlines, no team accountability — which
+means the drift risk is inertia, not bad decisions.
+
+**Weekly signal:** At the end of each work session, add a note to the
+idea inbox or the phase changelog — even if it's just "no updates,
+still active." The exact content doesn't matter. The trace does.
+
+**Two-week rule:** If two consecutive weeks pass with no update of any
+kind (not even an inbox entry), the project is paused by default, not
+"still in progress." This is not a failure — it is honest. When you
+come back, the pause is captured in the changelog and there is no
+ambiguity about where things stand.
+
+**How to restart after a pause:** Read PROJECT.md and PHILOSOPHY.md
+(30 min). Read PHASES.md (10 min). Check the idea inbox for anything
+that aged well. Decide: resume current phase, or re-scope. Update the
+changelog with the restart date.
+
+---
+
+## Phase Changelog
+
+| Date | Change |
+|------|--------|
+| Phase 0 | Initial PHASES.md written — project vision locked |
+| Phase 0 | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions |
