@@ -1,0 +1,38 @@
+/* ------------------------------------------------------------------ */
+/*  Primitive typography tokens — @pilipinas/themes                   */
+/*  Reference: research/03-typography-filipino-english                */
+/*  Font: Inter, system-ui fallback (project decision)                */
+/*  Scale: 1.25 major third                                           */
+/*  Line heights: adjusted for Filipino text (longer avg word length) */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Font family */
+  --ph-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Font sizes */
+  --ph-font-size-xs: 0.75rem;    /* 12px */
+  --ph-font-size-sm: 0.875rem;   /* 14px */
+  --ph-font-size-base: 1rem;     /* 16px */
+  --ph-font-size-lg: 1.125rem;   /* 18px */
+  --ph-font-size-xl: 1.25rem;    /* 20px */
+  --ph-font-size-2xl: 1.5rem;    /* 24px */
+  --ph-font-size-3xl: 1.875rem;  /* 30px */
+  --ph-font-size-4xl: 2.25rem;   /* 36px */
+
+  /* Line heights — higher than English-only defaults for Filipino */
+  --ph-line-height-xs: 1.5;
+  --ph-line-height-sm: 1.6;
+  --ph-line-height-base: 1.6;
+  --ph-line-height-lg: 1.5;
+  --ph-line-height-xl: 1.4;
+  --ph-line-height-2xl: 1.3;
+  --ph-line-height-3xl: 1.2;
+  --ph-line-height-4xl: 1.15;
+
+  /* Font weights */
+  --ph-font-weight-regular: 400;
+  --ph-font-weight-medium: 500;
+  --ph-font-weight-semibold: 600;
+  --ph-font-weight-bold: 700;
+}

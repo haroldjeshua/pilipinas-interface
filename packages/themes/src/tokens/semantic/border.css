@@ -1,0 +1,18 @@
+/* ------------------------------------------------------------------ */
+/*  Semantic border tokens — @pilipinas/themes                        */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-ph-theme="light"] {
+  --ph-border-default: #d4d4d4;
+  --ph-border-hover: #a0a0a0;
+  --ph-border-focus: var(--ph-blue-500);
+  --ph-border-disabled: #e5e5e5;
+}
+
+[data-ph-theme="dark"] {
+  --ph-border-default: #333336;
+  --ph-border-hover: #555558;
+  --ph-border-focus: #6a9eff;
+  --ph-border-disabled: #252528;
+}

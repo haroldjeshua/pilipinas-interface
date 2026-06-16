@@ -1,0 +1,28 @@
+/* ------------------------------------------------------------------ */
+/*  Semantic status tokens — @pilipinas/themes                        */
+/*  Status indicators for form validation, system state, etc.         */
+/*  Color + background pairs for flexible rendering                   */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-ph-theme="light"] {
+  --ph-status-info: var(--ph-info);
+  --ph-status-info-bg: #e8f0fe;
+  --ph-status-success: var(--ph-success);
+  --ph-status-success-bg: #e6f7ed;
+  --ph-status-warning: var(--ph-warning);
+  --ph-status-warning-bg: #fef7e0;
+  --ph-status-error: var(--ph-error);
+  --ph-status-error-bg: #fde8ea;
+}
+
+[data-ph-theme="dark"] {
+  --ph-status-info: #6a9eff;
+  --ph-status-info-bg: rgba(0, 85, 184, 0.15);
+  --ph-status-success: #34d35c;
+  --ph-status-success-bg: rgba(26, 125, 58, 0.15);
+  --ph-status-warning: #f0b400;
+  --ph-status-warning-bg: rgba(184, 122, 0, 0.15);
+  --ph-status-error: #ff4d5a;
+  --ph-status-error-bg: rgba(184, 28, 46, 0.15);
+}

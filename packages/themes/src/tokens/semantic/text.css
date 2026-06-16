@@ -1,0 +1,23 @@
+/* ------------------------------------------------------------------ */
+/*  Semantic text tokens — @pilipinas/themes                          */
+/*  Contrast ratios target 7:1 minimum for primary text (research/02) */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-ph-theme="light"] {
+  --ph-text-primary: #1a1a1a;
+  --ph-text-secondary: #4a4a4a;
+  --ph-text-tertiary: #7a7a7a;
+  --ph-text-disabled: #a0a0a0;
+  --ph-text-inverse: #ffffff;
+  --ph-text-link: var(--ph-blue-500);
+}
+
+[data-ph-theme="dark"] {
+  --ph-text-primary: #f0f0f0;
+  --ph-text-secondary: #b0b0b0;
+  --ph-text-tertiary: #808080;
+  --ph-text-disabled: #555555;
+  --ph-text-inverse: #0f0f10;
+  --ph-text-link: #6a9eff;
+}

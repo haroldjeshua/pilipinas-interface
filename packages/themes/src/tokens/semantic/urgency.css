@@ -1,0 +1,29 @@
+/* ------------------------------------------------------------------ */
+/*  Semantic urgency/alert tokens — @pilipinas/themes                 */
+/*  Calibrated for Philippine emergency communication contexts         */
+/*  (typhoon, volcanic, earthquake, public health alerts)             */
+/*  Research: 02-color-contrast-outdoor (outdoor readability)         */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-ph-theme="light"] {
+  --ph-urgent-critical: #b81c2e;
+  --ph-urgent-critical-bg: #fde8ea;
+  --ph-urgent-high: #d45a00;
+  --ph-urgent-high-bg: #fff0e0;
+  --ph-urgent-medium: var(--ph-warning);
+  --ph-urgent-medium-bg: var(--ph-status-warning-bg);
+  --ph-urgent-low: var(--ph-info);
+  --ph-urgent-low-bg: var(--ph-status-info-bg);
+}
+
+[data-ph-theme="dark"] {
+  --ph-urgent-critical: #ff4d5a;
+  --ph-urgent-critical-bg: rgba(184, 28, 46, 0.15);
+  --ph-urgent-high: #ff8a3d;
+  --ph-urgent-high-bg: rgba(212, 90, 0, 0.15);
+  --ph-urgent-medium: #f0b400;
+  --ph-urgent-medium-bg: rgba(184, 122, 0, 0.15);
+  --ph-urgent-low: #6a9eff;
+  --ph-urgent-low-bg: rgba(0, 85, 184, 0.15);
+}

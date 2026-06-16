@@ -1,0 +1,19 @@
+{
+  "name": "@pilipinas/themes",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*.css": "./src/*.css",
+    "./tokens/*.css": "./src/tokens/*.css",
+    "./primitive/*": "./src/tokens/primitive/*.css",
+    "./semantic/*": "./src/tokens/semantic/*.css",
+    "./types": {
+      "types": "./src/types.ts"
+    },
+    "./": "./src/index.css"
+  },
+  "scripts": {
+    "build": "echo '@pilipinas/themes: no build step — CSS custom properties are runtime-native'"
+  }
+}

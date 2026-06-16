@@ -1,0 +1,27 @@
+/* ------------------------------------------------------------------ */
+/*  Semantic trust/verification tokens — @pilipinas/themes            */
+/*  Civic-specific roles: official, verified, pending, unverified     */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-ph-theme="light"] {
+  --ph-trust-verified: var(--ph-success);
+  --ph-trust-verified-bg: var(--ph-status-success-bg);
+  --ph-trust-pending: var(--ph-warning);
+  --ph-trust-pending-bg: var(--ph-status-warning-bg);
+  --ph-trust-unverified: var(--ph-text-tertiary);
+  --ph-trust-unverified-bg: var(--ph-neutral-100);
+  --ph-trust-official: var(--ph-blue-500);
+  --ph-trust-official-bg: var(--ph-status-info-bg);
+}
+
+[data-ph-theme="dark"] {
+  --ph-trust-verified: #34d35c;
+  --ph-trust-verified-bg: rgba(26, 125, 58, 0.15);
+  --ph-trust-pending: #f0b400;
+  --ph-trust-pending-bg: rgba(184, 122, 0, 0.15);
+  --ph-trust-unverified: #808080;
+  --ph-trust-unverified-bg: rgba(90, 90, 90, 0.15);
+  --ph-trust-official: #6a9eff;
+  --ph-trust-official-bg: rgba(0, 85, 184, 0.15);
+}

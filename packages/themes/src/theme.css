@@ -1,0 +1,111 @@
+/* ------------------------------------------------------------------ */
+/*  @pilipinas/themes — Tailwind v4 integration                       */
+/*  Import this file in your Tailwind CSS entry point to make all     */
+/*  Pilipinas tokens available as Tailwind utility classes.           */
+/*                                                                     */
+/*  Usage:                                                             */
+/*  @import "tailwindcss";                                             */
+/*  @import "@pilipinas/themes/theme";                                 */
+/* ------------------------------------------------------------------ */
+
+@import "./index.css";
+
+@theme {
+  /* ---- Typography ---- */
+  --font-family-sans: var(--ph-font-family);
+
+  --font-size-xs: var(--ph-font-size-xs);
+  --font-size-sm: var(--ph-font-size-sm);
+  --font-size-base: var(--ph-font-size-base);
+  --font-size-lg: var(--ph-font-size-lg);
+  --font-size-xl: var(--ph-font-size-xl);
+  --font-size-2xl: var(--ph-font-size-2xl);
+  --font-size-3xl: var(--ph-font-size-3xl);
+  --font-size-4xl: var(--ph-font-size-4xl);
+
+  /* ---- Spacing ---- */
+  --spacing-0: var(--ph-space-0);
+  --spacing-1: var(--ph-space-1);
+  --spacing-2: var(--ph-space-2);
+  --spacing-3: var(--ph-space-3);
+  --spacing-4: var(--ph-space-4);
+  --spacing-5: var(--ph-space-5);
+  --spacing-6: var(--ph-space-6);
+  --spacing-8: var(--ph-space-8);
+  --spacing-10: var(--ph-space-10);
+  --spacing-12: var(--ph-space-12);
+  --spacing-16: var(--ph-space-16);
+  --spacing-20: var(--ph-space-20);
+  --spacing-24: var(--ph-space-24);
+
+  /* ---- Border Radius ---- */
+  --radius-none: var(--ph-radius-none);
+  --radius-sm: var(--ph-radius-sm);
+  --radius-md: var(--ph-radius-md);
+  --radius-lg: var(--ph-radius-lg);
+  --radius-xl: var(--ph-radius-xl);
+  --radius-full: var(--ph-radius-full);
+
+  /* ---- Colors (primitive) ---- */
+  --color-ph-blue-50: var(--ph-blue-50);
+  --color-ph-blue-100: var(--ph-blue-100);
+  --color-ph-blue-200: var(--ph-blue-200);
+  --color-ph-blue-300: var(--ph-blue-300);
+  --color-ph-blue-400: var(--ph-blue-400);
+  --color-ph-blue-500: var(--ph-blue-500);
+  --color-ph-blue-600: var(--ph-blue-600);
+  --color-ph-blue-700: var(--ph-blue-700);
+  --color-ph-blue-800: var(--ph-blue-800);
+  --color-ph-blue-900: var(--ph-blue-900);
+  --color-ph-red-500: var(--ph-red-500);
+  --color-ph-yellow-500: var(--ph-yellow-500);
+
+  --color-ph-neutral-50: var(--ph-neutral-50);
+  --color-ph-neutral-100: var(--ph-neutral-100);
+  --color-ph-neutral-200: var(--ph-neutral-200);
+  --color-ph-neutral-300: var(--ph-neutral-300);
+  --color-ph-neutral-400: var(--ph-neutral-400);
+  --color-ph-neutral-500: var(--ph-neutral-500);
+  --color-ph-neutral-600: var(--ph-neutral-600);
+  --color-ph-neutral-700: var(--ph-neutral-700);
+  --color-ph-neutral-800: var(--ph-neutral-800);
+  --color-ph-neutral-900: var(--ph-neutral-900);
+
+  --color-ph-success: var(--ph-success);
+  --color-ph-warning: var(--ph-warning);
+  --color-ph-error: var(--ph-error);
+  --color-ph-info: var(--ph-info);
+
+  /* ---- Colors (semantic) ---- */
+  --color-surface-page: var(--ph-surface-page);
+  --color-surface-card: var(--ph-surface-card);
+  --color-surface-modal: var(--ph-surface-modal);
+  --color-surface-elevated: var(--ph-surface-elevated);
+
+  --color-text-primary: var(--ph-text-primary);
+  --color-text-secondary: var(--ph-text-secondary);
+  --color-text-tertiary: var(--ph-text-tertiary);
+  --color-text-disabled: var(--ph-text-disabled);
+  --color-text-inverse: var(--ph-text-inverse);
+  --color-text-link: var(--ph-text-link);
+
+  --color-border-default: var(--ph-border-default);
+  --color-border-hover: var(--ph-border-hover);
+  --color-border-focus: var(--ph-border-focus);
+  --color-border-disabled: var(--ph-border-disabled);
+
+  --color-status-info: var(--ph-status-info);
+  --color-status-success: var(--ph-status-success);
+  --color-status-warning: var(--ph-status-warning);
+  --color-status-error: var(--ph-status-error);
+
+  --color-trust-verified: var(--ph-trust-verified);
+  --color-trust-pending: var(--ph-trust-pending);
+  --color-trust-unverified: var(--ph-trust-unverified);
+  --color-trust-official: var(--ph-trust-official);
+
+  --color-urgent-critical: var(--ph-urgent-critical);
+  --color-urgent-high: var(--ph-urgent-high);
+  --color-urgent-medium: var(--ph-urgent-medium);
+  --color-urgent-low: var(--ph-urgent-low);
+}

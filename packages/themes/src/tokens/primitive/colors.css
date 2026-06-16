@@ -1,0 +1,40 @@
+/* ------------------------------------------------------------------ */
+/*  Primitive color tokens — @pilipinas/themes                        */
+/*  Reference: research/02-color-contrast-outdoor                     */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Brand blue — PH flag #0032A0 */
+  --ph-blue-50: #e8edf5;
+  --ph-blue-100: #c5d1e8;
+  --ph-blue-200: #9eb0d9;
+  --ph-blue-300: #708fc7;
+  --ph-blue-400: #4d73b8;
+  --ph-blue-500: #0032a0;
+  --ph-blue-600: #002a87;
+  --ph-blue-700: #00226e;
+  --ph-blue-800: #001a54;
+  --ph-blue-900: #00113a;
+
+  /* Flag accent colors */
+  --ph-red-500: #bf0d3e;
+  --ph-yellow-500: #fed141;
+
+  /* Neutral ramp */
+  --ph-neutral-50: #f7f7f7;
+  --ph-neutral-100: #e5e5e5;
+  --ph-neutral-200: #d4d4d4;
+  --ph-neutral-300: #a3a3a3;
+  --ph-neutral-400: #7a7a7a;
+  --ph-neutral-500: #5c5c5c;
+  --ph-neutral-600: #4a4a4a;
+  --ph-neutral-700: #3d3d3d;
+  --ph-neutral-800: #2e2e2e;
+  --ph-neutral-900: #1a1a1a;
+
+  /* Status colors — calibrated for outdoor readability (research/02) */
+  --ph-success: #1a7d3a;
+  --ph-warning: #b87a00;
+  --ph-error: #b81c2e;
+  --ph-info: #0055b8;
+}

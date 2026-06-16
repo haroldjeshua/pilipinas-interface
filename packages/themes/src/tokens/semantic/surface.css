@@ -1,0 +1,23 @@
+/* ------------------------------------------------------------------ */
+/*  Semantic surface tokens — @pilipinas/themes                       */
+/*  Maps background roles to light and dark values                    */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-ph-theme="light"] {
+  --ph-surface-page: #ffffff;
+  --ph-surface-page-alt: var(--ph-neutral-50);
+  --ph-surface-card: #ffffff;
+  --ph-surface-modal: #ffffff;
+  --ph-surface-tooltip: var(--ph-neutral-900);
+  --ph-surface-elevated: #ffffff;
+}
+
+[data-ph-theme="dark"] {
+  --ph-surface-page: #0f0f10;
+  --ph-surface-page-alt: #1a1a1c;
+  --ph-surface-card: #1a1a1c;
+  --ph-surface-modal: #232326;
+  --ph-surface-tooltip: var(--ph-neutral-50);
+  --ph-surface-elevated: #232326;
+}
