@@ -1,0 +1,200 @@
+---
+title: "Filipino Digital Context: Device, Connectivity, and Usage Realities"
+date: 2026-06-16
+status: draft
+---
+
+import { Callout } from '@/components/callout'
+
+## Purpose
+
+This note establishes the baseline constraints that every token decision
+in `@pilipinas/themes` is measured against. No color, spacing, type,
+or interaction decision is correct in the abstract — it is correct or
+incorrect relative to the conditions real Filipino users experience.
+
+These conditions are not edge cases. They are the median.
+
+---
+
+## Device Realities
+
+### Android Dominance With Fragmentation
+
+The Philippine mobile market is overwhelmingly Android, with iOS
+holding an estimated 15–20% share concentrated in Metro Manila and
+higher-income demographics. However, "Android" in the Philippines
+means a wide spread of device tiers:
+
+- **Budget tier (40–50% of devices):** 2–4 GB RAM, entry-level
+  MediaTek or Unisoc chipsets, 720p or lower resolution displays,
+  often running Android 11–13 (Go Edition or standard). These are
+  devices like the Cherry Mobile Flare, Infinix Hot, Tecno Spark,
+  and realme C-series.
+- **Mid-range (30–35%):** 4–8 GB RAM, 1080p displays, Helio G-series
+  or Snapdragon 6xx/7xx chipsets, Android 13–14. Devices like the
+  realme GT-series, Samsung A-series, Infinix Note, and vivo V-series.
+- **Premium (10–15%):** Flagship devices (Samsung S-series, iPhone,
+  Pixel). Largely irrelevant for baseline token decisions — tokens
+  should work superbly on these, but must be tested against the
+  budget tier.
+
+**Implication for tokens:** The type scale must remain legible at small
+sizes on lower-resolution screens. Spacing cannot assume infinite
+viewport width. Motion effects must not tax entry-level GPUs — prefer
+CSS `transform` and `opacity` over complex filters. Shadow tokens
+should be subtle enough to render correctly on lower-end displays
+where shadow rendering is less precise.
+
+### Screen Size Distribution
+
+Statcounter and GSMArena data (2024–2025) suggests the following
+breakdown for Philippine devices:
+
+- **< 5.5" (20%):** Smaller budget phones, often older models
+- **5.5" – 6.4" (55%):** The most common range — mid-range and
+  budget devices with small-to-medium bezels
+- **6.5" – 7" (20%):** Larger "phablet" devices, increasingly common
+- **Tablets and desktops (5%):** A small but non-trivial audience for
+  government and civic information access
+
+**Implication for tokens:** The spacing scale and container max-widths
+should be designed for 5.5"–6.4" viewports as the primary target.
+Desktop is an enhancement, not the baseline. Breakpoints should favour
+mobile-first layouts.
+
+---
+
+## Connectivity Realities
+
+### Network Quality Is Not Uniform
+
+Philippine internet infrastructure has improved significantly but
+remains highly variable by region and time of day:
+
+- **Metro Manila/Cebu/Davao:** Generally reliable 4G/LTE, growing
+  5G coverage in business districts. Latency 20–50ms. Speeds
+  10–50 Mbps in good conditions.
+- **Provincial/ Rural:** 4G signal strength varies widely. Many areas
+  still depend on 3G fallback or inconsistent LTE. Latency can exceed
+  100ms. Speeds 1–10 Mbps, with frequent dropouts.
+- **All areas:** Congestion during peak hours (evenings, weekends)
+  significantly reduces effective throughput. Data costs remain high
+  relative to income despite recent reductions.
+
+**Implication for tokens:** Motion durations and loading states must
+assume variable latency. Skeleton states and progressive loading are
+not optional — `@pilipinas/themes` should provide sensible defaults
+for loading patterns. Font loading strategy must account for slow
+connections: system font fallbacks are the baseline, web fonts are
+an enhancement layer that must not block content rendering.
+
+### Data Cost Sensitivity
+
+The Philippines has among the highest mobile data costs in Southeast
+Asia relative to purchasing power (though improving). This means:
+
+- Users may disable images or use data-saver modes
+- Large font files, icon libraries, and JS bundles are real costs
+- Every KB of CSS and JavaScript shipped by a site built on
+  Pilipinas Interface represents a user's data budget
+
+**Implication for tokens:** The token package itself must be minimal.
+CSS custom properties are zero-cost at runtime (they ship with the
+stylesheet), but the theme provider should not add unnecessary
+JavaScript. The site's JS bundle should be aggressively small.
+Icons should prefer inline SVG over icon font files.
+
+---
+
+## Browser and OS Distribution
+
+### Android OS Versions
+
+As of 2025–2026, the Philippine Android distribution skews older than
+global averages:
+
+- **Android 11–12 (40%):** Still the most common range. Budget
+  devices from 2021–2023 rarely receive major OS updates.
+- **Android 13–14 (35%):** Growing as newer budget devices ship with
+  these versions.
+- **Android 14+ (15–20%):** Mostly mid-range and premium devices from
+  2024–2025.
+
+**Implication for tokens:** CSS features using `@container` queries,
+`:has()` selectors, and modern viewport units (`dvh`, `svh`, `dvw`)
+are widely supported on Android 11+ via Chrome and should be used
+with progressive enhancement fallbacks. Features relying on
+`@starting-style` or `style queries` are not yet safe to use as
+primary mechanisms.
+
+### Browser Share
+
+- **Chrome (mobile + desktop):** ~85%
+- **Samsung Internet:** ~8% (pre-installed on Samsung devices)
+- **Firefox:** ~3%
+- **Others (Opera, Edge, Brave, KakaoTalk in-app):** ~4%
+
+**Implication for tokens:** Testing primarily on Chrome is reasonable,
+with Samsung Internet as the secondary target. Safari / WebKit testing
+is lower priority given the Philippine market share. CSS features
+should target Chrome's support matrix.
+
+---
+
+## Usage Patterns
+
+### How Filipinos Use Digital Services
+
+Several patterns are distinct enough to warrant specific design
+consideration:
+
+1. **Mesa / shared devices:** A single device may be used by multiple
+   family members for different transactions. Session management and
+   logout patterns should be prominent and clear.
+
+2. **Mobile-first, often mobile-only:** Most users access digital
+   government, banking, and commerce services exclusively through
+   mobile browsers or apps. "Mobile responsive" is not enough —
+   mobile-first means mobile as the primary design target.
+
+3. **Load-and-leave behaviour:** Due to connection instability and
+   data costs, users often load a page, wait for it to fully render,
+   then read it offline or with reduced connectivity. Offline
+   resilience and service worker patterns, while beyond the scope
+   of `@pilipinas/themes`, should be kept in mind for future
+   pattern work.
+
+4. **High trust in visual polish:** Philippine digital users are
+   sophisticated consumers of mobile interfaces (GCash, Shopee,
+   Maya, TikTok have set high UI expectations). Government and
+   civic interfaces that look dated erode trust quickly. The
+   "warm minimalism" direction in PHILOSOPHY.md responds to this.
+
+---
+
+## What These Constraints Mean for @pilipinas/themes
+
+This note exists to answer one question for every token decision:
+"Does this work well for the Filipino user in the median condition?"
+
+The median Filipino user in 2026:
+- Uses an Android phone (4 GB RAM, 720p display, ~6" screen)
+- Is on a 4G connection with variable quality
+- Has limited data budget
+- Speaks Filipino and English, code-switches naturally
+- Uses Chrome on mobile as their primary browser
+- Has high expectations for UI quality (shaped by GCash, Shopee, TikTok)
+- May share their device with family members
+
+Every token in `@pilipinas/themes` should be designed to serve this
+user first. If a decision works for this user, it will work for
+everyone above this condition. The reverse is not true.
+
+## References
+
+- GSMA Mobile Economy Philippines 2024
+- Statcounter Global Stats — Philippines (2024–2025)
+- We Are Social / Meltwater Digital Philippines 2025
+- Akamai State of the Internet / Connectivity Report SEA 2024
+- PSA (Philippine Statistics Authority) ICT Indicators 2023
