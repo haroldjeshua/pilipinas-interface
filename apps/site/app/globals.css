@@ -1,15 +1,5 @@
 @import "tailwindcss";
-
-/* provisional — formalized in Phase 1 */
-/* These are preliminary token values for the coming-soon page only.
-   They will be replaced by @pilipinas/themes CSS custom properties
-   once the token architecture is built. */
-
-@theme {
-  --color-ph-blue: #0032A0;
-  --color-ph-red: #BF0D3E;
-  --color-ph-yellow: #FED141;
-}
+@import "@pilipinas/themes/theme.css";
 
 @layer base {
   body {
