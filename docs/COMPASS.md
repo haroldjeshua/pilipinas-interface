@@ -202,6 +202,21 @@ For every decision, ask in order:
 
 ---
 
+## Lessons Learned
+
+### Vercel + Turborepo: Trust Auto-Detection
+
+Vercel's auto-detection for Next.js within a Turborepo monorepo works
+correctly by pointing **Root Directory** at the app workspace
+(`apps/site`) and using `next build` as the build command. Do not
+override this to `./` with `turbo run build` — Vercel checks the Root
+Directory's `package.json` for framework detection, and the root
+`package.json` does not list `next`. The auto-detected approach handles
+dependencies just fine for Phase 0–1; package-level build ordering
+becomes relevant only when `packages/themes` has a build script.
+
+---
+
 ## When to Come Back Here
 
 - Before adding a new package, dependency, or top-level directory
