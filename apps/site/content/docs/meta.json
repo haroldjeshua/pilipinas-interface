@@ -1,8 +1,10 @@
 {
   "pages": [
     "introduction",
+    "research",
+    "patterns",
     "foundations",
-    "knowledge",
+    "experiments",
     "future"
   ]
 }

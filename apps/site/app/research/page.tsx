@@ -69,7 +69,7 @@ export default function ResearchPage() {
               <div className="flex items-start justify-between mb-2">
                 <h2 className="text-lg font-medium">
                   <Link
-                    href={`/research/${note.slug}`}
+                    href={`/docs/research/${note.slug}`}
                     style={{ color: "var(--ph-text-link)" }}
                     className="hover:opacity-80 transition-opacity"
                   >
