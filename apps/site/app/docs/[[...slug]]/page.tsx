@@ -1,6 +1,9 @@
 import { source } from '@/lib/source'
 import { getMDXComponents } from '@/components/mdx'
-import defaultMdxComponents from 'fumadocs-ui/mdx'
+import {
+  DocsBody,
+  DocsPage,
+} from 'fumadocs-ui/layouts/docs/page'
 import { notFound } from 'next/navigation'
 
 export default async function Page({
@@ -18,19 +21,18 @@ export default async function Page({
   const MDXContent = page.data.body
 
   return (
-    <MDXContent
-      components={{
-        ...defaultMdxComponents,
-        ...(await getMDXComponents()),
-      }}
-    />
+    <DocsPage toc={page.data.toc} full={page.data.full}>
+      <DocsBody>
+        <MDXContent
+          components={getMDXComponents()}
+        />
+      </DocsBody>
+    </DocsPage>
   )
 }
 
-export function generateStaticParams() {
-  return source.getPages().map((page) => ({
-    slug: page.slugs,
-  }))
+export async function generateStaticParams() {
+  return source.generateParams()
 }
 
 export async function generateMetadata({
