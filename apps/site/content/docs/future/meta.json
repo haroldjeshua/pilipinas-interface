@@ -1,0 +1,5 @@
+{
+  "title": "Future",
+  "root": true,
+  "pages": ["templates", "registry", "contributing"]
+}

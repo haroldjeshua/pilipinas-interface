@@ -61,13 +61,13 @@ export default function Home() {
 			</p>
 
 			<nav className="mt-12 flex gap-8 text-xs font-medium" style={{ color: "var(--ph-text-tertiary)" }}>
-				<Link href="/research" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
+				<Link href="/docs/knowledge/research" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
 					Research
 				</Link>
-				<Link href="/patterns" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
+				<Link href="/docs/foundations/patterns" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
 					Patterns
 				</Link>
-				<Link href="/tokens" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
+				<Link href="/docs/foundations/tokens" style={{ color: "var(--ph-text-link)" }} className="hover:opacity-80 transition-opacity">
 					Tokens
 				</Link>
 			</nav>

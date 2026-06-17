@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { RootProvider } from "fumadocs-ui/provider";
 
 export const metadata: Metadata = {
   title: "Pilipinas Interface",
@@ -17,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-ph-theme="light">
+    <html lang="en" data-ph-theme="light" suppressHydrationWarning>
       <head>
         <link
           rel="preconnect"
@@ -34,7 +35,15 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans" style={{ fontFamily: "Inter, system-ui, -apple-system, sans-serif" }}>
-        {children}
+        <RootProvider
+          theme={{
+            attribute: "data-ph-theme",
+            defaultTheme: "light",
+            enableSystem: false,
+          }}
+        >
+          {children}
+        </RootProvider>
       </body>
     </html>
   );

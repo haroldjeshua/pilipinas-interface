@@ -1,0 +1,329 @@
+---
+title: Multi-Step Service Flow
+description: "Five-stage flow container for public service transactions with auto-save, progress indication, and bilingual support"
+---
+
+**Category:** Forms
+**Status:** Draft
+**Depends on:** Research note 05 (service flow UX), tokens `--ph-space-*`, `--ph-font-size-*`, `--ph-border-*`, `--ph-text-*`, `--ph-surface-*`, `--ph-status-*`, `--ph-blue-*`, `--ph-motion-*`
+**Last updated:** 2026-06-16
+
+## Problem Statement
+
+Public service transactions require multi-step flows (application →
+document upload → verification → confirmation). Existing
+implementations trap users in wizards without back navigation, auto-save,
+or progress visibility. On mobile and variable connectivity, these flows
+fail: users lose progress, cannot find the back button, or don't know how
+many steps remain.
+
+## Reasoning
+
+Per research note 05, public service flows differ from e-commerce checkout
+in four critical ways:
+
+1. **The user does not know the process** — they need a map upfront
+2. **High consequence per step** — errors cost time, not money
+3. **Session interruption is the norm** — auto-save is not optional
+4. **Bureaucratic vocabulary** — every field needs familiar language
+
+This pattern provides a five-stage flow container: Eligibility →
+Information → Documents → Review → Confirmation. It manages step
+navigation, auto-save, progress indication, and bilingual labels. Each
+stage is a slot that the consumer populates with their own content.
+
+## Reference Code (React + CSS Variables)
+
+```tsx
+"use client";
+
+import { useState, useEffect, useCallback, type ReactNode } from "react";
+
+// --- Types ---
+
+type StepID = "eligibility" | "information" | "documents" | "review" | "confirmation";
+
+const STEPS: { id: StepID; label: Record<string, string> }[] = [
+  { id: "eligibility", label: { fil: "Pagiging Karapat-dapat", en: "Eligibility" } },
+  { id: "information", label: { fil: "Impormasyon", en: "Information" } },
+  { id: "documents", label: { fil: "Dokumento", en: "Documents" } },
+  { id: "review", label: { fil: "Rebisyon", en: "Review" } },
+  { id: "confirmation", label: { fil: "Kumpirmasyon", en: "Confirmation" } },
+];
+
+const STORAGE_KEY = "pilipinas-service-flow-state";
+
+// --- Auto-save hook ---
+
+function useAutoSave<T>(key: string, data: T) {
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch { /* quota exceeded — silently degrade */ }
+  }, [key, data]);
+}
+
+function loadSavedState<T>(key: string, fallback: T): T {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? (JSON.parse(saved) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// --- Component ---
+
+interface ServiceFlowProps {
+  children: Record<StepID, ReactNode>;
+  onComplete?: () => void;
+  lang?: "fil" | "en";
+  labels?: { next?: string; back?: string; submit?: string };
+}
+
+export default function ServiceFlow({ children, onComplete, lang = "fil", labels }: ServiceFlowProps) {
+  const [currentStep, setCurrentStep] = useState<StepID>(() =>
+    loadSavedState(STORAGE_KEY, { step: "eligibility" as StepID }).step
+  );
+  const [completedSteps, setCompletedSteps] = useState<Set<StepID>>(new Set());
+
+  useAutoSave(STORAGE_KEY, { step: currentStep });
+
+  const currentIndex = STEPS.findIndex((s) => s.id === currentStep);
+  const isLast = currentIndex === STEPS.length - 1;
+  const isFirst = currentIndex === 0;
+
+  const defaultLabels = {
+    next: lang === "fil" ? "Susunod" : "Next",
+    back: lang === "fil" ? "Bumalik" : "Back",
+    submit: lang === "fil" ? "Isumite" : "Submit",
+    ...labels,
+  };
+
+  const goNext = useCallback(() => {
+    if (!isLast) {
+      setCompletedSteps((prev) => new Set(prev).add(currentStep));
+      const nextStep = STEPS[currentIndex + 1].id;
+      setCurrentStep(nextStep);
+    }
+  }, [currentStep, currentIndex, isLast]);
+
+  const goBack = useCallback(() => {
+    if (!isFirst) {
+      setCurrentStep(STEPS[currentIndex - 1].id);
+    }
+  }, [currentStep, currentIndex, isFirst]);
+
+  const goToStep = useCallback((step: StepID) => {
+    if (completedSteps.has(step) || step === currentStep) {
+      setCurrentStep(step);
+    }
+  }, [completedSteps, currentStep]);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-6)" }}>
+      {/* Progress indicator */}
+      <nav aria-label={lang === "fil" ? "Progreso ng hakbang" : "Step progress"} style={{ width: "100%" }}>
+        <ol
+          style={{
+            display: "flex",
+            listStyle: "none",
+            padding: 0,
+            margin: 0,
+            gap: 0,
+          }}
+        >
+          {STEPS.map((step, i) => {
+            const isActive = step.id === currentStep;
+            const isCompleted = completedSteps.has(step.id);
+            const isFuture = !isActive && !isCompleted;
+            const isNavigable = isCompleted || isActive;
+
+            return (
+              <li key={step.id} style={{ flex: 1, display: "flex", alignItems: "center" }}>
+                <button
+                  onClick={() => isNavigable && goToStep(step.id)}
+                  disabled={!isNavigable}
+                  aria-current={isActive ? "step" : undefined}
+                  style={{
+                    flex: 1,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "var(--ph-space-2)",
+                    padding: "var(--ph-space-2)",
+                    border: "none",
+                    background: "none",
+                    cursor: isNavigable ? "pointer" : "default",
+                    opacity: isFuture ? 0.4 : 1,
+                    color: isActive ? "var(--ph-blue-600)" : "var(--ph-text-secondary)",
+                    fontSize: "var(--ph-font-size-xs)",
+                    fontWeight: isActive ? 600 : 400,
+                    transition: "color var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: "50%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: "var(--ph-font-size-xs)",
+                      fontWeight: 600,
+                      backgroundColor: isCompleted
+                        ? "var(--ph-blue-500)"
+                        : isActive
+                        ? "var(--ph-blue-100)"
+                        : "var(--ph-surface-page-alt)",
+                      color: isCompleted ? "#FFF" : isActive ? "var(--ph-blue-700)" : "var(--ph-text-tertiary)",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {isCompleted ? "✓" : i + 1}
+                  </span>
+                  <span style={{ display: "none" }} className="step-label-desktop">
+                    {step.label[lang]}
+                  </span>
+                </button>
+                {i < STEPS.length - 1 && (
+                  <div
+                    style={{
+                      flex: 1,
+                      height: 1,
+                      backgroundColor: isCompleted ? "var(--ph-blue-500)" : "var(--ph-border-default)",
+                    }}
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      {/* Step content */}
+      <section
+        aria-live="polite"
+        aria-label={STEPS[currentIndex].label[lang]}
+        style={{
+          padding: "var(--ph-space-6)",
+          backgroundColor: "var(--ph-surface-card)",
+          border: "1px solid var(--ph-border-default)",
+          borderRadius: "var(--ph-radius-lg)",
+        }}
+      >
+        {children[currentStep]}
+      </section>
+
+      {/* Navigation buttons */}
+      <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--ph-space-3)" }}>
+        <button
+          onClick={goBack}
+          disabled={isFirst}
+          style={{
+            padding: "var(--ph-space-2) var(--ph-space-4)",
+            fontSize: "var(--ph-font-size-sm)",
+            fontWeight: 500,
+            border: "1px solid var(--ph-border-default)",
+            borderRadius: "var(--ph-radius-md)",
+            backgroundColor: "var(--ph-surface-page)",
+            color: "var(--ph-text-primary)",
+            cursor: isFirst ? "not-allowed" : "pointer",
+            opacity: isFirst ? 0.4 : 1,
+            transition: "opacity var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
+          }}
+        >
+          {defaultLabels.back}
+        </button>
+        <button
+          onClick={isLast ? onComplete : goNext}
+          style={{
+            padding: "var(--ph-space-2) var(--ph-space-4)",
+            fontSize: "var(--ph-font-size-sm)",
+            fontWeight: 600,
+            border: "none",
+            borderRadius: "var(--ph-radius-md)",
+            backgroundColor: "var(--ph-blue-500)",
+            color: "#FFF",
+            cursor: "pointer",
+            transition: "opacity var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
+          }}
+          onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.9"; }}
+          onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
+        >
+          {isLast ? defaultLabels.submit : defaultLabels.next}
+        </button>
+      </div>
+    </div>
+  );
+}
+```
+
+## Usage Example
+
+```tsx
+<ServiceFlow lang="fil">
+  {{
+    eligibility: (
+      <div>
+        <h2>Pagiging Karapat-dapat</h2>
+        <p>Suriin kung ikaw ay kwalipikado para sa serbisyong ito.</p>
+      </div>
+    ),
+    information: (
+      <div>
+        <h2>Impormasyon</h2>
+        {/* form fields */}
+      </div>
+    ),
+    documents: (
+      <div>
+        <h2>Dokumento</h2>
+        {/* file uploads */}
+      </div>
+    ),
+    review: (
+      <div>
+        <h2>Rebisyon</h2>
+        {/* summary of entered data */}
+      </div>
+    ),
+    confirmation: (
+      <div>
+        <h2>Kumpirmasyon</h2>
+        <p>Natanggap na ang iyong aplikasyon.</p>
+      </div>
+    ),
+  }}
+</ServiceFlow>
+```
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-space-2, -3, -4, -6` | Padding and gaps |
+| `--ph-font-size-xs, -sm` | Step labels, buttons |
+| `--ph-text-primary, -secondary, -tertiary` | Labels, text hierarchy |
+| `--ph-blue-100, -500, -600, -700` | Step indicators, primary button |
+| `--ph-surface-page, -card, -page-alt` | Container backgrounds |
+| `--ph-border-default` | Borders |
+| `--ph-radius-md, -lg` | Button and container corners |
+| `--ph-motion-duration-fast, -easing-decelerate` | Hover transitions |
+
+## Accessibility Notes
+
+- Progress indicator is a `<nav>` with `aria-label="Step progress"`
+- Current step marked with `aria-current="step"`
+- Step content is wrapped in a `section` with `aria-live="polite"` — screen readers announce step changes automatically
+- Each step label button is either navigable (completed or current) or disabled (future)
+- Back button is disabled on the first step (not hidden — disabled preserves its position in the Tab order)
+- Keyboard navigation: Tab through buttons, Enter/Space to advance
+
+## Adapting This Pattern
+
+1. Replace children with your actual form content for each step
+2. Add field-level validation before `goNext` is called
+3. Customize the step count (e.g., 3-step flow for simpler services)
+4. Add a "Save and exit" button that provides a resume code
+5. Integrate with your form state management (React Hook Form, Zustand, etc.)

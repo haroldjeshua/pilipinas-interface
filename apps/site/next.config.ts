@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
-import withMDX from "@next/mdx";
+import { createMDX } from "fumadocs-mdx/next";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
 };
 
-export default withMDX()(nextConfig);
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);

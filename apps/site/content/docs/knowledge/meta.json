@@ -1,0 +1,5 @@
+{
+  "title": "Knowledge",
+  "root": true,
+  "pages": ["research", "experiments"]
+}

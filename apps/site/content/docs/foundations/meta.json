@@ -1,0 +1,5 @@
+{
+  "title": "Foundations",
+  "root": true,
+  "pages": ["themes", "typography", "accessibility", "localization", "tokens", "patterns"]
+}
