@@ -1,10 +1,10 @@
 @import "@pilipinas/themes/theme.css";
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @import "shadcn/tailwind.css";
-
-@custom-variant dark (&:where([data-ph-theme="dark"], [data-ph-theme="dark"] *));
+@source "../node_modules/fumadocs-ui/dist/**/*.js";
 
 @layer base {
   body {
@@ -17,25 +17,6 @@
   html {
     @apply font-sans;
   }
-}
-
-@theme {
-  --color-fd-background: var(--ph-surface-page);
-  --color-fd-foreground: var(--ph-text-primary);
-  --color-fd-muted: var(--ph-neutral-100);
-  --color-fd-muted-foreground: var(--ph-text-tertiary);
-  --color-fd-popover: var(--ph-surface-elevated);
-  --color-fd-popover-foreground: var(--ph-text-primary);
-  --color-fd-card: var(--ph-surface-card);
-  --color-fd-card-foreground: var(--ph-text-primary);
-  --color-fd-border: var(--ph-border-default);
-  --color-fd-primary: var(--ph-blue-500);
-  --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: var(--ph-neutral-100);
-  --color-fd-secondary-foreground: var(--ph-neutral-800);
-  --color-fd-accent: var(--ph-blue-50);
-  --color-fd-accent-foreground: var(--ph-blue-700);
-  --color-fd-ring: var(--ph-border-focus);
 }
 
 @theme inline {
@@ -56,7 +37,7 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
-  --color-border: var(--ph-border-default);
+  --color-border: var(--color-fd-border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -70,16 +51,15 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-foreground: var(--ph-text-primary);
-  --color-background: var(--ph-surface-page);
+  --color-foreground: var(--color-fd-foreground);
+  --color-background: var(--color-fd-background);
   --radius-sm: calc(var(--ph-radius-sm));
   --radius-md: var(--ph-radius-md);
   --radius-lg: var(--ph-radius-lg);
   --radius-xl: var(--ph-radius-xl);
 }
 
-:root,
-[data-ph-theme="light"] {
+:root {
   --background: var(--ph-surface-page);
   --foreground: var(--ph-text-primary);
   --card: var(--ph-surface-card);
@@ -115,38 +95,33 @@
   --sidebar-ring: var(--ph-border-focus);
 }
 
-[data-ph-theme="dark"] {
-  --background: var(--ph-surface-page);
-  --foreground: var(--ph-text-primary);
-  --card: var(--ph-surface-card);
-  --card-foreground: var(--ph-text-primary);
-  --popover: var(--ph-surface-elevated);
-  --popover-foreground: var(--ph-text-primary);
-  --primary: var(--ph-blue-500);
-  --primary-foreground: #ffffff;
-  --secondary: var(--ph-neutral-700);
-  --secondary-foreground: var(--ph-neutral-100);
-  --muted: var(--ph-neutral-800);
-  --muted-foreground: var(--ph-text-tertiary);
-  --accent: var(--ph-blue-800);
-  --accent-foreground: var(--ph-blue-100);
-  --destructive: var(--ph-status-error);
+.dark {
+  --background: var(--color-fd-background);
+  --foreground: var(--color-fd-foreground);
+  --card: var(--color-fd-card);
+  --card-foreground: var(--color-fd-card-foreground);
+  --popover: var(--color-fd-popover);
+  --popover-foreground: var(--color-fd-popover-foreground);
+  --primary: var(--color-fd-primary);
+  --primary-foreground: var(--color-fd-primary-foreground);
+  --secondary: var(--color-fd-secondary);
+  --secondary-foreground: var(--color-fd-secondary-foreground);
+  --muted: var(--color-fd-muted);
+  --muted-foreground: var(--color-fd-muted-foreground);
+  --accent: var(--color-fd-accent);
+  --accent-foreground: var(--color-fd-accent-foreground);
+  --destructive: var(--color-fd-error);
   --destructive-foreground: #ffffff;
-  --border: var(--ph-border-default);
-  --input: var(--ph-border-default);
-  --ring: var(--ph-border-focus);
-  --chart-1: var(--ph-blue-400);
-  --chart-2: var(--ph-blue-600);
-  --chart-3: var(--ph-neutral-600);
-  --chart-4: var(--ph-red-400);
-  --chart-5: var(--ph-yellow-400);
+  --border: var(--color-fd-border);
+  --input: var(--color-fd-border);
+  --ring: var(--color-fd-ring);
   --radius: var(--ph-radius-md);
-  --sidebar: var(--ph-surface-card);
-  --sidebar-foreground: var(--ph-text-primary);
-  --sidebar-primary: var(--ph-blue-500);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--ph-blue-800);
-  --sidebar-accent-foreground: var(--ph-blue-100);
-  --sidebar-border: var(--ph-border-default);
-  --sidebar-ring: var(--ph-border-focus);
+  --sidebar: var(--color-fd-card);
+  --sidebar-foreground: var(--color-fd-foreground);
+  --sidebar-primary: var(--color-fd-primary);
+  --sidebar-primary-foreground: var(--color-fd-primary-foreground);
+  --sidebar-accent: var(--color-fd-accent);
+  --sidebar-accent-foreground: var(--color-fd-accent-foreground);
+  --sidebar-border: var(--color-fd-border);
+  --sidebar-ring: var(--color-fd-ring);
 }
