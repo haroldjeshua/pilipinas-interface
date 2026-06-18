@@ -106,7 +106,18 @@ importers:
         specifier: ^5
         version: 5.9.3
 
-  packages/themes: {}
+  packages/themes:
+    dependencies:
+      next-themes:
+        specifier: '>=0.4.0'
+        version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: '>=18.0.0'
+        version: 19.2.7
+    devDependencies:
+      typescript:
+        specifier: ^5.0.0
+        version: 5.9.3
 
 packages:
 
