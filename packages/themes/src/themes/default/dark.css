@@ -1,4 +1,5 @@
-[data-ph-theme="dark"] {
+[data-ph-theme="dark"],
+.dark {
   /* --- Surface --- */
   --ph-surface-base: var(--ph-neutral-950);
   --ph-surface-subtle: var(--ph-neutral-900);
