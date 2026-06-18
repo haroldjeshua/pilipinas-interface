@@ -1,0 +1,90 @@
+[data-ph-theme="dark"] {
+  /* --- Surface --- */
+  --ph-surface-base: var(--ph-neutral-950);
+  --ph-surface-subtle: var(--ph-neutral-900);
+  --ph-surface-muted: var(--ph-neutral-800);
+  --ph-surface-overlay: var(--ph-neutral-700);
+
+  /* --- Text --- */
+  --ph-text-primary: var(--ph-neutral-50);
+  --ph-text-secondary: var(--ph-neutral-400);
+  --ph-text-tertiary: var(--ph-neutral-500);
+  --ph-text-disabled: var(--ph-neutral-700);
+  --ph-text-inverse: var(--ph-neutral-900);
+
+  /* --- Border --- */
+  --ph-border-subtle: var(--ph-neutral-800);
+  --ph-border-default: var(--ph-neutral-700);
+  --ph-border-strong: var(--ph-neutral-500);
+
+  /* --- Brand --- */
+  --ph-brand-muted: var(--ph-blue-900);
+
+  /* --- Status --- */
+  --ph-status-success: var(--ph-green-500);
+  --ph-status-success-muted: color-mix(in srgb, var(--ph-green-700) 20%, transparent);
+  --ph-status-success-text: var(--ph-green-300);
+  --ph-status-warning: var(--ph-gold-500);
+  --ph-status-warning-muted: color-mix(in srgb, var(--ph-gold-700) 20%, transparent);
+  --ph-status-warning-text: var(--ph-gold-300);
+  --ph-status-error: var(--ph-red-500);
+  --ph-status-error-muted: color-mix(in srgb, var(--ph-red-700) 20%, transparent);
+  --ph-status-error-text: var(--ph-red-300);
+  --ph-status-info: var(--ph-blue-500);
+  --ph-status-info-muted: color-mix(in srgb, var(--ph-blue-700) 20%, transparent);
+  --ph-status-info-text: var(--ph-blue-300);
+
+  /* --- Alert --- */
+  --ph-alert-advisory: var(--ph-gold-300);
+  --ph-alert-advisory-text: var(--ph-gold-100);
+  --ph-alert-watch: var(--ph-gold-500);
+  --ph-alert-watch-text: var(--ph-gold-100);
+  --ph-alert-warning: var(--ph-red-500);
+  --ph-alert-warning-text: var(--ph-red-100);
+  --ph-alert-danger: var(--ph-red-700);
+  --ph-alert-danger-text: var(--ph-neutral-0);
+
+  /* --- Trust --- */
+  --ph-trust-official: var(--ph-blue-500);
+  --ph-trust-verified: var(--ph-green-500);
+  --ph-trust-pending: var(--ph-gold-500);
+  --ph-trust-unverified: var(--ph-neutral-500);
+
+  /* --- Legacy surface aliases --- */
+  --ph-surface-page: var(--ph-surface-base);
+  --ph-surface-card: var(--ph-surface-subtle);
+  --ph-surface-elevated: var(--ph-surface-overlay);
+  --ph-surface-modal: var(--ph-surface-overlay);
+  --ph-surface-page-alt: var(--ph-surface-subtle);
+  --ph-surface-tooltip: var(--ph-neutral-50);
+
+  /* --- Legacy border aliases --- */
+  --ph-border-hover: var(--ph-border-strong);
+  --ph-border-focus: var(--ph-brand-default);
+  --ph-border-disabled: var(--ph-border-subtle);
+
+  /* --- Legacy text aliases --- */
+  --ph-text-link: var(--ph-status-info-text);
+
+  /* --- Legacy status aliases --- */
+  --ph-status-info-bg: var(--ph-status-info-muted);
+  --ph-status-success-bg: var(--ph-status-success-muted);
+  --ph-status-warning-bg: var(--ph-status-warning-muted);
+  --ph-status-error-bg: var(--ph-status-error-muted);
+
+  /* --- Legacy trust aliases --- */
+  --ph-trust-official-bg: var(--ph-status-info-muted);
+  --ph-trust-verified-bg: var(--ph-status-success-muted);
+  --ph-trust-pending-bg: var(--ph-status-warning-muted);
+  --ph-trust-unverified-bg: var(--ph-surface-muted);
+
+  /* --- Legacy urgency aliases --- */
+  --ph-urgent-low: var(--ph-alert-advisory);
+  --ph-urgent-low-bg: color-mix(in srgb, var(--ph-gold-700) 15%, transparent);
+  --ph-urgent-medium: var(--ph-alert-watch);
+  --ph-urgent-medium-bg: color-mix(in srgb, var(--ph-gold-700) 15%, transparent);
+  --ph-urgent-high: var(--ph-alert-warning);
+  --ph-urgent-high-bg: color-mix(in srgb, var(--ph-red-700) 15%, transparent);
+  --ph-urgent-critical: var(--ph-alert-danger);
+  --ph-urgent-critical-bg: color-mix(in srgb, var(--ph-red-700) 15%, transparent);
+}

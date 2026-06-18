@@ -1,12 +1,15 @@
-/* ------------------------------------------------------------------ */
-/*  Token type contracts                                              */
-/*  These types define the shape of a theme and allow IDE autocom-    */
-/*  pletion and compile-time checking for theme consumers.            */
-/* ------------------------------------------------------------------ */
+export type PhTheme = "light" | "dark" | "system";
 
-/** Primitive color token values */
+export type PhSectorTheme =
+  | "default"
+  | "agriculture"
+  | "education"
+  | "healthcare"
+  | "disaster-response"
+  | "tourism"
+  | "culture";
+
 export interface PrimitiveColors {
-  /** Brand blue — based on PH flag blue #0032A0 */
   "--ph-blue-50": string;
   "--ph-blue-100": string;
   "--ph-blue-200": string;
@@ -17,14 +20,26 @@ export interface PrimitiveColors {
   "--ph-blue-700": string;
   "--ph-blue-800": string;
   "--ph-blue-900": string;
-
-  /** Flag accent red */
+  "--ph-red-50": string;
+  "--ph-red-100": string;
+  "--ph-red-300": string;
   "--ph-red-500": string;
-
-  /** Flag accent yellow */
-  "--ph-yellow-500": string;
-
-  /** Neutral / gray ramp */
+  "--ph-red-600": string;
+  "--ph-red-700": string;
+  "--ph-red-900": string;
+  "--ph-gold-50": string;
+  "--ph-gold-100": string;
+  "--ph-gold-300": string;
+  "--ph-gold-500": string;
+  "--ph-gold-600": string;
+  "--ph-gold-700": string;
+  "--ph-green-50": string;
+  "--ph-green-100": string;
+  "--ph-green-300": string;
+  "--ph-green-500": string;
+  "--ph-green-700": string;
+  "--ph-green-900": string;
+  "--ph-neutral-0": string;
   "--ph-neutral-50": string;
   "--ph-neutral-100": string;
   "--ph-neutral-200": string;
@@ -35,15 +50,14 @@ export interface PrimitiveColors {
   "--ph-neutral-700": string;
   "--ph-neutral-800": string;
   "--ph-neutral-900": string;
-
-  /** Status colors */
+  "--ph-neutral-950": string;
+  "--ph-yellow-500": string;
   "--ph-success": string;
   "--ph-warning": string;
   "--ph-error": string;
   "--ph-info": string;
 }
 
-/** Primitive spacing token values */
 export interface PrimitiveSpacing {
   "--ph-space-0": string;
   "--ph-space-1": string;
@@ -60,32 +74,26 @@ export interface PrimitiveSpacing {
   "--ph-space-24": string;
 }
 
-/** Primitive typography token values */
 export interface PrimitiveTypography {
   "--ph-font-family": string;
-  "--ph-font-size-xs": string;
-  "--ph-font-size-sm": string;
-  "--ph-font-size-base": string;
-  "--ph-font-size-lg": string;
-  "--ph-font-size-xl": string;
-  "--ph-font-size-2xl": string;
-  "--ph-font-size-3xl": string;
-  "--ph-font-size-4xl": string;
-  "--ph-line-height-xs": string;
-  "--ph-line-height-sm": string;
-  "--ph-line-height-base": string;
-  "--ph-line-height-lg": string;
-  "--ph-line-height-xl": string;
-  "--ph-line-height-2xl": string;
-  "--ph-line-height-3xl": string;
-  "--ph-line-height-4xl": string;
+  "--ph-text-xs": string;
+  "--ph-text-sm": string;
+  "--ph-text-base": string;
+  "--ph-text-lg": string;
+  "--ph-text-xl": string;
+  "--ph-text-2xl": string;
+  "--ph-text-3xl": string;
+  "--ph-text-4xl": string;
+  "--ph-leading-tight": string;
+  "--ph-leading-snug": string;
+  "--ph-leading-normal": string;
+  "--ph-leading-relaxed": string;
   "--ph-font-weight-regular": string;
   "--ph-font-weight-medium": string;
   "--ph-font-weight-semibold": string;
   "--ph-font-weight-bold": string;
 }
 
-/** Primitive border-radius token values */
 export interface PrimitiveRadii {
   "--ph-radius-none": string;
   "--ph-radius-sm": string;
@@ -95,19 +103,15 @@ export interface PrimitiveRadii {
   "--ph-radius-full": string;
 }
 
-/** Primitive motion token values */
 export interface PrimitiveMotion {
-  "--ph-duration-instant": string;
   "--ph-duration-fast": string;
-  "--ph-duration-normal": string;
+  "--ph-duration-base": string;
   "--ph-duration-slow": string;
-  "--ph-duration-slower": string;
-  "--ph-ease-out": string;
-  "--ph-ease-in-out": string;
-  "--ph-ease-linear": string;
+  "--ph-easing-default": string;
+  "--ph-easing-enter": string;
+  "--ph-easing-exit": string;
 }
 
-/** All primitive tokens combined */
 export interface PrimitiveTokens
   extends PrimitiveColors,
     PrimitiveSpacing,
@@ -115,17 +119,17 @@ export interface PrimitiveTokens
     PrimitiveRadii,
     PrimitiveMotion {}
 
-/* ------------------------------------------------------------------ */
-/*  Semantic tokens                                                    */
-/* ------------------------------------------------------------------ */
-
 export interface SemanticSurface {
+  "--ph-surface-base": string;
+  "--ph-surface-subtle": string;
+  "--ph-surface-muted": string;
+  "--ph-surface-overlay": string;
   "--ph-surface-page": string;
-  "--ph-surface-page-alt": string;
   "--ph-surface-card": string;
   "--ph-surface-modal": string;
   "--ph-surface-tooltip": string;
   "--ph-surface-elevated": string;
+  "--ph-surface-page-alt": string;
 }
 
 export interface SemanticText {
@@ -138,32 +142,60 @@ export interface SemanticText {
 }
 
 export interface SemanticBorder {
+  "--ph-border-subtle": string;
   "--ph-border-default": string;
+  "--ph-border-strong": string;
   "--ph-border-hover": string;
   "--ph-border-focus": string;
   "--ph-border-disabled": string;
 }
 
+export interface SemanticBrand {
+  "--ph-brand-default": string;
+  "--ph-brand-hover": string;
+  "--ph-brand-muted": string;
+  "--ph-brand-text": string;
+}
+
 export interface SemanticStatus {
-  "--ph-status-info": string;
-  "--ph-status-info-bg": string;
   "--ph-status-success": string;
-  "--ph-status-success-bg": string;
+  "--ph-status-success-muted": string;
+  "--ph-status-success-text": string;
   "--ph-status-warning": string;
-  "--ph-status-warning-bg": string;
+  "--ph-status-warning-muted": string;
+  "--ph-status-warning-text": string;
   "--ph-status-error": string;
+  "--ph-status-error-muted": string;
+  "--ph-status-error-text": string;
+  "--ph-status-info": string;
+  "--ph-status-info-muted": string;
+  "--ph-status-info-text": string;
+  "--ph-status-info-bg": string;
+  "--ph-status-success-bg": string;
+  "--ph-status-warning-bg": string;
   "--ph-status-error-bg": string;
 }
 
+export interface SemanticAlert {
+  "--ph-alert-advisory": string;
+  "--ph-alert-advisory-text": string;
+  "--ph-alert-watch": string;
+  "--ph-alert-watch-text": string;
+  "--ph-alert-warning": string;
+  "--ph-alert-warning-text": string;
+  "--ph-alert-danger": string;
+  "--ph-alert-danger-text": string;
+}
+
 export interface SemanticTrust {
+  "--ph-trust-official": string;
+  "--ph-trust-official-bg": string;
   "--ph-trust-verified": string;
   "--ph-trust-verified-bg": string;
   "--ph-trust-pending": string;
   "--ph-trust-pending-bg": string;
   "--ph-trust-unverified": string;
   "--ph-trust-unverified-bg": string;
-  "--ph-trust-official": string;
-  "--ph-trust-official-bg": string;
 }
 
 export interface SemanticUrgency {
@@ -177,31 +209,25 @@ export interface SemanticUrgency {
   "--ph-urgent-low-bg": string;
 }
 
-/** All semantic tokens combined */
 export interface SemanticTokens
   extends SemanticSurface,
     SemanticText,
     SemanticBorder,
+    SemanticBrand,
     SemanticStatus,
+    SemanticAlert,
     SemanticTrust,
     SemanticUrgency {}
 
-/* ------------------------------------------------------------------ */
-/*  Full theme                                                         */
-/* ------------------------------------------------------------------ */
-
 export type ThemeTokens = PrimitiveTokens & SemanticTokens;
 
-/** A complete theme definition (light or dark) */
 export interface ThemeDefinition {
   name: string;
   tokens: Partial<ThemeTokens>;
 }
 
-/** Supported theme modes */
 export type ThemeMode = "light" | "dark";
 
-/** Configuration for the theme provider */
 export interface ThemeConfig {
   defaultMode: ThemeMode;
 }
