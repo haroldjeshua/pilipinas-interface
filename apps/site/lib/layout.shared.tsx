@@ -13,24 +13,13 @@ export function baseOptions(): BaseLayoutProps {
       },
       {
         text: 'Research',
-        url: '/docs/research',
-      },
-      {
-        text: 'Patterns',
-        url: '/docs/patterns',
-      },
-      {
-        text: 'Foundations',
-        url: '/docs/foundations',
+        url: '/research',
       },
       {
         text: 'Experiments',
-        url: '/docs/experiments',
+        url: '/experiments',
       },
-      {
-        text: 'Future',
-        url: '/docs/future',
-      },
+
     ],
   }
 }

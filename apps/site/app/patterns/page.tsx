@@ -76,11 +76,11 @@ export default function PatternsPage() {
                     {pattern.category}
                   </span>
                   <h2 className="text-lg font-medium">
-                    <Link
-                      href={`/patterns/${pattern.slug}`}
-                      style={{ color: "var(--ph-text-link)" }}
-                      className="hover:opacity-80 transition-opacity"
-                    >
+                      <Link
+                        href={`/docs/patterns/${pattern.slug}`}
+                        style={{ color: "var(--ph-text-link)" }}
+                        className="hover:opacity-80 transition-opacity"
+                      >
                       {pattern.title}
                     </Link>
                   </h2>
