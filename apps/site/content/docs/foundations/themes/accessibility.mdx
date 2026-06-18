@@ -1,0 +1,59 @@
+---
+title: Accessibility
+description: "Token-level accessibility — contrast ratios, outdoor readability, focus indicators, and reduced motion"
+---
+
+The token system is designed with accessibility as a foundational constraint, not an afterthought.
+
+### Contrast Ratios
+
+All text token pairs meet or exceed WCAG 2.1 AA requirements (4.5:1 for normal text, 3:1 for large text):
+
+| Pair | Ratio | Passes AA |
+|---|---|---|
+| `--ph-text-primary` on `--ph-surface-base` | ~15:1 | ✅ |
+| `--ph-text-secondary` on `--ph-surface-base` | ~7:1 | ✅ |
+| `--ph-text-secondary` on `--ph-surface-subtle` | ~6.5:1 | ✅ |
+| `--ph-text-tertiary` on `--ph-surface-base` | ~4.5:1 | ✅ |
+| `--ph-text-inverse` on `--ph-blue-500` | ~7:1 | ✅ |
+| `--ph-alert-warning-text` on `--ph-alert-warning` | ~4.5:1 | ✅ |
+
+### Outdoor Readability
+
+Research note [02](/research/02-color-contrast-outdoor) documents the outdoor tropical light conditions that informed these decisions:
+
+- Surface contrasts are wider than WCAG minimums to compensate for glare
+- Text hierarchy ratios leave headroom for outdoor viewing (secondary = 7:1, not the minimum 4.5:1)
+- `--ph-text-tertiary` is deliberately held at 4.5:1 — the AA threshold — so it passes for small text while remaining visually muted
+
+### Focus Indicators
+
+Focus-visible styles use `--ph-border-focus` (mapped to `--ph-brand-default`) with a 2px offset ring. Applications should apply:
+
+```css
+:focus-visible {
+  outline: 2px solid var(--ph-border-focus);
+  outline-offset: 2px;
+}
+```
+
+### Color-Blind Safe Usage
+
+The token categories are designed to be distinguishable without relying on color alone:
+
+- **Status indicators** use icon + label + position conventions (not just color)
+- **Alert levels** escalate along both hue (gold → red) and semantic intensity (advisory → danger)
+- **Trust levels** pair color with text labels ("Official", "Verified", etc.)
+- Never rely on `--ph-status-*-muted` backgrounds alone — always pair with text or icon indicators
+
+### Reduced Motion
+
+Motion tokens (`--ph-duration-*`, `--ph-easing-*`) are available for interactive elements. Respect `prefers-reduced-motion` by clamping durations:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  --ph-duration-fast: 0ms;
+  --ph-duration-base: 0ms;
+  --ph-duration-slow: 0ms;
+}
+```

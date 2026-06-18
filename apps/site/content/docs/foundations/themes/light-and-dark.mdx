@@ -1,0 +1,15 @@
+---
+title: Light & Dark
+description: "How dark mode works in @pilipinas/themes — semantic token remapping with dual selectors"
+---
+
+Dark mode is handled at the semantic layer. When the `.dark` class or `[data-ph-theme="dark"]` attribute is present on `<html>`, semantic tokens remap:
+
+| Token | Light | Dark |
+|---|---|---|
+| `--ph-surface-base` | `#ffffff` | `#0d0d0d` |
+| `--ph-text-primary` | `#1a1a1a` | `#f7f7f7` |
+| `--ph-border-default` | `#d4d4d4` | `#3d3d3d` |
+| `--ph-status-success-muted` | `#f0fdf4` | `color-mix(...)` |
+
+The package uses dual selectors (`[data-ph-theme="dark"], .dark`) so it works with both attribute-based and class-based dark mode systems.

@@ -1,0 +1,56 @@
+---
+title: Customization
+description: "How to customize @pilipinas/themes tokens at every layer — semantic overrides, scoped sections, and dark mode variants"
+---
+
+The three-layer architecture makes customization predictable. Each layer has clear override rules.
+
+### Override a Semantic Token
+
+Change a role without touching primitives:
+
+```css
+:root {
+  --ph-brand-default: var(--ph-green-600);
+  --ph-brand-hover: var(--ph-green-700);
+  --ph-brand-muted: var(--ph-green-50);
+}
+```
+
+This rebrands the entire system to green while keeping surface, text, border, status, alert, and trust tokens intact.
+
+### Override for a Specific Section
+
+Scope overrides to a subsection of your app:
+
+```css
+.admin-panel {
+  --ph-surface-base: var(--ph-neutral-950);
+  --ph-text-primary: var(--ph-neutral-50);
+  --ph-border-default: var(--ph-neutral-700);
+}
+```
+
+Because tokens are CSS custom properties, they cascade. Any element inside `.admin-panel` inherits the overridden values.
+
+### Create a Dark Mode Variant
+
+Dark mode in the package overrides semantic tokens inside `[data-ph-theme="dark"]`. You can extend or override this:
+
+```css
+[data-ph-theme="dark"] {
+  --ph-brand-default: var(--ph-blue-400);
+  --ph-status-success: var(--ph-green-400);
+}
+```
+
+### Skip the ThemeProvider
+
+If you don't use React or next-themes, manage the `data-ph-theme` attribute yourself:
+
+```js
+// Toggle dark mode from any framework
+document.documentElement.setAttribute('data-ph-theme',
+  document.documentElement.getAttribute('data-ph-theme') === 'dark' ? 'light' : 'dark'
+);
+```

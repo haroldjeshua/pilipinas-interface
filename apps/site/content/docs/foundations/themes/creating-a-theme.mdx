@@ -1,0 +1,51 @@
+---
+title: Creating a Theme
+description: "How to create a custom theme using @pilipinas/themes three-layer architecture"
+---
+
+Themes are sets of CSS custom properties that follow the three-layer architecture. A theme consists of:
+
+1. **Primitive overrides** — optional, only if you need different raw values
+2. **Semantic token overrides** — required, maps primitives to roles
+3. **Mode overrides** — optional, dark/contrast variants
+
+### Minimal Theme Example
+
+```css
+/* themes/my-theme.css */
+
+/* 1. Primitive overrides (optional) */
+:root[data-ph-theme="my-theme"] {
+  --ph-blue-500: #1a7a5c;
+  --ph-blue-600: #146349;
+  --ph-blue-700: #0f4d39;
+  --ph-blue-50: #e8f5f0;
+}
+
+/* 2. Semantic token overrides (required for a meaningful theme) */
+:root[data-ph-theme="my-theme"] {
+  --ph-brand-default: var(--ph-blue-600);
+  --ph-brand-hover: var(--ph-blue-700);
+  --ph-brand-muted: var(--ph-blue-50);
+  --ph-brand-text: var(--ph-blue-700);
+}
+
+/* 3. Dark mode overrides (optional) */
+:root[data-ph-theme="my-theme"][data-ph-theme="dark"],
+[data-ph-theme="my-theme"].dark {
+  --ph-brand-default: var(--ph-blue-400);
+  --ph-brand-muted: color-mix(in srgb, var(--ph-blue-700) 20%, transparent);
+}
+```
+
+### Theme Checklist
+
+Every theme should answer:
+
+1. **Context** — What real-world scenario does this theme serve?
+2. **Research** — What constraints or data informed the choices?
+3. **Reusability** — Can multiple projects use this without modification?
+4. **Accessibility** — Do all token pairs meet contrast minimums?
+5. **Beyond color** — Does the theme teach something about the domain it serves?
+
+See the [Guardrail Framework](https://github.com/haroldjeshua/pilipinas-interface/blob/main/PHASES.md) for the full theme proposal process.

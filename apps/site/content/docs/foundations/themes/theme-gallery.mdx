@@ -1,0 +1,63 @@
+---
+title: Theme Gallery
+description: "Examples of the default @pilipinas/themes tokens applied to familiar Philippine interface contexts"
+---
+
+### Barangay Information Card
+
+```html
+<div style="background: var(--ph-surface-base); border: 1px solid var(--ph-border-default); border-radius: var(--ph-radius-lg); padding: var(--ph-space-4); max-width: 360px;">
+  <h2 style="color: var(--ph-text-primary); font-size: var(--ph-text-lg); margin: 0 0 var(--ph-space-1);">
+    Barangay San Isidro
+  </h2>
+  <p style="color: var(--ph-text-secondary); font-size: var(--ph-text-sm); margin: 0 0 var(--ph-space-3);">
+    <span role="img" aria-label="location">📍</span> Los Baños, Laguna
+  </p>
+  <span style="display: inline-block; background: var(--ph-trust-official); color: var(--ph-text-inverse); padding: var(--ph-space-1) var(--ph-space-2); border-radius: var(--ph-radius-sm); font-size: var(--ph-text-xs); font-weight: 600;">
+    Official
+  </span>
+</div>
+```
+
+### Weather Bulletin — Typhoon Alert
+
+```html
+<div style="background: var(--ph-alert-warning); color: var(--ph-alert-warning-text); padding: var(--ph-space-3) var(--ph-space-4); border-radius: var(--ph-radius-md); max-width: 480px;">
+  <strong style="font-size: var(--ph-text-sm); display: block; margin-bottom: var(--ph-space-1);">
+    TYPHOON WARNING #15
+  </strong>
+  <p style="margin: 0; font-size: var(--ph-text-xs); opacity: 0.9;">
+    Signal No. 3 — Northern Luzon. Prepare for emergency supplies and evacuation if advised.
+  </p>
+</div>
+```
+
+### Service Status Indicator
+
+```html
+<div style="display: flex; align-items: center; gap: var(--ph-space-2); padding: var(--ph-space-2) var(--ph-space-3); background: var(--ph-surface-subtle); border-radius: var(--ph-radius-md);">
+  <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ph-status-success);"></span>
+  <span style="color: var(--ph-text-primary); font-size: var(--ph-text-sm);">Passport Renewal — Online appointments available</span>
+</div>
+```
+
+### Government ID Input Field
+
+```html
+<div style="display: flex; flex-direction: column; gap: var(--ph-space-1); max-width: 320px;">
+  <label style="color: var(--ph-text-primary); font-size: var(--ph-text-sm); font-weight: 500;">
+    Government ID Type
+  </label>
+  <select style="background: var(--ph-surface-base); border: 1px solid var(--ph-border-default); border-radius: var(--ph-radius-md); padding: var(--ph-space-2) var(--ph-space-3); font-size: var(--ph-text-sm); color: var(--ph-text-primary);">
+    <option>— Select ID type —</option>
+    <option>Driver's License</option>
+    <option>Passport</option>
+    <option>UMID</option>
+    <option>PhilHealth</option>
+    <option>National ID</option>
+  </select>
+  <p style="color: var(--ph-text-tertiary); font-size: var(--ph-text-xs); margin: 0;">
+    Select the type of government-issued ID you will upload.
+  </p>
+</div>
+```
