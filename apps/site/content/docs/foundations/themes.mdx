@@ -1,10 +1,169 @@
 ---
 title: Themes
-description: "Theme architecture and token system documentation"
+description: "Theme architecture and token system documentation for @pilipinas/themes — primitive tokens, semantic tokens, dark mode, and Tailwind integration"
 ---
 
-# Themes
+## Overview
 
-This page is a work in progress. It will document the `@pilipinas/themes` token architecture — primitive tokens, semantic tokens, and component-level theming.
+`@pilipinas/themes` is an installable CSS token package that provides a shared visual language for Philippine digital services. It is not a component library, a theme marketplace, or a design tool plugin — it is a set of CSS custom properties (design tokens) that any project can import and use.
 
-For now, see the [package source](https://github.com/haroldjeshua/pilipinas-interface/tree/phase-1/themes/packages/themes/src) and the [token explorer](/docs/foundations/tokens).
+The package ships three layers of tokens:
+
+1. **Primitives** — raw values (colors, spacing, type scale, radii)
+2. **Semantic tokens** — role-based mappings (surface, text, border, brand, status, alert, trust)
+3. **Mode overrides** — dark mode remaps semantic tokens only
+
+## Philosophy
+
+- **Thoughtful defaults** — The flag blue (`#0032A0`), cool gray neutrals, gold/green/red accent scales are chosen to work across government, civic tech, and commercial contexts without feeling generic.
+- **Culturally grounded** — Categories like alert (advisory → watch → warning → danger, matching PH storm signal levels) and trust (official → verified → pending → unverified) are genuine differentiators from conventional status token sets.
+- **Accessible by construction** — Semantic tokens abstract away contrast math. Dark mode uses `color-mix()` for status backgrounds instead of hardcoded rgba, inheriting from primitives dynamically.
+- **Opinionated, not locked** — You can override any token at any level. The three-layer architecture makes it clear what to change and what it affects.
+
+## Architecture
+
+```
+primitives.css    →  raw values (no semantic meaning)
+     ↓
+semantic.css      →  role-based mappings (references primitives only)
+     ↓
+dark.css          →  overrides semantic tokens for dark mode
+```
+
+### Primitives
+
+Declared in `:root`. These carry no semantic meaning — they are the palette, spacing scale, type ramp, and motion values.
+
+```css
+--ph-blue-500: #0032a0;
+--ph-neutral-50: #f7f7f7;
+--ph-space-4: 1rem;
+--ph-text-lg: 1.125rem;
+```
+
+### Semantic tokens
+
+Also declared in `:root`. These reference primitives only. They are the layer you use in components:
+
+```css
+--ph-surface-base: var(--ph-neutral-0);
+--ph-text-primary: var(--ph-neutral-900);
+--ph-border-default: var(--ph-neutral-200);
+--ph-brand-default: var(--ph-blue-600);
+--ph-status-success: var(--ph-green-500);
+--ph-alert-warning: var(--ph-red-500);
+--ph-trust-official: var(--ph-blue-700);
+```
+
+### Mode overrides
+
+Dark mode targets `[data-ph-theme="dark"], .dark` and remaps *only semantic tokens*. Primitives are never duplicated.
+
+```css
+[data-ph-theme="dark"], .dark {
+  --ph-surface-base: var(--ph-neutral-950);
+  --ph-text-primary: var(--ph-neutral-50);
+  --ph-border-default: var(--ph-neutral-700);
+}
+```
+
+## Installation
+
+```bash
+pnpm add @pilipinas/themes
+```
+
+### 1. Import the CSS
+
+```css
+@import "@pilipinas/themes";
+```
+
+This pulls in primitives, semantic tokens, and the default dark mode. You can also import specific layers:
+
+```css
+@import "@pilipinas/themes/index.css";       /* all tokens + light theme */
+@import "@pilipinas/themes/theme.css";        /* + Tailwind v4 @theme integration */
+```
+
+### 2. Add the Provider (React)
+
+Wrap your app with `PhThemeProvider` to sync `data-ph-theme` with dark mode:
+
+```tsx
+import { PhThemeProvider } from '@pilipinas/themes/react'
+
+export default function RootLayout({ children }) {
+  return <PhThemeProvider>{children}</PhThemeProvider>
+}
+```
+
+`PhThemeProvider` wraps `next-themes` `ThemeProvider` and sets `data-ph-theme` on `<html>` to match the resolved theme (`light` or `dark`). This is the simplest path.
+
+If you use an existing theme system (like Fumadocs' `.dark` class), you can skip `PhThemeProvider` and bridge the class to the attribute instead:
+
+```tsx
+// ThemeSync — syncs .dark class → data-ph-theme attribute
+useEffect(() => {
+  const observer = new MutationObserver(() => {
+    const isDark = document.documentElement.classList.contains('dark')
+    document.documentElement.setAttribute('data-ph-theme', isDark ? 'dark' : 'light')
+  })
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
+}, [])
+```
+
+## Dark Mode
+
+Dark mode is handled at the semantic layer. When the `.dark` class or `[data-ph-theme="dark"]` attribute is present on `<html>`, semantic tokens remap:
+
+| Token | Light | Dark |
+|---|---|---|
+| `--ph-surface-base` | `#ffffff` | `#0d0d0d` |
+| `--ph-text-primary` | `#1a1a1a` | `#f7f7f7` |
+| `--ph-border-default` | `#d4d4d4` | `#3d3d3d` |
+| `--ph-status-success-muted` | `#f0fdf4` | `color-mix(...)` |
+
+The package uses dual selectors (`[data-ph-theme="dark"], .dark`) so it works with both attribute-based and class-based dark mode systems.
+
+## Tailwind v4 Integration
+
+Import `theme.css` for Tailwind v4 `@theme` bindings:
+
+```css
+@import "@pilipinas/themes/theme.css";
+@import "tailwindcss";
+```
+
+This maps every ph-* token to a Tailwind utility:
+
+```html
+<div class="bg-surface-base text-text-primary border border-border-default rounded-lg p-4 shadow-sm">
+  <p class="text-text-secondary">This uses semantic tokens.</p>
+</div>
+```
+
+Primitive colors are also available:
+
+```html
+<span class="bg-ph-blue-500 text-ph-neutral-0 px-2 py-1 rounded-md">Badge</span>
+```
+
+## Token Categories
+
+| Category | Examples | Purpose |
+|---|---|---|
+| Surface | `--ph-surface-base` through `--ph-surface-overlay` | 4-tier background hierarchy |
+| Text | `--ph-text-primary` through `--ph-text-disabled` | Reading hierarchy |
+| Border | `--ph-border-subtle` through `--ph-border-strong` | Dividers, inputs, focus rings |
+| Brand | `--ph-brand-default`, `--ph-brand-hover` | Primary actions, links |
+| Status | `--ph-status-{info,success,warning,error}` and `-muted`, `-text` | System feedback |
+| Alert | `--ph-alert-{advisory,watch,warning,danger}` | PH storm-signal urgency scale |
+| Trust | `--ph-trust-{official,verified,pending,unverified}` | Civic verification levels |
+
+See the interactive [Token Explorer](/docs/foundations/tokens) for the complete reference.
+
+## Token Reference
+
+For the full interactive reference with visual swatches, visit the [Token Explorer page](/docs/foundations/tokens).

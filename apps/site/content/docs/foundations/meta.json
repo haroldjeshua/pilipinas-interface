@@ -1,4 +1,4 @@
 {
   "title": "Foundations",
-  "pages": ["themes", "typography", "accessibility", "localization", "tokens"]
+  "pages": ["themes", "tokens", "typography", "accessibility", "localization"]
 }
