@@ -353,6 +353,7 @@ them yet. Review at next natural break and route through Gates 1–4.*
 | Idea | Date noted | Gate result | Routed to |
 |------|------------|-------------|-----------|
 | Filipino free fonts directory | Phase 0 | Companion | Companion backlog ↑ |
+| Accessibility toolbar (font size / contrast toggle, seen on PH gov sites) | Foundations build | Pattern | `patterns/accessibility-toolbar` — proposed addition to Phase 2/3 pattern set, demonstrates token system value directly |
 
 ---
 
