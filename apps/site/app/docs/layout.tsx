@@ -21,6 +21,12 @@ export default function Layout({ children }: { children: ReactNode }) {
         name: 'Experiments',
         url: '/experiments',
       },
+      { type: 'separator' as const },
+      {
+        type: 'page' as const,
+        name: 'Contributing',
+        url: '/contributing',
+      },
     ],
   }
 

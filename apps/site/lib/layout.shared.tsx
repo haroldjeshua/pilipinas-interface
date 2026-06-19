@@ -19,6 +19,10 @@ export function baseOptions(): BaseLayoutProps {
         text: 'Experiments',
         url: '/experiments',
       },
+      {
+        text: 'Contributing',
+        url: '/contributing',
+      },
 
     ],
   }
