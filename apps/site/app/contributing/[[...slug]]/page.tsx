@@ -6,8 +6,13 @@ import {
 } from 'fumadocs-ui/layouts/docs/page'
 import { notFound } from 'next/navigation'
 
-export default async function Page() {
-  const page = contributingSource.getPage(['overview'])
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>
+}) {
+  const slugs = (await params).slug
+  const page = contributingSource.getPage(slugs ?? ['overview'])
 
   if (!page) notFound()
 
@@ -24,8 +29,19 @@ export default async function Page() {
   )
 }
 
-export async function generateMetadata() {
-  const page = contributingSource.getPage(['overview'])
+export function generateStaticParams() {
+  return contributingSource.getPages().map((page) => ({
+    slug: page.slugs.length > 0 ? page.slugs : undefined,
+  }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>
+}) {
+  const slugs = (await params).slug
+  const page = contributingSource.getPage(slugs ?? ['overview'])
   if (!page) return null
 
   return {
