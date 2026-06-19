@@ -1,0 +1,32 @@
+/* Education sector theme — warm amber brand, energetic feel */
+[data-ph-theme="education"] {
+  --ph-brand-default: #d97706;
+  --ph-brand-hover: #b45309;
+  --ph-brand-muted: #fffbeb;
+  --ph-brand-text: #b45309;
+
+  --ph-status-info: #d97706;
+  --ph-status-info-muted: #fffbeb;
+  --ph-status-info-text: #b45309;
+
+  --ph-gold-500: #d97706;
+  --ph-gold-600: #b45309;
+  --ph-gold-700: #92400e;
+
+  --ph-trust-official: #d97706;
+  --ph-trust-official-bg: #fffbeb;
+
+  --ph-border-focus: var(--ph-brand-default);
+}
+
+.dark[data-ph-theme="education"] {
+  --ph-brand-muted: #451a03;
+  --ph-brand-text: #fbbf24;
+
+  --ph-status-info: #f59e0b;
+  --ph-status-info-muted: #451a03;
+  --ph-status-info-text: #fbbf24;
+
+  --ph-trust-official: #f59e0b;
+  --ph-trust-official-bg: #451a03;
+}

@@ -10,7 +10,10 @@
     "./theme.css": "./src/theme.css",
     "./themes/default": {
       "import": "./src/themes/default/light.css"
-    }
+    },
+    "./themes/agriculture": "./src/themes/sectors/agriculture.css",
+    "./themes/healthcare": "./src/themes/sectors/healthcare.css",
+    "./themes/education": "./src/themes/sectors/education.css"
   },
   "scripts": {
     "build": "echo '@pilipinas/themes: no build step — CSS custom properties are runtime-native'"

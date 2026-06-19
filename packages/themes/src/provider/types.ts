@@ -14,8 +14,8 @@ export type PhCulturalTheme =
   | "sierra"
   | "taal";
 
-// Sector themes — domain-specific presets (Phase 2D+)
-// Do not build yet — typed now so the API shape is clear
+// Sector themes — domain-specific presets
+// Experimental — built in Phase 2D
 export type PhSectorTheme =
   | "default"
   | "agriculture"
