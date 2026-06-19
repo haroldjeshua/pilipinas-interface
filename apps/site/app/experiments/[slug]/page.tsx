@@ -1,7 +1,8 @@
 import { experimentsSource } from '@/lib/source'
+import { getMDXComponents } from '@/components/mdx'
+import { SideTOC } from '@/components/side-toc'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { InlineTOC } from 'fumadocs-ui/components/inline-toc'
 import defaultMdxComponents from 'fumadocs-ui/mdx'
 
 export default async function Page({
@@ -15,6 +16,7 @@ export default async function Page({
   if (!page) notFound()
 
   const MDXContent = page.data.body
+  const toc = page.data.toc
 
   return (
     <main className="flex flex-1 flex-col items-center px-6 py-16">
@@ -26,16 +28,22 @@ export default async function Page({
           ← Back to experiments
         </Link>
       </div>
-      <article className="w-full max-w-3xl flex flex-col">
-        <h1 className="mb-2 text-3xl font-bold">{page.data.title}</h1>
-        {page.data.description && (
-          <p className="mb-8 text-fd-muted-foreground">{page.data.description}</p>
-        )}
-        <div className="min-w-0">
-          <InlineTOC items={page.data.toc} />
-          <MDXContent components={defaultMdxComponents} />
-        </div>
-      </article>
+
+      <div className="w-full max-w-5xl flex gap-12 relative">
+        <SideTOC items={toc} />
+
+        <article className="min-w-0 flex-1 max-w-3xl prose">
+          <h1 className="mb-2 text-3xl font-bold">{page.data.title}</h1>
+          {page.data.description && (
+            <p className="mb-8 text-fd-muted-foreground text-sm">
+              {page.data.description}
+            </p>
+          )}
+          <MDXContent
+            components={{ ...defaultMdxComponents, ...getMDXComponents() }}
+          />
+        </article>
+      </div>
     </main>
   )
 }
