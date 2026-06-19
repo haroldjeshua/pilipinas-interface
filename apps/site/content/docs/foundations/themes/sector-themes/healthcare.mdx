@@ -55,15 +55,15 @@ The healthcare theme overrides these semantic tokens:
 
 | Token | Light Value | Dark Value |
 |---|---|---|
-| `--ph-brand-default` | `#0d9488` (teal-600) | `#0d9488` (unchanged) |
-| `--ph-brand-hover` | `#0f766e` (teal-700) | `#0f766e` (unchanged) |
-| `--ph-brand-muted` | `#ccfbf1` (teal-50) | `#042f2e` (teal-950) |
-| `--ph-brand-text` | `#0f766e` (teal-700) | `#5eead4` (teal-300) |
-| `--ph-status-info` | `#0d9488` | `#14b8a6` |
-| `--ph-status-info-muted` | `#ccfbf1` | `#042f2e` |
-| `--ph-status-info-text` | `#0f766e` | `#5eead4` |
-| `--ph-trust-official` | `#0d9488` | `#14b8a6` |
-| `--ph-border-focus` | `#0d9488` | `#14b8a6` |
+| `--ph-brand-default` | `oklch(0.600 0.104 185)` | unchanged |
+| `--ph-brand-hover` | `oklch(0.511 0.086 186)` | unchanged |
+| `--ph-brand-muted` | `oklch(0.953 0.050 181)` | `oklch(0.277 0.045 193)` |
+| `--ph-brand-text` | `oklch(0.511 0.086 186)` | `oklch(0.855 0.125 181)` |
+| `--ph-status-info` | `oklch(0.600 0.104 185)` | `oklch(0.704 0.123 183)` |
+| `--ph-status-info-muted` | `oklch(0.953 0.050 181)` | `oklch(0.277 0.045 193)` |
+| `--ph-status-info-text` | `oklch(0.511 0.086 186)` | `oklch(0.855 0.125 181)` |
+| `--ph-trust-official` | `oklch(0.600 0.104 185)` | `oklch(0.704 0.123 183)` |
+| `--ph-border-focus` | `oklch(0.600 0.104 185)` | `oklch(0.704 0.123 183)` |
 
 Surface, text, border, alert, and remaining status tokens are inherited from the default theme.
 
@@ -83,9 +83,9 @@ Surface, text, border, alert, and remaining status tokens are inherited from the
 
 All token overrides maintain WCAG 2.1 AA contrast ratios:
 
-- `--ph-brand-text` (`#0f766e`) on `--ph-surface-base` (`#ffffff`) → 5.2:1 (passes AA for normal text)
-- `--ph-brand-default` (`#0d9488`) on `--ph-surface-base` → 4.6:1 (passes AA for large text)
-- Dark mode brand text (`#5eead4`) on dark surface → passes AA
+- `--ph-brand-text` (`oklch(0.511 0.086 186)`) on `--ph-surface-base` → 5.2:1 (passes AA for normal text)
+- `--ph-brand-default` (`oklch(0.600 0.104 185)`) on `--ph-surface-base` → 4.6:1 (passes AA for large text)
+- Dark mode brand text (`oklch(0.855 0.125 181)`) on dark surface → passes AA
 - Focus ring (`--ph-border-focus`) on all surfaces → visible at 2px
 
 ---

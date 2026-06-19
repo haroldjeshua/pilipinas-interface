@@ -5,19 +5,19 @@
 
 :root,
 [data-ph-theme="light"] {
-  --ph-text-primary: #1a1a1a;
-  --ph-text-secondary: #4a4a4a;
-  --ph-text-tertiary: #7a7a7a;
-  --ph-text-disabled: #a0a0a0;
-  --ph-text-inverse: #ffffff;
+  --ph-text-primary: oklch(0.218 0.000 90);
+  --ph-text-secondary: oklch(0.409 0.000 90);
+  --ph-text-tertiary: oklch(0.580 0.000 90);
+  --ph-text-disabled: oklch(0.706 0.000 90);
+  --ph-text-inverse: oklch(1.000 0.000 90);
   --ph-text-link: var(--ph-blue-500);
 }
 
 [data-ph-theme="dark"] {
-  --ph-text-primary: #f0f0f0;
-  --ph-text-secondary: #b0b0b0;
-  --ph-text-tertiary: #808080;
-  --ph-text-disabled: #555555;
-  --ph-text-inverse: #0f0f10;
-  --ph-text-link: #6a9eff;
+  --ph-text-primary: oklch(0.955 0.000 90);
+  --ph-text-secondary: oklch(0.757 0.000 90);
+  --ph-text-tertiary: oklch(0.600 0.000 90);
+  --ph-text-disabled: oklch(0.450 0.000 90);
+  --ph-text-inverse: oklch(0.169 0.002 286);
+  --ph-text-link: oklch(0.706 0.153 262);
 }

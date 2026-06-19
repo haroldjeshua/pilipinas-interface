@@ -1,32 +1,32 @@
 /* Education sector theme — warm amber brand, energetic feel */
 [data-ph-theme="education"] {
-  --ph-brand-default: #d97706;
-  --ph-brand-hover: #b45309;
-  --ph-brand-muted: #fffbeb;
-  --ph-brand-text: #b45309;
+  --ph-brand-default: oklch(0.666 0.157 58);
+  --ph-brand-hover: oklch(0.555 0.146 49);
+  --ph-brand-muted: oklch(0.987 0.021 95);
+  --ph-brand-text: oklch(0.555 0.146 49);
 
-  --ph-status-info: #d97706;
-  --ph-status-info-muted: #fffbeb;
-  --ph-status-info-text: #b45309;
+  --ph-status-info: oklch(0.666 0.157 58);
+  --ph-status-info-muted: oklch(0.987 0.021 95);
+  --ph-status-info-text: oklch(0.555 0.146 49);
 
-  --ph-gold-500: #d97706;
-  --ph-gold-600: #b45309;
-  --ph-gold-700: #92400e;
+  --ph-gold-500: oklch(0.666 0.157 58);
+  --ph-gold-600: oklch(0.555 0.146 49);
+  --ph-gold-700: oklch(0.473 0.125 46);
 
-  --ph-trust-official: #d97706;
-  --ph-trust-official-bg: #fffbeb;
+  --ph-trust-official: oklch(0.666 0.157 58);
+  --ph-trust-official-bg: oklch(0.987 0.021 95);
 
   --ph-border-focus: var(--ph-brand-default);
 }
 
 .dark[data-ph-theme="education"] {
-  --ph-brand-muted: #451a03;
-  --ph-brand-text: #fbbf24;
+  --ph-brand-muted: oklch(0.279 0.074 46);
+  --ph-brand-text: oklch(0.837 0.164 84);
 
-  --ph-status-info: #f59e0b;
-  --ph-status-info-muted: #451a03;
-  --ph-status-info-text: #fbbf24;
+  --ph-status-info: oklch(0.769 0.165 70);
+  --ph-status-info-muted: oklch(0.279 0.074 46);
+  --ph-status-info-text: oklch(0.837 0.164 84);
 
-  --ph-trust-official: #f59e0b;
-  --ph-trust-official-bg: #451a03;
+  --ph-trust-official: oklch(0.769 0.165 70);
+  --ph-trust-official-bg: oklch(0.279 0.074 46);
 }

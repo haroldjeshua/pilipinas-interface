@@ -22,32 +22,32 @@ const levels = [
   { signal: "Super Typhoon", wind: "220+ km/h", impact: "Catastrophic damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
 ];
 
-<div style={{ border: "1px solid var(--ph-border-default)", borderRadius: "var(--ph-radius-lg)", overflow: "hidden" }}>
-  <div style={{ background: "var(--ph-alert-danger)", color: "var(--ph-alert-danger-text)", padding: "var(--ph-space-4)" }}>
-    <strong style={{ fontSize: "var(--ph-text-base)" }}>TYPHOON PEPITO (KRATHON)</strong>
-    <p style={{ margin: 0, fontSize: "var(--ph-text-sm)", opacity: 0.9 }}>
+<div className="border border-border-default rounded-lg overflow-hidden">
+  <div className="p-4" style={{ background: "var(--ph-alert-danger)", color: "var(--ph-alert-danger-text)" }}>
+    <strong className="text-base">TYPHOON PEPITO (KRATHON)</strong>
+    <p className="m-0 text-sm opacity-90">
       Issued: 2026-06-19 14:00 PHST · Next bulletin: 17:00 PHST
     </p>
   </div>
-  <div style={{ padding: "var(--ph-space-4)" }}>
-    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--ph-text-sm)" }}>
+  <div className="p-4">
+    <table className="w-full border-collapse text-sm">
       <thead>
-        <tr style={{ color: "var(--ph-text-secondary)", borderBottom: "1px solid var(--ph-border-subtle)" }}>
-          <th style={{ textAlign: "left", fontWeight: 500 }}>Signal</th>
-          <th style={{ textAlign: "left", fontWeight: 500 }}>Wind</th>
-          <th style={{ textAlign: "right", fontWeight: 500 }}>Impact</th>
+        <tr className="text-text-secondary border-b border-border-subtle">
+          <th className="text-left font-medium">Signal</th>
+          <th className="text-left font-medium">Wind</th>
+          <th className="text-right font-medium">Impact</th>
         </tr>
       </thead>
       <tbody>
         {levels.map((l) => (
-          <tr style={{ color: "var(--ph-text-primary)", borderBottom: "1px solid var(--ph-border-subtle)" }}>
-            <td style={{ padding: "var(--ph-space-2)" }}>
-              <span style={{ background: l.color, color: l.textColor, padding: "var(--ph-space-1) var(--ph-space-2)", borderRadius: "var(--ph-radius-sm)", fontSize: "var(--ph-text-xs)", fontWeight: 600 }}>
+          <tr className="text-text-primary border-b border-border-subtle">
+            <td className="p-2">
+              <span className="px-2 py-1 rounded-sm text-xs font-semibold" style={{ background: l.color, color: l.textColor }}>
                 {l.signal}
               </span>
             </td>
-            <td style={{ padding: "var(--ph-space-2)" }}>{l.wind}</td>
-            <td style={{ textAlign: "right", padding: "var(--ph-space-2)", color: "var(--ph-text-secondary)" }}>{l.impact}</td>
+            <td className="p-2">{l.wind}</td>
+            <td className="text-right p-2 text-text-secondary">{l.impact}</td>
           </tr>
         ))}
       </tbody>

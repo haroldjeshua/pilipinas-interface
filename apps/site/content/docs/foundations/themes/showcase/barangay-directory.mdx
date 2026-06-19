@@ -22,27 +22,26 @@ const barangays = [
 ];
 
 {barangays.map((b) => (
-  <div style={{ background: "var(--ph-surface-base)", border: "1px solid var(--ph-border-default)", borderRadius: "var(--ph-radius-lg)" }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "var(--ph-space-4)" }}>
+  <div className="bg-surface-base border border-border-default rounded-lg">
+    <div className="flex justify-between items-start p-4">
       <div>
-        <h3 style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-base)", fontWeight: 600, margin: 0 }}>
+        <h3 className="text-text-primary text-base font-semibold m-0">
           {b.name}
         </h3>
-        <p style={{ color: "var(--ph-text-secondary)", fontSize: "var(--ph-text-sm)", margin: "var(--ph-space-1) 0 0" }}>
+        <p className="text-text-secondary text-sm mt-1">
           {b.location}
         </p>
       </div>
-      <span style={{
-        display: "inline-flex", alignItems: "center", gap: "var(--ph-space-1)",
-        padding: "var(--ph-space-1) var(--ph-space-2)", borderRadius: "var(--ph-radius-sm)",
-        fontSize: "var(--ph-text-xs)", fontWeight: 600,
-        background: b.trust === "official" ? "var(--ph-trust-official)" : "var(--ph-trust-pending)",
-        color: "var(--ph-text-inverse)",
-      }}>
+      <span
+        className="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-xs font-semibold text-text-inverse"
+        style={{
+          background: b.trust === "official" ? "var(--ph-trust-official)" : "var(--ph-trust-pending)",
+        }}
+      >
         {b.trust === "official" ? "Official" : "Pending"}
       </span>
     </div>
-    <div style={{ padding: "0 var(--ph-space-4) var(--ph-space-4)", fontSize: "var(--ph-text-xs)", color: "var(--ph-text-tertiary)" }}>
+    <div className="pb-4 px-4 text-xs text-text-tertiary">
       Population: {b.population}
     </div>
   </div>

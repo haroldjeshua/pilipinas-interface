@@ -7,22 +7,22 @@
 :root,
 [data-ph-theme="light"] {
   --ph-status-info: var(--ph-info);
-  --ph-status-info-bg: #e8f0fe;
+  --ph-status-info-bg: oklch(0.953 0.021 262);
   --ph-status-success: var(--ph-success);
-  --ph-status-success-bg: #e6f7ed;
+  --ph-status-success-bg: oklch(0.961 0.022 160);
   --ph-status-warning: var(--ph-warning);
-  --ph-status-warning-bg: #fef7e0;
+  --ph-status-warning-bg: oklch(0.976 0.031 93);
   --ph-status-error: var(--ph-error);
-  --ph-status-error-bg: #fde8ea;
+  --ph-status-error-bg: oklch(0.948 0.023 11);
 }
 
 [data-ph-theme="dark"] {
-  --ph-status-info: #6a9eff;
+  --ph-status-info: oklch(0.706 0.153 262);
   --ph-status-info-bg: rgba(0, 85, 184, 0.15);
-  --ph-status-success: #34d35c;
+  --ph-status-success: oklch(0.762 0.206 147);
   --ph-status-success-bg: rgba(26, 125, 58, 0.15);
-  --ph-status-warning: #f0b400;
+  --ph-status-warning: oklch(0.803 0.165 84);
   --ph-status-warning-bg: rgba(184, 122, 0, 0.15);
-  --ph-status-error: #ff4d5a;
+  --ph-status-error: oklch(0.675 0.213 21);
   --ph-status-error-bg: rgba(184, 28, 46, 0.15);
 }

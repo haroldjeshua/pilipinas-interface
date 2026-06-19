@@ -9,12 +9,12 @@
   --ph-status-success-muted: var(--ph-green-50);
   --ph-status-success-text: var(--ph-green-700);
 
-  --ph-gold-50: #fefce8;
-  --ph-gold-100: #fef9c3;
-  --ph-gold-300: #fde047;
-  --ph-gold-500: #ca8a04;
-  --ph-gold-600: #a16207;
-  --ph-gold-700: #854d0e;
+  --ph-gold-50: oklch(0.987 0.026 102);
+  --ph-gold-100: oklch(0.973 0.069 103);
+  --ph-gold-300: oklch(0.905 0.166 98);
+  --ph-gold-500: oklch(0.681 0.142 76);
+  --ph-gold-600: oklch(0.554 0.121 66);
+  --ph-gold-700: oklch(0.476 0.103 62);
 }
 
 .dark[data-ph-theme="agriculture"] {

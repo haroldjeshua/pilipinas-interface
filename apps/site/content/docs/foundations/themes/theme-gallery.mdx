@@ -14,21 +14,21 @@ The examples below render live using your current theme. Toggle dark mode to see
 </ShowcaseWrapper>
 
 ```html
-<div style="background: var(--ph-surface-base); border: 1px solid var(--ph-border-default); border-radius: var(--ph-radius-lg); overflow: hidden;">
-  <div style="padding: var(--ph-space-4) var(--ph-space-4) 0;">
-    <h3 style="color: var(--ph-text-primary); font-size: var(--ph-text-lg); font-weight: 600; margin: 0;">
+<div class="bg-surface-base border border-border-default rounded-lg overflow-hidden">
+  <div class="p-4 pt-4">
+    <h3 class="text-text-primary text-lg font-semibold m-0">
       Barangay San Isidro
     </h3>
-    <p style="color: var(--ph-text-secondary); font-size: var(--ph-text-sm); margin: var(--ph-space-1) 0 0;">
+    <p class="text-text-secondary text-sm mt-1">
       Los Baños, Laguna
     </p>
   </div>
-  <div style="display: flex; align-items: center; gap: var(--ph-space-2); padding: var(--ph-space-4); border-top: 1px solid var(--ph-border-subtle);">
-    <span style="display: inline-flex; align-items: center; gap: var(--ph-space-1); background: var(--ph-trust-official); color: var(--ph-text-inverse); padding: var(--ph-space-1) var(--ph-space-2); border-radius: var(--ph-radius-sm); font-size: var(--ph-text-xs); font-weight: 600;">
+  <div class="flex items-center gap-2 p-4 border-t border-border-subtle">
+    <span class="inline-flex items-center gap-1 bg-trust-official text-text-inverse px-2 py-1 rounded-sm text-xs font-semibold">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
       Official
     </span>
-    <span style="color: var(--ph-text-tertiary); font-size: var(--ph-text-xs);">Verified LGU record</span>
+    <span class="text-text-tertiary text-xs">Verified LGU record</span>
   </div>
 </div>
 ```
@@ -42,17 +42,17 @@ The examples below render live using your current theme. Toggle dark mode to see
 </ShowcaseWrapper>
 
 ```html
-<div style="background: var(--ph-alert-warning); color: var(--ph-alert-warning-text); border-radius: var(--ph-radius-md); padding: var(--ph-space-4);">
-  <div style="display: flex; align-items: center; gap: var(--ph-space-2); margin-bottom: var(--ph-space-2);">
+<div class="bg-alert-warning text-alert-warning-text rounded-md p-4">
+  <div class="flex items-center gap-2 mb-2">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M18 10A6 6 0 0 0 6 10"/>
       <path d="M10 14.66V18"/><path d="M14 14.66V18"/>
       <path d="M8 14 6 10h12l-2 4"/>
       <path d="M2 22h20"/><path d="M12 22v-4"/>
     </svg>
-    <strong style="font-size: var(--ph-text-sm);">TYPHOON WARNING #15</strong>
+    <strong class="text-sm">TYPHOON WARNING #15</strong>
   </div>
-  <p style="margin: 0; font-size: var(--ph-text-sm); line-height: 1.5; opacity: 0.9;">
+  <p class="m-0 text-sm leading-normal opacity-90">
     Signal No. 3 — Northern Luzon. Prepare emergency supplies. Evacuate if advised by local authorities.
   </p>
 </div>
@@ -67,14 +67,14 @@ The examples below render live using your current theme. Toggle dark mode to see
 </ShowcaseWrapper>
 
 ```html
-<div style="display: inline-flex; align-items: center; gap: var(--ph-space-2); background: var(--ph-surface-subtle); border: 1px solid var(--ph-border-default); border-radius: var(--ph-radius-md); padding: var(--ph-space-2) var(--ph-space-3);">
-  <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--ph-status-success);"></span>
-  <span style="color: var(--ph-text-primary); font-size: var(--ph-text-sm);">Passport Renewal — <strong>Available</strong></span>
+<div class="inline-flex items-center gap-2 bg-surface-subtle border border-border-default rounded-md px-3 py-2">
+  <span class="size-2.5 rounded-full bg-status-success"></span>
+  <span class="text-text-primary text-sm">Passport Renewal — <strong>Available</strong></span>
 </div>
 ```
 
 <ShowcaseWrapper>
-  <div style={{ display: "flex", gap: "var(--ph-space-2)", flexWrap: "wrap" }}>
+  <div className="flex gap-2 flex-wrap">
     <ServiceStatus status="success" />
     <ServiceStatus status="warning" />
     <ServiceStatus status="error" />
@@ -90,11 +90,11 @@ The examples below render live using your current theme. Toggle dark mode to see
 </ShowcaseWrapper>
 
 ```html
-<div style="display: flex; flex-direction: column; gap: var(--ph-space-1); max-width: 320px;">
-  <label style="color: var(--ph-text-primary); font-size: var(--ph-text-sm); font-weight: 500;">
+<div class="flex flex-col gap-1 max-w-80">
+  <label class="text-text-primary text-sm font-medium">
     Government ID Type
   </label>
-  <select style="background: var(--ph-surface-base); border: 1px solid var(--ph-border-default); border-radius: var(--ph-radius-md); padding: var(--ph-space-2) var(--ph-space-3); font-size: var(--ph-text-sm); color: var(--ph-text-primary); font-family: var(--ph-font-family);">
+  <select class="bg-surface-base border border-border-default rounded-md px-3 py-2 text-sm text-text-primary font-sans">
     <option value="">— Select ID type —</option>
     <option value="drivers-license">Driver's License</option>
     <option value="passport">Passport</option>
@@ -102,7 +102,7 @@ The examples below render live using your current theme. Toggle dark mode to see
     <option value="philhealth">PhilHealth</option>
     <option value="national-id">National ID</option>
   </select>
-  <p style="color: var(--ph-text-tertiary); font-size: var(--ph-text-xs); margin: 0;">
+  <p class="text-text-tertiary text-xs m-0">
     Select the type of government-issued ID you will upload.
   </p>
 </div>

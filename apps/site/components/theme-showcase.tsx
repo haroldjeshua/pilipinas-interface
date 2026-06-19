@@ -65,7 +65,7 @@ export function BarangayCard() {
             fontWeight: 600,
           }}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M20 6 9 17l-5-5" />
           </svg>
           Official
@@ -156,7 +156,7 @@ export function BarangayDirectory() {
                 ...trustStyles[b.trust],
               }}
             >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
               {trustLabels[b.trust]}
@@ -201,7 +201,7 @@ export function WeatherBulletin() {
           marginBottom: "var(--ph-space-2)",
         }}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M18 10A6 6 0 0 0 6 10" />
           <path d="M10 14.66V18" />
           <path d="M14 14.66V18" />
@@ -257,7 +257,7 @@ export function WeatherBulletinFull() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "var(--ph-space-2)", marginBottom: "var(--ph-space-1)" }}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M18 10A6 6 0 0 0 6 10" />
             <path d="M10 14.66V18" />
             <path d="M14 14.66V18" />
@@ -348,7 +348,7 @@ export function DisasterAlertBanner({ level = "warning" }: { level?: string }) {
         gap: "var(--ph-space-2)",
       }}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true">
         <path d={config.icon} />
         <circle cx="12" cy="12" r="10" />
       </svg>
@@ -445,7 +445,7 @@ export function ElectionResults() {
             }}
           >
             {c.isLeading && (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--ph-status-success)" style={{ flexShrink: 0 }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--ph-status-success)" style={{ flexShrink: 0 }} aria-hidden="true">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
             )}
@@ -462,7 +462,7 @@ export function ElectionResults() {
                 <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", fontWeight: 500 }}>
                   {c.name}
                 </span>
-                <span style={{ color: "var(--ph-text-secondary)", fontSize: "var(--ph-text-xs)" }}>
+                <span style={{ color: "var(--ph-text-secondary)", fontSize: "var(--ph-text-xs)", fontVariantNumeric: "tabular-nums" }}>
                   {fmt(c.votes)} ({c.pct}%)
                 </span>
               </div>
@@ -664,10 +664,8 @@ export function GovernmentIdInput() {
           color: "var(--ph-text-primary)",
           fontFamily: "var(--ph-font-family)",
           outline: "none",
-          transition: "border-color var(--ph-duration-fast) var(--ph-easing-default)",
         }}
-        onFocus={(e) => { e.target.style.borderColor = "var(--ph-border-focus)"; }}
-        onBlur={(e) => { e.target.style.borderColor = "var(--ph-border-default)"; }}
+        className="focus-visible:ring-2 focus-visible:ring-[var(--ph-border-focus)] focus-visible:ring-offset-1 focus-visible:border-[var(--ph-border-focus)]"
       >
         <option value="" disabled>— Select ID type —</option>
         <option value="drivers-license">Driver&apos;s License</option>
@@ -839,7 +837,6 @@ const chipBase: React.CSSProperties = {
   fontWeight: 500,
   padding: "var(--ph-space-1) var(--ph-space-2)",
   borderRadius: "var(--ph-radius-sm)",
-  letterSpacing: "0.02em",
 };
 
 export function ThemePreview({

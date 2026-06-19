@@ -26,7 +26,7 @@ const alertColorMap = {
 function AlertBanner({ level }) {
   const c = alertColorMap[level];
   return (
-    <div style={{ background: c.bg, color: c.text, borderRadius: "var(--ph-radius-md)", padding: "var(--ph-space-3) var(--ph-space-4)" }}>
+    <div className="rounded-md px-4 py-3" style={{ background: c.bg, color: c.text }}>
       {/* content */}
     </div>
   );

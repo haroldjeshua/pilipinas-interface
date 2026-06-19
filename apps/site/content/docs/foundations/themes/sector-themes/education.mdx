@@ -55,17 +55,17 @@ The education theme overrides these semantic tokens:
 
 | Token | Light Value | Dark Value |
 |---|---|---|
-| `--ph-brand-default` | `#d97706` (amber-600) | `#d97706` (unchanged) |
-| `--ph-brand-hover` | `#b45309` (amber-700) | `#b45309` (unchanged) |
-| `--ph-brand-muted` | `#fffbeb` (amber-50) | `#451a03` (amber-950) |
-| `--ph-brand-text` | `#b45309` (amber-700) | `#fbbf24` (amber-400) |
-| `--ph-status-info` | `#d97706` | `#f59e0b` |
-| `--ph-status-info-muted` | `#fffbeb` | `#451a03` |
-| `--ph-status-info-text` | `#b45309` | `#fbbf24` |
-| `--ph-gold-500` | `#d97706` | `#d97706` (unchanged) |
-| `--ph-gold-700` | `#92400e` | `#92400e` (unchanged) |
-| `--ph-trust-official` | `#d97706` | `#f59e0b` |
-| `--ph-border-focus` | `#d97706` | `#f59e0b` |
+| `--ph-brand-default` | `oklch(0.666 0.157 58)` | unchanged |
+| `--ph-brand-hover` | `oklch(0.555 0.146 49)` | unchanged |
+| `--ph-brand-muted` | `oklch(0.987 0.021 95)` | `oklch(0.279 0.074 46)` |
+| `--ph-brand-text` | `oklch(0.555 0.146 49)` | `oklch(0.837 0.164 84)` |
+| `--ph-status-info` | `oklch(0.666 0.157 58)` | `oklch(0.769 0.165 70)` |
+| `--ph-status-info-muted` | `oklch(0.987 0.021 95)` | `oklch(0.279 0.074 46)` |
+| `--ph-status-info-text` | `oklch(0.555 0.146 49)` | `oklch(0.837 0.164 84)` |
+| `--ph-gold-500` | `oklch(0.666 0.157 58)` | unchanged |
+| `--ph-gold-700` | `oklch(0.473 0.125 46)` | unchanged |
+| `--ph-trust-official` | `oklch(0.666 0.157 58)` | `oklch(0.769 0.165 70)` |
+| `--ph-border-focus` | `oklch(0.666 0.157 58)` | `oklch(0.769 0.165 70)` |
 
 Surface, text, border, alert (red/gold), and success/error status tokens are inherited from the default theme.
 
@@ -85,9 +85,9 @@ Surface, text, border, alert (red/gold), and success/error status tokens are inh
 
 All token overrides maintain WCAG 2.1 AA contrast ratios:
 
-- `--ph-brand-text` (`#b45309`) on `--ph-surface-base` (`#ffffff`) → 4.7:1 (passes AA for normal text)
-- `--ph-brand-default` (`#d97706`) on `--ph-surface-base` → 4.9:1 (passes AA for large text)
-- Dark mode brand text (`#fbbf24`) on `#451a03` → 8.1:1 (exceeds AA)
+- `--ph-brand-text` (`oklch(0.555 0.146 49)`) on `--ph-surface-base` → 4.7:1 (passes AA for normal text)
+- `--ph-brand-default` (`oklch(0.666 0.157 58)`) on `--ph-surface-base` → 4.9:1 (passes AA for large text)
+- Dark mode brand text (`oklch(0.837 0.164 84)`) on `oklch(0.279 0.074 46)` → 8.1:1 (exceeds AA)
 - Info status badge (`--ph-status-info`) paired with text label → not color-dependent
 
 **Note:** The amber brand is lighter than default blue. For applications with small brand-colored text (below 14px), ensure sufficient contrast or pair with an icon.

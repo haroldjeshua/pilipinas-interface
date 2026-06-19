@@ -17,32 +17,32 @@ An election results display showing candidate vote totals with proportional bar 
 function ElectionResults() {
   const maxVotes = Math.max(...candidates.map((c) => c.votes));
   return (
-    <div style={{ border: "1px solid var(--ph-border-default)", borderRadius: "var(--ph-radius-lg)" }}>
-      <div style={{ padding: "var(--ph-space-4)", borderBottom: "1px solid var(--ph-border-subtle)", background: "var(--ph-surface-subtle)" }}>
-        <h3 style={{ margin: 0, fontSize: "var(--ph-text-base)", fontWeight: 600, color: "var(--ph-text-primary)" }}>
+    <div className="border border-border-default rounded-lg">
+      <div className="p-4 border-b border-border-subtle bg-surface-subtle">
+        <h3 className="m-0 text-base font-semibold text-text-primary">
           Presidential Election
         </h3>
-        <p style={{ margin: "var(--ph-space-1) 0 0", fontSize: "var(--ph-text-xs)", color: "var(--ph-text-tertiary)" }}>
+        <p className="mt-1 text-xs text-text-tertiary">
           95% of precincts reporting · 33,648,602 total votes
         </p>
       </div>
-      <div style={{ padding: "var(--ph-space-3) var(--ph-space-4)" }}>
+      <div className="px-4 py-3">
         {candidates.map((c) => (
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--ph-space-3)", padding: "var(--ph-space-2) 0" }}>
+          <div className="flex items-center gap-3 py-2">
             {c.isLeading && <svg ... fill="var(--ph-status-success)" />}
-            <div style={{ flex: 1 }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", fontWeight: 500 }}>
+            <div className="flex-1">
+              <div className="flex justify-between">
+                <span className="text-text-primary text-sm font-medium">
                   {c.name}
                 </span>
-                <span style={{ color: "var(--ph-text-secondary)", fontSize: "var(--ph-text-xs)" }}>
+                <span className="text-text-secondary text-xs">
                   {fmt(c.votes)} ({c.pct}%)
                 </span>
               </div>
-              <div style={{ height: 6, background: "var(--ph-surface-muted)", borderRadius: 3 }}>
-                <div style={{ width: \`\${(c.votes / maxVotes) * 100}%\`, height: "100%", background: c.isLeading ? "var(--ph-brand-default)" : "var(--ph-neutral-300)", borderRadius: 3 }} />
+              <div className="h-1.5 bg-surface-muted rounded">
+                <div style={{ width: `${(c.votes / maxVotes) * 100}%`, height: "100%", background: c.isLeading ? "var(--ph-brand-default)" : "var(--ph-neutral-300)" }} className="rounded" />
               </div>
-              <span style={{ color: "var(--ph-text-tertiary)", fontSize: "var(--ph-text-xs)" }}>{c.party}</span>
+              <span className="text-text-tertiary text-xs">{c.party}</span>
             </div>
           </div>
         ))}
