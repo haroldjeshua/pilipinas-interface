@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Pilipinas Interface",
@@ -37,6 +38,18 @@ export default function RootLayout({
       </head>
       <body className="flex flex-col min-h-screen">
         <Providers>{children}</Providers>
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)",
+              fontSize: "0.75rem",
+              background: "var(--ph-surface-base)",
+              color: "var(--ph-text-secondary)",
+              border: "1px solid var(--ph-border-subtle)",
+            },
+          }}
+        />
         <AgentationWrapper />
       </body>
     </html>
