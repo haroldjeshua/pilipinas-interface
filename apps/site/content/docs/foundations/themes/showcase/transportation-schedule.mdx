@@ -1,0 +1,89 @@
+---
+title: Transportation Schedule
+description: "Train route schedule with on-time, delayed, and cancelled status indicators"
+---
+
+A transportation schedule display showing Metro Manila train routes with real-time status indicators. Demonstrates brand, status, and surface tokens in a list layout.
+
+<ShowcaseWrapper>
+  <TransportationSchedule />
+</ShowcaseWrapper>
+
+---
+
+## Code
+
+```tsx
+const trips = [
+  { route: "MRT-3", origin: "North Avenue", destination: "Taft Avenue", departure: "06:30", arrival: "07:15", status: "on-time" },
+  { route: "LRT-1", origin: "Roosevelt", destination: "Baclaran", departure: "07:00", arrival: "07:45", status: "on-time" },
+  { route: "LRT-2", origin: "Recto", destination: "Antipolo", departure: "06:45", arrival: "07:30", status: "delayed" },
+  { route: "PNR", origin: "Tutuban", destination: "Alabang", departure: "06:15", arrival: "07:50", status: "cancelled" },
+];
+
+const statusColor = { "on-time": "var(--ph-status-success)", delayed: "var(--ph-status-warning)", cancelled: "var(--ph-status-error)" };
+const statusLabel = { "on-time": "On Time", delayed: "Delayed", cancelled: "Cancelled" };
+
+<div style={{ border: "1px solid var(--ph-border-default)", borderRadius: "var(--ph-radius-lg)" }}>
+  <div style={{ padding: "var(--ph-space-3) var(--ph-space-4)", borderBottom: "1px solid var(--ph-border-subtle)", background: "var(--ph-surface-subtle)" }}>
+    <h3 style={{ margin: 0, fontSize: "var(--ph-text-sm)", fontWeight: 600, color: "var(--ph-text-primary)" }}>
+      Metro Manila Train Schedule
+    </h3>
+    <p style={{ margin: "var(--ph-space-1) 0 0", fontSize: "var(--ph-text-xs)", color: "var(--ph-text-tertiary)" }}>
+      As of 06:00 AM · Weekday schedule
+    </p>
+  </div>
+  <div style={{ padding: "var(--ph-space-2) var(--ph-space-4)" }}>
+    {trips.map((t) => (
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--ph-space-3)", padding: "var(--ph-space-3) 0", borderBottom: "1px solid var(--ph-border-subtle)" }}>
+        <span style={{ fontWeight: 600, fontSize: "var(--ph-text-sm)", color: "var(--ph-brand-default)", minWidth: 56 }}>
+          {t.route}
+        </span>
+        <div style={{ flex: 1 }}>
+          <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)" }}>
+            {t.origin} → {t.destination}
+          </span>
+          <span style={{ color: "var(--ph-text-tertiary)", fontSize: "var(--ph-text-xs)", display: "block" }}>
+            {t.departure} – {t.arrival}
+          </span>
+        </div>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--ph-space-1)", fontSize: "var(--ph-text-xs)", fontWeight: 500, color: statusColor[t.status] }}>
+          <span style={{ width: 6, height: 6, borderRadius: "50%", background: statusColor[t.status] }} />
+          {statusLabel[t.status]}
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
+```
+
+---
+
+## Design Rationale
+
+Transportation information is time-sensitive and needs to be scannable at a glance. The design conventions follow familiar transit information displays:
+
+- **Route identifier** — The route code (MRT-3, LRT-1, etc.) is most prominent via brand color and bold weight, matching how commuters reference trains
+- **Route + time pair** — Origin → destination with departure-arrival below creates a single logical unit per row
+- **Status dot + label** — Color is reinforced with text, making it accessible for color-blind users and scannable for everyone
+- **On-time as default** — The success status is intentionally subtle (green dot); delayed and cancelled use more prominent colors because they need attention
+
+---
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-brand-default` | Route code text (MRT-3, LRT-1, etc.) |
+| `--ph-text-primary` | Route descriptions |
+| `--ph-text-tertiary` | Schedule times, metadata |
+| `--ph-status-success` | On-time dot indicator |
+| `--ph-status-warning` | Delayed dot indicator |
+| `--ph-status-error` | Cancelled dot indicator |
+| `--ph-surface-subtle` | Header background |
+| `--ph-surface-base` | Row backgrounds |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Row dividers |
+| `--ph-radius-lg` | Container border radius |
+
+In dark mode, the brand color remains visible as a lighter variant of the same hue, and status colors maintain their semantic meaning through retained saturation.

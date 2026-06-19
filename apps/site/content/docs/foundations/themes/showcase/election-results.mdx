@@ -1,0 +1,83 @@
+---
+title: Election Results
+description: "Ballot-style election results display with horizontal bar charts using brand and status tokens"
+---
+
+An election results display showing candidate vote totals with proportional bar charts and leading-candidate highlighting.
+
+<ShowcaseWrapper>
+  <ElectionResults />
+</ShowcaseWrapper>
+
+---
+
+## Code
+
+```tsx
+function ElectionResults() {
+  const maxVotes = Math.max(...candidates.map((c) => c.votes));
+  return (
+    <div style={{ border: "1px solid var(--ph-border-default)", borderRadius: "var(--ph-radius-lg)" }}>
+      <div style={{ padding: "var(--ph-space-4)", borderBottom: "1px solid var(--ph-border-subtle)", background: "var(--ph-surface-subtle)" }}>
+        <h3 style={{ margin: 0, fontSize: "var(--ph-text-base)", fontWeight: 600, color: "var(--ph-text-primary)" }}>
+          Presidential Election
+        </h3>
+        <p style={{ margin: "var(--ph-space-1) 0 0", fontSize: "var(--ph-text-xs)", color: "var(--ph-text-tertiary)" }}>
+          95% of precincts reporting · 33,648,602 total votes
+        </p>
+      </div>
+      <div style={{ padding: "var(--ph-space-3) var(--ph-space-4)" }}>
+        {candidates.map((c) => (
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--ph-space-3)", padding: "var(--ph-space-2) 0" }}>
+            {c.isLeading && <svg ... fill="var(--ph-status-success)" />}
+            <div style={{ flex: 1 }}>
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", fontWeight: 500 }}>
+                  {c.name}
+                </span>
+                <span style={{ color: "var(--ph-text-secondary)", fontSize: "var(--ph-text-xs)" }}>
+                  {fmt(c.votes)} ({c.pct}%)
+                </span>
+              </div>
+              <div style={{ height: 6, background: "var(--ph-surface-muted)", borderRadius: 3 }}>
+                <div style={{ width: \`\${(c.votes / maxVotes) * 100}%\`, height: "100%", background: c.isLeading ? "var(--ph-brand-default)" : "var(--ph-neutral-300)", borderRadius: 3 }} />
+              </div>
+              <span style={{ color: "var(--ph-text-tertiary)", fontSize: "var(--ph-text-xs)" }}>{c.party}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+## Design Rationale
+
+Election results are a high-traffic, emotionally charged context. The design prioritizes:
+
+- **Clear hierarchy** — Names, vote counts, and percentages are visually distinct through the text token scale
+- **Proportional comparison** — Bar chart widths relative to the leading candidate make differences immediately visible
+- **Leading indicator** — A star icon + brand color on the leader bar provides quick visual anchor
+- **Party affiliation** — Party name in tertiary text keeps it available without competing with candidate data
+
+---
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-text-primary` | Candidate names |
+| `--ph-text-secondary` | Vote counts, percentages |
+| `--ph-text-tertiary` | Party names, metadata |
+| `--ph-surface-subtle` | Section header background |
+| `--ph-surface-muted` | Bar chart background track |
+| `--ph-brand-default` | Leading candidate bar fill |
+| `--ph-neutral-300` | Non-leading bar fills |
+| `--ph-status-success` | Leading indicator star icon |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Internal dividers |
+
+In dark mode, the `--ph-neutral-300` bar fill adapts (300 is available in both modes), and the header background shifts to dark surface.

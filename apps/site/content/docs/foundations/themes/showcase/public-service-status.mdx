@@ -1,0 +1,96 @@
+---
+title: Public Service Status
+description: "Government service availability dashboard with three-state status indicators"
+---
+
+A dashboard showing the availability of common government digital services, using status tokens for quick visual scanning.
+
+<ShowcaseWrapper>
+  <ServiceStatusDashboard />
+</ShowcaseWrapper>
+
+---
+
+## Single Status Indicator
+
+<ShowcaseWrapper>
+  <ServiceStatus status="success" />
+  <br /><br />
+  <div style={{ display: "flex", gap: "var(--ph-space-2)", flexWrap: "wrap" }}>
+    <ServiceStatus status="success" />
+    <ServiceStatus status="warning" />
+    <ServiceStatus status="error" />
+  </div>
+</ShowcaseWrapper>
+
+---
+
+## Code
+
+```tsx
+const services = [
+  { name: "Passport Renewal", status: "success" },
+  { name: "National ID Registration", status: "success" },
+  { name: "Birth Certificate Request", status: "warning" },
+  { name: "Driver's License Renewal", status: "error" },
+  { name: "Business Permit Application", status: "success" },
+];
+
+<div style={{ border: "1px solid var(--ph-border-default)", borderRadius: "var(--ph-radius-lg)" }}>
+  <div style={{ padding: "var(--ph-space-3) var(--ph-space-4)", borderBottom: "1px solid var(--ph-border-subtle)", background: "var(--ph-surface-subtle)" }}>
+    <h3 style={{ margin: 0, fontSize: "var(--ph-text-sm)", fontWeight: 600, color: "var(--ph-text-primary)" }}>
+      Government Service Status
+    </h3>
+  </div>
+  <div style={{ padding: "var(--ph-space-3) var(--ph-space-4)" }}>
+    {services.map((s) => (
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--ph-space-2)", padding: "var(--ph-space-2) 0", borderBottom: "1px solid var(--ph-border-subtle)" }}>
+        <span style={{ width: 8, height: 8, borderRadius: "50%", background: s.status === "success" ? "var(--ph-status-success)" : s.status === "warning" ? "var(--ph-status-warning)" : "var(--ph-status-error)" }} />
+        <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", flex: 1 }}>{s.name}</span>
+        <span style={{ fontSize: "var(--ph-text-xs)", fontWeight: 500,
+          color: s.status === "success" ? "var(--ph-status-success-text)" :
+                s.status === "warning" ? "var(--ph-status-warning-text)" :
+                "var(--ph-status-error-text)"
+        }}>
+          {s.status === "success" ? "Available" : s.status === "warning" ? "Limited" : "Unavailable"}
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
+```
+
+---
+
+## Design Rationale
+
+Service status dashboards appear in many Philippine digital contexts — from PSA document requests to LGU permit applications. The design emphasizes:
+
+- **Three-state clarity** — Success (green), warning (yellow), error (red) follow universal traffic-light conventions that are familiar across cultures
+- **Dot + label** — Status is communicated through both color (dot) and text (label), making it accessible to color-blind users
+- **Consistent layout** — Name on the left, status on the right creates a scannable list pattern
+- **Tertiary text for metadata** — Additional context can be added without cluttering the primary status information
+
+---
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-status-success` | Available dot indicator |
+| `--ph-status-success-text` | "Available" label |
+| `--ph-status-warning` | Limited dot indicator |
+| `--ph-status-warning-text` | "Limited" label |
+| `--ph-status-error` | Unavailable dot indicator |
+| `--ph-status-error-text` | "Unavailable" label |
+| `--ph-surface-subtle` | Header background |
+| `--ph-surface-base` | Row backgrounds |
+| `--ph-text-primary` | Service names |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Row dividers |
+| `--ph-radius-lg` | Container border radius |
+| `--ph-space-2` | Gap between dot and label |
+| `--ph-space-3` | Section padding |
+| `--ph-space-4` | Container padding |
+
+In dark mode, status indicators retain their hue saturation while backgrounds shift to dark surface tokens — making status colors equally visible in both modes.
