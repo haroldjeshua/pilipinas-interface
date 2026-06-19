@@ -29,18 +29,16 @@ A complete theme file has three sections, matching the three-layer architecture:
 /* themes/my-agriculture-theme.css */
 
 /* 1. Primitive overrides (optional) */
-/* Override only the primitives that need to change */
 :root[data-ph-theme="agriculture"] {
-  --ph-green-50: #f0faf0;
-  --ph-green-100: #d9f0d9;
-  --ph-green-300: #6bc46b;
-  --ph-green-500: #2a9d2a;
-  --ph-green-700: #1a6b1a;
-  --ph-green-900: #0d3d0d;
+  --ph-green-50: oklch(0.982 0.018 156);
+  --ph-green-100: oklch(0.962 0.043 157);
+  --ph-green-300: oklch(0.871 0.136 154);
+  --ph-green-500: oklch(0.723 0.192 150);
+  --ph-green-700: oklch(0.527 0.137 150);
+  --ph-green-900: oklch(0.393 0.090 153);
 }
 
 /* 2. Semantic token overrides (required) */
-/* Map primitives to design roles */
 :root[data-ph-theme="agriculture"] {
   --ph-brand-default: var(--ph-green-600);
   --ph-brand-hover: var(--ph-green-700);
@@ -52,8 +50,7 @@ A complete theme file has three sections, matching the three-layer architecture:
 }
 
 /* 3. Dark mode overrides (optional) */
-:root[data-ph-theme="agriculture"][data-ph-theme="dark"],
-[data-ph-theme="agriculture"].dark {
+:root[data-ph-theme="agriculture"].dark {
   --ph-brand-default: var(--ph-green-400);
   --ph-brand-muted: color-mix(in srgb, var(--ph-green-700) 20%, transparent);
   --ph-status-success-muted: color-mix(in srgb, var(--ph-green-700) 20%, transparent);
@@ -63,15 +60,15 @@ A complete theme file has three sections, matching the three-layer architecture:
 
 ### Layer 1: Primitive Overrides
 
-Only override primitives that need to change. Most themes can reuse the existing neutral, spacing, type, radii, and motion primitives. If your theme introduces a new accent color, add the scale here.
+Only override primitives that need to change. Most themes can reuse the existing neutral, spacing, type, radii, and motion primitives.
 
-Keep the same `--ph-blue-*`, `--ph-red-*`, `--ph-gold-*`, `--ph-green-*` variable names — the semantic layer references these. If you need a new color family (e.g., purple for a cultural theme), add it as a new set of primitives:
+Keep the same `--ph-blue-*`, `--ph-red-*`, `--ph-gold-*`, `--ph-green-*` variable names — the semantic layer references these. If you need a new color family (e.g., purple), add it as new primitives:
 
 ```css
 :root[data-ph-theme="cultural"] {
-  --ph-purple-50: #f5f0ff;
-  --ph-purple-500: #7c3aed;
-  --ph-purple-700: #5b21b6;
+  --ph-purple-50: oklch(0.953 0.032 295);
+  --ph-purple-500: oklch(0.547 0.196 295);
+  --ph-purple-700: oklch(0.446 0.157 295);
 }
 ```
 
@@ -103,22 +100,24 @@ If your theme changes primitives (especially color scales), you need dark mode v
 
 - **Brand muted backgrounds** — Use `color-mix()` to derive from the dark brand color
 - **Status muted backgrounds** — Same `color-mix()` approach
-- **Status text** — Shift to lighter shades (e.g., `--ph-green-300` instead of `--ph-green-700`)
+- **Status text** — Shift to lighter shades
 - **Trust tokens** — If overridden in light mode, provide dark variants
 
 ---
 
-## Theme Checklist
+## Scoped Overrides
 
-Before publishing a theme, verify each item:
+Because tokens are CSS custom properties, they cascade. Override for a specific section without creating a full theme:
 
-| Check | How to verify |
-|---|---|
-| All text-on-background pairs pass WCAG AA | Use a contrast checker on each `--ph-text-*` + `--ph-surface-*` combination |
-| Dark mode covers all overridden semantic tokens | Every token in your `:root[data-ph-theme="my-theme"]` block has a dark mode counterpart |
-| Primitives are not duplicated | If a primitive value already exists in `primitives.css`, reference it with `var()` instead of redefining it |
-| No hardcoded colors in dark mode | Dark mode backgrounds use `color-mix()` or reference existing primitives — never hardcoded hex values |
-| Theme works without JavaScript | The theme is entirely CSS — it should work even if JS fails to load |
+```css
+.admin-panel {
+  --ph-surface-base: var(--ph-neutral-950);
+  --ph-text-primary: var(--ph-neutral-50);
+  --ph-border-default: var(--ph-neutral-700);
+}
+```
+
+Any element inside `.admin-panel` inherits the overridden values.
 
 ---
 
@@ -136,7 +135,7 @@ Before publishing a theme, verify each item:
 document.documentElement.setAttribute('data-ph-theme', 'agriculture');
 ```
 
-### With the PhThemeProvider
+### Via PhThemeProvider
 
 ```tsx
 <PhThemeProvider
@@ -147,6 +146,30 @@ document.documentElement.setAttribute('data-ph-theme', 'agriculture');
   {children}
 </PhThemeProvider>
 ```
+
+### Without React
+
+If you don't use React or next-themes, manage the `data-ph-theme` attribute directly:
+
+```js
+document.documentElement.setAttribute('data-ph-theme',
+  document.documentElement.getAttribute('data-ph-theme') === 'dark' ? 'light' : 'dark'
+);
+```
+
+---
+
+## Theme Checklist
+
+Before publishing a theme, verify each item:
+
+| Check | How to verify |
+|---|---|
+| All text-on-background pairs pass WCAG AA | Use a contrast checker on each `--ph-text-*` + `--ph-surface-*` combination |
+| Dark mode covers all overridden semantic tokens | Every token in your `:root[data-ph-theme="my-theme"]` block has a dark mode counterpart |
+| Primitives are not duplicated | If a primitive value already exists in `primitives.css`, reference it with `var()` instead of redefining it |
+| No hardcoded colors in dark mode | Dark mode backgrounds use `color-mix()` or reference existing primitives — never hardcoded hex/oklch values |
+| Theme works without JavaScript | The theme is entirely CSS — it should work even if JS fails to load |
 
 ---
 
@@ -162,6 +185,5 @@ Once your theme passes the guardrails and the checklist above, you can submit it
 
 ## Next Steps
 
-- Review the [Customization](/docs/foundations/themes/customization) guide for scoped overrides
 - Read the [Accessibility](/docs/foundations/themes/accessibility) page for contrast requirements
 - Check the [Token Architecture](/docs/foundations/themes/token-architecture) page for the complete list of tokens

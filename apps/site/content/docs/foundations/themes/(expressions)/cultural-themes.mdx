@@ -1,0 +1,23 @@
+---
+title: Cultural Themes
+description: "Nature-and-heritage-inspired themes — experimental, not yet ready for production use"
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+import CulturalThemePalette from '@/components/cultural-theme-palette'
+
+<Callout type="warn" title="Experimental">
+  Cultural themes are in early development. Each theme ships only after passing the guardrail questions below. The values shown below are illustrative — they show the expected color direction, not final token values.
+</Callout>
+
+<CulturalThemePalette />
+
+Each theme must pass five guardrails before it receives real token values:
+
+1. **Context** — What real-world scenario does this theme serve?
+2. **Research** — What constraints or data informed the color choices?
+3. **Reusability** — Can multiple projects use this without modification?
+4. **Accessibility** — Do all text-on-background pairs meet WCAG 2.1 AA minimums?
+5. **Beyond color** — Does the theme teach something useful about the domain it serves?
+
+See [Creating a Theme](/docs/foundations/themes/creating-a-theme) for the full criteria.

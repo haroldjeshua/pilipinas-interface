@@ -47,7 +47,7 @@ This means:
 Dark mode is activated by either:
 
 - `[data-ph-theme="dark"]` attribute on `<html>` — used by the `PhThemeProvider` with `next-themes`
-- `.dark` class on `<html>` — used by Fumadocs and other class-based dark mode systems
+- `.dark` class on `<html>` — used by class-based dark mode systems
 
 ```css
 [data-ph-theme="dark"],
@@ -56,7 +56,7 @@ Dark mode is activated by either:
 }
 ```
 
-The `ThemeSync` component in the docs site bridges the two systems — it observes class changes on `<html>` and syncs the `data-ph-theme` attribute automatically.
+A bridge component observes class changes on `<html>` and syncs the `data-ph-theme` attribute automatically — the package provides utilities for this.
 
 ---
 
