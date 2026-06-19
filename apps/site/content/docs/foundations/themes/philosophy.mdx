@@ -3,7 +3,113 @@ title: Philosophy
 description: "Design principles behind @pilipinas/themes — thoughtful defaults, cultural grounding, and accessibility by construction"
 ---
 
-- **Thoughtful defaults** — The flag blue (`#0032A0`), cool gray neutrals, gold/green/red accent scales are chosen to work across government, civic tech, and commercial contexts without feeling generic.
-- **Culturally grounded** — Categories like alert (advisory → watch → warning → danger, matching PH storm signal levels) and trust (official → verified → pending → unverified) are genuine differentiators from conventional status token sets.
-- **Accessible by construction** — Semantic tokens abstract away contrast math. Dark mode uses `color-mix()` for status backgrounds instead of hardcoded rgba, inheriting from primitives dynamically.
-- **Opinionated, not locked** — You can override any token at any level. The three-layer architecture makes it clear what to change and what it affects.
+`@pilipinas/themes` is built on a set of design principles that guide every token decision. These are not abstract values — they are falsifiable constraints that any proposed addition must satisfy.
+
+---
+
+## Tokens, Not Components
+
+The package provides CSS custom properties, not React components or pre-built UI. This is a deliberate architectural choice:
+
+- **Tokens compose** — Components lock you into a stack. Tokens work with any framework, any styling approach, any build tool.
+- **Tokens teach** — Reading `--ph-trust-official` communicates meaning in a way that a `<Badge variant="official" />` component does not.
+- **Tokens are forkable** — A component library is a dependency you consume. A token system is a foundation you build from. Users own their code.
+
+This follows the [shadcn/ui](https://ui.shadcn.com/) model of "copy and adapt" rather than "install and depend."
+
+---
+
+## Three-Layer Architecture
+
+Tokens are organized into three layers, each with a distinct responsibility:
+
+| Layer | Responsibility | Example |
+|---|---|---|
+| **Primitives** | Raw values. One source of truth for colors, spacing, type scale, radii, motion. | `--ph-blue-500: #0032A0` |
+| **Semantic** | Role-based mappings. Assigns primitives to design roles. | `--ph-brand-default: var(--ph-blue-600)` |
+| **Mode overrides** | Theme-specific remaps. Dark mode and future themes override semantic tokens only. | `--ph-surface-base: var(--ph-neutral-950)` |
+
+This division means dark mode never duplicates primitive values. A theme only needs to re-map ~30 semantic tokens instead of hundreds of primitives.
+
+---
+
+## Culturally Grounded
+
+The token names and categories are informed by Philippine context — not as decoration, but as functional differentiation.
+
+### Alert Levels Match PH Storm Signals
+
+The `--ph-alert-*` category follows the Philippines' tropical cyclone warning system:
+
+| Token | Meaning | PH Storm Signal Equivalent |
+|---|---|---|
+| `--ph-alert-advisory` | Low severity, be aware | PSWS #1 |
+| `--ph-alert-watch` | Elevated risk, prepare | PSWS #2 |
+| `--ph-alert-warning` | High severity, take action | PSWS #3 |
+| `--ph-alert-danger` | Critical, imminent threat | Super Typhoon |
+
+This is not a novelty naming scheme — it maps to an existing mental model familiar to Filipino users, reducing cognitive load in emergency interfaces.
+
+### Trust Levels for Civic Verification
+
+Government digital services need to communicate verification status clearly:
+
+| Token | Meaning | Example Use |
+|---|---|---|
+| `--ph-trust-official` | Verified government source | LGU information pages |
+| `--ph-trust-verified` | Identity confirmed | User profile after KYC |
+| `--ph-trust-pending` | Under review | Application status |
+| `--ph-trust-unverified` | No verification yet | Anonymous submissions |
+
+These categories do not exist in conventional design token systems. They exist here because they solve a specific, recurring problem in Philippine digital services.
+
+---
+
+## Accessibility by Construction
+
+Accessibility is not a checklist applied at the end of the design process — it is baked into the token architecture.
+
+### Contrast Is Defined at the Token Level
+
+Every text token pair is pre-validated against WCAG 2.1 AA:
+
+- `--ph-text-primary` on `--ph-surface-base` → ~15:1
+- `--ph-text-secondary` on `--ph-surface-base` → ~7:1
+- `--ph-text-tertiary` on `--ph-surface-base` → ~4.5:1 (held at AA threshold)
+
+When a developer uses `--ph-text-secondary`, they inherit an accessible contrast ratio without needing to measure it themselves.
+
+### Outdoor Readability
+
+Research ([02](/research/02-color-contrast-outdoor)) documents tropical outdoor light conditions. Token ratios exceed WCAG minimums to compensate for glare and sunlight on mobile screens.
+
+### Dark Mode Uses Dynamic Colors
+
+Dark mode status backgrounds use `color-mix()` instead of hardcoded rgba values. This means they inherit from primitive colors dynamically — changing a primitive scale updates all dark mode backgrounds automatically.
+
+---
+
+## Opinionated, Not Locked
+
+The package ships with carefully chosen defaults but never prevents overrides. The three-layer architecture makes customization predictable:
+
+- **Change a semantic token** — Rebrand the entire system by overriding 3-4 brand tokens.
+- **Scope overrides to a section** — CSS custom properties cascade into a specific container.
+- **Create a full theme** — Author a new set of semantic overrides (see [Creating a Theme](/docs/foundations/themes/creating-a-theme)).
+
+The defaults are opinionated because they encode research and testing. But the system is designed to be forked, not fought.
+
+---
+
+## What "Filipino" Means Here
+
+Philippine identity in `@pilipinas/themes` shows up as traceable design decisions — not as surface decoration.
+
+| Approach | What it is | What it is not |
+|---|---|---|
+| **Token categories** | Alert levels matching PH storm signals, trust levels for civic verification | Flag colors as theme names |
+| **Color choices** | Blue from the Philippine flag as brand anchor, cool gray neutrals for readability in tropical light | Tropical motifs with no functional purpose |
+| **Typography** | Line height calibrated for Filipino/English bilingual reading | Baybayin as UI decoration |
+| **Research grounding** | Token decisions traceable to published research notes | "Because it feels Filipino" |
+
+A builder should be able to use `@pilipinas/themes` and have their product feel intentional, accessible, and locally appropriate — without the package itself being the story.
