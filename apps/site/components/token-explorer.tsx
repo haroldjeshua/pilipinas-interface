@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type PrimitiveToken = {
   name: string;
@@ -12,6 +12,8 @@ type SemanticToken = {
   name: string;
   lightOklch: string;
   darkOklch: string;
+  mapsToLight?: string;
+  mapsToDark?: string;
 };
 
 /* ---- Primitive color data (from packages/themes/src/tokens/primitives.css) ---- */
@@ -101,76 +103,76 @@ const semanticColorGroups: { label: string; tokens: SemanticToken[] }[] = [
   {
     label: "Surface (4-tier)",
     tokens: [
-      { name: "--ph-surface-base", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(0.159 0.000 90)" },
-      { name: "--ph-surface-subtle", lightOklch: "oklch(0.976 0.000 90)", darkOklch: "oklch(0.218 0.000 90)" },
-      { name: "--ph-surface-muted", lightOklch: "oklch(0.922 0.000 90)", darkOklch: "oklch(0.301 0.000 90)" },
-      { name: "--ph-surface-overlay", lightOklch: "oklch(0.870 0.000 90)", darkOklch: "oklch(0.360 0.000 90)" },
+      { name: "--ph-surface-base", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(0.159 0.000 90)", mapsToLight: "--ph-neutral-0", mapsToDark: "--ph-neutral-950" },
+      { name: "--ph-surface-subtle", lightOklch: "oklch(0.976 0.000 90)", darkOklch: "oklch(0.218 0.000 90)", mapsToLight: "--ph-neutral-50", mapsToDark: "--ph-neutral-900" },
+      { name: "--ph-surface-muted", lightOklch: "oklch(0.922 0.000 90)", darkOklch: "oklch(0.301 0.000 90)", mapsToLight: "--ph-neutral-100", mapsToDark: "--ph-neutral-800" },
+      { name: "--ph-surface-overlay", lightOklch: "oklch(0.870 0.000 90)", darkOklch: "oklch(0.360 0.000 90)", mapsToLight: "--ph-neutral-200", mapsToDark: "--ph-neutral-700" },
     ],
   },
   {
     label: "Text",
     tokens: [
-      { name: "--ph-text-primary", lightOklch: "oklch(0.218 0.000 90)", darkOklch: "oklch(0.976 0.000 90)" },
-      { name: "--ph-text-secondary", lightOklch: "oklch(0.409 0.000 90)", darkOklch: "oklch(0.580 0.000 90)" },
-      { name: "--ph-text-tertiary", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)" },
-      { name: "--ph-text-disabled", lightOklch: "oklch(0.715 0.000 90)", darkOklch: "oklch(0.360 0.000 90)" },
-      { name: "--ph-text-inverse", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(0.218 0.000 90)" },
+      { name: "--ph-text-primary", lightOklch: "oklch(0.218 0.000 90)", darkOklch: "oklch(0.976 0.000 90)", mapsToLight: "--ph-neutral-900", mapsToDark: "--ph-neutral-50" },
+      { name: "--ph-text-secondary", lightOklch: "oklch(0.409 0.000 90)", darkOklch: "oklch(0.580 0.000 90)", mapsToLight: "--ph-neutral-600", mapsToDark: "--ph-neutral-400" },
+      { name: "--ph-text-tertiary", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)", mapsToLight: "--ph-neutral-400", mapsToDark: "--ph-neutral-500" },
+      { name: "--ph-text-disabled", lightOklch: "oklch(0.715 0.000 90)", darkOklch: "oklch(0.360 0.000 90)", mapsToLight: "--ph-neutral-300", mapsToDark: "--ph-neutral-700" },
+      { name: "--ph-text-inverse", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(0.218 0.000 90)", mapsToLight: "--ph-neutral-0", mapsToDark: "--ph-neutral-900" },
     ],
   },
   {
     label: "Border (3-tier)",
     tokens: [
-      { name: "--ph-border-subtle", lightOklch: "oklch(0.922 0.000 90)", darkOklch: "oklch(0.301 0.000 90)" },
-      { name: "--ph-border-default", lightOklch: "oklch(0.870 0.000 90)", darkOklch: "oklch(0.360 0.000 90)" },
-      { name: "--ph-border-strong", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)" },
+      { name: "--ph-border-subtle", lightOklch: "oklch(0.922 0.000 90)", darkOklch: "oklch(0.301 0.000 90)", mapsToLight: "--ph-neutral-100", mapsToDark: "--ph-neutral-800" },
+      { name: "--ph-border-default", lightOklch: "oklch(0.870 0.000 90)", darkOklch: "oklch(0.360 0.000 90)", mapsToLight: "--ph-neutral-200", mapsToDark: "--ph-neutral-700" },
+      { name: "--ph-border-strong", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)", mapsToLight: "--ph-neutral-400", mapsToDark: "--ph-neutral-500" },
     ],
   },
   {
     label: "Brand",
     tokens: [
-      { name: "--ph-brand-default", lightOklch: "oklch(0.335 0.160 262)", darkOklch: "oklch(0.335 0.160 262)" },
-      { name: "--ph-brand-hover", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.292 0.137 262)" },
-      { name: "--ph-brand-muted", lightOklch: "oklch(0.945 0.012 260)", darkOklch: "oklch(0.196 0.084 261)" },
-      { name: "--ph-brand-text", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.292 0.137 262)" },
+      { name: "--ph-brand-default", lightOklch: "oklch(0.335 0.160 262)", darkOklch: "oklch(0.335 0.160 262)", mapsToLight: "--ph-blue-600", mapsToDark: "--ph-blue-600" },
+      { name: "--ph-brand-hover", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.292 0.137 262)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-700" },
+      { name: "--ph-brand-muted", lightOklch: "oklch(0.945 0.012 260)", darkOklch: "oklch(0.196 0.084 261)", mapsToLight: "--ph-blue-50", mapsToDark: "--ph-blue-900" },
+      { name: "--ph-brand-text", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.292 0.137 262)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-700" },
     ],
   },
   {
     label: "Status",
     tokens: [
-      { name: "--ph-status-info", lightOklch: "oklch(0.376 0.183 263)", darkOklch: "oklch(0.376 0.183 263)" },
-      { name: "--ph-status-info-muted", lightOklch: "oklch(0.945 0.012 260)", darkOklch: "color-mix(in srgb, var(--ph-blue-700) 20%, transparent)" },
-      { name: "--ph-status-info-text", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.649 0.091 262)" },
-      { name: "--ph-status-success", lightOklch: "oklch(0.723 0.192 150)", darkOklch: "oklch(0.723 0.192 150)" },
-      { name: "--ph-status-success-muted", lightOklch: "oklch(0.982 0.018 156)", darkOklch: "color-mix(in srgb, var(--ph-green-700) 20%, transparent)" },
-      { name: "--ph-status-success-text", lightOklch: "oklch(0.527 0.137 150)", darkOklch: "oklch(0.871 0.136 154)" },
-      { name: "--ph-status-warning", lightOklch: "oklch(0.769 0.165 70)", darkOklch: "oklch(0.769 0.165 70)" },
-      { name: "--ph-status-warning-muted", lightOklch: "oklch(0.987 0.021 95)", darkOklch: "color-mix(in srgb, var(--ph-gold-700) 20%, transparent)" },
-      { name: "--ph-status-warning-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.879 0.153 92)" },
-      { name: "--ph-status-error", lightOklch: "oklch(0.515 0.201 16)", darkOklch: "oklch(0.515 0.201 16)" },
-      { name: "--ph-status-error-muted", lightOklch: "oklch(0.969 0.015 12)", darkOklch: "color-mix(in srgb, var(--ph-red-700) 20%, transparent)" },
-      { name: "--ph-status-error-text", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.808 0.103 20)" },
+      { name: "--ph-status-info", lightOklch: "oklch(0.376 0.183 263)", darkOklch: "oklch(0.376 0.183 263)", mapsToLight: "--ph-blue-500", mapsToDark: "--ph-blue-500" },
+      { name: "--ph-status-info-muted", lightOklch: "oklch(0.945 0.012 260)", darkOklch: "color-mix(in srgb, var(--ph-blue-700) 20%, transparent)", mapsToLight: "--ph-blue-50" },
+      { name: "--ph-status-info-text", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.649 0.091 262)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-300" },
+      { name: "--ph-status-success", lightOklch: "oklch(0.723 0.192 150)", darkOklch: "oklch(0.723 0.192 150)", mapsToLight: "--ph-green-500", mapsToDark: "--ph-green-500" },
+      { name: "--ph-status-success-muted", lightOklch: "oklch(0.982 0.018 156)", darkOklch: "color-mix(in srgb, var(--ph-green-700) 20%, transparent)", mapsToLight: "--ph-green-50" },
+      { name: "--ph-status-success-text", lightOklch: "oklch(0.527 0.137 150)", darkOklch: "oklch(0.871 0.136 154)", mapsToLight: "--ph-green-700", mapsToDark: "--ph-green-300" },
+      { name: "--ph-status-warning", lightOklch: "oklch(0.769 0.165 70)", darkOklch: "oklch(0.769 0.165 70)", mapsToLight: "--ph-gold-500", mapsToDark: "--ph-gold-500" },
+      { name: "--ph-status-warning-muted", lightOklch: "oklch(0.987 0.021 95)", darkOklch: "color-mix(in srgb, var(--ph-gold-700) 20%, transparent)", mapsToLight: "--ph-gold-50" },
+      { name: "--ph-status-warning-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.879 0.153 92)", mapsToLight: "--ph-gold-700", mapsToDark: "--ph-gold-300" },
+      { name: "--ph-status-error", lightOklch: "oklch(0.515 0.201 16)", darkOklch: "oklch(0.515 0.201 16)", mapsToLight: "--ph-red-500", mapsToDark: "--ph-red-500" },
+      { name: "--ph-status-error-muted", lightOklch: "oklch(0.969 0.015 12)", darkOklch: "color-mix(in srgb, var(--ph-red-700) 20%, transparent)", mapsToLight: "--ph-red-50" },
+      { name: "--ph-status-error-text", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.808 0.103 20)", mapsToLight: "--ph-red-700", mapsToDark: "--ph-red-300" },
     ],
   },
   {
     label: "Alert (PH urgency scale)",
     tokens: [
-      { name: "--ph-alert-advisory", lightOklch: "oklch(0.879 0.153 92)", darkOklch: "oklch(0.879 0.153 92)" },
-      { name: "--ph-alert-advisory-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.962 0.058 96)" },
-      { name: "--ph-alert-watch", lightOklch: "oklch(0.769 0.165 70)", darkOklch: "oklch(0.769 0.165 70)" },
-      { name: "--ph-alert-watch-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.962 0.058 96)" },
-      { name: "--ph-alert-warning", lightOklch: "oklch(0.515 0.201 16)", darkOklch: "oklch(0.515 0.201 16)" },
-      { name: "--ph-alert-warning-text", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.941 0.030 13)" },
-      { name: "--ph-alert-danger", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.505 0.190 28)" },
-      { name: "--ph-alert-danger-text", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(1.000 0.000 90)" },
+      { name: "--ph-alert-advisory", lightOklch: "oklch(0.879 0.153 92)", darkOklch: "oklch(0.879 0.153 92)", mapsToLight: "--ph-gold-300", mapsToDark: "--ph-gold-300" },
+      { name: "--ph-alert-advisory-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.962 0.058 96)", mapsToLight: "--ph-gold-700", mapsToDark: "--ph-gold-100" },
+      { name: "--ph-alert-watch", lightOklch: "oklch(0.769 0.165 70)", darkOklch: "oklch(0.769 0.165 70)", mapsToLight: "--ph-gold-500", mapsToDark: "--ph-gold-500" },
+      { name: "--ph-alert-watch-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.962 0.058 96)", mapsToLight: "--ph-gold-700", mapsToDark: "--ph-gold-100" },
+      { name: "--ph-alert-warning", lightOklch: "oklch(0.515 0.201 16)", darkOklch: "oklch(0.515 0.201 16)", mapsToLight: "--ph-red-500", mapsToDark: "--ph-red-500" },
+      { name: "--ph-alert-warning-text", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.941 0.030 13)", mapsToLight: "--ph-red-700", mapsToDark: "--ph-red-100" },
+      { name: "--ph-alert-danger", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.505 0.190 28)", mapsToLight: "--ph-red-700", mapsToDark: "--ph-red-700" },
+      { name: "--ph-alert-danger-text", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(1.000 0.000 90)", mapsToLight: "--ph-neutral-0", mapsToDark: "--ph-neutral-0" },
     ],
   },
   {
     label: "Trust (civic verification)",
     tokens: [
-      { name: "--ph-trust-official", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.376 0.183 263)" },
-      { name: "--ph-trust-verified", lightOklch: "oklch(0.527 0.137 150)", darkOklch: "oklch(0.723 0.192 150)" },
-      { name: "--ph-trust-pending", lightOklch: "oklch(0.666 0.157 58)", darkOklch: "oklch(0.769 0.165 70)" },
-      { name: "--ph-trust-unverified", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)" },
+      { name: "--ph-trust-official", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.376 0.183 263)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-500" },
+      { name: "--ph-trust-verified", lightOklch: "oklch(0.527 0.137 150)", darkOklch: "oklch(0.723 0.192 150)", mapsToLight: "--ph-green-700", mapsToDark: "--ph-green-500" },
+      { name: "--ph-trust-pending", lightOklch: "oklch(0.666 0.157 58)", darkOklch: "oklch(0.769 0.165 70)", mapsToLight: "--ph-gold-600", mapsToDark: "--ph-gold-500" },
+      { name: "--ph-trust-unverified", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)", mapsToLight: "--ph-neutral-400", mapsToDark: "--ph-neutral-500" },
     ],
   },
 ];
@@ -208,6 +210,38 @@ const radiusValues = [
   { token: "--ph-radius-xl", label: "xl" },
   { token: "--ph-radius-full", label: "full" },
 ];
+
+const motionDurations = [
+  { token: "--ph-duration-fast", label: "fast", value: "150ms" },
+  { token: "--ph-duration-base", label: "base", value: "200ms" },
+  { token: "--ph-duration-slow", label: "slow", value: "300ms" },
+];
+
+const motionEasings = [
+  { token: "--ph-easing-default", label: "default", desc: "cubic-bezier(0.4, 0, 0.2, 1)" },
+  { token: "--ph-easing-enter", label: "enter", desc: "cubic-bezier(0, 0, 0.2, 1)" },
+  { token: "--ph-easing-exit", label: "exit", desc: "cubic-bezier(0.4, 0, 1, 1)" },
+];
+
+/* ---- Runtime computed value reader ---- */
+
+function TokenValue({ token }: { token: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState("");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const computed = getComputedStyle(el).getPropertyValue(token).trim();
+    if (computed) setValue(computed);
+  }, [token]);
+
+  return (
+    <span ref={ref} className="truncate text-text-tertiary">
+      {value || "—"}
+    </span>
+  );
+}
 
 export default function TokenExplorer() {
   const { resolvedTheme } = useTheme();
@@ -318,6 +352,60 @@ export default function TokenExplorer() {
         </div>
       </Section>
 
+      <Section
+        title="Motion"
+        description="Duration and easing tokens. Hover the buttons below to feel each timing."
+      >
+        <div className="space-y-10">
+          <div>
+            <h3 className="text-xs font-medium uppercase tracking-widest mb-4 text-text-tertiary">
+              Duration
+            </h3>
+            <div className="flex flex-wrap gap-4">
+              {motionDurations.map((d) => (
+                <button
+                  key={d.token}
+                  className="px-5 py-2.5 rounded-md text-sm font-medium border border-border-default bg-surface-base text-text-primary transition-all"
+                  style={{
+                    transitionDuration: `var(${d.token})`,
+                    transitionProperty: "transform, box-shadow, background-color",
+                  }}
+                  onMouseEnter={(e) => {
+                    const el = e.currentTarget;
+                    el.style.transform = "scale(1.08)";
+                    el.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+                  }}
+                  onMouseLeave={(e) => {
+                    const el = e.currentTarget;
+                    el.style.transform = "scale(1)";
+                    el.style.boxShadow = "none";
+                  }}
+                >
+                  <span className="font-mono text-xs text-text-tertiary">{d.label}</span>
+                  <span className="ml-2 text-xs text-text-disabled">{d.value}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium uppercase tracking-widest mb-4 text-text-tertiary">
+              Easing
+            </h3>
+            <div className="flex flex-wrap gap-4">
+              {motionEasings.map((e) => (
+                <div
+                  key={e.token}
+                  className="px-4 py-2.5 rounded-md text-xs font-mono border border-border-subtle bg-surface-subtle text-text-tertiary"
+                >
+                  {e.label}: {e.desc}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <div className="pt-8 border-t border-border-default text-xs text-text-tertiary">
         @pilipinas/themes v0 — three-layer token architecture
       </div>
@@ -399,7 +487,7 @@ function PaletteGroup({ label, tokens }: { label: string; tokens: PrimitiveToken
               aria-hidden="true"
             />
             <span className="truncate">{t.name}</span>
-            <span className="truncate text-text-tertiary">{t.oklch}</span>
+            <TokenValue token={t.name} />
           </button>
         ))}
       </div>
@@ -431,7 +519,7 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
             onClick={() => copyToClipboard(t.name)}
           >
             <span className="truncate font-medium">{t.name}</span>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 flex-wrap">
               <span className="flex items-center gap-2 text-text-tertiary">
                 <span
                   className="size-4 rounded-sm shrink-0"
@@ -441,7 +529,12 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
                   }}
                   aria-hidden="true"
                 />
-                <span className="truncate max-w-48" title={t.lightOklch}>{t.lightOklch}</span>
+                <span className="truncate max-w-36" title={t.lightOklch}>{t.lightOklch}</span>
+                {t.mapsToLight && (
+                  <span className="text-text-disabled text-[10px]" title={`maps to ${t.mapsToLight}`}>
+                    ← {t.mapsToLight.replace("--ph-", "")}
+                  </span>
+                )}
               </span>
               <span className="flex items-center gap-2 text-text-tertiary">
                 <span
@@ -452,7 +545,12 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
                   }}
                   aria-hidden="true"
                 />
-                <span className="truncate max-w-48" title={t.darkOklch}>{t.darkOklch}</span>
+                <span className="truncate max-w-36" title={t.darkOklch}>{t.darkOklch}</span>
+                {t.mapsToDark && (
+                  <span className="text-text-disabled text-[10px]" title={`maps to ${t.mapsToDark}`}>
+                    ← {t.mapsToDark.replace("--ph-", "")}
+                  </span>
+                )}
               </span>
             </div>
           </button>
