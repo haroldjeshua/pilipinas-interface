@@ -12,25 +12,24 @@ export default function ResearchPage() {
           Research notes informing the Pilipinas Interface design system.
         </p>
 
-        <div className="space-y-6">
+        <div className="space-y-5">
           {posts.map((post) => (
-            <article
+            <Link
               key={post.url}
-              className="rounded-xl border border-fd-border p-6 transition-colors hover:border-fd-border-hover bg-fd-card"
+              href={post.url}
+              className="block rounded-xl border border-fd-border p-6 transition-all hover:border-fd-border-hover hover:shadow-sm bg-fd-card"
             >
-              <div className="flex items-start justify-between mb-2">
-                <h2 className="text-lg font-medium">
-                  <Link href={post.url} className="hover:opacity-80 transition-opacity">
-                    {post.data.title}
-                  </Link>
+              <article>
+                <h2 className="text-lg font-medium mb-1.5 group-hover:opacity-80 transition-opacity">
+                  {post.data.title}
                 </h2>
-              </div>
-              {post.data.description && (
-                <p className="text-sm leading-relaxed text-fd-muted-foreground">
-                  {post.data.description}
-                </p>
-              )}
-            </article>
+                {post.data.description && (
+                  <p className="text-sm leading-relaxed text-fd-muted-foreground">
+                    {post.data.description}
+                  </p>
+                )}
+              </article>
+            </Link>
           ))}
         </div>
       </div>
