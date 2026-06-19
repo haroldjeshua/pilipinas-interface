@@ -821,3 +821,68 @@ const showcaseBox: React.CSSProperties = {
 export function ShowcaseWrapper({ children }: { children: React.ReactNode }) {
   return <div style={showcaseBox}>{children}</div>;
 }
+
+/* ------------------------------------------------------------------ */
+/*  ThemePreview — scoped sector theme preview for docs                */
+/* ------------------------------------------------------------------ */
+
+type SectorThemeName = "agriculture" | "healthcare" | "education";
+
+const sectorLabels: Record<SectorThemeName, string> = {
+  agriculture: "Agriculture",
+  healthcare: "Healthcare",
+  education: "Education",
+};
+
+const chipBase: React.CSSProperties = {
+  fontSize: "var(--ph-text-xs)",
+  fontWeight: 500,
+  padding: "var(--ph-space-1) var(--ph-space-2)",
+  borderRadius: "var(--ph-radius-sm)",
+  letterSpacing: "0.02em",
+};
+
+export function ThemePreview({
+  theme,
+  children,
+}: {
+  theme: SectorThemeName;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      data-ph-theme={theme}
+      style={{
+        border: "2px solid var(--ph-brand-default, var(--ph-border-default))",
+        borderRadius: "var(--ph-radius-lg)",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "var(--ph-space-2)",
+          padding: "var(--ph-space-2) var(--ph-space-3)",
+          background: "var(--ph-brand-muted, var(--ph-surface-subtle))",
+          borderBottom: "1px solid var(--ph-border-default)",
+        }}
+      >
+        <span
+          style={{
+            ...chipBase,
+            background: "var(--ph-brand-default)",
+            color: "var(--ph-text-inverse)",
+          }}
+        >
+          {sectorLabels[theme]}
+        </span>
+        <span style={{ ...chipBase, color: "var(--ph-brand-text, var(--ph-text-tertiary))" }}>
+          {theme}
+        </span>
+      </div>
+      <div style={{ padding: "var(--ph-space-4)" }}>{children}</div>
+    </div>
+  );
+}

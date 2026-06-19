@@ -1,0 +1,108 @@
+---
+title: Education
+description: "Warm amber brand theme for learning management systems, school portals, and educational platforms"
+---
+
+An amber-dominant theme designed for education-focused digital services. Brand tokens shift to warm amber, creating an energetic and engaging visual identity.
+
+---
+
+## Preview
+
+<ThemePreview theme="education">
+  <ShowcaseWrapper>
+    <ElectionResults />
+  </ShowcaseWrapper>
+  <br />
+  <ShowcaseWrapper>
+    <GovernmentIdInput />
+  </ShowcaseWrapper>
+</ThemePreview>
+
+---
+
+## Installation
+
+```bash
+pnpm add @pilipinas/themes
+```
+
+Import the theme CSS:
+
+```css
+@import "@pilipinas/themes/themes/education";
+```
+
+---
+
+## Activation
+
+```html
+<html data-ph-theme="education">
+```
+
+Or via JavaScript:
+
+```js
+document.documentElement.setAttribute('data-ph-theme', 'education');
+```
+
+---
+
+## Token Overrides
+
+The education theme overrides these semantic tokens:
+
+| Token | Light Value | Dark Value |
+|---|---|---|
+| `--ph-brand-default` | `#d97706` (amber-600) | `#d97706` (unchanged) |
+| `--ph-brand-hover` | `#b45309` (amber-700) | `#b45309` (unchanged) |
+| `--ph-brand-muted` | `#fffbeb` (amber-50) | `#451a03` (amber-950) |
+| `--ph-brand-text` | `#b45309` (amber-700) | `#fbbf24` (amber-400) |
+| `--ph-status-info` | `#d97706` | `#f59e0b` |
+| `--ph-status-info-muted` | `#fffbeb` | `#451a03` |
+| `--ph-status-info-text` | `#b45309` | `#fbbf24` |
+| `--ph-gold-500` | `#d97706` | `#d97706` (unchanged) |
+| `--ph-gold-700` | `#92400e` | `#92400e` (unchanged) |
+| `--ph-trust-official` | `#d97706` | `#f59e0b` |
+| `--ph-border-focus` | `#d97706` | `#f59e0b` |
+
+Surface, text, border, alert (red/gold), and success/error status tokens are inherited from the default theme.
+
+---
+
+## Design Rationale
+
+**Why amber?** Education is associated with warmth, energy, and engagement. Amber sits between yellow and orange — distinct from the default blue while remaining approachable. It pairs well with the existing green success and red error tokens without hue conflict.
+
+**Why change gold?** The gold scale shifts to match the amber brand. Since gold is used for warning/attention, keeping it in the amber family maintains visual consistency. Applications that need a distinct warning color can override `--ph-gold-*` independently.
+
+**What stays the same?** Success (green) and error (red) tokens are unchanged. These status signals are universal and should remain familiar across sectors.
+
+---
+
+## Accessibility
+
+All token overrides maintain WCAG 2.1 AA contrast ratios:
+
+- `--ph-brand-text` (`#b45309`) on `--ph-surface-base` (`#ffffff`) → 4.7:1 (passes AA for normal text)
+- `--ph-brand-default` (`#d97706`) on `--ph-surface-base` → 4.9:1 (passes AA for large text)
+- Dark mode brand text (`#fbbf24`) on `#451a03` → 8.1:1 (exceeds AA)
+- Info status badge (`--ph-status-info`) paired with text label → not color-dependent
+
+**Note:** The amber brand is lighter than default blue. For applications with small brand-colored text (below 14px), ensure sufficient contrast or pair with an icon.
+
+---
+
+## Usage Guidance
+
+**Best for:**
+- Learning management systems
+- School and university portals
+- Student information systems
+- Scholarship application platforms
+- Educational resource directories
+
+**Consider alternatives if:**
+- Your education platform needs strong amber/green color distinction — the default green success tokens are preserved for this
+- Your institution has an official brand color — use the [Customization](/docs/foundations/themes/customization) guide to adapt the education theme

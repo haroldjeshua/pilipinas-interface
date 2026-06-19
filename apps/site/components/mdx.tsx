@@ -13,6 +13,7 @@ import {
   ElectionResults,
   TransportationSchedule,
   ShowcaseWrapper,
+  ThemePreview,
 } from './theme-showcase'
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
@@ -30,6 +31,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ElectionResults,
     TransportationSchedule,
     ShowcaseWrapper,
+    ThemePreview,
     ...components,
   }
 }

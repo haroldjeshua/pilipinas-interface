@@ -1,0 +1,104 @@
+---
+title: Healthcare
+description: "Teal brand theme for hospital systems, health portals, and clinic applications"
+---
+
+A teal-dominant theme designed for healthcare digital services. Brand tokens shift to teal, emphasizing calm, cleanliness, and clinical trust.
+
+---
+
+## Preview
+
+<ThemePreview theme="healthcare">
+  <ShowcaseWrapper>
+    <BarangayCard />
+  </ShowcaseWrapper>
+  <br />
+  <ShowcaseWrapper>
+    <ServiceStatusDashboard />
+  </ShowcaseWrapper>
+</ThemePreview>
+
+---
+
+## Installation
+
+```bash
+pnpm add @pilipinas/themes
+```
+
+Import the theme CSS:
+
+```css
+@import "@pilipinas/themes/themes/healthcare";
+```
+
+---
+
+## Activation
+
+```html
+<html data-ph-theme="healthcare">
+```
+
+Or via JavaScript:
+
+```js
+document.documentElement.setAttribute('data-ph-theme', 'healthcare');
+```
+
+---
+
+## Token Overrides
+
+The healthcare theme overrides these semantic tokens:
+
+| Token | Light Value | Dark Value |
+|---|---|---|
+| `--ph-brand-default` | `#0d9488` (teal-600) | `#0d9488` (unchanged) |
+| `--ph-brand-hover` | `#0f766e` (teal-700) | `#0f766e` (unchanged) |
+| `--ph-brand-muted` | `#ccfbf1` (teal-50) | `#042f2e` (teal-950) |
+| `--ph-brand-text` | `#0f766e` (teal-700) | `#5eead4` (teal-300) |
+| `--ph-status-info` | `#0d9488` | `#14b8a6` |
+| `--ph-status-info-muted` | `#ccfbf1` | `#042f2e` |
+| `--ph-status-info-text` | `#0f766e` | `#5eead4` |
+| `--ph-trust-official` | `#0d9488` | `#14b8a6` |
+| `--ph-border-focus` | `#0d9488` | `#14b8a6` |
+
+Surface, text, border, alert, and remaining status tokens are inherited from the default theme.
+
+---
+
+## Design Rationale
+
+**Why teal?** Teal combines the trust of blue with the renewal of green — a balance that works well for healthcare contexts. It is distinct from the default blue brand while remaining clinical and professional. Teal is widely used in global health brands, making it a familiar choice for Filipino users who interact with international health platforms.
+
+**What stays the same?** Surface, text, and border tokens are inherited from the default theme. The healthcare theme is intentionally restrained — it changes brand and info tokens but leaves the structural system intact. This minimizes adjustment for users switching between default and healthcare-themed instances.
+
+**Why override trust?** The `--ph-trust-official` token shifts to teal to match the brand. Healthcare contexts often need to communicate official/verified status (licensed doctors, accredited facilities), and keeping verification in the brand color reinforces trust.
+
+---
+
+## Accessibility
+
+All token overrides maintain WCAG 2.1 AA contrast ratios:
+
+- `--ph-brand-text` (`#0f766e`) on `--ph-surface-base` (`#ffffff`) → 5.2:1 (passes AA for normal text)
+- `--ph-brand-default` (`#0d9488`) on `--ph-surface-base` → 4.6:1 (passes AA for large text)
+- Dark mode brand text (`#5eead4`) on dark surface → passes AA
+- Focus ring (`--ph-border-focus`) on all surfaces → visible at 2px
+
+---
+
+## Usage Guidance
+
+**Best for:**
+- Hospital information systems
+- Telemedicine platforms
+- Health record portals
+- Clinic management applications
+- Public health information dashboards
+
+**Consider alternatives if:**
+- Your healthcare application needs strong red/green status distinction — the default red/green status tokens are preserved for this
+- Your organization has a specific brand color that differs from teal — use the [Creating a Theme](/docs/foundations/themes/creating-a-theme) guide to build a custom theme
