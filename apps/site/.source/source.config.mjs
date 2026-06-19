@@ -19,8 +19,14 @@ var experiments = defineCollections({
   dir: "content/experiments",
   schema: noteSchema
 });
+var contributing = defineCollections({
+  type: "doc",
+  dir: "content/contributing",
+  schema: noteSchema
+});
 var source_config_default = defineConfig();
 export {
+  contributing,
   source_config_default as default,
   docs,
   experiments,

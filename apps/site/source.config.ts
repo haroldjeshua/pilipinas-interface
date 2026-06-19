@@ -23,4 +23,10 @@ export const experiments = defineCollections({
   schema: noteSchema,
 })
 
+export const contributing = defineCollections({
+  type: 'doc',
+  dir: 'content/contributing',
+  schema: noteSchema,
+})
+
 export default defineConfig()

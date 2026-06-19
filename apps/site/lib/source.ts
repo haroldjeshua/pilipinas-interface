@@ -1,6 +1,6 @@
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server'
 import { loader } from 'fumadocs-core/source'
-import { docs, research, experiments } from 'collections/server'
+import { docs, research, experiments, contributing } from 'collections/server'
 
 export const source = loader({
   baseUrl: '/docs',
@@ -15,4 +15,9 @@ export const researchSource = loader({
 export const experimentsSource = loader({
   baseUrl: '/experiments',
   source: toFumadocsSource(experiments, []),
+})
+
+export const contributingSource = loader({
+  baseUrl: '/contributing',
+  source: toFumadocsSource(contributing, []),
 })

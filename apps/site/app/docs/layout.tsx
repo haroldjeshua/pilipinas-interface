@@ -1,39 +1,15 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs'
 import type { ReactNode } from 'react'
 import { docsOptions } from '@/lib/layout.shared'
-import { source } from '@/lib/source'
+import { getDocsTree } from '@/lib/tree'
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const tree = source.getPageTree()
-
-  const enhancedTree = {
-    ...tree,
-    children: [
-      ...tree.children,
-      { type: 'separator' as const },
-      {
-        type: 'page' as const,
-        name: 'Research',
-        url: '/research',
-      },
-      {
-        type: 'page' as const,
-        name: 'Experiments',
-        url: '/experiments',
-      },
-      { type: 'separator' as const },
-      {
-        type: 'page' as const,
-        name: 'Contributing',
-        url: '/contributing',
-      },
-    ],
-  }
+  const tree = getDocsTree()
 
   return (
     <DocsLayout
       {...docsOptions()}
-      tree={enhancedTree}
+      tree={tree}
       tabs={false}
       sidebar={{
         defaultOpenLevel: 0,
