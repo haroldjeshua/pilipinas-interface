@@ -1,0 +1,87 @@
+---
+title: Weather Bulletin
+description: "Full weather bulletin with storm signal level table using alert and surface tokens"
+---
+
+A comprehensive weather bulletin combining a danger-level header with a full PSWS signal table. This demonstrates how alert tokens work alongside surface, text, and border tokens in a data-table layout.
+
+<ShowcaseWrapper>
+  <WeatherBulletinFull />
+</ShowcaseWrapper>
+
+---
+
+## Code
+
+```tsx
+const levels = [
+  { signal: "PSWS #1", wind: "30–60 km/h", impact: "Very light damage", color: "var(--ph-alert-advisory)", textColor: "var(--ph-alert-advisory-text)" },
+  { signal: "PSWS #2", wind: "61–120 km/h", impact: "Light to moderate damage", color: "var(--ph-alert-watch)", textColor: "var(--ph-alert-watch-text)" },
+  { signal: "PSWS #3", wind: "121–170 km/h", impact: "Moderate to heavy damage", color: "var(--ph-alert-warning)", textColor: "var(--ph-alert-warning-text)" },
+  { signal: "PSWS #4", wind: "171–220 km/h", impact: "Heavy to very heavy damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
+  { signal: "Super Typhoon", wind: "220+ km/h", impact: "Catastrophic damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
+];
+
+<div className="border border-border-default rounded-lg overflow-hidden">
+  <div className="p-4" style={{ background: "var(--ph-alert-danger)", color: "var(--ph-alert-danger-text)" }}>
+    <strong className="text-base">TYPHOON PEPITO (KRATHON)</strong>
+    <p className="m-0 text-sm opacity-90">
+      Issued: 2026-06-19 14:00 PHST · Next bulletin: 17:00 PHST
+    </p>
+  </div>
+  <div className="p-4">
+    <table className="w-full border-collapse text-sm">
+      <thead>
+        <tr className="text-text-secondary border-b border-border-subtle">
+          <th className="text-left font-medium">Signal</th>
+          <th className="text-left font-medium">Wind</th>
+          <th className="text-right font-medium">Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        {levels.map((l) => (
+          <tr className="text-text-primary border-b border-border-subtle">
+            <td className="p-2">
+              <span className="px-2 py-1 rounded-sm text-xs font-semibold" style={{ background: l.color, color: l.textColor }}>
+                {l.signal}
+              </span>
+            </td>
+            <td className="p-2">{l.wind}</td>
+            <td className="text-right p-2 text-text-secondary">{l.impact}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
+---
+
+## Design Rationale
+
+Weather bulletins are critical communication tools in the Philippines, a country that experiences an average of 20 typhoons annually. The design follows established PAGASA formatting conventions:
+
+- **Header alert** — The typhoon name and bulletin metadata use `--ph-alert-danger` for immediate urgency recognition
+- **Signal badges** — Each PSWS level is rendered as a colored badge matching its severity, making the escalation visually scannable
+- **Data table** — Wind speeds and impact descriptions use text tokens for readability while badge colors provide quick reference
+- **Bulletin metadata** — Issuance time and next bulletin time follow PAGASA's format
+
+---
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-alert-advisory` | PSWS #1 badge |
+| `--ph-alert-watch` | PSWS #2 badge |
+| `--ph-alert-warning` | PSWS #3 badge |
+| `--ph-alert-danger` | PSWS #4+ badges, bulletin header background |
+| `--ph-alert-danger-text` | Header text |
+| `--ph-text-primary` | Table body data |
+| `--ph-text-secondary` | Table headers, impact descriptions |
+| `--ph-surface-base` | Table area background |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Table row dividers |
+
+Toggle dark mode — all alert badges and table styles adapt automatically through semantic token remapping.

@@ -1,0 +1,24 @@
+---
+title: Localization
+description: "Language scope, bilingual patterns, and the regional-language gap"
+---
+
+Localization in Pilipinas Interface means handling Filipino (Tagalog-based national language) and English as they are actually used together — code-switching within a single sentence, form, or page. This is not a separate "language picker" or multi-language i18n system. Code-switching *is* the default.
+
+### What is in scope now
+
+- **Bilingual UI copy** — form labels, helper text, error messages, and navigation are designed to accommodate both languages, often in the same context
+- **Code-switching as a natural pattern** — the project starts from the premise that Filipino/English mixing is not an edge case but the typical mode (see [PHILOSOPHY.md — Grounded, Not Decorated](/docs/introduction/philosophy))
+- **Typography accommodations** — line heights, type scale, and measure are calibrated for bilingual text. See [Typography](/docs/foundations/typography) for the specifics
+
+<Callout type="warn" title="Regional languages not yet covered">
+  The Philippines has many regional languages — Cebuano, Ilocano, Hiligaynon, and others spoken by millions of Filipinos. Pilipinas Interface does not yet have guidance for these. This is a known gap, not an oversight. See [research notes](/research) and [backlog](/future) — contributions on this topic are genuinely welcome.
+</Callout>
+
+### Practical guidance
+
+The [Bilingual Field Labels](/patterns/bilingual-field-labels) pattern demonstrates how labels, helper text, and error messages can alternate between Filipino and English within a single form. The approach generalizes to other UI contexts: structure the copy so each language variant fits the same layout without truncation or overflow.
+
+### Help wanted
+
+This is one of the areas where outside contribution — especially from speakers of regional languages — would move the project forward. If you build interfaces in Cebuano, Ilocano, Hiligaynon, or any other Philippine language, see the [contribution guide](/docs/foundations/themes/contributing-a-theme) or open an issue.

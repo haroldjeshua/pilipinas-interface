@@ -1,0 +1,70 @@
+---
+title: Barangay Directory
+description: "LGU information listing with trust verification badges using @pilipinas/themes tokens"
+---
+
+A directory of barangay information cards demonstrating surface, text, border, and trust tokens.
+
+<ShowcaseWrapper>
+  <BarangayDirectory />
+</ShowcaseWrapper>
+
+---
+
+## Code
+
+```tsx
+const barangays = [
+  { name: "Barangay San Isidro", location: "Los Baños, Laguna", trust: "official" },
+  { name: "Barangay Poblacion", location: "Lipa City, Batangas", trust: "official" },
+  { name: "Barangay Maligaya", location: "Tuguegarao, Cagayan", trust: "pending" },
+  { name: "Barangay Mabuhay", location: "General Santos, South Cotabato", trust: "official" },
+];
+
+{barangays.map((b) => (
+  <div className="bg-surface-base border border-border-default rounded-lg">
+    <div className="flex justify-between items-start p-4">
+      <div>
+        <h3 className="text-text-primary text-base font-semibold m-0">
+          {b.name}
+        </h3>
+        <p className="text-text-secondary text-sm mt-1">
+          {b.location}
+        </p>
+      </div>
+      <span
+        className="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-xs font-semibold text-text-inverse"
+        style={{
+          background: b.trust === "official" ? "var(--ph-trust-official)" : "var(--ph-trust-pending)",
+        }}
+      >
+        {b.trust === "official" ? "Official" : "Pending"}
+      </span>
+    </div>
+    <div className="pb-4 px-4 text-xs text-text-tertiary">
+      Population: {b.population}
+    </div>
+  </div>
+))}
+```
+
+---
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-surface-base` | Card backgrounds |
+| `--ph-border-default` | Card borders |
+| `--ph-border-subtle` | Internal dividers |
+| `--ph-text-primary` | Barangay name |
+| `--ph-text-secondary` | Location text |
+| `--ph-text-tertiary` | Population and metadata |
+| `--ph-text-inverse` | Text on trust badges |
+| `--ph-trust-official` | Official verification badge |
+| `--ph-trust-pending` | Pending verification badge |
+| `--ph-radius-sm` | Badge border radius |
+| `--ph-radius-lg` | Card border radius |
+| `--ph-space-4` | Card padding |
+| `--ph-space-2` | Badge padding, gaps |
+| `--ph-space-1` | Internal spacing |

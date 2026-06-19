@@ -1,0 +1,31 @@
+{
+  "name": "@pilipinas/themes",
+  "version": "0.0.1",
+  "description": "Design token foundation for Filipino builders",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens/index.css",
+    "./theme.css": "./src/theme.css",
+    "./themes/default": {
+      "import": "./src/themes/default/light.css"
+    },
+    "./themes/agriculture": "./src/themes/sectors/agriculture.css",
+    "./themes/healthcare": "./src/themes/sectors/healthcare.css",
+    "./themes/education": "./src/themes/sectors/education.css"
+  },
+  "scripts": {
+    "build": "echo '@pilipinas/themes: no build step — CSS custom properties are runtime-native'"
+  },
+  "peerDependencies": {
+    "next-themes": ">=0.4.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "src"
+  ]
+}

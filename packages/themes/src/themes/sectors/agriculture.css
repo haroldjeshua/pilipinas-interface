@@ -1,0 +1,26 @@
+/* Agriculture sector theme — green brand, warm earthy accents */
+[data-ph-theme="agriculture"] {
+  --ph-brand-default: var(--ph-green-600);
+  --ph-brand-hover: var(--ph-green-700);
+  --ph-brand-muted: var(--ph-green-50);
+  --ph-brand-text: var(--ph-green-700);
+
+  --ph-status-success: var(--ph-green-500);
+  --ph-status-success-muted: var(--ph-green-50);
+  --ph-status-success-text: var(--ph-green-700);
+
+  --ph-gold-50: oklch(0.987 0.026 102);
+  --ph-gold-100: oklch(0.973 0.069 103);
+  --ph-gold-300: oklch(0.905 0.166 98);
+  --ph-gold-500: oklch(0.681 0.142 76);
+  --ph-gold-600: oklch(0.554 0.121 66);
+  --ph-gold-700: oklch(0.476 0.103 62);
+}
+
+.dark[data-ph-theme="agriculture"] {
+  --ph-brand-muted: color-mix(in srgb, var(--ph-green-700) 20%, transparent);
+  --ph-brand-text: var(--ph-green-300);
+
+  --ph-status-success-muted: color-mix(in srgb, var(--ph-green-700) 20%, transparent);
+  --ph-status-success-text: var(--ph-green-300);
+}

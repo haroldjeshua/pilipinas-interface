@@ -1,0 +1,83 @@
+---
+title: Election Results
+description: "Ballot-style election results display with horizontal bar charts using brand and status tokens"
+---
+
+An election results display showing candidate vote totals with proportional bar charts and leading-candidate highlighting.
+
+<ShowcaseWrapper>
+  <ElectionResults />
+</ShowcaseWrapper>
+
+---
+
+## Code
+
+```tsx
+function ElectionResults() {
+  const maxVotes = Math.max(...candidates.map((c) => c.votes));
+  return (
+    <div className="border border-border-default rounded-lg">
+      <div className="p-4 border-b border-border-subtle bg-surface-subtle">
+        <h3 className="m-0 text-base font-semibold text-text-primary">
+          Presidential Election
+        </h3>
+        <p className="mt-1 text-xs text-text-tertiary">
+          95% of precincts reporting · 33,648,602 total votes
+        </p>
+      </div>
+      <div className="px-4 py-3">
+        {candidates.map((c) => (
+          <div className="flex items-center gap-3 py-2">
+            {c.isLeading && <svg ... fill="var(--ph-status-success)" />}
+            <div className="flex-1">
+              <div className="flex justify-between">
+                <span className="text-text-primary text-sm font-medium">
+                  {c.name}
+                </span>
+                <span className="text-text-secondary text-xs">
+                  {fmt(c.votes)} ({c.pct}%)
+                </span>
+              </div>
+              <div className="h-1.5 bg-surface-muted rounded">
+                <div style={{ width: `${(c.votes / maxVotes) * 100}%`, height: "100%", background: c.isLeading ? "var(--ph-brand-default)" : "var(--ph-neutral-300)" }} className="rounded" />
+              </div>
+              <span className="text-text-tertiary text-xs">{c.party}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+## Design Rationale
+
+Election results are a high-traffic, emotionally charged context. The design prioritizes:
+
+- **Clear hierarchy** — Names, vote counts, and percentages are visually distinct through the text token scale
+- **Proportional comparison** — Bar chart widths relative to the leading candidate make differences immediately visible
+- **Leading indicator** — A star icon + brand color on the leader bar provides quick visual anchor
+- **Party affiliation** — Party name in tertiary text keeps it available without competing with candidate data
+
+---
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-text-primary` | Candidate names |
+| `--ph-text-secondary` | Vote counts, percentages |
+| `--ph-text-tertiary` | Party names, metadata |
+| `--ph-surface-subtle` | Section header background |
+| `--ph-surface-muted` | Bar chart background track |
+| `--ph-brand-default` | Leading candidate bar fill |
+| `--ph-neutral-300` | Non-leading bar fills |
+| `--ph-status-success` | Leading indicator star icon |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Internal dividers |
+
+In dark mode, the `--ph-neutral-300` bar fill adapts (300 is available in both modes), and the header background shifts to dark surface.

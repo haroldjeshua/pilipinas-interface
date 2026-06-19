@@ -1,0 +1,63 @@
+---
+title: Token Architecture
+description: "Three-layer token architecture — primitives, semantic tokens, and mode overrides"
+---
+
+```
+primitives.css    →  raw values (no semantic meaning)
+     ↓
+semantic.css      →  role-based mappings (references primitives only)
+     ↓
+dark.css          →  overrides semantic tokens for dark mode
+```
+
+### Primitives
+
+Declared in `:root`. These carry no semantic meaning — they are the palette, spacing scale, type ramp, and motion values.
+
+```css
+--ph-blue-500: oklch(0.376 0.183 263);
+--ph-neutral-50: oklch(0.976 0.000 90);
+--ph-space-4: 1rem;
+--ph-text-lg: 1.125rem;
+```
+
+### Semantic tokens
+
+Also declared in `:root`. These reference primitives only. They are the layer you use in components:
+
+```css
+--ph-surface-base: var(--ph-neutral-0);
+--ph-text-primary: var(--ph-neutral-900);
+--ph-border-default: var(--ph-neutral-200);
+--ph-brand-default: var(--ph-blue-600);
+--ph-status-success: var(--ph-green-500);
+--ph-alert-warning: var(--ph-red-500);
+--ph-trust-official: var(--ph-blue-700);
+```
+
+### Mode overrides
+
+Dark mode targets `[data-ph-theme="dark"], .dark` and remaps *only semantic tokens*. Primitives are never duplicated.
+
+```css
+[data-ph-theme="dark"], .dark {
+  --ph-surface-base: var(--ph-neutral-950);
+  --ph-text-primary: var(--ph-neutral-50);
+  --ph-border-default: var(--ph-neutral-700);
+}
+```
+
+### Token Categories
+
+| Category | Examples | Purpose |
+|---|---|---|
+| Surface | `--ph-surface-base` through `--ph-surface-overlay` | 4-tier background hierarchy |
+| Text | `--ph-text-primary` through `--ph-text-disabled` | Reading hierarchy |
+| Border | `--ph-border-subtle` through `--ph-border-strong` | Dividers, inputs, focus rings |
+| Brand | `--ph-brand-default`, `--ph-brand-hover` | Primary actions, links |
+| Status | `--ph-status-{info,success,warning,error}` and `-muted`, `-text` | System feedback |
+| Alert | `--ph-alert-{advisory,watch,warning,danger}` | PH storm-signal urgency scale |
+| Trust | `--ph-trust-{official,verified,pending,unverified}` | Civic verification levels |
+
+See the interactive [Token Explorer](/docs/foundations/token-explorer) for the complete reference.

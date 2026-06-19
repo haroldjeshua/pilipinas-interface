@@ -1,0 +1,146 @@
+@import "./index.css";
+
+@theme {
+  /* ---- Typography ---- */
+  --font-family-sans: var(--ph-font-family);
+
+  --font-size-xs: var(--ph-text-xs);
+  --font-size-sm: var(--ph-text-sm);
+  --font-size-base: var(--ph-text-base);
+  --font-size-lg: var(--ph-text-lg);
+  --font-size-xl: var(--ph-text-xl);
+  --font-size-2xl: var(--ph-text-2xl);
+  --font-size-3xl: var(--ph-text-3xl);
+  --font-size-4xl: var(--ph-text-4xl);
+
+  /* ---- Spacing ---- */
+  --spacing-0: var(--ph-space-0);
+  --spacing-1: var(--ph-space-1);
+  --spacing-2: var(--ph-space-2);
+  --spacing-3: var(--ph-space-3);
+  --spacing-4: var(--ph-space-4);
+  --spacing-5: var(--ph-space-5);
+  --spacing-6: var(--ph-space-6);
+  --spacing-8: var(--ph-space-8);
+  --spacing-10: var(--ph-space-10);
+  --spacing-12: var(--ph-space-12);
+  --spacing-16: var(--ph-space-16);
+  --spacing-20: var(--ph-space-20);
+  --spacing-24: var(--ph-space-24);
+
+  /* ---- Border Radius ---- */
+  --radius-none: var(--ph-radius-none);
+  --radius-sm: var(--ph-radius-sm);
+  --radius-md: var(--ph-radius-md);
+  --radius-lg: var(--ph-radius-lg);
+  --radius-xl: var(--ph-radius-xl);
+  --radius-full: var(--ph-radius-full);
+
+  /* ---- Primitive colors ---- */
+  --color-ph-blue-50: var(--ph-blue-50);
+  --color-ph-blue-100: var(--ph-blue-100);
+  --color-ph-blue-200: var(--ph-blue-200);
+  --color-ph-blue-300: var(--ph-blue-300);
+  --color-ph-blue-400: var(--ph-blue-400);
+  --color-ph-blue-500: var(--ph-blue-500);
+  --color-ph-blue-600: var(--ph-blue-600);
+  --color-ph-blue-700: var(--ph-blue-700);
+  --color-ph-blue-800: var(--ph-blue-800);
+  --color-ph-blue-900: var(--ph-blue-900);
+
+  --color-ph-neutral-50: var(--ph-neutral-50);
+  --color-ph-neutral-100: var(--ph-neutral-100);
+  --color-ph-neutral-200: var(--ph-neutral-200);
+  --color-ph-neutral-300: var(--ph-neutral-300);
+  --color-ph-neutral-400: var(--ph-neutral-400);
+  --color-ph-neutral-500: var(--ph-neutral-500);
+  --color-ph-neutral-600: var(--ph-neutral-600);
+  --color-ph-neutral-700: var(--ph-neutral-700);
+  --color-ph-neutral-800: var(--ph-neutral-800);
+  --color-ph-neutral-900: var(--ph-neutral-900);
+
+  --color-ph-red-500: var(--ph-red-500);
+  --color-ph-yellow-500: var(--ph-yellow-500);
+
+  --color-ph-gold-50: var(--ph-gold-50);
+  --color-ph-gold-100: var(--ph-gold-100);
+  --color-ph-gold-300: var(--ph-gold-300);
+  --color-ph-gold-500: var(--ph-gold-500);
+  --color-ph-gold-600: var(--ph-gold-600);
+  --color-ph-gold-700: var(--ph-gold-700);
+
+  --color-ph-green-50: var(--ph-green-50);
+  --color-ph-green-100: var(--ph-green-100);
+  --color-ph-green-300: var(--ph-green-300);
+  --color-ph-green-500: var(--ph-green-500);
+  --color-ph-green-700: var(--ph-green-700);
+  --color-ph-green-900: var(--ph-green-900);
+
+  /* ---- Surface (4-tier) ---- */
+  --color-surface-base: var(--ph-surface-base);
+  --color-surface-subtle: var(--ph-surface-subtle);
+  --color-surface-muted: var(--ph-surface-muted);
+  --color-surface-overlay: var(--ph-surface-overlay);
+
+  /* ---- Legacy surface ---- */
+  --color-surface-page: var(--ph-surface-page);
+  --color-surface-card: var(--ph-surface-card);
+  --color-surface-modal: var(--ph-surface-modal);
+  --color-surface-elevated: var(--ph-surface-elevated);
+
+  /* ---- Text ---- */
+  --color-text-primary: var(--ph-text-primary);
+  --color-text-secondary: var(--ph-text-secondary);
+  --color-text-tertiary: var(--ph-text-tertiary);
+  --color-text-disabled: var(--ph-text-disabled);
+  --color-text-inverse: var(--ph-text-inverse);
+  --color-text-link: var(--ph-text-link);
+
+  /* ---- Border ---- */
+  --color-border-default: var(--ph-border-default);
+  --color-border-hover: var(--ph-border-hover);
+  --color-border-focus: var(--ph-border-focus);
+  --color-border-disabled: var(--ph-border-disabled);
+
+  /* ---- Status ---- */
+  --color-status-info: var(--ph-status-info);
+  --color-status-info-muted: var(--ph-status-info-muted);
+  --color-status-info-text: var(--ph-status-info-text);
+  --color-status-success: var(--ph-status-success);
+  --color-status-success-muted: var(--ph-status-success-muted);
+  --color-status-success-text: var(--ph-status-success-text);
+  --color-status-warning: var(--ph-status-warning);
+  --color-status-warning-muted: var(--ph-status-warning-muted);
+  --color-status-warning-text: var(--ph-status-warning-text);
+  --color-status-error: var(--ph-status-error);
+  --color-status-error-muted: var(--ph-status-error-muted);
+  --color-status-error-text: var(--ph-status-error-text);
+
+  /* ---- Legacy status ---- */
+  --color-ph-success: var(--ph-status-success);
+  --color-ph-warning: var(--ph-status-warning);
+  --color-ph-error: var(--ph-status-error);
+  --color-ph-info: var(--ph-status-info);
+
+  /* ---- Trust ---- */
+  --color-trust-official: var(--ph-trust-official);
+  --color-trust-verified: var(--ph-trust-verified);
+  --color-trust-pending: var(--ph-trust-pending);
+  --color-trust-unverified: var(--ph-trust-unverified);
+
+  /* ---- Alert (urgency) ---- */
+  --color-alert-advisory: var(--ph-alert-advisory);
+  --color-alert-advisory-text: var(--ph-alert-advisory-text);
+  --color-alert-watch: var(--ph-alert-watch);
+  --color-alert-watch-text: var(--ph-alert-watch-text);
+  --color-alert-warning: var(--ph-alert-warning);
+  --color-alert-warning-text: var(--ph-alert-warning-text);
+  --color-alert-danger: var(--ph-alert-danger);
+  --color-alert-danger-text: var(--ph-alert-danger-text);
+
+  /* ---- Legacy urgency ---- */
+  --color-urgent-critical: var(--ph-urgent-critical);
+  --color-urgent-high: var(--ph-urgent-high);
+  --color-urgent-medium: var(--ph-urgent-medium);
+  --color-urgent-low: var(--ph-urgent-low);
+}

@@ -1,0 +1,27 @@
+---
+title: Accessibility
+description: "What accessibility means in the Filipino digital context — beyond color contrast"
+---
+
+Accessibility here means more than WCAG color ratios. It means the interface works for someone on a 4 GB Android phone under a tropical noon sun on a slow 4G connection. Those are not edge cases — they are the median Filipino user.
+
+### Dimensions covered project-wide
+
+- **Color contrast** — minimum 7:1 for body text, calibrated for outdoor tropical light. See [Theme-level accessibility](/docs/foundations/themes/accessibility) for token-specific contrast pairs and ratios.
+- **Performance on lower-end devices** — tokens and patterns assume 2–4 GB RAM, 720p displays, and entry-level chipsets as the baseline (see [research note 01](/research/01-filipino-digital-context)). Prefer `transform` and `opacity` for motion; avoid heavy filters and shadows.
+- **Resilience on slower connections** — loading states and progressive enhancement patterns assume variable latency and limited data budgets. The token package itself is minimal CSS with zero runtime JavaScript.
+- **Outdoor readability** — surface, text, and status tokens are designed to remain legible on 400–500 nit displays in high ambient light (see [research note 02](/research/02-color-contrast-outdoor)).
+- **Bilingual readability** — line heights, type scale, and measure are adjusted for Filipino/English code-switching. See [Typography](/docs/foundations/typography) for specifics.
+
+### Standards reference
+
+The project targets WCAG 2.1 AA as a baseline, with the explicit intention to exceed minimums for the conditions documented in research note 02. Formal APCA-based verification and device-level testing in outdoor conditions are planned but not yet routine. Current ratios are computed estimates — see [Theme-level accessibility](/docs/foundations/themes/accessibility) for the pair table.
+
+<Callout type="info">
+  Formal contrast verification on budget Android devices in outdoor conditions is still being incorporated into the release process. Track progress in [research notes](/research).
+</Callout>
+
+### Related pages
+
+- [Theme-level accessibility](/docs/foundations/themes/accessibility) — token contrast pairs, focus indicators, reduced motion
+- [Typography](/docs/foundations/typography) — bilingual line heights, type scale, readability guidance

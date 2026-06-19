@@ -1,0 +1,22 @@
+{
+  "pagesIndex": "overview",
+  "pages": [
+    "overview",
+    "philosophy",
+    "---The System---",
+    "./(the-system)/token-architecture",
+    "./(the-system)/installation",
+    "./(the-system)/theme-provider",
+    "./(the-system)/light-and-dark",
+    "./(the-system)/accessibility",
+    "---Expressions---",
+    "./(expressions)/default-theme",
+    "./(expressions)/cultural-themes",
+    "./(expressions)/sector-themes",
+    "./(expressions)/gallery",
+    "showcase",
+    "---Contributing---",
+    "./(contributing)/creating-a-theme",
+    "./(contributing)/contributing-a-theme"
+  ]
+}

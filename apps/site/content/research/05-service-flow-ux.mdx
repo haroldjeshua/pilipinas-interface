@@ -1,0 +1,225 @@
+---
+title: "Service Flow UX: Multi-Step Patterns for Public Service Contexts"
+date: 2026-06-16
+status: draft
+---
+
+## Purpose
+
+Government and public service transactions in the Philippines almost
+always follow a multi-step flow: application → document upload →
+verification → confirmation. Unlike e-commerce checkout (which has been
+optimized by the private sector for two decades), public service flows
+have distinct constraints — bureaucratic terminology, high stakes per
+step, mixed-literacy audiences, and asymmetric information (the user
+doesn't know what comes next).
+
+This note establishes the UX patterns that the forms and service flow
+patterns in Phase 2 are built on.
+
+---
+
+## Why Multi-Step Flows Fail in Public Service Contexts
+
+### 1. The User Does Not Know the Process
+
+In e-commerce, the user knows the checkout flow: cart → payment →
+confirmation. In government services, the user often does not know what
+documents they need, what order steps happen in, or whether they are
+eligible to begin with. The flow must provide **progressive disclosure
+of the process** — not just progress through it.
+
+**Pattern implication:** The first step of any service flow should be an
+overview: "Here is what you will need" and "This will take approximately
+X minutes." Users should not discover requirements mid-flow.
+
+### 2. High Consequence per Step
+
+A mistyped address on a Shopee order delays delivery. A mistyped name on
+a government application can delay the application by weeks or require
+an in-person correction. Error states must be forgiving without being
+ambiguous.
+
+**Pattern implication:** Confirmation screens are not optional. Every
+service flow must end with a review step that summarises all entered
+data before final submission. Inline validation must catch errors before
+the user proceeds.
+
+### 3. Asymmetric Information (The Bureaucratic Vocabulary Problem)
+
+Government forms use terminology that is precise to civil servants and
+unfamiliar to the public. "Civil status" (instead of "marital status"),
+"tax identification number" (instead of "tax ID"), "beneficiary
+designation" — each term is a potential drop-off point.
+
+**Pattern implication:** Every field label must use familiar language
+first, with official terminology as a secondary annotation. Tooltips or
+expandable help text should be available for every field, not just
+required fields.
+
+### 4. Session Interruption Is the Norm
+
+Unlike a 3-minute e-commerce checkout, a government service flow may
+take 15–45 minutes. Users may be interrupted (load-and-leave behaviour
+per note 01), may be using a shared device, or may need to step away
+to find a document (physical ID, reference number, billing statement).
+
+**Pattern implication:** Multi-step flows must auto-save progress to
+localStorage or session storage. The flow must be resumable from the
+last completed step on return. A generous timeout (30+ minutes) before
+session expiry.
+
+---
+
+## Flow Structure for Public Service Contexts
+
+### Recommended: 5-Stage Flow
+
+```
+Eligibility → Information → Documents → Review → Confirmation
+```
+
+1. **Eligibility (optional):** A screening step that tells the user
+   whether they qualify before they invest time. Especially important for
+   services with income, age, or residency requirements. This stage
+   requires no PII and can be anonymous.
+2. **Information:** The data collection step. Personal details, contact
+   information, the actual application content.
+3. **Documents:** File uploads, ID references, supporting attachments.
+   Should appear after information so the form can tell the user
+   *exactly* which documents are needed, rather than a generic list.
+4. **Review:** Full summary of all entered data and uploaded documents.
+   Editable via "change" links back to the relevant step. Must include
+   a clear disclaimer: "By submitting, you confirm that the information
+   above is true and correct."
+5. **Confirmation:** Acknowledgment screen with reference number, what
+   happens next, expected timeline, and contact information for follow-up.
+
+### Anti-Pattern: The Wizard That Traps Users
+
+A common failure in existing government service UIs is the **trapping
+wizard**: once you start, you cannot go back, you cannot save, and if
+you close the tab, you start over. This is unacceptable for public
+service contexts.
+
+**Pattern requirement:** Every multi-step flow must support:
+- Back navigation (to any previous step, not just the immediate one)
+- Save-and-resume (localStorage auto-save)
+- Exit-with-code (provide a resume code if the user needs to switch
+  devices or browsers)
+
+---
+
+## Progress Indication
+
+### What Works
+
+**Step indicators** (numbered circles or labeled sections) work well for
+5-stage flows where the user has a map of the process. The key design
+decisions:
+
+1. **Show all steps from the beginning** — the user needs to know the
+   full scope before they commit time.
+2. **Visual emphasis on the current step** — labeled, coloured, distinct.
+3. **Show completed steps as navigable** — the user should be able to
+   click back to a completed step to review or change.
+4. **Future steps are visible but dimmed** — not hidden. The user needs
+   to see there are 3 more sections.
+
+### What Doesn't Work
+
+- **Percentage-based progress bars** without step labels. "37% complete"
+  tells the user nothing about what remains.
+- **Step indicators that only show the current step** — hidden scope
+  causes anxiety and drop-off.
+- **Animation-rich step transitions** on slow connections — the user
+  may see a half-finished transition for seconds.
+
+---
+
+## Error Handling in Service Flows
+
+### Inline vs. Summary Errors
+
+Both are essential, but they serve different roles:
+
+- **Inline errors:** Appear on the field as the user types (after a
+  brief delay) or on blur. Must be specific: "Enter a valid email
+  address" not "Invalid input."
+- **Summary errors:** Appear at the top of the page when the user tries
+  to advance with invalid data. Must list all errors as links that
+  scroll to the relevant field.
+
+### Error Message Tone
+
+Government services have a power asymmetry problem. Error messages must
+not sound accusatory:
+
+- ❌ "You entered an invalid ID number."
+- ✓ "The ID number entered doesn't match our records. Please check and
+  try again. If you're sure it's correct, you can proceed and we'll
+  verify it manually."
+
+The second option preserves trust and offers a path forward even when
+validation fails.
+
+---
+
+## Loading and Transition States
+
+Given the connectivity realities established in note 01:
+
+- **Step transitions** must complete in under 300ms on a 4G connection
+  with moderate latency. If a step requires a server round-trip (e.g.,
+  verifying an ID number), show the next step as skeleton placeholders,
+  not a spinner.
+- **Upload progress** must be shown per-file, with eta. The user needs
+  to know whether it's worth staying on the page (2-second upload) or
+  coming back later (5-minute upload on weak signal).
+- **Submission state** must be idempotent. If the user's connection drops
+  during submission, the UI must not show "submission failed" when the
+  server actually received the data. The confirmation page must be
+  reachable from a return URL or local storage, not just from a
+  successful server response.
+
+---
+
+## Form Navigation and Keyboard Support
+
+- Tab order must follow the visual flow: cascade dropdown → text input →
+  file upload, not the DOM source order.
+- Each step change must announce itself to screen readers: "Step 3 of 5:
+  Document Upload" via `aria-live` region.
+- Required fields must be marked visibly with `aria-required="true"`,
+  not just with an asterisk.
+- Keyboard-only navigation must be possible through the entire flow
+  without mouse interaction.
+
+---
+
+## What This Means for Service Flow Patterns
+
+1. **Five-stage flow** is the default template: Eligibility → Information
+   → Documents → Review → Confirmation. Each stage is a separate view
+   with shared state.
+2. **Progress indicator** shows all 5 stages, with the current stage
+   highlighted and completed stages navigable.
+3. **Auto-save** to localStorage on every field change; resume from
+   last completed stage on return.
+4. **Error handling** pairs inline validation with a summary error block
+   linking to each field. Tone is supportive, not accusatory.
+5. **Loading states** use skeleton placeholders for step transitions,
+   per-file upload progress, and idempotent submission handling.
+6. **Bilingual support per note 03:** Filipino-first labels with English
+   fallback; error messages in both languages configurable.
+
+## References
+
+- GOV.UK Service Manual — multi-step forms pattern
+- NNG (Nielsen Norman Group) — "The Wizard's Dilemma" (2019)
+- US Web Design System (USWDS) — form templates and multi-step patterns
+- GCash and Maya registration flows (observed UX patterns on PH
+  superapps)
+- "Form Design Best Practices" — Luke Wroblewski
+- WCAG 2.2 SC 3.3.2 — Labels or Instructions
+- WCAG 2.2 SC 3.3.4 — Error Prevention (Legal, Financial, Data)

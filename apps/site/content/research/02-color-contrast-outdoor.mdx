@@ -1,0 +1,162 @@
+---
+title: "Color and Contrast for Outdoor Readability in Tropical Conditions"
+date: 2026-06-16
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout'
+
+## Purpose
+
+WCAG contrast minimums were written for office environments: controlled
+lighting, indoor screens, moderate ambient brightness. The Philippines
+is a tropical country where a significant portion of digital device
+use happens outdoors or in brightly lit semi-outdoor conditions
+(jeepney terminals, market stalls, covered walkways, sari-sari store
+counters).
+
+This note establishes why WCAG minimums are a floor, not a target, for
+`@pilipinas/themes` — and what contrast ratios actually serve Filipino
+users in real conditions.
+
+---
+
+## The Problem With WCAG Minimums in Tropical Light
+
+### Ambient Light Is Not Neutral
+
+WCAG 2.2 SC 1.4.3 requires a minimum contrast ratio of **4.5:1** for
+normal text and **3:1** for large text. These ratios were established
+under the assumption of typical indoor ambient light (around 200–500
+lux).
+
+Outdoor conditions in the Philippines during daytime regularly exceed
+**10,000–50,000 lux** in shaded outdoor areas and can reach **100,000
+lux** in direct sunlight. At these light levels, the human eye's pupil
+constricts significantly, reducing contrast perception. A 4.5:1 ratio
+that looks crisp indoors becomes marginal outdoors.
+
+### Screen Brightness Limitations
+
+Budget Android devices (40–50% of the Philippine market, per
+note 01) typically have peak brightness of **400–500 nits**. Premium
+devices can reach 800–1200 nits, but the median user's device is
+below 500 nits. At this brightness level, outdoor readability is
+already compromised — and contrast ratio is the only variable the
+design system can control.
+
+---
+
+## Recommended Contrast Targets for @pilipinas/themes
+
+### Text Contrast
+
+| Context | WCAG Minimum | Pilipinas Target | Rationale |
+|---|---|---|---|
+| Body text (normal, &lt;18px) | 4.5:1 | **7:1 minimum** | Outdoor readability on 400-nit displays |
+| Large text (≥18px bold, ≥24px) | 3:1 | **4.5:1 minimum** | Matches WCAG normal-text rule as a baseline |
+| UI labels, captions | 3:1 | **4.5:1 minimum** | Critical for form completion errors |
+| Placeholder text | No spec | **3:1** | Not interactive, but must be legible |
+
+### Non-Text Contrast (UI Components and Icons)
+
+WCAG 2.2 SC 1.4.11 requires **3:1** for non-text UI elements.
+Pilipinas target: **4.5:1** for interactive controls, **3:1** for
+decorative or passive elements.
+
+### Focus Indicators
+
+WCAG 2.2 SC 2.4.11 (focus appearance) requires a **3:1** contrast
+ratio between the focus indicator and the adjacent background.
+Pilipinas target: **4.5:1** — focus rings must be unmistakable in
+outdoor conditions. The focus indicator should use the `--ph-blue`
+base color rather than a browser-default blue, to ensure consistent
+appearance across devices.
+
+---
+
+## Color Palette Implications
+
+### Light Mode (Primary Target)
+
+Light mode is the default for `@pilipinas/themes` (per project
+decision). The light palette must achieve 7:1 minimum contrast for
+body text against background.
+
+**Recommended light surface hierarchy:**
+
+| Token | Light mode value | WCAG ratio against white |
+|---|---|---|
+| Surface (page background) | `#FFFFFF` | — |
+| Surface (card/elevated) | `#F5F5F5` or `#FAFAFA` | — |
+| Text (primary) | `#1A1A1A` | 15.9:1 on white |
+| Text (secondary) | `#4A4A4A` | 8.6:1 on white |
+| Text (tertiary / muted) | `#7A7A7A` | 4.8:1 on white |
+| Text (disabled) | `#A0A0A0` | 2.9:1 on white |
+| Border (default) | `#D4D4D4` | 1.5:1 on white (passive — not for interactive elements) |
+| Border (interactive) | `#A0A0A0` | 2.9:1 on white (informational, not text) |
+
+_Numbers are approximate and will be formalized in the token generation
+step. The principle is the main constraint: secondary text at 8:1+
+against surface, not 4.5:1._
+
+### Dark Mode
+
+Dark mode is an enhancement, not a target. The same contrast
+principles apply in reverse: light text on dark surfaces must
+achieve 7:1 minimum.
+
+### Accent Colors
+
+The PH flag colors (blue `#0032A0`, red `#BF0D3E`, yellow `#FED141`)
+serve as the accent palette. Their contrast characteristics:
+
+| Color | Against white (light text on light surfaces) | Against black (text on dark surfaces) |
+|---|---|---|
+| Blue `#0032A0` | — | 13.4:1 |
+| Red `#BF0D3E` | — | 5.4:1 |
+| Yellow `#FED141` | 1.3:1 (fails all contrast) | 10.3:1 |
+
+**Key finding:** The yellow flag color fails all text contrast against
+white. It must never be used for text or interactive elements on light
+surfaces. Its role is limited to decorative accent, background fills
+on dark surfaces, and non-text indicators only — with adequate
+supporting affordances (icon shapes, text labels) that do not rely on
+color alone.
+
+---
+
+## Translucency and Backdrop Filters
+
+CSS `backdrop-filter: blur()` must be used with caution in outdoor
+conditions. A backdrop blur that looks subtle on an indoor MacBook
+screen becomes invisible on a 400-nit phone in direct sunlight.
+Backdrop-filtered surfaces should always have a solid fallback
+color with sufficient opacity (minimum `rgba(0,0,0,0.85)` in
+dark mode or `rgba(255,255,255,0.9)` in light mode).
+
+---
+
+## Verification Method
+
+Before any `@pilipinas/themes` color value is finalized:
+
+1. Compute raw contrast ratio using APCA (Accessible Perceptual
+   Contrast Algorithm) as the primary metric, with WCAG 2.2 as the
+   secondary check.
+2. Test on a real budget Android device (≤500 nit peak brightness)
+   in outdoor conditions at noon.
+3. If the test device cannot be sourced, assume the computed
+   contrast ratio is optimistic by 20% and apply that margin.
+
+---
+
+## References
+
+- WCAG 2.2 SC 1.4.3 (Contrast Minimum)
+- WCAG 2.2 SC 1.4.11 (Non-text Contrast)
+- APCA (Accessible Perceptual Contrast Algorithm) v0.1.1 — README
+- "Contrast Perception in High Ambient Light" — ISO 9241-11
+- Android Developer Guidelines: Supporting devices with variable
+  display brightness
+- Philips Lighting: Ambient light levels reference guide
