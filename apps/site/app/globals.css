@@ -1,4 +1,7 @@
 @import "@pilipinas/themes/theme.css";
+@import "@pilipinas/themes/themes/agriculture";
+@import "@pilipinas/themes/themes/healthcare";
+@import "@pilipinas/themes/themes/education";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "fumadocs-ui/css/neutral.css";
