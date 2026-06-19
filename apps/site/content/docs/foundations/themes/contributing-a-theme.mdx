@@ -1,0 +1,130 @@
+---
+title: Contributing a Theme
+description: "Submit a community-contributed theme — process, template, and review criteria"
+---
+
+Community themes are curated token overrides contributed by builders in the Philippine digital ecosystem. They are **not bundled** in the core `@pilipinas/themes` package — they live in this repo as reference implementations.
+
+---
+
+## Guardrails
+
+Every proposal must answer all five before building:
+
+| # | Guardrail |
+|---|---|
+| 1 | What real-world scenario does this theme serve? |
+| 2 | What research or data informed the color choices? |
+| 3 | Can multiple unrelated projects use this without modification? |
+| 4 | Do all text-on-background pairs meet WCAG 2.1 AA? |
+| 5 | What does this theme teach beyond color? |
+
+---
+
+## Checklist
+
+- [ ] CSS file with token overrides (3-layer architecture)
+- [ ] Documentation page (MDX) — see template below
+- [ ] Guardrail responses in the PR body
+- [ ] Contrast report for every text-on-background pair
+- [ ] Dark mode variants for every overridden token
+
+---
+
+## Theme Template
+
+```css
+[data-ph-theme="my-theme"] {
+  --ph-brand-default: var(--ph-green-600);
+  --ph-brand-hover: var(--ph-green-700);
+  --ph-brand-muted: var(--ph-green-50);
+  --ph-brand-text: var(--ph-green-700);
+}
+
+.dark[data-ph-theme="my-theme"] {
+  --ph-brand-muted: color-mix(in srgb, var(--ph-green-700) 20%, transparent);
+  --ph-brand-text: var(--ph-green-300);
+}
+```
+
+Use `[data-ph-theme="..."]`. Only override tokens that change. Never hardcode hex in dark mode. No JavaScript required.
+
+## Documentation Template
+
+```mdx
+import { User } from "lucide-react";
+
+---
+title: Theme Name
+description: "One-line summary"
+---
+
+A short paragraph explaining the domain.
+
+<span className="flex items-center gap-2 text-muted-foreground text-sm">
+  <User className="size-4" /> oss-username
+</span>
+
+---
+
+## Token Overrides
+
+| Token | Light | Dark |
+|---|---|---|
+| `--ph-brand-default` | `--ph-green-600` | unchanged |
+
+## Design Rationale
+
+Why the color choices and what they teach about the domain.
+
+## Accessibility
+
+Contrast ratios for every text-on-background pair.
+
+## Usage Guidance
+
+**Best for:** ... **Consider alternatives if:** ...
+```
+
+---
+
+## Submission Process
+
+| Step | What happens |
+|---|---|
+| 1. Propose | Open a [GitHub Discussion](https://github.com/haroldjeshua/pilipinas-interface/discussions/new?category=themes) with `theme-proposal` tag |
+| 2. Review | Maintainers check guardrails + accessibility + code (2 weeks) |
+| 3. Revise | Address feedback if needed |
+| 4. Approve & merge | CSS merged to `themes/community/`, doc added to site |
+| 5. Showcase | Theme appears in [Theme Gallery](/docs/foundations/themes/theme-gallery) with your credit |
+
+---
+
+## Review Criteria
+
+- Guardrails answered clearly
+- WCAG 2.1 AA on all token combinations
+- Dark mode covers all overridden tokens
+- No hardcoded colors in dark mode
+- No unnecessary primitive overrides
+- Documentation is complete
+- Works without JavaScript
+
+All must pass. Accepted themes are maintained by their author. Core team handles compatibility reviews and deprecation.
+
+---
+
+## What Not to Submit
+
+- Reskins without context
+- Exact brand clones without reusable domain context
+- Unverifiable accessibility
+- Single-project customizations
+
+---
+
+## Next Steps
+
+- [Creating a Theme](/docs/foundations/themes/creating-a-theme) — technical reference
+- [Accessibility](/docs/foundations/themes/accessibility) — contrast requirements
+- [Theme Gallery](/docs/foundations/themes/theme-gallery) — examples
