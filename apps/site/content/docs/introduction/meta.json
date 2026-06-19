@@ -1,5 +1,4 @@
 {
   "title": "Introduction",
-
-  "pages": ["philosophy", "vision", "roadmap"]
+  "pages": ["overview", "prerequisites", "philosophy", "vision", "roadmap"]
 }

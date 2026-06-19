@@ -1,10 +1,31 @@
 ---
 title: Philosophy
-description: "The design philosophy behind Pilipinas Interface"
+description: "The principles that guide every decision in Pilipinas Interface"
 ---
 
-# Philosophy
+Philosophy here is not abstract — it is the reasoning behind every token, pattern, and default in the project. If you understand why something exists, you can argue with it, improve it, or fork it with confidence.
 
-This page is a work in progress. It will document the design philosophy behind Pilipinas Interface — the principles, values, and mindset that guide every decision.
+### The model
 
-For now, see [PHILOSOPHY.md](https://github.com/haroldjeshua/pilipinas-interface/blob/main/PHILOSOPHY.md) in the repository.
+What [shadcn/ui](https://ui.shadcn.com) did for component libraries — turn thousands of small decisions people were remaking badly into good defaults you copy, own, and adapt — Pilipinas Interface does for the Filipino builder context. Not components, but the foundational choices that shape them:
+
+- Color systems calibrated for Filipino trust and urgency signals
+- Typography that handles Filipino/English code-switching naturally
+- Patterns that fit how addresses, services, and information actually work in the Philippines
+- Accessibility defaults set for tropical light, low-end devices, and slower connections
+
+When those decisions are made once, published openly, and grounded in honest reasoning, they become a foundation others build on, argue with, and improve.
+
+### Guiding principles
+
+1. **Foundations, not products.** The test: can someone use this without ever knowing Pilipinas Interface exists? If yes, it is working.
+2. **Reasoning is part of the deliverable.** Every token and pattern should be traceable to a documented reason. Research is not supplementary — it is the ground everything stands on.
+3. **Copy-and-adapt beats install-and-defer.** Output should be something builders own, not something they depend on. Packages exist for what has stabilized; everything else is reference code.
+4. **Accessibility is a starting condition.** Contrast, readability on low-end devices, multilingual support — calibrated for real Filipino conditions, not global minimums.
+5. **Small and real beats large and theoretical.** One well-documented pattern from an actual need is worth more than a sprawling library with shallow reasoning.
+6. **Open by default.** Infrastructure gains value the more people can use, fork, and build on it.
+7. **Multiplier, not monopoly.** Success is measured by how many projects improve because this exists, not by how central it becomes.
+
+### How the project fits together
+
+[Research notes](/research) establish the *what we know* — user context, constraints, evidence. Tokens (`@pilipinas/themes`) encode the *what we decided* into CSS custom properties. [Patterns](/patterns) show the *what you can build* with both — copy-adaptable reference code with documented reasoning. Each layer depends on the one before it, and all three are designed to be outgrown.
