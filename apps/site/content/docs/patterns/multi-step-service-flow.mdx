@@ -59,7 +59,9 @@ function useAutoSave<T>(key: string, data: T) {
   useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(data));
-    } catch { /* quota exceeded — silently degrade */ }
+    } catch {
+      /* quota exceeded — silently degrade */
+    }
   }, [key, data]);
 }
 
@@ -81,9 +83,14 @@ interface ServiceFlowProps {
   labels?: { next?: string; back?: string; submit?: string };
 }
 
-export default function ServiceFlow({ children, onComplete, lang = "fil", labels }: ServiceFlowProps) {
-  const [currentStep, setCurrentStep] = useState<StepID>(() =>
-    loadSavedState(STORAGE_KEY, { step: "eligibility" as StepID }).step
+export default function ServiceFlow({
+  children,
+  onComplete,
+  lang = "fil",
+  labels,
+}: ServiceFlowProps) {
+  const [currentStep, setCurrentStep] = useState<StepID>(
+    () => loadSavedState(STORAGE_KEY, { step: "eligibility" as StepID }).step
   );
   const [completedSteps, setCompletedSteps] = useState<Set<StepID>>(new Set());
 
@@ -114,16 +121,22 @@ export default function ServiceFlow({ children, onComplete, lang = "fil", labels
     }
   }, [currentStep, currentIndex, isFirst]);
 
-  const goToStep = useCallback((step: StepID) => {
-    if (completedSteps.has(step) || step === currentStep) {
-      setCurrentStep(step);
-    }
-  }, [completedSteps, currentStep]);
+  const goToStep = useCallback(
+    (step: StepID) => {
+      if (completedSteps.has(step) || step === currentStep) {
+        setCurrentStep(step);
+      }
+    },
+    [completedSteps, currentStep]
+  );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-6)" }}>
       {/* Progress indicator */}
-      <nav aria-label={lang === "fil" ? "Progreso ng hakbang" : "Step progress"} style={{ width: "100%" }}>
+      <nav
+        aria-label={lang === "fil" ? "Progreso ng hakbang" : "Step progress"}
+        style={{ width: "100%" }}
+      >
         <ol
           style={{
             display: "flex",
@@ -158,7 +171,8 @@ export default function ServiceFlow({ children, onComplete, lang = "fil", labels
                     color: isActive ? "var(--ph-blue-600)" : "var(--ph-text-secondary)",
                     fontSize: "var(--ph-font-size-xs)",
                     fontWeight: isActive ? 600 : 400,
-                    transition: "color var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
+                    transition:
+                      "color var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
                   }}
                 >
                   <span
@@ -174,9 +188,13 @@ export default function ServiceFlow({ children, onComplete, lang = "fil", labels
                       backgroundColor: isCompleted
                         ? "var(--ph-blue-500)"
                         : isActive
-                        ? "var(--ph-blue-100)"
-                        : "var(--ph-surface-page-alt)",
-                      color: isCompleted ? "#FFF" : isActive ? "var(--ph-blue-700)" : "var(--ph-text-tertiary)",
+                          ? "var(--ph-blue-100)"
+                          : "var(--ph-surface-page-alt)",
+                      color: isCompleted
+                        ? "#FFF"
+                        : isActive
+                          ? "var(--ph-blue-700)"
+                          : "var(--ph-text-tertiary)",
                       flexShrink: 0,
                     }}
                   >
@@ -191,7 +209,9 @@ export default function ServiceFlow({ children, onComplete, lang = "fil", labels
                     style={{
                       flex: 1,
                       height: 1,
-                      backgroundColor: isCompleted ? "var(--ph-blue-500)" : "var(--ph-border-default)",
+                      backgroundColor: isCompleted
+                        ? "var(--ph-blue-500)"
+                        : "var(--ph-border-default)",
                     }}
                   />
                 )}
@@ -248,8 +268,12 @@ export default function ServiceFlow({ children, onComplete, lang = "fil", labels
             cursor: "pointer",
             transition: "opacity var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
           }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.9"; }}
-          onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLElement).style.opacity = "0.9";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLElement).style.opacity = "1";
+          }}
         >
           {isLast ? defaultLabels.submit : defaultLabels.next}
         </button>
@@ -300,16 +324,16 @@ export default function ServiceFlow({ children, onComplete, lang = "fil", labels
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-space-2, -3, -4, -6` | Padding and gaps |
-| `--ph-font-size-xs, -sm` | Step labels, buttons |
-| `--ph-text-primary, -secondary, -tertiary` | Labels, text hierarchy |
-| `--ph-blue-100, -500, -600, -700` | Step indicators, primary button |
-| `--ph-surface-page, -card, -page-alt` | Container backgrounds |
-| `--ph-border-default` | Borders |
-| `--ph-radius-md, -lg` | Button and container corners |
-| `--ph-motion-duration-fast, -easing-decelerate` | Hover transitions |
+| Token                                           | Usage                           |
+| ----------------------------------------------- | ------------------------------- |
+| `--ph-space-2, -3, -4, -6`                      | Padding and gaps                |
+| `--ph-font-size-xs, -sm`                        | Step labels, buttons            |
+| `--ph-text-primary, -secondary, -tertiary`      | Labels, text hierarchy          |
+| `--ph-blue-100, -500, -600, -700`               | Step indicators, primary button |
+| `--ph-surface-page, -card, -page-alt`           | Container backgrounds           |
+| `--ph-border-default`                           | Borders                         |
+| `--ph-radius-md, -lg`                           | Button and container corners    |
+| `--ph-motion-duration-fast, -easing-decelerate` | Hover transitions               |
 
 ## Accessibility Notes
 

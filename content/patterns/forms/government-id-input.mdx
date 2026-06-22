@@ -152,10 +152,7 @@ export default function GovernmentIDInput({
   const [idNumber, setIdNumber] = useState(value?.number ?? "");
   const [touched, setTouched] = useState(false);
 
-  const currentType = useMemo(
-    () => idTypes.find((t) => t.id === selectedType),
-    [selectedType]
-  );
+  const currentType = useMemo(() => idTypes.find((t) => t.id === selectedType), [selectedType]);
 
   const isValid = useMemo(() => {
     if (!currentType || !idNumber) return false;
@@ -178,14 +175,22 @@ export default function GovernmentIDInput({
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-1)" }}>
         <label
           htmlFor="id-type"
-          style={{ fontSize: "var(--ph-font-size-sm)", fontWeight: 500, color: "var(--ph-text-primary)" }}
+          style={{
+            fontSize: "var(--ph-font-size-sm)",
+            fontWeight: 500,
+            color: "var(--ph-text-primary)",
+          }}
         >
           {defaultLabels.typeLabel}
         </label>
         <select
           id="id-type"
           value={selectedType}
-          onChange={(e) => { setSelectedType(e.target.value); setIdNumber(""); setTouched(false); }}
+          onChange={(e) => {
+            setSelectedType(e.target.value);
+            setIdNumber("");
+            setTouched(false);
+          }}
           onBlur={() => setTouched(true)}
           style={{
             width: "100%",
@@ -212,7 +217,11 @@ export default function GovernmentIDInput({
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-1)" }}>
           <label
             htmlFor="id-number"
-            style={{ fontSize: "var(--ph-font-size-sm)", fontWeight: 500, color: "var(--ph-text-primary)" }}
+            style={{
+              fontSize: "var(--ph-font-size-sm)",
+              fontWeight: 500,
+              color: "var(--ph-text-primary)",
+            }}
           >
             {defaultLabels.numberLabel}
           </label>
@@ -220,7 +229,10 @@ export default function GovernmentIDInput({
             id="id-number"
             type="text"
             value={idNumber}
-            onChange={(e) => { setIdNumber(e.target.value); onChange?.({ type: selectedType, number: e.target.value }); }}
+            onChange={(e) => {
+              setIdNumber(e.target.value);
+              onChange?.({ type: selectedType, number: e.target.value });
+            }}
             onBlur={() => setTouched(true)}
             placeholder={currentType.placeholder}
             aria-describedby="id-format id-authority"
@@ -237,7 +249,13 @@ export default function GovernmentIDInput({
               fontFamily: "monospace",
             }}
           />
-          <div style={{ display: "flex", gap: "var(--ph-space-3)", fontSize: "var(--ph-font-size-xs)" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "var(--ph-space-3)",
+              fontSize: "var(--ph-font-size-xs)",
+            }}
+          >
             <span style={{ color: "var(--ph-text-tertiary)" }} id="id-format">
               {defaultLabels.formatHint}: {currentType.format} (e.g., {currentType.example})
             </span>
@@ -248,12 +266,15 @@ export default function GovernmentIDInput({
           {touched && !isValid && idNumber.length > 0 && (
             <p
               role="alert"
-              style={{ fontSize: "var(--ph-font-size-xs)", color: "var(--ph-status-error)", margin: 0 }}
+              style={{
+                fontSize: "var(--ph-font-size-xs)",
+                color: "var(--ph-status-error)",
+                margin: 0,
+              }}
             >
               {lang === "fil"
                 ? `Ang numero ng ${currentType.labelFil} ay hindi tama. Ang tamang pormat ay: ${currentType.format}`
-                : `The ${currentType.label} number is not valid. Expected format: ${currentType.format}`
-              }
+                : `The ${currentType.label} number is not valid. Expected format: ${currentType.format}`}
             </p>
           )}
         </div>
@@ -261,11 +282,16 @@ export default function GovernmentIDInput({
 
       {/* Alternative ID suggestion */}
       {selectedType && !isValid && idNumber.length === 0 && (
-        <p style={{ fontSize: "var(--ph-font-size-xs)", color: "var(--ph-text-tertiary)", margin: 0 }}>
+        <p
+          style={{
+            fontSize: "var(--ph-font-size-xs)",
+            color: "var(--ph-text-tertiary)",
+            margin: 0,
+          }}
+        >
           {lang === "fil"
             ? "Wala ka bang ID na ito? Pumili ng ibang uri ng ID sa itaas."
-            : "Don't have this ID? Select a different ID type above."
-          }
+            : "Don't have this ID? Select a different ID type above."}
         </p>
       )}
     </div>
@@ -275,15 +301,15 @@ export default function GovernmentIDInput({
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-space-1, -2, -3, -4` | Padding, gaps |
-| `--ph-font-size-sm, -xs` | Labels, input text, hints, errors |
-| `--ph-text-primary, -tertiary` | Labels and help text |
-| `--ph-surface-page` | Input background |
-| `--ph-border-default` | Default border |
-| `--ph-status-error` | Error border and text |
-| `--ph-radius-md` | Input and select corner radius |
+| Token                          | Usage                             |
+| ------------------------------ | --------------------------------- |
+| `--ph-space-1, -2, -3, -4`     | Padding, gaps                     |
+| `--ph-font-size-sm, -xs`       | Labels, input text, hints, errors |
+| `--ph-text-primary, -tertiary` | Labels and help text              |
+| `--ph-surface-page`            | Input background                  |
+| `--ph-border-default`          | Default border                    |
+| `--ph-status-error`            | Error border and text             |
+| `--ph-radius-md`               | Input and select corner radius    |
 
 ## Accessibility Notes
 

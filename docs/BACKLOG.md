@@ -1,4 +1,5 @@
 # Pilipinas Interface — BACKLOG.md
+
 ## Open Ideas and Future Directions
 
 This document is a living record of ideas that have emerged from the
@@ -30,6 +31,7 @@ Each idea is tagged with a rough category:
   else on this topic
 
 Ideas also carry a rough status:
+
 - `[parked]` — not being worked on, fully available for anyone to pick up
 - `[watching]` — no active work but keeping an eye on adjacent space
 - `[someday]` — personal interest, will revisit if bandwidth allows
@@ -113,17 +115,17 @@ carefully before starting.
 
 ## Experiment Ideas
 
-*Ideas that belong in `content/experiments/` first — explore before
-committing to a larger scope.*
+_Ideas that belong in `content/experiments/` first — explore before
+committing to a larger scope._
 
-*(Empty for now — add as they emerge)*
+_(Empty for now — add as they emerge)_
 
 ---
 
 ## Pattern Ideas
 
-*Potential future additions to the pattern library, beyond the current
-phase plan. Not scheduled yet.*
+_Potential future additions to the pattern library, beyond the current
+phase plan. Not scheduled yet._
 
 - Barangay directory layout — information architecture for local
   government unit information pages
@@ -140,7 +142,7 @@ phase plan. Not scheduled yet.*
 
 ## Research Ideas
 
-*Topics worth a dedicated research note that haven't been scheduled yet.*
+_Topics worth a dedicated research note that haven't been scheduled yet._
 
 - Filipino reading patterns on screen — how Tagalog/Filipino reads
   differently from English in digital interfaces (word length, rhythm,
@@ -157,15 +159,15 @@ phase plan. Not scheduled yet.*
 
 ## Idea Inbox
 
-*Drop new ideas here as they arrive. Do not open files or branches for
+_Drop new ideas here as they arrive. Do not open files or branches for
 them. Review at the next natural break and route to the appropriate
-section above or to PHASES.md if they are current-phase relevant.*
+section above or to PHASES.md if they are current-phase relevant._
 
-| Idea | Date noted | Routed to |
-|------|------------|-----------|
-| Filipino Free Font Library | Phase 0 | Companion ↑ |
-| Filipino Heritage Library | Phase 1 | Companion ↑ |
-| Filipino Artists Showcase | Phase 1 | Companion ↑ |
+| Idea                       | Date noted | Routed to   |
+| -------------------------- | ---------- | ----------- |
+| Filipino Free Font Library | Phase 0    | Companion ↑ |
+| Filipino Heritage Library  | Phase 1    | Companion ↑ |
+| Filipino Artists Showcase  | Phase 1    | Companion ↑ |
 
 ---
 

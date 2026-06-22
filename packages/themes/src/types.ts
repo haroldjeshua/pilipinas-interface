@@ -113,11 +113,7 @@ export interface PrimitiveMotion {
 }
 
 export interface PrimitiveTokens
-  extends PrimitiveColors,
-    PrimitiveSpacing,
-    PrimitiveTypography,
-    PrimitiveRadii,
-    PrimitiveMotion {}
+  extends PrimitiveColors, PrimitiveSpacing, PrimitiveTypography, PrimitiveRadii, PrimitiveMotion {}
 
 export interface SemanticSurface {
   "--ph-surface-base": string;
@@ -210,7 +206,8 @@ export interface SemanticUrgency {
 }
 
 export interface SemanticTokens
-  extends SemanticSurface,
+  extends
+    SemanticSurface,
     SemanticText,
     SemanticBorder,
     SemanticBrand,

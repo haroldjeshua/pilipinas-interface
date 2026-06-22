@@ -20,7 +20,7 @@
 [data-ph-theme="dark"] {
   --ph-urgent-critical: oklch(0.675 0.213 21);
   --ph-urgent-critical-bg: rgba(184, 28, 46, 0.15);
-  --ph-urgent-high: oklch(0.750 0.167 51);
+  --ph-urgent-high: oklch(0.75 0.167 51);
   --ph-urgent-high-bg: rgba(212, 90, 0, 0.15);
   --ph-urgent-medium: oklch(0.803 0.165 84);
   --ph-urgent-medium-bg: rgba(184, 122, 0, 0.15);

@@ -5,6 +5,7 @@ This document has moved to the documentation site:
 **[docs/introduction/open-ideas → Open Ideas](/docs/introduction/open-ideas)**
 
 The canonical version is maintained at `content/docs/introduction/open-ideas.mdx`. This file exists for repository-level discoverability and will be updated to redirect.
+
 # OPEN_IDEAS.md
 
 # Open Ideas
@@ -61,7 +62,7 @@ Instead, it should help builders discover them while directing users to each aut
 
 Potential home:
 
-* @pilipinas/typography
+- @pilipinas/typography
 
 ---
 
@@ -93,11 +94,11 @@ Inspired by modern portfolio discovery experiences while remaining community-foc
 
 Potential features:
 
-* Discover artists
-* Collections
-* Visual inspiration
-* Creative maps
-* Canvas-based exploration
+- Discover artists
+- Collections
+- Visual inspiration
+- Creative maps
+- Canvas-based exploration
 
 This is intentionally separate from Pilipinas Interface's core foundations but aligns with its broader mission of strengthening the local creative ecosystem.
 

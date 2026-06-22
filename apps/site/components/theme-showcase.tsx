@@ -65,7 +65,17 @@ export function BarangayCard() {
             fontWeight: 600,
           }}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M20 6 9 17l-5-5" />
           </svg>
           Official
@@ -88,10 +98,30 @@ export function BarangayCard() {
 /* ------------------------------------------------------------------ */
 
 const barangays = [
-  { name: "Barangay San Isidro", location: "Los Baños, Laguna", trust: "official" as const, population: "~4,200" },
-  { name: "Barangay Poblacion", location: "Lipa City, Batangas", trust: "official" as const, population: "~8,100" },
-  { name: "Barangay Maligaya", location: "Tuguegarao, Cagayan", trust: "pending" as const, population: "~2,800" },
-  { name: "Barangay Mabuhay", location: "General Santos, South Cotabato", trust: "official" as const, population: "~5,600" },
+  {
+    name: "Barangay San Isidro",
+    location: "Los Baños, Laguna",
+    trust: "official" as const,
+    population: "~4,200",
+  },
+  {
+    name: "Barangay Poblacion",
+    location: "Lipa City, Batangas",
+    trust: "official" as const,
+    population: "~8,100",
+  },
+  {
+    name: "Barangay Maligaya",
+    location: "Tuguegarao, Cagayan",
+    trust: "pending" as const,
+    population: "~2,800",
+  },
+  {
+    name: "Barangay Mabuhay",
+    location: "General Santos, South Cotabato",
+    trust: "official" as const,
+    population: "~5,600",
+  },
 ];
 
 const trustStyles: Record<string, React.CSSProperties> = {
@@ -156,7 +186,13 @@ export function BarangayDirectory() {
                 ...trustStyles[b.trust],
               }}
             >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
               {trustLabels[b.trust]}
@@ -201,7 +237,17 @@ export function WeatherBulletin() {
           marginBottom: "var(--ph-space-2)",
         }}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M18 10A6 6 0 0 0 6 10" />
           <path d="M10 14.66V18" />
           <path d="M14 14.66V18" />
@@ -209,9 +255,7 @@ export function WeatherBulletin() {
           <path d="M2 22h20" />
           <path d="M12 22v-4" />
         </svg>
-        <strong style={{ fontSize: "var(--ph-text-sm)" }}>
-          TYPHOON WARNING #15
-        </strong>
+        <strong style={{ fontSize: "var(--ph-text-sm)" }}>TYPHOON WARNING #15</strong>
       </div>
       <p
         style={{
@@ -221,8 +265,8 @@ export function WeatherBulletin() {
           opacity: 0.9,
         }}
       >
-        Signal No. 3 — Northern Luzon. Prepare emergency supplies.
-        Evacuate if advised by local authorities.
+        Signal No. 3 — Northern Luzon. Prepare emergency supplies. Evacuate if advised by local
+        authorities.
       </p>
     </div>
   );
@@ -233,11 +277,41 @@ export function WeatherBulletin() {
 /* ------------------------------------------------------------------ */
 
 const levels = [
-  { signal: "PSWS #1", wind: "30–60 km/h", impact: "Very light damage", color: "var(--ph-alert-advisory)", textColor: "var(--ph-alert-advisory-text)" },
-  { signal: "PSWS #2", wind: "61–120 km/h", impact: "Light to moderate damage", color: "var(--ph-alert-watch)", textColor: "var(--ph-alert-watch-text)" },
-  { signal: "PSWS #3", wind: "121–170 km/h", impact: "Moderate to heavy damage", color: "var(--ph-alert-warning)", textColor: "var(--ph-alert-warning-text)" },
-  { signal: "PSWS #4", wind: "171–220 km/h", impact: "Heavy to very heavy damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
-  { signal: "Super Typhoon", wind: "220+ km/h", impact: "Catastrophic damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
+  {
+    signal: "PSWS #1",
+    wind: "30–60 km/h",
+    impact: "Very light damage",
+    color: "var(--ph-alert-advisory)",
+    textColor: "var(--ph-alert-advisory-text)",
+  },
+  {
+    signal: "PSWS #2",
+    wind: "61–120 km/h",
+    impact: "Light to moderate damage",
+    color: "var(--ph-alert-watch)",
+    textColor: "var(--ph-alert-watch-text)",
+  },
+  {
+    signal: "PSWS #3",
+    wind: "121–170 km/h",
+    impact: "Moderate to heavy damage",
+    color: "var(--ph-alert-warning)",
+    textColor: "var(--ph-alert-warning-text)",
+  },
+  {
+    signal: "PSWS #4",
+    wind: "171–220 km/h",
+    impact: "Heavy to very heavy damage",
+    color: "var(--ph-alert-danger)",
+    textColor: "var(--ph-alert-danger-text)",
+  },
+  {
+    signal: "Super Typhoon",
+    wind: "220+ km/h",
+    impact: "Catastrophic damage",
+    color: "var(--ph-alert-danger)",
+    textColor: "var(--ph-alert-danger-text)",
+  },
 ];
 
 export function WeatherBulletinFull() {
@@ -256,8 +330,25 @@ export function WeatherBulletinFull() {
           padding: "var(--ph-space-4)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--ph-space-2)", marginBottom: "var(--ph-space-1)" }}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--ph-space-2)",
+            marginBottom: "var(--ph-space-1)",
+          }}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M18 10A6 6 0 0 0 6 10" />
             <path d="M10 14.66V18" />
             <path d="M14 14.66V18" />
@@ -280,15 +371,45 @@ export function WeatherBulletinFull() {
           }}
         >
           <thead>
-            <tr style={{ color: "var(--ph-text-secondary)", borderBottom: "1px solid var(--ph-border-subtle)" }}>
-              <th style={{ textAlign: "left", padding: "var(--ph-space-2) var(--ph-space-2) var(--ph-space-2) 0", fontWeight: 500 }}>Signal</th>
-              <th style={{ textAlign: "left", padding: "var(--ph-space-2)", fontWeight: 500 }}>Wind</th>
-              <th style={{ textAlign: "right", padding: "var(--ph-space-2) 0 var(--ph-space-2) var(--ph-space-2)", fontWeight: 500 }}>Impact</th>
+            <tr
+              style={{
+                color: "var(--ph-text-secondary)",
+                borderBottom: "1px solid var(--ph-border-subtle)",
+              }}
+            >
+              <th
+                style={{
+                  textAlign: "left",
+                  padding: "var(--ph-space-2) var(--ph-space-2) var(--ph-space-2) 0",
+                  fontWeight: 500,
+                }}
+              >
+                Signal
+              </th>
+              <th style={{ textAlign: "left", padding: "var(--ph-space-2)", fontWeight: 500 }}>
+                Wind
+              </th>
+              <th
+                style={{
+                  textAlign: "right",
+                  padding: "var(--ph-space-2) 0 var(--ph-space-2) var(--ph-space-2)",
+                  fontWeight: 500,
+                }}
+              >
+                Impact
+              </th>
             </tr>
           </thead>
           <tbody>
             {levels.map((l, i) => (
-              <tr key={i} style={{ color: "var(--ph-text-primary)", borderBottom: i < levels.length - 1 ? "1px solid var(--ph-border-subtle)" : "none" }}>
+              <tr
+                key={i}
+                style={{
+                  color: "var(--ph-text-primary)",
+                  borderBottom:
+                    i < levels.length - 1 ? "1px solid var(--ph-border-subtle)" : "none",
+                }}
+              >
                 <td style={{ padding: "var(--ph-space-2) var(--ph-space-2) var(--ph-space-2) 0" }}>
                   <span
                     style={{
@@ -305,7 +426,15 @@ export function WeatherBulletinFull() {
                   </span>
                 </td>
                 <td style={{ padding: "var(--ph-space-2)" }}>{l.wind}</td>
-                <td style={{ textAlign: "right", padding: "var(--ph-space-2) 0 var(--ph-space-2) var(--ph-space-2)", color: "var(--ph-text-secondary)" }}>{l.impact}</td>
+                <td
+                  style={{
+                    textAlign: "right",
+                    padding: "var(--ph-space-2) 0 var(--ph-space-2) var(--ph-space-2)",
+                    color: "var(--ph-text-secondary)",
+                  }}
+                >
+                  {l.impact}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -320,10 +449,30 @@ export function WeatherBulletinFull() {
 /* ------------------------------------------------------------------ */
 
 const alertConfigs = [
-  { level: "advisory" as const, title: "ADVISORY", message: "Low pressure area spotted east of Visayas. No immediate threat.", icon: "M12 9v4m0 4h.01" },
-  { level: "watch" as const, title: "WATCH", message: "Tropical depression heading toward Aurora. Monitor updates.", icon: "M12 9v4m0 4h.01" },
-  { level: "warning" as const, title: "WARNING", message: "Signal No. 3 — Northern Luzon. Prepare emergency supplies.", icon: "M12 9v4m0 4h.01" },
-  { level: "danger" as const, title: "DANGER", message: "Super typhoon making landfall in 6 hours. Evacuate immediately.", icon: "M12 9v4m0 4h.01" },
+  {
+    level: "advisory" as const,
+    title: "ADVISORY",
+    message: "Low pressure area spotted east of Visayas. No immediate threat.",
+    icon: "M12 9v4m0 4h.01",
+  },
+  {
+    level: "watch" as const,
+    title: "WATCH",
+    message: "Tropical depression heading toward Aurora. Monitor updates.",
+    icon: "M12 9v4m0 4h.01",
+  },
+  {
+    level: "warning" as const,
+    title: "WARNING",
+    message: "Signal No. 3 — Northern Luzon. Prepare emergency supplies.",
+    icon: "M12 9v4m0 4h.01",
+  },
+  {
+    level: "danger" as const,
+    title: "DANGER",
+    message: "Super typhoon making landfall in 6 hours. Evacuate immediately.",
+    icon: "M12 9v4m0 4h.01",
+  },
 ];
 
 const alertColorMap: Record<string, { bg: string; text: string }> = {
@@ -348,7 +497,18 @@ export function DisasterAlertBanner({ level = "warning" }: { level?: string }) {
         gap: "var(--ph-space-2)",
       }}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={{ flexShrink: 0 }}
+        aria-hidden="true"
+      >
         <path d={config.icon} />
         <circle cx="12" cy="12" r="10" />
       </svg>
@@ -384,10 +544,34 @@ interface Candidate {
 }
 
 const mockResults: Candidate[] = [
-  { name: "Maria C. Santos", party: "Partido Pilipino", votes: 12843052, pct: 38.2, isLeading: true },
-  { name: "Jose R. Cruz", party: "Alyansa ng Masang Pilipino", votes: 9821150, pct: 29.1, isLeading: false },
-  { name: "Amanda L. Reyes", party: "Bagong Sigla Coalition", votes: 5483200, pct: 16.3, isLeading: false },
-  { name: "Carlos M. Villanueva", party: "United Citizens Party", votes: 3241800, pct: 9.6, isLeading: false },
+  {
+    name: "Maria C. Santos",
+    party: "Partido Pilipino",
+    votes: 12843052,
+    pct: 38.2,
+    isLeading: true,
+  },
+  {
+    name: "Jose R. Cruz",
+    party: "Alyansa ng Masang Pilipino",
+    votes: 9821150,
+    pct: 29.1,
+    isLeading: false,
+  },
+  {
+    name: "Amanda L. Reyes",
+    party: "Bagong Sigla Coalition",
+    votes: 5483200,
+    pct: 16.3,
+    isLeading: false,
+  },
+  {
+    name: "Carlos M. Villanueva",
+    party: "United Citizens Party",
+    votes: 3241800,
+    pct: 9.6,
+    isLeading: false,
+  },
   { name: "Lisa T. Fernandez", party: "Independent", votes: 2289400, pct: 6.8, isLeading: false },
 ];
 
@@ -441,11 +625,19 @@ export function ElectionResults() {
               alignItems: "center",
               gap: "var(--ph-space-3)",
               padding: "var(--ph-space-2) 0",
-              borderBottom: i < mockResults.length - 1 ? "1px solid var(--ph-border-subtle)" : "none",
+              borderBottom:
+                i < mockResults.length - 1 ? "1px solid var(--ph-border-subtle)" : "none",
             }}
           >
             {c.isLeading && (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--ph-status-success)" style={{ flexShrink: 0 }} aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="var(--ph-status-success)"
+                style={{ flexShrink: 0 }}
+                aria-hidden="true"
+              >
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
             )}
@@ -459,10 +651,22 @@ export function ElectionResults() {
                   marginBottom: "var(--ph-space-1)",
                 }}
               >
-                <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", fontWeight: 500 }}>
+                <span
+                  style={{
+                    color: "var(--ph-text-primary)",
+                    fontSize: "var(--ph-text-sm)",
+                    fontWeight: 500,
+                  }}
+                >
                   {c.name}
                 </span>
-                <span style={{ color: "var(--ph-text-secondary)", fontSize: "var(--ph-text-xs)", fontVariantNumeric: "tabular-nums" }}>
+                <span
+                  style={{
+                    color: "var(--ph-text-secondary)",
+                    fontSize: "var(--ph-text-xs)",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
                   {fmt(c.votes)} ({c.pct}%)
                 </span>
               </div>
@@ -503,9 +707,12 @@ type ServiceStatusIndicator = "success" | "warning" | "error";
 
 function statusDotColor(status: ServiceStatusIndicator) {
   switch (status) {
-    case "success": return "var(--ph-status-success)";
-    case "warning": return "var(--ph-status-warning)";
-    case "error": return "var(--ph-status-error)";
+    case "success":
+      return "var(--ph-status-success)";
+    case "warning":
+      return "var(--ph-status-warning)";
+    case "error":
+      return "var(--ph-status-error)";
   }
 }
 
@@ -595,7 +802,8 @@ export function ServiceStatusDashboard() {
                 alignItems: "center",
                 gap: "var(--ph-space-2)",
                 padding: "var(--ph-space-2) 0",
-                borderBottom: i < services.length - 1 ? "1px solid var(--ph-border-subtle)" : "none",
+                borderBottom:
+                  i < services.length - 1 ? "1px solid var(--ph-border-subtle)" : "none",
               }}
             >
               <span
@@ -607,16 +815,20 @@ export function ServiceStatusDashboard() {
                   flexShrink: 0,
                 }}
               />
-              <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", flex: 1 }}>
+              <span
+                style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)", flex: 1 }}
+              >
                 {s.name}
               </span>
               <span
                 style={{
                   fontSize: "var(--ph-text-xs)",
                   color:
-                    s.status === "success" ? "var(--ph-status-success-text)" :
-                    s.status === "warning" ? "var(--ph-status-warning-text)" :
-                    "var(--ph-status-error-text)",
+                    s.status === "success"
+                      ? "var(--ph-status-success-text)"
+                      : s.status === "warning"
+                        ? "var(--ph-status-warning-text)"
+                        : "var(--ph-status-error-text)",
                   fontWeight: 500,
                 }}
               >
@@ -667,7 +879,9 @@ export function GovernmentIdInput() {
         }}
         className="focus-visible:ring-2 focus-visible:ring-[var(--ph-border-focus)] focus-visible:ring-offset-1 focus-visible:border-[var(--ph-border-focus)]"
       >
-        <option value="" disabled>— Select ID type —</option>
+        <option value="" disabled>
+          — Select ID type —
+        </option>
         <option value="drivers-license">Driver&apos;s License</option>
         <option value="passport">Passport</option>
         <option value="umid">UMID</option>
@@ -701,10 +915,38 @@ interface Trip {
 }
 
 const mockTrips: Trip[] = [
-  { route: "MRT-3", origin: "North Avenue", destination: "Taft Avenue", departure: "06:30", arrival: "07:15", status: "on-time" },
-  { route: "LRT-1", origin: "Roosevelt", destination: "Baclaran", departure: "07:00", arrival: "07:45", status: "on-time" },
-  { route: "LRT-2", origin: "Recto", destination: "Antipolo", departure: "06:45", arrival: "07:30", status: "delayed" },
-  { route: "PNR", origin: "Tutuban", destination: "Alabang", departure: "06:15", arrival: "07:50", status: "cancelled" },
+  {
+    route: "MRT-3",
+    origin: "North Avenue",
+    destination: "Taft Avenue",
+    departure: "06:30",
+    arrival: "07:15",
+    status: "on-time",
+  },
+  {
+    route: "LRT-1",
+    origin: "Roosevelt",
+    destination: "Baclaran",
+    departure: "07:00",
+    arrival: "07:45",
+    status: "on-time",
+  },
+  {
+    route: "LRT-2",
+    origin: "Recto",
+    destination: "Antipolo",
+    departure: "06:45",
+    arrival: "07:30",
+    status: "delayed",
+  },
+  {
+    route: "PNR",
+    origin: "Tutuban",
+    destination: "Alabang",
+    departure: "06:15",
+    arrival: "07:50",
+    status: "cancelled",
+  },
 ];
 
 const tripStatusColor: Record<string, string> = {
@@ -781,7 +1023,13 @@ export function TransportationSchedule() {
               <span style={{ color: "var(--ph-text-primary)", fontSize: "var(--ph-text-sm)" }}>
                 {t.origin} → {t.destination}
               </span>
-              <span style={{ color: "var(--ph-text-tertiary)", fontSize: "var(--ph-text-xs)", display: "block" }}>
+              <span
+                style={{
+                  color: "var(--ph-text-tertiary)",
+                  fontSize: "var(--ph-text-xs)",
+                  display: "block",
+                }}
+              >
                 {t.departure} – {t.arrival}
               </span>
             </div>
@@ -795,7 +1043,14 @@ export function TransportationSchedule() {
                 color: tripStatusColor[t.status],
               }}
             >
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: tripStatusColor[t.status] }} />
+              <span
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: "50%",
+                  background: tripStatusColor[t.status],
+                }}
+              />
               {tripStatusLabel[t.status]}
             </span>
           </div>

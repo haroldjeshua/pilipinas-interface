@@ -6,10 +6,10 @@ description: "Using PhThemeProvider to sync data-ph-theme with dark mode in Reac
 Wrap your app with `PhThemeProvider` to sync `data-ph-theme` with dark mode:
 
 ```tsx
-import { PhThemeProvider } from '@pilipinas/themes'
+import { PhThemeProvider } from "@pilipinas/themes";
 
 export default function RootLayout({ children }) {
-  return <PhThemeProvider>{children}</PhThemeProvider>
+  return <PhThemeProvider>{children}</PhThemeProvider>;
 }
 ```
 
@@ -21,10 +21,10 @@ If you use an existing theme system (like Fumadocs' `.dark` class), you can skip
 // ThemeSync — syncs .dark class → data-ph-theme attribute
 useEffect(() => {
   const observer = new MutationObserver(() => {
-    const isDark = document.documentElement.classList.contains('dark')
-    document.documentElement.setAttribute('data-ph-theme', isDark ? 'dark' : 'light')
-  })
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-  return () => observer.disconnect()
-}, [])
+    const isDark = document.documentElement.classList.contains("dark");
+    document.documentElement.setAttribute("data-ph-theme", isDark ? "dark" : "light");
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}, []);
 ```

@@ -1,23 +1,16 @@
-import { researchSource } from '@/lib/source'
-import { getMDXComponents } from '@/components/mdx'
-import {
-  DocsBody,
-  DocsPage,
-} from 'fumadocs-ui/layouts/docs/page'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import { researchSource } from "@/lib/source";
+import { getMDXComponents } from "@/components/mdx";
+import { DocsBody, DocsPage } from "fumadocs-ui/layouts/docs/page";
+import { notFound } from "next/navigation";
+import Link from "next/link";
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-  const page = researchSource.getPage([slug])
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = researchSource.getPage([slug]);
 
-  if (!page) notFound()
+  if (!page) notFound();
 
-  const MDXContent = page.data.body
+  const MDXContent = page.data.body;
 
   return (
     <DocsPage toc={page.data.toc} full={false}>
@@ -28,31 +21,28 @@ export default async function Page({
         >
           ← Back to research
         </Link>
-        <MDXContent
-          components={getMDXComponents()}
-        />
+        <MDXContent components={getMDXComponents()} />
       </DocsBody>
     </DocsPage>
-  )
+  );
 }
 
 export function generateStaticParams() {
-  return researchSource.getPages().filter((p) => p.slugs.length > 0).map((page) => ({
-    slug: page.slugs[0],
-  }))
+  return researchSource
+    .getPages()
+    .filter((p) => p.slugs.length > 0)
+    .map((page) => ({
+      slug: page.slugs[0],
+    }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-  const page = researchSource.getPage([slug])
-  if (!page) return null
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = researchSource.getPage([slug]);
+  if (!page) return null;
 
   return {
     title: page.data.title,
     description: page.data.description,
-  }
+  };
 }

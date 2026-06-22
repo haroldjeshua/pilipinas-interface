@@ -37,5 +37,5 @@ const SVGComponent = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#FED141"
     />
   </svg>
-)
-export default SVGComponent
+);
+export default SVGComponent;

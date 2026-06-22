@@ -35,7 +35,7 @@ A complete theme file has three sections, matching the three-layer architecture:
   --ph-green-300: oklch(0.871 0.136 154);
   --ph-green-500: oklch(0.723 0.192 150);
   --ph-green-700: oklch(0.527 0.137 150);
-  --ph-green-900: oklch(0.393 0.090 153);
+  --ph-green-900: oklch(0.393 0.09 153);
 }
 
 /* 2. Semantic token overrides (required) */
@@ -126,23 +126,19 @@ Any element inside `.admin-panel` inherits the overridden values.
 ### Via HTML Attribute
 
 ```html
-<html data-ph-theme="agriculture">
+<html data-ph-theme="agriculture"></html>
 ```
 
 ### Via JavaScript
 
 ```js
-document.documentElement.setAttribute('data-ph-theme', 'agriculture');
+document.documentElement.setAttribute("data-ph-theme", "agriculture");
 ```
 
 ### Via PhThemeProvider
 
 ```tsx
-<PhThemeProvider
-  attribute="data-ph-theme"
-  defaultTheme="agriculture"
-  enableSystem={false}
->
+<PhThemeProvider attribute="data-ph-theme" defaultTheme="agriculture" enableSystem={false}>
   {children}
 </PhThemeProvider>
 ```
@@ -152,8 +148,9 @@ document.documentElement.setAttribute('data-ph-theme', 'agriculture');
 If you don't use React or next-themes, manage the `data-ph-theme` attribute directly:
 
 ```js
-document.documentElement.setAttribute('data-ph-theme',
-  document.documentElement.getAttribute('data-ph-theme') === 'dark' ? 'light' : 'dark'
+document.documentElement.setAttribute(
+  "data-ph-theme",
+  document.documentElement.getAttribute("data-ph-theme") === "dark" ? "light" : "dark"
 );
 ```
 
@@ -163,13 +160,13 @@ document.documentElement.setAttribute('data-ph-theme',
 
 Before publishing a theme, verify each item:
 
-| Check | How to verify |
-|---|---|
-| All text-on-background pairs pass WCAG AA | Use a contrast checker on each `--ph-text-*` + `--ph-surface-*` combination |
-| Dark mode covers all overridden semantic tokens | Every token in your `:root[data-ph-theme="my-theme"]` block has a dark mode counterpart |
-| Primitives are not duplicated | If a primitive value already exists in `primitives.css`, reference it with `var()` instead of redefining it |
-| No hardcoded colors in dark mode | Dark mode backgrounds use `color-mix()` or reference existing primitives — never hardcoded hex/oklch values |
-| Theme works without JavaScript | The theme is entirely CSS — it should work even if JS fails to load |
+| Check                                           | How to verify                                                                                               |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| All text-on-background pairs pass WCAG AA       | Use a contrast checker on each `--ph-text-*` + `--ph-surface-*` combination                                 |
+| Dark mode covers all overridden semantic tokens | Every token in your `:root[data-ph-theme="my-theme"]` block has a dark mode counterpart                     |
+| Primitives are not duplicated                   | If a primitive value already exists in `primitives.css`, reference it with `var()` instead of redefining it |
+| No hardcoded colors in dark mode                | Dark mode backgrounds use `color-mix()` or reference existing primitives — never hardcoded hex/oklch values |
+| Theme works without JavaScript                  | The theme is entirely CSS — it should work even if JS fails to load                                         |
 
 ---
 

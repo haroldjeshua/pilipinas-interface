@@ -20,7 +20,7 @@
   --ph-trust-verified-bg: rgba(26, 125, 58, 0.15);
   --ph-trust-pending: oklch(0.803 0.165 84);
   --ph-trust-pending-bg: rgba(184, 122, 0, 0.15);
-  --ph-trust-unverified: oklch(0.600 0.000 90);
+  --ph-trust-unverified: oklch(0.6 0 90);
   --ph-trust-unverified-bg: rgba(90, 90, 90, 0.15);
   --ph-trust-official: oklch(0.706 0.153 262);
   --ph-trust-official-bg: rgba(0, 85, 184, 0.15);

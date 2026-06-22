@@ -47,7 +47,7 @@ decisions that should already have good answers:
   service status, transportation, barangay directories — that don't just
   copy foreign patterns built for different contexts?
 
-Nobody has answered these questions well *and* published the answer as a
+Nobody has answered these questions well _and_ published the answer as a
 reusable foundation. That gap is what this project exists to fill.
 
 ## What This Is Not
@@ -73,7 +73,7 @@ reusable foundation. That gap is what this project exists to fill.
 The ecosystem is organized as a monorepo. Not all packages exist yet —
 this is the intended long-term shape, not a build order. Packages get
 created when a body of documented patterns is stable enough that
-*installing* it is more useful than copy-pasting it.
+_installing_ it is more useful than copy-pasting it.
 
 ```
 pilipinas-interface/
@@ -95,12 +95,13 @@ pilipinas-interface/
 **Current packages:**
 
 `@pilipinas/themes` — the token foundation. Three-layer architecture:
-  - Primitive tokens: raw values (color ramps, spacing, type scale,
-    radii, motion durations)
-  - Semantic tokens: role-based mappings shaped by Philippine-specific
-    contexts (status/alert urgency levels, trust/verification indicators,
-    outdoor-readable contrast, semantic roles for public information)
-  - Component tokens: scoped per pattern, referencing semantic tokens
+
+- Primitive tokens: raw values (color ramps, spacing, type scale,
+  radii, motion durations)
+- Semantic tokens: role-based mappings shaped by Philippine-specific
+  contexts (status/alert urgency levels, trust/verification indicators,
+  outdoor-readable contrast, semantic roles for public information)
+- Component tokens: scoped per pattern, referencing semantic tokens
 
 **Planned future packages** (labels only until patterns mature):
 `@pilipinas/patterns`, `@pilipinas/icons`, `@pilipinas/maps`,
@@ -115,7 +116,7 @@ connectivity realities for Filipino users, multilingual typography for
 Filipino/English, color/contrast for outdoor and low-end screen
 conditions, content design for code-switching, PH address/geographic
 data structures, urgency and trust signaling in a local context.
-Research notes can be published *before* any code exists.
+Research notes can be published _before_ any code exists.
 
 **Patterns** (`content/patterns/`) — interaction models and information
 architecture for Filipino digital contexts. Not a component library.
@@ -123,13 +124,13 @@ Patterns are documented with: the problem being solved, the reasoning,
 reference code (copy-and-adapt, shadcn-style), and what tokens from
 `@pilipinas/themes` are in use. Priority order:
 
-  - Tier 1 (start here): Forms and service flows — address inputs,
-    government ID validation, multi-step flows, Filipino/English field
-    labels. Highest utility across the broadest range of builders.
-  - Tier 2: Public status patterns — disaster/emergency alerts, service
-    availability, public announcement layouts.
-  - Tier 3: Data and directory patterns — election results, barangay
-    directories, transportation information, public procurement display.
+- Tier 1 (start here): Forms and service flows — address inputs,
+  government ID validation, multi-step flows, Filipino/English field
+  labels. Highest utility across the broadest range of builders.
+- Tier 2: Public status patterns — disaster/emergency alerts, service
+  availability, public announcement layouts.
+- Tier 3: Data and directory patterns — election results, barangay
+  directories, transportation information, public procurement display.
 
 **Experiments** (`content/experiments/`) — the lab. Motion studies,
 typographic explorations, half-formed ideas, things that might inform a

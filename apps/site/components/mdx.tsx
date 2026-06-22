@@ -1,5 +1,5 @@
-import defaultMdxComponents from 'fumadocs-ui/mdx'
-import type { MDXComponents } from 'mdx/types'
+import defaultMdxComponents from "fumadocs-ui/mdx";
+import type { MDXComponents } from "mdx/types";
 import {
   BarangayCard,
   BarangayDirectory,
@@ -14,7 +14,7 @@ import {
   TransportationSchedule,
   ShowcaseWrapper,
   ThemePreview,
-} from './theme-showcase'
+} from "./theme-showcase";
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
@@ -33,5 +33,5 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ShowcaseWrapper,
     ThemePreview,
     ...components,
-  }
+  };
 }

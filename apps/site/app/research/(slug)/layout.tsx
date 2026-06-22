@@ -1,10 +1,10 @@
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'
-import type { ReactNode } from 'react'
-import { docsOptions } from '@/lib/layout.shared'
-import { getDocsTree } from '@/lib/tree'
+import { DocsLayout } from "fumadocs-ui/layouts/docs";
+import type { ReactNode } from "react";
+import { docsOptions } from "@/lib/layout.shared";
+import { getDocsTree } from "@/lib/tree";
 
 export default function ResearchSlugLayout({ children }: { children: ReactNode }) {
-  const tree = getDocsTree()
+  const tree = getDocsTree();
 
   return (
     <DocsLayout
@@ -17,5 +17,5 @@ export default function ResearchSlugLayout({ children }: { children: ReactNode }
     >
       {children}
     </DocsLayout>
-  )
+  );
 }

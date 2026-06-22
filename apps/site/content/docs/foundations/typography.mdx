@@ -3,15 +3,13 @@ title: Typography
 description: "Type scale, line heights, font weights, and multilingual typography calibrated for Filipino and English"
 ---
 
-import { Callout } from 'fumadocs-ui/components/callout'
+import { Callout } from "fumadocs-ui/components/callout";
 
 # Typography
 
 Filipino digital interfaces nearly always operate in a bilingual or code-switching mode. A single page, form, or sentence may shift between Filipino and English several times. This is not a translation problem — it is a typographic problem. The type system handles both languages gracefully.
 
 For the full reasoning behind these decisions, see [Multilingual Typography: Filipino and English on Screen](/research/03-typography-filipino-english).
-
-
 
 ---
 
@@ -29,19 +27,21 @@ Down the line, a companion project for Filipino free fonts (curated typefaces by
 
 The type scale follows a **1.25 modular scale** (major third), matching Tailwind v4's defaults but with line heights adjusted for Filipino text.
 
-| Token | Size | Line Height | Usage |
-|-------|------|-------------|-------|
-| `--ph-text-xs` | 0.75rem (12px) | 1.5 | Captions, metadata, helper text |
-| `--ph-text-sm` | 0.875rem (14px) | 1.6 | Form labels, secondary text |
-| `--ph-text-base` | 1rem (16px) | 1.6 | Body text, paragraphs |
-| `--ph-text-lg` | 1.125rem (18px) | 1.5 | Lead / intro text |
-| `--ph-text-xl` | 1.25rem (20px) | 1.4 | Subheadings |
-| `--ph-text-2xl` | 1.5rem (24px) | 1.3 | Section headings |
-| `--ph-text-3xl` | 1.875rem (30px) | 1.2 | Page headings |
-| `--ph-text-4xl` | 2.25rem (36px) | 1.15 | Hero headings (sparingly) |
+| Token            | Size            | Line Height | Usage                           |
+| ---------------- | --------------- | ----------- | ------------------------------- |
+| `--ph-text-xs`   | 0.75rem (12px)  | 1.5         | Captions, metadata, helper text |
+| `--ph-text-sm`   | 0.875rem (14px) | 1.6         | Form labels, secondary text     |
+| `--ph-text-base` | 1rem (16px)     | 1.6         | Body text, paragraphs           |
+| `--ph-text-lg`   | 1.125rem (18px) | 1.5         | Lead / intro text               |
+| `--ph-text-xl`   | 1.25rem (20px)  | 1.4         | Subheadings                     |
+| `--ph-text-2xl`  | 1.5rem (24px)   | 1.3         | Section headings                |
+| `--ph-text-3xl`  | 1.875rem (30px) | 1.2         | Page headings                   |
+| `--ph-text-4xl`  | 2.25rem (36px)  | 1.15        | Hero headings (sparingly)       |
 
 <Callout type="warning">
-  At 12px, Filipino text with diacritics and longer words may become difficult to read on low-resolution screens. Use `text-xs` sparingly. For captions and helper text that include Filipino content, prefer `text-sm` (14px) as the smallest reliable size.
+  At 12px, Filipino text with diacritics and longer words may become difficult to read on
+  low-resolution screens. Use `text-xs` sparingly. For captions and helper text that include
+  Filipino content, prefer `text-sm` (14px) as the smallest reliable size.
 </Callout>
 
 ### In Tailwind
@@ -65,12 +65,12 @@ text-4xl    → 2.25rem
 
 Line heights are the most Filipino-specific part of the type system. Because Filipino has longer average word length (6–8 characters vs 5.1 for English) and affix-heavy structure, lines pack more densely and need more vertical room.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--ph-leading-tight` | 1.25 | Headings, short text |
-| `--ph-leading-snug` | 1.375 | UI labels, form fields |
-| `--ph-leading-normal` | 1.6 | Body text (mixed Filipino/English) |
-| `--ph-leading-relaxed` | 1.75 | Captions, helper text, long-form reading |
+| Token                  | Value | Usage                                    |
+| ---------------------- | ----- | ---------------------------------------- |
+| `--ph-leading-tight`   | 1.25  | Headings, short text                     |
+| `--ph-leading-snug`    | 1.375 | UI labels, form fields                   |
+| `--ph-leading-normal`  | 1.6   | Body text (mixed Filipino/English)       |
+| `--ph-leading-relaxed` | 1.75  | Captions, helper text, long-form reading |
 
 In Tailwind, these correspond to `leading-tight`, `leading-snug`, `leading-normal`, and `leading-relaxed`.
 
@@ -81,19 +81,22 @@ In Tailwind, these correspond to `leading-tight`, `leading-snug`, `leading-norma
 ```
 
 <Callout type="info">
-  These are intentionally higher than typical English-only defaults (1.4–1.5 for body) because code-switched sentences wrap unpredictably. A short English phrase like "for your reference" (17 chars) followed by "napakahalaga nito" (15 chars) has similar length but very different syllable density — the line height must accommodate both.
+  These are intentionally higher than typical English-only defaults (1.4–1.5 for body) because
+  code-switched sentences wrap unpredictably. A short English phrase like "for your reference" (17
+  chars) followed by "napakahalaga nito" (15 chars) has similar length but very different syllable
+  density — the line height must accommodate both.
 </Callout>
 
 ---
 
 ## Font Weights
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--ph-font-weight-regular` | 400 | Body text, paragraphs, form values |
-| `--ph-font-weight-medium` | 500 | Form labels, navigation, emphasis |
-| `--ph-font-weight-semibold` | 600 | Subheadings, primary button labels |
-| `--ph-font-weight-bold` | 700 | Headings, display text |
+| Token                       | Value | Usage                              |
+| --------------------------- | ----- | ---------------------------------- |
+| `--ph-font-weight-regular`  | 400   | Body text, paragraphs, form values |
+| `--ph-font-weight-medium`   | 500   | Form labels, navigation, emphasis  |
+| `--ph-font-weight-semibold` | 600   | Subheadings, primary button labels |
+| `--ph-font-weight-bold`     | 700   | Headings, display text             |
 
 Weight distribution is consistent across Latin Extended characters, so no special Filipino-specific adjustments are needed at the weight level.
 
@@ -128,7 +131,9 @@ Both Filipino and English use sentence case for UI copy. Proper nouns, borrowed 
 Filipino generally follows Spanish/English punctuation conventions for UI contexts. No special token-level considerations.
 
 <Callout type="info">
-  Typography accessibility is covered in detail on the [Accessibility page](/docs/foundations/accessibility) — minimum readable sizes, contrast requirements for text on backgrounds, and reading order considerations for mixed-language content.
+  Typography accessibility is covered in detail on the [Accessibility
+  page](/docs/foundations/accessibility) — minimum readable sizes, contrast requirements for text on
+  backgrounds, and reading order considerations for mixed-language content.
 </Callout>
 
 ---
@@ -139,40 +144,40 @@ All typography tokens are defined in `packages/themes/src/tokens/primitives.css`
 
 ### Type Scale
 
-| Token | Value |
-|-------|-------|
-| `--ph-text-xs` | 0.75rem |
-| `--ph-text-sm` | 0.875rem |
-| `--ph-text-base` | 1rem |
-| `--ph-text-lg` | 1.125rem |
-| `--ph-text-xl` | 1.25rem |
-| `--ph-text-2xl` | 1.5rem |
-| `--ph-text-3xl` | 1.875rem |
-| `--ph-text-4xl` | 2.25rem |
+| Token            | Value    |
+| ---------------- | -------- |
+| `--ph-text-xs`   | 0.75rem  |
+| `--ph-text-sm`   | 0.875rem |
+| `--ph-text-base` | 1rem     |
+| `--ph-text-lg`   | 1.125rem |
+| `--ph-text-xl`   | 1.25rem  |
+| `--ph-text-2xl`  | 1.5rem   |
+| `--ph-text-3xl`  | 1.875rem |
+| `--ph-text-4xl`  | 2.25rem  |
 
 ### Line Height
 
-| Token | Value |
-|-------|-------|
-| `--ph-leading-tight` | 1.25 |
-| `--ph-leading-snug` | 1.375 |
-| `--ph-leading-normal` | 1.6 |
-| `--ph-leading-relaxed` | 1.75 |
+| Token                  | Value |
+| ---------------------- | ----- |
+| `--ph-leading-tight`   | 1.25  |
+| `--ph-leading-snug`    | 1.375 |
+| `--ph-leading-normal`  | 1.6   |
+| `--ph-leading-relaxed` | 1.75  |
 
 ### Font Weight
 
-| Token | Value |
-|-------|-------|
-| `--ph-font-weight-regular` | 400 |
-| `--ph-font-weight-medium` | 500 |
-| `--ph-font-weight-semibold` | 600 |
-| `--ph-font-weight-bold` | 700 |
+| Token                       | Value |
+| --------------------------- | ----- |
+| `--ph-font-weight-regular`  | 400   |
+| `--ph-font-weight-medium`   | 500   |
+| `--ph-font-weight-semibold` | 600   |
+| `--ph-font-weight-bold`     | 700   |
 
 ### Legacy Aliases
 
 The following backward-compatible aliases exist but new code should use the modern tokens above:
 
-| Legacy Token | Maps To |
-|-------------|---------|
-| `--ph-font-size-xs` through `--ph-font-size-4xl` | `--ph-text-xs` through `--ph-text-4xl` |
-| `--ph-line-height-xs` through `--ph-line-height-4xl` | Various `--ph-leading-*` tokens |
+| Legacy Token                                         | Maps To                                |
+| ---------------------------------------------------- | -------------------------------------- |
+| `--ph-font-size-xs` through `--ph-font-size-4xl`     | `--ph-text-xs` through `--ph-text-4xl` |
+| `--ph-line-height-xs` through `--ph-line-height-4xl` | Various `--ph-leading-*` tokens        |

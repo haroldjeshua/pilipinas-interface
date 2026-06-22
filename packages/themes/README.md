@@ -63,11 +63,11 @@ export default function RootLayout({ children }) {
 
 Three layers, strict order:
 
-| Layer | File | Purpose |
-|---|---|---|
-| Primitives | `primitives.css` | Raw values (colors, spacing, type scale, radii, motion) |
-| Semantic | `semantic.css` | Role-based mappings referencing primitives |
-| Mode | `themes/default/dark.css` | Dark mode overrides of semantic tokens only |
+| Layer      | File                      | Purpose                                                 |
+| ---------- | ------------------------- | ------------------------------------------------------- |
+| Primitives | `primitives.css`          | Raw values (colors, spacing, type scale, radii, motion) |
+| Semantic   | `semantic.css`            | Role-based mappings referencing primitives              |
+| Mode       | `themes/default/dark.css` | Dark mode overrides of semantic tokens only             |
 
 ## Token Categories
 
@@ -104,7 +104,7 @@ as utility classes:
 Then use:
 
 ```html
-<div class="bg-surface-base text-text-primary border-border-default rounded-md">
+<div class="bg-surface-base text-text-primary border-border-default rounded-md"></div>
 ```
 
 ## What This Is Not

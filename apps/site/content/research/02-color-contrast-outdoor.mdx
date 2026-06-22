@@ -4,7 +4,7 @@ date: 2026-06-16
 status: draft
 ---
 
-import { Callout } from 'fumadocs-ui/components/callout'
+import { Callout } from "fumadocs-ui/components/callout";
 
 ## Purpose
 
@@ -51,12 +51,12 @@ design system can control.
 
 ### Text Contrast
 
-| Context | WCAG Minimum | Pilipinas Target | Rationale |
-|---|---|---|---|
-| Body text (normal, &lt;18px) | 4.5:1 | **7:1 minimum** | Outdoor readability on 400-nit displays |
-| Large text (≥18px bold, ≥24px) | 3:1 | **4.5:1 minimum** | Matches WCAG normal-text rule as a baseline |
-| UI labels, captions | 3:1 | **4.5:1 minimum** | Critical for form completion errors |
-| Placeholder text | No spec | **3:1** | Not interactive, but must be legible |
+| Context                        | WCAG Minimum | Pilipinas Target  | Rationale                                   |
+| ------------------------------ | ------------ | ----------------- | ------------------------------------------- |
+| Body text (normal, &lt;18px)   | 4.5:1        | **7:1 minimum**   | Outdoor readability on 400-nit displays     |
+| Large text (≥18px bold, ≥24px) | 3:1          | **4.5:1 minimum** | Matches WCAG normal-text rule as a baseline |
+| UI labels, captions            | 3:1          | **4.5:1 minimum** | Critical for form completion errors         |
+| Placeholder text               | No spec      | **3:1**           | Not interactive, but must be legible        |
 
 ### Non-Text Contrast (UI Components and Icons)
 
@@ -85,16 +85,16 @@ body text against background.
 
 **Recommended light surface hierarchy:**
 
-| Token | Light mode value | WCAG ratio against white |
-|---|---|---|
-| Surface (page background) | `#FFFFFF` | — |
-| Surface (card/elevated) | `#F5F5F5` or `#FAFAFA` | — |
-| Text (primary) | `#1A1A1A` | 15.9:1 on white |
-| Text (secondary) | `#4A4A4A` | 8.6:1 on white |
-| Text (tertiary / muted) | `#7A7A7A` | 4.8:1 on white |
-| Text (disabled) | `#A0A0A0` | 2.9:1 on white |
-| Border (default) | `#D4D4D4` | 1.5:1 on white (passive — not for interactive elements) |
-| Border (interactive) | `#A0A0A0` | 2.9:1 on white (informational, not text) |
+| Token                     | Light mode value       | WCAG ratio against white                                |
+| ------------------------- | ---------------------- | ------------------------------------------------------- |
+| Surface (page background) | `#FFFFFF`              | —                                                       |
+| Surface (card/elevated)   | `#F5F5F5` or `#FAFAFA` | —                                                       |
+| Text (primary)            | `#1A1A1A`              | 15.9:1 on white                                         |
+| Text (secondary)          | `#4A4A4A`              | 8.6:1 on white                                          |
+| Text (tertiary / muted)   | `#7A7A7A`              | 4.8:1 on white                                          |
+| Text (disabled)           | `#A0A0A0`              | 2.9:1 on white                                          |
+| Border (default)          | `#D4D4D4`              | 1.5:1 on white (passive — not for interactive elements) |
+| Border (interactive)      | `#A0A0A0`              | 2.9:1 on white (informational, not text)                |
 
 _Numbers are approximate and will be formalized in the token generation
 step. The principle is the main constraint: secondary text at 8:1+
@@ -111,11 +111,11 @@ achieve 7:1 minimum.
 The PH flag colors (blue `#0032A0`, red `#BF0D3E`, yellow `#FED141`)
 serve as the accent palette. Their contrast characteristics:
 
-| Color | Against white (light text on light surfaces) | Against black (text on dark surfaces) |
-|---|---|---|
-| Blue `#0032A0` | — | 13.4:1 |
-| Red `#BF0D3E` | — | 5.4:1 |
-| Yellow `#FED141` | 1.3:1 (fails all contrast) | 10.3:1 |
+| Color            | Against white (light text on light surfaces) | Against black (text on dark surfaces) |
+| ---------------- | -------------------------------------------- | ------------------------------------- |
+| Blue `#0032A0`   | —                                            | 13.4:1                                |
+| Red `#BF0D3E`    | —                                            | 5.4:1                                 |
+| Yellow `#FED141` | 1.3:1 (fails all contrast)                   | 10.3:1                                |
 
 **Key finding:** The yellow flag color fails all text contrast against
 white. It must never be used for text or interactive elements on light

@@ -87,7 +87,7 @@ Eligibility → Information → Documents → Review → Confirmation
    information, the actual application content.
 3. **Documents:** File uploads, ID references, supporting attachments.
    Should appear after information so the form can tell the user
-   *exactly* which documents are needed, rather than a generic list.
+   _exactly_ which documents are needed, rather than a generic list.
 4. **Review:** Full summary of all entered data and uploaded documents.
    Editable via "change" links back to the relevant step. Must include
    a clear disclaimer: "By submitting, you confirm that the information
@@ -103,6 +103,7 @@ you close the tab, you start over. This is unacceptable for public
 service contexts.
 
 **Pattern requirement:** Every multi-step flow must support:
+
 - Back navigation (to any previous step, not just the immediate one)
 - Save-and-resume (localStorage auto-save)
 - Exit-with-code (provide a resume code if the user needs to switch

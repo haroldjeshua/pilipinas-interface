@@ -8,17 +8,17 @@
 
 :root {
   /* Font family */
-  --ph-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --ph-font-family: "Inter", system-ui, -apple-system, sans-serif;
 
   /* Font sizes */
-  --ph-font-size-xs: 0.75rem;    /* 12px */
-  --ph-font-size-sm: 0.875rem;   /* 14px */
-  --ph-font-size-base: 1rem;     /* 16px */
-  --ph-font-size-lg: 1.125rem;   /* 18px */
-  --ph-font-size-xl: 1.25rem;    /* 20px */
-  --ph-font-size-2xl: 1.5rem;    /* 24px */
-  --ph-font-size-3xl: 1.875rem;  /* 30px */
-  --ph-font-size-4xl: 2.25rem;   /* 36px */
+  --ph-font-size-xs: 0.75rem; /* 12px */
+  --ph-font-size-sm: 0.875rem; /* 14px */
+  --ph-font-size-base: 1rem; /* 16px */
+  --ph-font-size-lg: 1.125rem; /* 18px */
+  --ph-font-size-xl: 1.25rem; /* 20px */
+  --ph-font-size-2xl: 1.5rem; /* 24px */
+  --ph-font-size-3xl: 1.875rem; /* 30px */
+  --ph-font-size-4xl: 2.25rem; /* 36px */
 
   /* Line heights — higher than English-only defaults for Filipino */
   --ph-line-height-xs: 1.5;

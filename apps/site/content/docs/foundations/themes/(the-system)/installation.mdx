@@ -16,8 +16,8 @@ pnpm add @pilipinas/themes
 This pulls in primitives, semantic tokens, and the default dark mode. You can also import specific layers:
 
 ```css
-@import "@pilipinas/themes/index.css";       /* all tokens + light theme */
-@import "@pilipinas/themes/theme.css";        /* + Tailwind v4 @theme integration */
+@import "@pilipinas/themes/index.css"; /* all tokens + light theme */
+@import "@pilipinas/themes/theme.css"; /* + Tailwind v4 @theme integration */
 ```
 
 ### Tailwind v4 Integration
@@ -29,10 +29,12 @@ Import `theme.css` for Tailwind v4 `@theme` bindings:
 @import "tailwindcss";
 ```
 
-This maps every ph-* token to a Tailwind utility:
+This maps every ph-\* token to a Tailwind utility:
 
 ```html
-<div class="bg-surface-base text-text-primary border border-border-default rounded-lg p-4 shadow-sm">
+<div
+  class="bg-surface-base text-text-primary border border-border-default rounded-lg p-4 shadow-sm"
+>
   <p class="text-text-secondary">This uses semantic tokens.</p>
 </div>
 ```

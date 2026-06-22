@@ -84,7 +84,9 @@ export function BilingualFormProvider({
   return (
     <LangContext.Provider value={{ lang, setLang }}>
       {/* Language toggle */}
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "var(--ph-space-4)" }}>
+      <div
+        style={{ display: "flex", justifyContent: "flex-end", marginBottom: "var(--ph-space-4)" }}
+      >
         <button
           onClick={() => setLang(lang === "fil" ? "en" : "fil")}
           aria-label={lang === "fil" ? "Switch to English" : "Lumipat sa Filipino"}
@@ -154,7 +156,9 @@ export default function BilingualField({
           ({oppositeLabel})
         </span>
         {required && (
-          <span aria-hidden="true" style={{ color: "var(--ph-status-error)" }}>*</span>
+          <span aria-hidden="true" style={{ color: "var(--ph-status-error)" }}>
+            *
+          </span>
         )}
       </label>
 
@@ -286,15 +290,15 @@ This is configurable in the pattern via the `lang` prop on each field.
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-space-1, -2, -3, -4` | Padding and gaps |
-| `--ph-font-size-xs, -sm` | Helper text, labels |
-| `--ph-text-primary, -tertiary` | Labels and hints |
-| `--ph-surface-page` | Form background |
-| `--ph-border-default` | Input borders |
-| `--ph-status-error` | Error text |
-| `--ph-radius-md` | Input corner radius |
+| Token                                           | Usage               |
+| ----------------------------------------------- | ------------------- |
+| `--ph-space-1, -2, -3, -4`                      | Padding and gaps    |
+| `--ph-font-size-xs, -sm`                        | Helper text, labels |
+| `--ph-text-primary, -tertiary`                  | Labels and hints    |
+| `--ph-surface-page`                             | Form background     |
+| `--ph-border-default`                           | Input borders       |
+| `--ph-status-error`                             | Error text          |
+| `--ph-radius-md`                                | Input corner radius |
 | `--ph-motion-duration-fast, -easing-decelerate` | Toggle button hover |
 
 ## Adapting This Pattern

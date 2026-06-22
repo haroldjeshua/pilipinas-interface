@@ -21,24 +21,25 @@ Because primitives (color scales, spacing, type, radii) are mode-agnostic, dark 
 }
 ```
 
-The same `--ph-blue-500` primitive serves both light and dark mode. Only its *usage* — what receives that value — changes.
+The same `--ph-blue-500` primitive serves both light and dark mode. Only its _usage_ — what receives that value — changes.
 
 This means:
+
 - **No duplicated color scales** — primitives.css is the single source of truth for every hex value
 - **No drift** — dark mode can't get out of sync because it never holds its own copy of a color
 - **Custom themes inherit the same behavior** — override the same semantic tokens and get dark mode for free
 
 ### What Gets Remapped
 
-| Category | Tokens | Dark Strategy |
-|---|---|---|
-| Surface | `--ph-surface-base`, `--ph-surface-subtle`, `--ph-surface-muted`, `--ph-surface-overlay` | Shift to dark end of neutral scale |
-| Text | `--ph-text-primary`, `--ph-text-secondary`, `--ph-text-tertiary`, `--ph-text-disabled`, `--ph-text-inverse` | Invert hierarchy — dark surface gets light text |
-| Border | `--ph-border-subtle`, `--ph-border-default`, `--ph-border-strong` | Reverse lightness order |
-| Brand | `--ph-brand-muted` | Only muted needs re-mapping (base and hover use primitives that work in both modes) |
-| Status | `--ph-status-*-muted` backgrounds, `--ph-status-*-text` | Muted → `color-mix()`, text → lighter shade |
-| Alert | `--ph-alert-*-text` | Lighter text on same alert backgrounds |
-| Trust | `--ph-trust-*` | Keep same hue, adjust lightness |
+| Category | Tokens                                                                                                      | Dark Strategy                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Surface  | `--ph-surface-base`, `--ph-surface-subtle`, `--ph-surface-muted`, `--ph-surface-overlay`                    | Shift to dark end of neutral scale                                                  |
+| Text     | `--ph-text-primary`, `--ph-text-secondary`, `--ph-text-tertiary`, `--ph-text-disabled`, `--ph-text-inverse` | Invert hierarchy — dark surface gets light text                                     |
+| Border   | `--ph-border-subtle`, `--ph-border-default`, `--ph-border-strong`                                           | Reverse lightness order                                                             |
+| Brand    | `--ph-brand-muted`                                                                                          | Only muted needs re-mapping (base and hover use primitives that work in both modes) |
+| Status   | `--ph-status-*-muted` backgrounds, `--ph-status-*-text`                                                     | Muted → `color-mix()`, text → lighter shade                                         |
+| Alert    | `--ph-alert-*-text`                                                                                         | Lighter text on same alert backgrounds                                              |
+| Trust    | `--ph-trust-*`                                                                                              | Keep same hue, adjust lightness                                                     |
 
 ---
 
@@ -65,7 +66,7 @@ A bridge component observes class changes on `<html>` and syncs the `data-ph-the
 In light mode, status muted backgrounds use fixed palette tones:
 
 ```css
---ph-status-success-muted: var(--ph-green-50);  /* #f0fdf4 */
+--ph-status-success-muted: var(--ph-green-50); /* #f0fdf4 */
 ```
 
 In dark mode, the same token uses `color-mix()`:
@@ -92,8 +93,9 @@ For smooth transitions, add a global CSS transition on color properties:
 
 ```css
 html {
-  transition: background-color var(--ph-duration-base) var(--ph-easing-default),
-              color var(--ph-duration-base) var(--ph-easing-default);
+  transition:
+    background-color var(--ph-duration-base) var(--ph-easing-default),
+    color var(--ph-duration-base) var(--ph-easing-default);
 }
 ```
 

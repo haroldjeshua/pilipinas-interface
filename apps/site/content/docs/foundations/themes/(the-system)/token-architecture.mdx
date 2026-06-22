@@ -17,7 +17,7 @@ Declared in `:root`. These carry no semantic meaning — they are the palette, s
 
 ```css
 --ph-blue-500: oklch(0.376 0.183 263);
---ph-neutral-50: oklch(0.976 0.000 90);
+--ph-neutral-50: oklch(0.976 0 90);
 --ph-space-4: 1rem;
 --ph-text-lg: 1.125rem;
 ```
@@ -38,10 +38,11 @@ Also declared in `:root`. These reference primitives only. They are the layer yo
 
 ### Mode overrides
 
-Dark mode targets `[data-ph-theme="dark"], .dark` and remaps *only semantic tokens*. Primitives are never duplicated.
+Dark mode targets `[data-ph-theme="dark"], .dark` and remaps _only semantic tokens_. Primitives are never duplicated.
 
 ```css
-[data-ph-theme="dark"], .dark {
+[data-ph-theme="dark"],
+.dark {
   --ph-surface-base: var(--ph-neutral-950);
   --ph-text-primary: var(--ph-neutral-50);
   --ph-border-default: var(--ph-neutral-700);
@@ -50,14 +51,14 @@ Dark mode targets `[data-ph-theme="dark"], .dark` and remaps *only semantic toke
 
 ### Token Categories
 
-| Category | Examples | Purpose |
-|---|---|---|
-| Surface | `--ph-surface-base` through `--ph-surface-overlay` | 4-tier background hierarchy |
-| Text | `--ph-text-primary` through `--ph-text-disabled` | Reading hierarchy |
-| Border | `--ph-border-subtle` through `--ph-border-strong` | Dividers, inputs, focus rings |
-| Brand | `--ph-brand-default`, `--ph-brand-hover` | Primary actions, links |
-| Status | `--ph-status-{info,success,warning,error}` and `-muted`, `-text` | System feedback |
-| Alert | `--ph-alert-{advisory,watch,warning,danger}` | PH storm-signal urgency scale |
-| Trust | `--ph-trust-{official,verified,pending,unverified}` | Civic verification levels |
+| Category | Examples                                                         | Purpose                       |
+| -------- | ---------------------------------------------------------------- | ----------------------------- |
+| Surface  | `--ph-surface-base` through `--ph-surface-overlay`               | 4-tier background hierarchy   |
+| Text     | `--ph-text-primary` through `--ph-text-disabled`                 | Reading hierarchy             |
+| Border   | `--ph-border-subtle` through `--ph-border-strong`                | Dividers, inputs, focus rings |
+| Brand    | `--ph-brand-default`, `--ph-brand-hover`                         | Primary actions, links        |
+| Status   | `--ph-status-{info,success,warning,error}` and `-muted`, `-text` | System feedback               |
+| Alert    | `--ph-alert-{advisory,watch,warning,danger}`                     | PH storm-signal urgency scale |
+| Trust    | `--ph-trust-{official,verified,pending,unverified}`              | Civic verification levels     |
 
 See the interactive [Token Explorer](/docs/foundations/token-explorer) for the complete reference.

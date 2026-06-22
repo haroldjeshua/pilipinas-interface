@@ -1,5 +1,5 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared'
-import Logo from '@/components/logo'
+import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
+import Logo from "@/components/logo";
 
 function NavTitle() {
   return (
@@ -7,7 +7,7 @@ function NavTitle() {
       <Logo width={28} height={28} />
       <span className="font-semibold text-base">Pilipinas Interface</span>
     </span>
-  )
+  );
 }
 
 export function baseOptions(): BaseLayoutProps {
@@ -15,27 +15,26 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: <NavTitle />,
     },
-    githubUrl: 'https://github.com/haroldjeshua/pilipinas-interface',
+    githubUrl: "https://github.com/haroldjeshua/pilipinas-interface",
     links: [
       {
-        text: 'Docs',
-        url: '/docs',
+        text: "Docs",
+        url: "/docs",
       },
       {
-        text: 'Research',
-        url: '/research',
+        text: "Research",
+        url: "/research",
       },
       {
-        text: 'Experiments',
-        url: '/experiments',
+        text: "Experiments",
+        url: "/experiments",
       },
       {
-        text: 'Contributing',
-        url: '/contributing',
+        text: "Contributing",
+        url: "/contributing",
       },
-
     ],
-  }
+  };
 }
 
 export function docsOptions(): BaseLayoutProps {
@@ -43,6 +42,6 @@ export function docsOptions(): BaseLayoutProps {
     nav: {
       title: <NavTitle />,
     },
-    githubUrl: 'https://github.com/haroldjeshua/pilipinas-interface',
-  }
+    githubUrl: "https://github.com/haroldjeshua/pilipinas-interface",
+  };
 }

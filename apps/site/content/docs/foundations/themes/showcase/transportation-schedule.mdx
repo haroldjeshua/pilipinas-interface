@@ -15,30 +15,56 @@ A transportation schedule display showing Metro Manila train routes with real-ti
 
 ```tsx
 const trips = [
-  { route: "MRT-3", origin: "North Avenue", destination: "Taft Avenue", departure: "06:30", arrival: "07:15", status: "on-time" },
-  { route: "LRT-1", origin: "Roosevelt", destination: "Baclaran", departure: "07:00", arrival: "07:45", status: "on-time" },
-  { route: "LRT-2", origin: "Recto", destination: "Antipolo", departure: "06:45", arrival: "07:30", status: "delayed" },
-  { route: "PNR", origin: "Tutuban", destination: "Alabang", departure: "06:15", arrival: "07:50", status: "cancelled" },
+  {
+    route: "MRT-3",
+    origin: "North Avenue",
+    destination: "Taft Avenue",
+    departure: "06:30",
+    arrival: "07:15",
+    status: "on-time",
+  },
+  {
+    route: "LRT-1",
+    origin: "Roosevelt",
+    destination: "Baclaran",
+    departure: "07:00",
+    arrival: "07:45",
+    status: "on-time",
+  },
+  {
+    route: "LRT-2",
+    origin: "Recto",
+    destination: "Antipolo",
+    departure: "06:45",
+    arrival: "07:30",
+    status: "delayed",
+  },
+  {
+    route: "PNR",
+    origin: "Tutuban",
+    destination: "Alabang",
+    departure: "06:15",
+    arrival: "07:50",
+    status: "cancelled",
+  },
 ];
 
-const statusColor = { "on-time": "var(--ph-status-success)", delayed: "var(--ph-status-warning)", cancelled: "var(--ph-status-error)" };
+const statusColor = {
+  "on-time": "var(--ph-status-success)",
+  delayed: "var(--ph-status-warning)",
+  cancelled: "var(--ph-status-error)",
+};
 const statusLabel = { "on-time": "On Time", delayed: "Delayed", cancelled: "Cancelled" };
 
 <div className="border border-border-default rounded-lg">
   <div className="px-4 py-3 border-b border-border-subtle bg-surface-subtle">
-    <h3 className="m-0 text-sm font-semibold text-text-primary">
-      Metro Manila Train Schedule
-    </h3>
-    <p className="mt-1 text-xs text-text-tertiary">
-      As of 06:00 AM · Weekday schedule
-    </p>
+    <h3 className="m-0 text-sm font-semibold text-text-primary">Metro Manila Train Schedule</h3>
+    <p className="mt-1 text-xs text-text-tertiary">As of 06:00 AM · Weekday schedule</p>
   </div>
   <div className="px-4 py-2">
     {trips.map((t) => (
       <div className="flex items-center gap-3 py-3 border-b border-border-subtle">
-        <span className="font-semibold text-sm text-brand-default min-w-14">
-          {t.route}
-        </span>
+        <span className="font-semibold text-sm text-brand-default min-w-14">{t.route}</span>
         <div className="flex-1">
           <span className="text-text-primary text-sm">
             {t.origin} → {t.destination}
@@ -47,14 +73,17 @@ const statusLabel = { "on-time": "On Time", delayed: "Delayed", cancelled: "Canc
             {t.departure} – {t.arrival}
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: statusColor[t.status] }}>
+        <span
+          className="inline-flex items-center gap-1 text-xs font-medium"
+          style={{ color: statusColor[t.status] }}
+        >
           <span className="size-1.5 rounded-full" style={{ background: statusColor[t.status] }} />
           {statusLabel[t.status]}
         </span>
       </div>
     ))}
   </div>
-</div>
+</div>;
 ```
 
 ---
@@ -72,18 +101,18 @@ Transportation information is time-sensitive and needs to be scannable at a glan
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-brand-default` | Route code text (MRT-3, LRT-1, etc.) |
-| `--ph-text-primary` | Route descriptions |
-| `--ph-text-tertiary` | Schedule times, metadata |
-| `--ph-status-success` | On-time dot indicator |
-| `--ph-status-warning` | Delayed dot indicator |
-| `--ph-status-error` | Cancelled dot indicator |
-| `--ph-surface-subtle` | Header background |
-| `--ph-surface-base` | Row backgrounds |
-| `--ph-border-default` | Container border |
-| `--ph-border-subtle` | Row dividers |
-| `--ph-radius-lg` | Container border radius |
+| Token                 | Usage                                |
+| --------------------- | ------------------------------------ |
+| `--ph-brand-default`  | Route code text (MRT-3, LRT-1, etc.) |
+| `--ph-text-primary`   | Route descriptions                   |
+| `--ph-text-tertiary`  | Schedule times, metadata             |
+| `--ph-status-success` | On-time dot indicator                |
+| `--ph-status-warning` | Delayed dot indicator                |
+| `--ph-status-error`   | Cancelled dot indicator              |
+| `--ph-surface-subtle` | Header background                    |
+| `--ph-surface-base`   | Row backgrounds                      |
+| `--ph-border-default` | Container border                     |
+| `--ph-border-subtle`  | Row dividers                         |
+| `--ph-radius-lg`      | Container border radius              |
 
 In dark mode, the brand color remains visible as a lighter variant of the same hue, and status colors maintain their semantic meaning through retained saturation.

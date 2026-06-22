@@ -246,12 +246,25 @@ function copyToClipboard(text: string) {
   }
 }
 
-function SwatchCell({ value, mode, tokenName, onCopy }: { value: string; mode: string; tokenName?: string; onCopy: () => void }) {
+function SwatchCell({
+  value,
+  mode,
+  tokenName,
+  onCopy,
+}: {
+  value: string;
+  mode: string;
+  tokenName?: string;
+  onCopy: () => void;
+}) {
   return (
     <button
       className="inline-flex items-center gap-1.5 font-mono text-xs text-text-tertiary cursor-pointer hover:text-text-primary transition-colors"
-      onClick={(e) => { e.stopPropagation(); onCopy(); }}
-      title={`Copy ${mode} value`}
+      onClick={(e) => {
+        e.stopPropagation();
+        onCopy();
+      }}
+      title={`Copy ${tokenName ?? mode} value`}
     >
       <span
         className="size-5 rounded shrink-0 border border-border-subtle"
@@ -281,24 +294,15 @@ export default function CulturalThemePalette() {
   return (
     <div className="space-y-6">
       {themes.map((t) => (
-        <div
-          key={t.name}
-          className="rounded-lg border border-border-subtle overflow-hidden"
-        >
+        <div key={t.name} className="rounded-lg border border-border-subtle overflow-hidden">
           <div className="px-4 py-3 bg-surface-base">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2">
-                  <h3 className="text-sm font-semibold text-text-primary m-0">
-                    {t.name}
-                  </h3>
-                  <span className="text-xs text-text-tertiary font-mono truncate">
-                    {t.tagline}
-                  </span>
+                  <h3 className="text-sm font-semibold text-text-primary m-0">{t.name}</h3>
+                  <span className="text-xs text-text-tertiary font-mono truncate">{t.tagline}</span>
                 </div>
-                <p className="text-xs text-text-secondary mt-0.5 mb-0">
-                  {t.description}
-                </p>
+                <p className="text-xs text-text-secondary mt-0.5 mb-0">{t.description}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -308,13 +312,35 @@ export default function CulturalThemePalette() {
                   title={`Copy theme name: data-ph-theme="${t.name.toLowerCase()}"`}
                 >
                   {copiedTheme === t.name ? (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12"/>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
                     </svg>
                   ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                     </svg>
                   )}
                 </button>
@@ -350,8 +376,18 @@ export default function CulturalThemePalette() {
                 onClick={() => copy(row.token, `Copied ${row.token}`)}
               >
                 <span className="truncate">{row.token}</span>
-                <SwatchCell value={row.light} mode="light" tokenName={row.token} onCopy={() => copy(row.light, `Copied ${row.token} light value`)} />
-                <SwatchCell value={row.dark} mode="dark" tokenName={row.token} onCopy={() => copy(row.dark, `Copied ${row.token} dark value`)} />
+                <SwatchCell
+                  value={row.light}
+                  mode="light"
+                  tokenName={row.token}
+                  onCopy={() => copy(row.light, `Copied ${row.token} light value`)}
+                />
+                <SwatchCell
+                  value={row.dark}
+                  mode="dark"
+                  tokenName={row.token}
+                  onCopy={() => copy(row.dark, `Copied ${row.token} dark value`)}
+                />
               </div>
             ))}
           </div>

@@ -37,7 +37,10 @@ const patterns = [
 
 export default function PatternsPage() {
   return (
-    <div className="min-h-dvh" style={{ backgroundColor: "var(--ph-surface-page)", color: "var(--ph-text-primary)" }}>
+    <div
+      className="min-h-dvh"
+      style={{ backgroundColor: "var(--ph-surface-page)", color: "var(--ph-text-primary)" }}
+    >
       <div className="max-w-3xl mx-auto px-6 py-16">
         <Link
           href="/"
@@ -49,9 +52,9 @@ export default function PatternsPage() {
 
         <h1 className="text-2xl font-semibold mb-2">Patterns</h1>
         <p className="text-sm mb-10" style={{ color: "var(--ph-text-secondary)" }}>
-          Copy-and-adapt reference implementations for common Philippine digital service needs.
-          Each pattern ships with a problem statement, reasoning, reference code, token usage
-          callouts, and accessibility notes.
+          Copy-and-adapt reference implementations for common Philippine digital service needs. Each
+          pattern ships with a problem statement, reasoning, reference code, token usage callouts,
+          and accessibility notes.
         </p>
 
         <div className="space-y-4">
@@ -76,16 +79,19 @@ export default function PatternsPage() {
                     {pattern.category}
                   </span>
                   <h2 className="text-lg font-medium">
-                      <Link
-                        href={`/docs/patterns/${pattern.slug}`}
-                        style={{ color: "var(--ph-text-link)" }}
-                        className="hover:opacity-80 transition-opacity"
-                      >
+                    <Link
+                      href={`/docs/patterns/${pattern.slug}`}
+                      style={{ color: "var(--ph-text-link)" }}
+                      className="hover:opacity-80 transition-opacity"
+                    >
                       {pattern.title}
                     </Link>
                   </h2>
                 </div>
-                <span className="text-xs font-mono shrink-0 ml-4" style={{ color: "var(--ph-text-tertiary)" }}>
+                <span
+                  className="text-xs font-mono shrink-0 ml-4"
+                  style={{ color: "var(--ph-text-tertiary)" }}
+                >
                   {pattern.date}
                 </span>
               </div>

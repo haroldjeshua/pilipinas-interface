@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { Agentation } from 'agentation';
+import { Agentation } from "agentation";
 
 export function AgentationWrapper() {
-  if (process.env.NODE_ENV !== 'development') return null;
+  if (process.env.NODE_ENV !== "development") return null;
   return <Agentation />;
 }

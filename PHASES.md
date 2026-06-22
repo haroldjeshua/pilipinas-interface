@@ -28,10 +28,10 @@ It does not build products for end users.
 - "A token system designers can adopt" → builders. ✓
 - "A font directory other devs can reference" → builders. ✓
 - "A disaster alert dashboard citizens can check" → citizens. ✗
-  (belongs to a project built *with* Pilipinas Interface, not in it)
+  (belongs to a project built _with_ Pilipinas Interface, not in it)
 - "An election results display" → citizens. ✗
-  (the *pattern* for displaying election results → builders ✓;
-   an actual live election display → citizens ✗)
+  (the _pattern_ for displaying election results → builders ✓;
+  an actual live election display → citizens ✗)
 
 The distinction is: **the pattern belongs here; the product using the
 pattern does not.**
@@ -47,7 +47,7 @@ Pilipinas Interface.
 - MDX research note → no upkeep. ✓
 - Filipino font directory (static, links to authors' URLs) → periodic
   curation, but no backend, no live data dependency. Marginal — flag it.
-- Public transit information pattern → the *pattern* needs no upkeep. ✓
+- Public transit information pattern → the _pattern_ needs no upkeep. ✓
   An actual transit feed integration → live data dependency. ✗
 
 ### Gate 3 — Does it belong inside Pilipinas Interface, or alongside it?
@@ -112,10 +112,11 @@ Research → Tokens → Patterns → Templates
 
 Each layer can inform the one before it (patterns may reveal missing
 tokens; research may be written alongside token work), but nothing gets
-*build* in a downstream layer before the upstream layer is stable enough
+_build_ in a downstream layer before the upstream layer is stable enough
 to build on.
 
 Ordering guardrails:
+
 - **Tokens are not finalized** before research notes establish baseline
   constraints (device realities, outdoor contrast, typography needs).
 - **Patterns are not created** before the tokens they depend on exist
@@ -128,6 +129,7 @@ Ordering guardrails:
 ---
 
 ## Phase 0 — Foundation
+
 **Status: Complete**
 **Exit condition: Monorepo is scaffolded, site is deployed, docs are in repo**
 
@@ -162,6 +164,7 @@ Ordering guardrails:
 ---
 
 ## Phase 1 — @pilipinas/themes v0
+
 **Status: Complete**
 **Exit condition: Token package is installable, documented, and visually
 proven on the site with a minimal live example**
@@ -169,6 +172,7 @@ proven on the site with a minimal live example**
 ### Deliverables
 
 **Research notes (write before code):**
+
 - `content/research/01-filipino-digital-context.mdx` — device realities,
   connectivity, browser/OS distribution for Filipino users. This note
   sets the baseline constraints every token decision is made against.
@@ -180,6 +184,7 @@ proven on the site with a minimal live example**
   interfaces. Seeds the typography section of `@pilipinas/themes`.
 
 **Token architecture (`packages/themes/`):**
+
 - Primitive layer: color ramps (neutral, brand, status), spacing scale,
   type scale, radii, motion duration/easing values
 - Semantic layer: surface/background roles, text hierarchy roles,
@@ -192,6 +197,7 @@ proven on the site with a minimal live example**
 - Tailwind v4 integration (CSS variable-based, not config-based)
 
 **Site (`apps/site`):**
+
 - Token explorer page: live visual proof of the primitive and semantic
   layers. Not a full Storybook — a single, well-designed page showing
   the color system, type scale, and spacing in use.
@@ -208,6 +214,7 @@ proven on the site with a minimal live example**
 ---
 
 ## Phase 2 — First Pattern: Forms and Service Flows
+
 **Status: In progress**
 **Exit condition: One complete, documented pattern with reference code
 is live on the site and has been used in at least one real context**
@@ -224,30 +231,33 @@ makes the multiplier hypothesis testable fastest.
 ### Deliverables
 
 **Research notes:**
+
 - [x] `content/research/04-ph-address-structure.mdx` — Philippine
-  administrative divisions, PSGC (Philippine Standard Geographic Code)
-  structure, common input failure modes in existing implementations
+      administrative divisions, PSGC (Philippine Standard Geographic Code)
+      structure, common input failure modes in existing implementations
 - [x] `content/research/05-service-flow-ux.mdx` — multi-step flow patterns
-  for public service contexts; progress indication; error handling for
-  users unfamiliar with bureaucratic terminology
+      for public service contexts; progress indication; error handling for
+      users unfamiliar with bureaucratic terminology
 
 **Patterns (`content/patterns/`):**
+
 - [x] `forms/ph-address-input` — address field structure, PSGC-aware
-  cascade, validation, accessible label handling
+      cascade, validation, accessible label handling
 - [x] `forms/government-id-input` — common PH government ID types, format
-  validation patterns, field guidance
+      validation patterns, field guidance
 - [x] `forms/multi-step-service-flow` — step indicator, state management
-  pattern, back/forward navigation, completion state
+      pattern, back/forward navigation, completion state
 - [x] `forms/bilingual-field-labels` — Filipino/English label pattern,
-  helper text conventions, error message tone guidance
+      helper text conventions, error message tone guidance
 
 Each pattern ships with: problem statement, reasoning, reference code
 (copy-and-adapt), token usage callouts, and accessibility notes.
 
 **Site:**
+
 - [x] Pattern showcase section: each pattern rendered with description,
-  problem statement, token usage table, and accessibility notes on the
-  site at `/patterns`, linking to the research notes behind it
+      problem statement, token usage table, and accessibility notes on the
+      site at `/patterns`, linking to the research notes behind it
 
 ### What Does NOT Go in Phase 2
 
@@ -259,6 +269,7 @@ Each pattern ships with: problem statement, reasoning, reference code
 ---
 
 ## Phase 3 — Pattern Expansion and Community Foundation
+
 **Status: Not started**
 **Exit condition: At least three pattern categories are documented;
 contribution guidelines exist; at least one external contributor has
@@ -267,6 +278,7 @@ submitted or adapted a pattern**
 ### Deliverables
 
 **Tier 2 patterns — public status and information:**
+
 - `patterns/status/disaster-alert` — urgency levels, visual hierarchy
   for emergency information, PAGASA/NDRRMC naming conventions reference
 - `patterns/status/service-availability` — government service open/
@@ -275,6 +287,7 @@ submitted or adapted a pattern**
   announcements, date/source attribution, notice vs. advisory distinction
 
 **Research notes:**
+
 - `content/research/06-urgency-signaling-ph.mdx` — how Filipinos receive
   and respond to emergency information; signal vs. noise calibration;
   typhoon/disaster communication patterns
@@ -283,6 +296,7 @@ submitted or adapted a pattern**
   contexts
 
 **Community infrastructure:**
+
 - CONTRIBUTING.md — how to submit a pattern, what a pattern requires
   (problem statement, reasoning, reference code, research citation)
 - Pattern review criteria: what makes a pattern ready to publish vs.
@@ -290,6 +304,7 @@ submitted or adapted a pattern**
 - Acknowledgments system for contributors
 
 **Site:**
+
 - Experiments section live: a place for published-but-not-yet-patterns
   work that signals the project is active and evolving
 
@@ -304,6 +319,7 @@ submitted or adapted a pattern**
 ---
 
 ## Phase 4 — Registry, Templates, and Open Release
+
 **Status: Not started**
 **Exit condition: Project is fully public, has a contribution pipeline,
 and at least one external project has shipped something using it**
@@ -347,13 +363,14 @@ and maintenance pattern separate from the token/pattern work.
 
 ## Idea Inbox
 
-*Drop new ideas here as they arrive. Do not open files or branches for
-them yet. Review at next natural break and route through Gates 1–4.*
+_Drop new ideas here as they arrive. Do not open files or branches for
+them yet. Review at next natural break and route through Gates 1–4._
 
-| Idea | Date noted | Gate result | Routed to |
-|------|------------|-------------|-----------|
-| Filipino free fonts directory | Phase 0 | Companion | Companion backlog ↑ |
-| Accessibility toolbar (font size / contrast toggle, seen on PH gov sites) | Foundations build | Pattern | `patterns/accessibility-toolbar` — proposed addition to Phase 2/3 pattern set, demonstrates token system value directly |
+| Idea                                                                      | Date noted        | Gate result | Routed to                                                                                                               |
+| ------------------------------------------------------------------------- | ----------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Filipino free fonts directory                                             | Phase 0           | Companion   | Companion backlog ↑                                                                                                     |
+| Accessibility toolbar (font size / contrast toggle, seen on PH gov sites) | Foundations build | Pattern     | `patterns/accessibility-toolbar` — proposed addition to Phase 2/3 pattern set, demonstrates token system value directly |
+| Filipino Icon Library                                                     | Phase 2           | Companion   | Companion backlog ↑                                                                                                     |
 
 ---
 
@@ -381,9 +398,9 @@ changelog with the restart date.
 
 ## Phase Changelog
 
-| Date | Change |
-|------|--------|
-| Phase 0 | Initial PHASES.md written — project vision locked |
-| Phase 0 | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions |
-| Phase 1 | Token architecture built (primitive + semantic + Tailwind v4 integration), research notes 01–03 written, token explorer live at /tokens |
+| Date    | Change                                                                                                                                                      |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase 0 | Initial PHASES.md written — project vision locked                                                                                                           |
+| Phase 0 | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions                |
+| Phase 1 | Token architecture built (primitive + semantic + Tailwind v4 integration), research notes 01–03 written, token explorer live at /tokens                     |
 | Phase 2 | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns |

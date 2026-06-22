@@ -4,10 +4,10 @@
 
 :root,
 [data-ph-theme="light"] {
-  --ph-border-default: oklch(0.870 0.000 90);
-  --ph-border-hover: oklch(0.706 0.000 90);
+  --ph-border-default: oklch(0.87 0 90);
+  --ph-border-hover: oklch(0.706 0 90);
   --ph-border-focus: var(--ph-blue-500);
-  --ph-border-disabled: oklch(0.922 0.000 90);
+  --ph-border-disabled: oklch(0.922 0 90);
 }
 
 [data-ph-theme="dark"] {

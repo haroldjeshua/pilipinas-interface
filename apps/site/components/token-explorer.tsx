@@ -103,76 +103,312 @@ const semanticColorGroups: { label: string; tokens: SemanticToken[] }[] = [
   {
     label: "Surface (4-tier)",
     tokens: [
-      { name: "--ph-surface-base", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(0.159 0.000 90)", mapsToLight: "--ph-neutral-0", mapsToDark: "--ph-neutral-950" },
-      { name: "--ph-surface-subtle", lightOklch: "oklch(0.976 0.000 90)", darkOklch: "oklch(0.218 0.000 90)", mapsToLight: "--ph-neutral-50", mapsToDark: "--ph-neutral-900" },
-      { name: "--ph-surface-muted", lightOklch: "oklch(0.922 0.000 90)", darkOklch: "oklch(0.301 0.000 90)", mapsToLight: "--ph-neutral-100", mapsToDark: "--ph-neutral-800" },
-      { name: "--ph-surface-overlay", lightOklch: "oklch(0.870 0.000 90)", darkOklch: "oklch(0.360 0.000 90)", mapsToLight: "--ph-neutral-200", mapsToDark: "--ph-neutral-700" },
+      {
+        name: "--ph-surface-base",
+        lightOklch: "oklch(1.000 0.000 90)",
+        darkOklch: "oklch(0.159 0.000 90)",
+        mapsToLight: "--ph-neutral-0",
+        mapsToDark: "--ph-neutral-950",
+      },
+      {
+        name: "--ph-surface-subtle",
+        lightOklch: "oklch(0.976 0.000 90)",
+        darkOklch: "oklch(0.218 0.000 90)",
+        mapsToLight: "--ph-neutral-50",
+        mapsToDark: "--ph-neutral-900",
+      },
+      {
+        name: "--ph-surface-muted",
+        lightOklch: "oklch(0.922 0.000 90)",
+        darkOklch: "oklch(0.301 0.000 90)",
+        mapsToLight: "--ph-neutral-100",
+        mapsToDark: "--ph-neutral-800",
+      },
+      {
+        name: "--ph-surface-overlay",
+        lightOklch: "oklch(0.870 0.000 90)",
+        darkOklch: "oklch(0.360 0.000 90)",
+        mapsToLight: "--ph-neutral-200",
+        mapsToDark: "--ph-neutral-700",
+      },
     ],
   },
   {
     label: "Text",
     tokens: [
-      { name: "--ph-text-primary", lightOklch: "oklch(0.218 0.000 90)", darkOklch: "oklch(0.976 0.000 90)", mapsToLight: "--ph-neutral-900", mapsToDark: "--ph-neutral-50" },
-      { name: "--ph-text-secondary", lightOklch: "oklch(0.409 0.000 90)", darkOklch: "oklch(0.580 0.000 90)", mapsToLight: "--ph-neutral-600", mapsToDark: "--ph-neutral-400" },
-      { name: "--ph-text-tertiary", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)", mapsToLight: "--ph-neutral-400", mapsToDark: "--ph-neutral-500" },
-      { name: "--ph-text-disabled", lightOklch: "oklch(0.715 0.000 90)", darkOklch: "oklch(0.360 0.000 90)", mapsToLight: "--ph-neutral-300", mapsToDark: "--ph-neutral-700" },
-      { name: "--ph-text-inverse", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(0.218 0.000 90)", mapsToLight: "--ph-neutral-0", mapsToDark: "--ph-neutral-900" },
+      {
+        name: "--ph-text-primary",
+        lightOklch: "oklch(0.218 0.000 90)",
+        darkOklch: "oklch(0.976 0.000 90)",
+        mapsToLight: "--ph-neutral-900",
+        mapsToDark: "--ph-neutral-50",
+      },
+      {
+        name: "--ph-text-secondary",
+        lightOklch: "oklch(0.409 0.000 90)",
+        darkOklch: "oklch(0.580 0.000 90)",
+        mapsToLight: "--ph-neutral-600",
+        mapsToDark: "--ph-neutral-400",
+      },
+      {
+        name: "--ph-text-tertiary",
+        lightOklch: "oklch(0.580 0.000 90)",
+        darkOklch: "oklch(0.475 0.000 90)",
+        mapsToLight: "--ph-neutral-400",
+        mapsToDark: "--ph-neutral-500",
+      },
+      {
+        name: "--ph-text-disabled",
+        lightOklch: "oklch(0.715 0.000 90)",
+        darkOklch: "oklch(0.360 0.000 90)",
+        mapsToLight: "--ph-neutral-300",
+        mapsToDark: "--ph-neutral-700",
+      },
+      {
+        name: "--ph-text-inverse",
+        lightOklch: "oklch(1.000 0.000 90)",
+        darkOklch: "oklch(0.218 0.000 90)",
+        mapsToLight: "--ph-neutral-0",
+        mapsToDark: "--ph-neutral-900",
+      },
     ],
   },
   {
     label: "Border (3-tier)",
     tokens: [
-      { name: "--ph-border-subtle", lightOklch: "oklch(0.922 0.000 90)", darkOklch: "oklch(0.301 0.000 90)", mapsToLight: "--ph-neutral-100", mapsToDark: "--ph-neutral-800" },
-      { name: "--ph-border-default", lightOklch: "oklch(0.870 0.000 90)", darkOklch: "oklch(0.360 0.000 90)", mapsToLight: "--ph-neutral-200", mapsToDark: "--ph-neutral-700" },
-      { name: "--ph-border-strong", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)", mapsToLight: "--ph-neutral-400", mapsToDark: "--ph-neutral-500" },
+      {
+        name: "--ph-border-subtle",
+        lightOklch: "oklch(0.922 0.000 90)",
+        darkOklch: "oklch(0.301 0.000 90)",
+        mapsToLight: "--ph-neutral-100",
+        mapsToDark: "--ph-neutral-800",
+      },
+      {
+        name: "--ph-border-default",
+        lightOklch: "oklch(0.870 0.000 90)",
+        darkOklch: "oklch(0.360 0.000 90)",
+        mapsToLight: "--ph-neutral-200",
+        mapsToDark: "--ph-neutral-700",
+      },
+      {
+        name: "--ph-border-strong",
+        lightOklch: "oklch(0.580 0.000 90)",
+        darkOklch: "oklch(0.475 0.000 90)",
+        mapsToLight: "--ph-neutral-400",
+        mapsToDark: "--ph-neutral-500",
+      },
     ],
   },
   {
     label: "Brand",
     tokens: [
-      { name: "--ph-brand-default", lightOklch: "oklch(0.335 0.160 262)", darkOklch: "oklch(0.335 0.160 262)", mapsToLight: "--ph-blue-600", mapsToDark: "--ph-blue-600" },
-      { name: "--ph-brand-hover", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.292 0.137 262)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-700" },
-      { name: "--ph-brand-muted", lightOklch: "oklch(0.945 0.012 260)", darkOklch: "oklch(0.196 0.084 261)", mapsToLight: "--ph-blue-50", mapsToDark: "--ph-blue-900" },
-      { name: "--ph-brand-text", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.292 0.137 262)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-700" },
+      {
+        name: "--ph-brand-default",
+        lightOklch: "oklch(0.335 0.160 262)",
+        darkOklch: "oklch(0.335 0.160 262)",
+        mapsToLight: "--ph-blue-600",
+        mapsToDark: "--ph-blue-600",
+      },
+      {
+        name: "--ph-brand-hover",
+        lightOklch: "oklch(0.292 0.137 262)",
+        darkOklch: "oklch(0.292 0.137 262)",
+        mapsToLight: "--ph-blue-700",
+        mapsToDark: "--ph-blue-700",
+      },
+      {
+        name: "--ph-brand-muted",
+        lightOklch: "oklch(0.945 0.012 260)",
+        darkOklch: "oklch(0.196 0.084 261)",
+        mapsToLight: "--ph-blue-50",
+        mapsToDark: "--ph-blue-900",
+      },
+      {
+        name: "--ph-brand-text",
+        lightOklch: "oklch(0.292 0.137 262)",
+        darkOklch: "oklch(0.292 0.137 262)",
+        mapsToLight: "--ph-blue-700",
+        mapsToDark: "--ph-blue-700",
+      },
     ],
   },
   {
     label: "Status",
     tokens: [
-      { name: "--ph-status-info", lightOklch: "oklch(0.376 0.183 263)", darkOklch: "oklch(0.376 0.183 263)", mapsToLight: "--ph-blue-500", mapsToDark: "--ph-blue-500" },
-      { name: "--ph-status-info-muted", lightOklch: "oklch(0.945 0.012 260)", darkOklch: "color-mix(in srgb, var(--ph-blue-700) 20%, transparent)", mapsToLight: "--ph-blue-50" },
-      { name: "--ph-status-info-text", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.649 0.091 262)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-300" },
-      { name: "--ph-status-success", lightOklch: "oklch(0.723 0.192 150)", darkOklch: "oklch(0.723 0.192 150)", mapsToLight: "--ph-green-500", mapsToDark: "--ph-green-500" },
-      { name: "--ph-status-success-muted", lightOklch: "oklch(0.982 0.018 156)", darkOklch: "color-mix(in srgb, var(--ph-green-700) 20%, transparent)", mapsToLight: "--ph-green-50" },
-      { name: "--ph-status-success-text", lightOklch: "oklch(0.527 0.137 150)", darkOklch: "oklch(0.871 0.136 154)", mapsToLight: "--ph-green-700", mapsToDark: "--ph-green-300" },
-      { name: "--ph-status-warning", lightOklch: "oklch(0.769 0.165 70)", darkOklch: "oklch(0.769 0.165 70)", mapsToLight: "--ph-gold-500", mapsToDark: "--ph-gold-500" },
-      { name: "--ph-status-warning-muted", lightOklch: "oklch(0.987 0.021 95)", darkOklch: "color-mix(in srgb, var(--ph-gold-700) 20%, transparent)", mapsToLight: "--ph-gold-50" },
-      { name: "--ph-status-warning-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.879 0.153 92)", mapsToLight: "--ph-gold-700", mapsToDark: "--ph-gold-300" },
-      { name: "--ph-status-error", lightOklch: "oklch(0.515 0.201 16)", darkOklch: "oklch(0.515 0.201 16)", mapsToLight: "--ph-red-500", mapsToDark: "--ph-red-500" },
-      { name: "--ph-status-error-muted", lightOklch: "oklch(0.969 0.015 12)", darkOklch: "color-mix(in srgb, var(--ph-red-700) 20%, transparent)", mapsToLight: "--ph-red-50" },
-      { name: "--ph-status-error-text", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.808 0.103 20)", mapsToLight: "--ph-red-700", mapsToDark: "--ph-red-300" },
+      {
+        name: "--ph-status-info",
+        lightOklch: "oklch(0.376 0.183 263)",
+        darkOklch: "oklch(0.376 0.183 263)",
+        mapsToLight: "--ph-blue-500",
+        mapsToDark: "--ph-blue-500",
+      },
+      {
+        name: "--ph-status-info-muted",
+        lightOklch: "oklch(0.945 0.012 260)",
+        darkOklch: "color-mix(in srgb, var(--ph-blue-700) 20%, transparent)",
+        mapsToLight: "--ph-blue-50",
+      },
+      {
+        name: "--ph-status-info-text",
+        lightOklch: "oklch(0.292 0.137 262)",
+        darkOklch: "oklch(0.649 0.091 262)",
+        mapsToLight: "--ph-blue-700",
+        mapsToDark: "--ph-blue-300",
+      },
+      {
+        name: "--ph-status-success",
+        lightOklch: "oklch(0.723 0.192 150)",
+        darkOklch: "oklch(0.723 0.192 150)",
+        mapsToLight: "--ph-green-500",
+        mapsToDark: "--ph-green-500",
+      },
+      {
+        name: "--ph-status-success-muted",
+        lightOklch: "oklch(0.982 0.018 156)",
+        darkOklch: "color-mix(in srgb, var(--ph-green-700) 20%, transparent)",
+        mapsToLight: "--ph-green-50",
+      },
+      {
+        name: "--ph-status-success-text",
+        lightOklch: "oklch(0.527 0.137 150)",
+        darkOklch: "oklch(0.871 0.136 154)",
+        mapsToLight: "--ph-green-700",
+        mapsToDark: "--ph-green-300",
+      },
+      {
+        name: "--ph-status-warning",
+        lightOklch: "oklch(0.769 0.165 70)",
+        darkOklch: "oklch(0.769 0.165 70)",
+        mapsToLight: "--ph-gold-500",
+        mapsToDark: "--ph-gold-500",
+      },
+      {
+        name: "--ph-status-warning-muted",
+        lightOklch: "oklch(0.987 0.021 95)",
+        darkOklch: "color-mix(in srgb, var(--ph-gold-700) 20%, transparent)",
+        mapsToLight: "--ph-gold-50",
+      },
+      {
+        name: "--ph-status-warning-text",
+        lightOklch: "oklch(0.555 0.146 49)",
+        darkOklch: "oklch(0.879 0.153 92)",
+        mapsToLight: "--ph-gold-700",
+        mapsToDark: "--ph-gold-300",
+      },
+      {
+        name: "--ph-status-error",
+        lightOklch: "oklch(0.515 0.201 16)",
+        darkOklch: "oklch(0.515 0.201 16)",
+        mapsToLight: "--ph-red-500",
+        mapsToDark: "--ph-red-500",
+      },
+      {
+        name: "--ph-status-error-muted",
+        lightOklch: "oklch(0.969 0.015 12)",
+        darkOklch: "color-mix(in srgb, var(--ph-red-700) 20%, transparent)",
+        mapsToLight: "--ph-red-50",
+      },
+      {
+        name: "--ph-status-error-text",
+        lightOklch: "oklch(0.505 0.190 28)",
+        darkOklch: "oklch(0.808 0.103 20)",
+        mapsToLight: "--ph-red-700",
+        mapsToDark: "--ph-red-300",
+      },
     ],
   },
   {
     label: "Alert (PH urgency scale)",
     tokens: [
-      { name: "--ph-alert-advisory", lightOklch: "oklch(0.879 0.153 92)", darkOklch: "oklch(0.879 0.153 92)", mapsToLight: "--ph-gold-300", mapsToDark: "--ph-gold-300" },
-      { name: "--ph-alert-advisory-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.962 0.058 96)", mapsToLight: "--ph-gold-700", mapsToDark: "--ph-gold-100" },
-      { name: "--ph-alert-watch", lightOklch: "oklch(0.769 0.165 70)", darkOklch: "oklch(0.769 0.165 70)", mapsToLight: "--ph-gold-500", mapsToDark: "--ph-gold-500" },
-      { name: "--ph-alert-watch-text", lightOklch: "oklch(0.555 0.146 49)", darkOklch: "oklch(0.962 0.058 96)", mapsToLight: "--ph-gold-700", mapsToDark: "--ph-gold-100" },
-      { name: "--ph-alert-warning", lightOklch: "oklch(0.515 0.201 16)", darkOklch: "oklch(0.515 0.201 16)", mapsToLight: "--ph-red-500", mapsToDark: "--ph-red-500" },
-      { name: "--ph-alert-warning-text", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.941 0.030 13)", mapsToLight: "--ph-red-700", mapsToDark: "--ph-red-100" },
-      { name: "--ph-alert-danger", lightOklch: "oklch(0.505 0.190 28)", darkOklch: "oklch(0.505 0.190 28)", mapsToLight: "--ph-red-700", mapsToDark: "--ph-red-700" },
-      { name: "--ph-alert-danger-text", lightOklch: "oklch(1.000 0.000 90)", darkOklch: "oklch(1.000 0.000 90)", mapsToLight: "--ph-neutral-0", mapsToDark: "--ph-neutral-0" },
+      {
+        name: "--ph-alert-advisory",
+        lightOklch: "oklch(0.879 0.153 92)",
+        darkOklch: "oklch(0.879 0.153 92)",
+        mapsToLight: "--ph-gold-300",
+        mapsToDark: "--ph-gold-300",
+      },
+      {
+        name: "--ph-alert-advisory-text",
+        lightOklch: "oklch(0.555 0.146 49)",
+        darkOklch: "oklch(0.962 0.058 96)",
+        mapsToLight: "--ph-gold-700",
+        mapsToDark: "--ph-gold-100",
+      },
+      {
+        name: "--ph-alert-watch",
+        lightOklch: "oklch(0.769 0.165 70)",
+        darkOklch: "oklch(0.769 0.165 70)",
+        mapsToLight: "--ph-gold-500",
+        mapsToDark: "--ph-gold-500",
+      },
+      {
+        name: "--ph-alert-watch-text",
+        lightOklch: "oklch(0.555 0.146 49)",
+        darkOklch: "oklch(0.962 0.058 96)",
+        mapsToLight: "--ph-gold-700",
+        mapsToDark: "--ph-gold-100",
+      },
+      {
+        name: "--ph-alert-warning",
+        lightOklch: "oklch(0.515 0.201 16)",
+        darkOklch: "oklch(0.515 0.201 16)",
+        mapsToLight: "--ph-red-500",
+        mapsToDark: "--ph-red-500",
+      },
+      {
+        name: "--ph-alert-warning-text",
+        lightOklch: "oklch(0.505 0.190 28)",
+        darkOklch: "oklch(0.941 0.030 13)",
+        mapsToLight: "--ph-red-700",
+        mapsToDark: "--ph-red-100",
+      },
+      {
+        name: "--ph-alert-danger",
+        lightOklch: "oklch(0.505 0.190 28)",
+        darkOklch: "oklch(0.505 0.190 28)",
+        mapsToLight: "--ph-red-700",
+        mapsToDark: "--ph-red-700",
+      },
+      {
+        name: "--ph-alert-danger-text",
+        lightOklch: "oklch(1.000 0.000 90)",
+        darkOklch: "oklch(1.000 0.000 90)",
+        mapsToLight: "--ph-neutral-0",
+        mapsToDark: "--ph-neutral-0",
+      },
     ],
   },
   {
     label: "Trust (civic verification)",
     tokens: [
-      { name: "--ph-trust-official", lightOklch: "oklch(0.292 0.137 262)", darkOklch: "oklch(0.376 0.183 263)", mapsToLight: "--ph-blue-700", mapsToDark: "--ph-blue-500" },
-      { name: "--ph-trust-verified", lightOklch: "oklch(0.527 0.137 150)", darkOklch: "oklch(0.723 0.192 150)", mapsToLight: "--ph-green-700", mapsToDark: "--ph-green-500" },
-      { name: "--ph-trust-pending", lightOklch: "oklch(0.666 0.157 58)", darkOklch: "oklch(0.769 0.165 70)", mapsToLight: "--ph-gold-600", mapsToDark: "--ph-gold-500" },
-      { name: "--ph-trust-unverified", lightOklch: "oklch(0.580 0.000 90)", darkOklch: "oklch(0.475 0.000 90)", mapsToLight: "--ph-neutral-400", mapsToDark: "--ph-neutral-500" },
+      {
+        name: "--ph-trust-official",
+        lightOklch: "oklch(0.292 0.137 262)",
+        darkOklch: "oklch(0.376 0.183 263)",
+        mapsToLight: "--ph-blue-700",
+        mapsToDark: "--ph-blue-500",
+      },
+      {
+        name: "--ph-trust-verified",
+        lightOklch: "oklch(0.527 0.137 150)",
+        darkOklch: "oklch(0.723 0.192 150)",
+        mapsToLight: "--ph-green-700",
+        mapsToDark: "--ph-green-500",
+      },
+      {
+        name: "--ph-trust-pending",
+        lightOklch: "oklch(0.666 0.157 58)",
+        darkOklch: "oklch(0.769 0.165 70)",
+        mapsToLight: "--ph-gold-600",
+        mapsToDark: "--ph-gold-500",
+      },
+      {
+        name: "--ph-trust-unverified",
+        lightOklch: "oklch(0.580 0.000 90)",
+        darkOklch: "oklch(0.475 0.000 90)",
+        mapsToLight: "--ph-neutral-400",
+        mapsToDark: "--ph-neutral-500",
+      },
     ],
   },
 ];
@@ -254,9 +490,7 @@ export default function TokenExplorer() {
           <span
             className="size-2 rounded-full"
             style={{
-              backgroundColor: isDark
-                ? "var(--ph-blue-400)"
-                : "var(--ph-blue-600)",
+              backgroundColor: isDark ? "var(--ph-blue-400)" : "var(--ph-blue-600)",
             }}
           />
           {isDark ? "Viewing in dark mode" : "Viewing in light mode"}
@@ -295,10 +529,7 @@ export default function TokenExplorer() {
               <span className="w-24 text-xs font-mono tabular-nums shrink-0 text-text-tertiary">
                 {t.label} {t.size}
               </span>
-              <span
-                className="text-pretty"
-                style={{ fontSize: `var(${t.token})` }}
-              >
+              <span className="text-pretty" style={{ fontSize: `var(${t.token})` }}>
                 Ang mabilis na kayumangging soro ay tumatalon sa ibabaw ng tamad na aso.
               </span>
             </div>
@@ -306,10 +537,7 @@ export default function TokenExplorer() {
         </div>
       </Section>
 
-      <Section
-        title="Spacing"
-        description="4px base unit with 1.5 scale at larger sizes."
-      >
+      <Section title="Spacing" description="4px base unit with 1.5 scale at larger sizes.">
         <div className="space-y-4">
           {spacingValues.map((s) => (
             <div key={s.token} className="flex items-center gap-6">
@@ -330,10 +558,7 @@ export default function TokenExplorer() {
         </div>
       </Section>
 
-      <Section
-        title="Border Radius"
-        description="Consistent corner radii used across components."
-      >
+      <Section title="Border Radius" description="Consistent corner radii used across components.">
         <div className="flex flex-wrap gap-8">
           {radiusValues.map((r) => (
             <div key={r.token} className="flex flex-col items-center gap-3">
@@ -344,9 +569,7 @@ export default function TokenExplorer() {
                   backgroundColor: "var(--ph-blue-500)",
                 }}
               />
-              <span className="text-xs font-mono tabular-nums text-text-tertiary">
-                {r.label}
-              </span>
+              <span className="text-xs font-mono tabular-nums text-text-tertiary">{r.label}</span>
             </div>
           ))}
         </div>
@@ -426,12 +649,8 @@ function Section({
 }) {
   return (
     <section>
-      <h2 className="text-2xl font-semibold mb-2 text-balance text-text-primary">
-        {title}
-      </h2>
-      <p className="text-sm mb-8 text-pretty max-w-prose text-text-secondary">
-        {description}
-      </p>
+      <h2 className="text-2xl font-semibold mb-2 text-balance text-text-primary">{title}</h2>
+      <p className="text-sm mb-8 text-pretty max-w-prose text-text-secondary">{description}</p>
       {children}
     </section>
   );
@@ -446,16 +665,20 @@ function PaletteGroup({ label, tokens }: { label: string; tokens: PrimitiveToken
         </h3>
         <CopyMenu
           onCopyCSS={() => copyToClipboard(tokens.map((t) => `${t.name}: ${t.oklch};`).join("\n"))}
-          onCopyTailwind={() => copyToClipboard(tokens.map((t) => {
-            const step = t.name.replace("--ph-", "").replace(/-(\d+)$/, "-$1");
-            return `--color-${step}: ${t.oklch};`;
-          }).join("\n"))}
+          onCopyTailwind={() =>
+            copyToClipboard(
+              tokens
+                .map((t) => {
+                  const step = t.name.replace("--ph-", "").replace(/-(\d+)$/, "-$1");
+                  return `--color-${step}: ${t.oklch};`;
+                })
+                .join("\n")
+            )
+          }
         />
       </div>
 
-      <div
-        className="flex rounded-sm overflow-hidden border border-border-subtle mb-6"
-      >
+      <div className="flex rounded-sm overflow-hidden border border-border-subtle mb-6">
         {tokens.map((t) => (
           <button
             key={t.name}
@@ -503,11 +726,21 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
           {label}
         </h3>
         <CopyMenu
-          onCopyCSS={() => copyToClipboard(tokens.map((t) => `${t.name}: var(--ph-${t.name.replace("--ph-", "")});`).join("\n"))}
-          onCopyTailwind={() => copyToClipboard(tokens.map((t) => {
-            const name = t.name.replace("--ph-", "").replace(/-/g, "-");
-            return `${name}: var(--ph-${t.name.replace("--ph-", "")});`;
-          }).join("\n"))}
+          onCopyCSS={() =>
+            copyToClipboard(
+              tokens.map((t) => `${t.name}: var(--ph-${t.name.replace("--ph-", "")});`).join("\n")
+            )
+          }
+          onCopyTailwind={() =>
+            copyToClipboard(
+              tokens
+                .map((t) => {
+                  const name = t.name.replace("--ph-", "").replace(/-/g, "-");
+                  return `${name}: var(--ph-${t.name.replace("--ph-", "")});`;
+                })
+                .join("\n")
+            )
+          }
         />
       </div>
       <div className="space-y-2.5">
@@ -529,9 +762,14 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
                   }}
                   aria-hidden="true"
                 />
-                <span className="truncate max-w-36" title={t.lightOklch}>{t.lightOklch}</span>
+                <span className="truncate max-w-36" title={t.lightOklch}>
+                  {t.lightOklch}
+                </span>
                 {t.mapsToLight && (
-                  <span className="text-text-disabled text-[10px]" title={`maps to ${t.mapsToLight}`}>
+                  <span
+                    className="text-text-disabled text-[10px]"
+                    title={`maps to ${t.mapsToLight}`}
+                  >
                     ← {t.mapsToLight.replace("--ph-", "")}
                   </span>
                 )}
@@ -545,9 +783,14 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
                   }}
                   aria-hidden="true"
                 />
-                <span className="truncate max-w-36" title={t.darkOklch}>{t.darkOklch}</span>
+                <span className="truncate max-w-36" title={t.darkOklch}>
+                  {t.darkOklch}
+                </span>
                 {t.mapsToDark && (
-                  <span className="text-text-disabled text-[10px]" title={`maps to ${t.mapsToDark}`}>
+                  <span
+                    className="text-text-disabled text-[10px]"
+                    title={`maps to ${t.mapsToDark}`}
+                  >
                     ← {t.mapsToDark.replace("--ph-", "")}
                   </span>
                 )}
@@ -560,7 +803,13 @@ function SemanticGroup({ label, tokens }: { label: string; tokens: SemanticToken
   );
 }
 
-function CopyMenu({ onCopyCSS, onCopyTailwind }: { onCopyCSS: () => void; onCopyTailwind: () => void }) {
+function CopyMenu({
+  onCopyCSS,
+  onCopyTailwind,
+}: {
+  onCopyCSS: () => void;
+  onCopyTailwind: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -579,7 +828,18 @@ function CopyMenu({ onCopyCSS, onCopyTailwind }: { onCopyCSS: () => void; onCopy
         aria-label="Copy palette"
       >
         {feedback ?? "Copy"}
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
           <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
         </svg>
@@ -587,9 +847,7 @@ function CopyMenu({ onCopyCSS, onCopyTailwind }: { onCopyCSS: () => void; onCopy
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div
-            className="absolute right-0 top-full mt-1 z-20 rounded-lg border border-border-default shadow-lg overflow-hidden min-w-36 bg-surface-base"
-          >
+          <div className="absolute right-0 top-full mt-1 z-20 rounded-lg border border-border-default shadow-lg overflow-hidden min-w-36 bg-surface-base">
             <button
               className="block w-full text-left px-3 py-2 text-xs font-mono transition-colors hover:bg-fd-accent/50 text-text-primary"
               onClick={() => copy("Copied CSS", onCopyCSS)}

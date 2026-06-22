@@ -4,7 +4,7 @@ date: 2026-06-16
 status: draft
 ---
 
-import { Callout } from '@/components/callout'
+import { Callout } from "@/components/callout";
 
 ## Purpose
 
@@ -47,12 +47,12 @@ unpredictably.
 
 **Line height** must accommodate longer words without collision:
 
-| Context | Recommended Line Height |
-|---|---|
-| Body text (mixed Filipino/English) | **1.6–1.7** (tighter than 1.5 for English-only) |
-| Headings | 1.2–1.3 (standard; word length affects this less) |
-| UI labels, form fields | 1.4–1.5 (must accommodate longer Filipino text) |
-| Captions, helper text | 1.5–1.6 (often code-switched with parenthetical English) |
+| Context                            | Recommended Line Height                                  |
+| ---------------------------------- | -------------------------------------------------------- |
+| Body text (mixed Filipino/English) | **1.6–1.7** (tighter than 1.5 for English-only)          |
+| Headings                           | 1.2–1.3 (standard; word length affects this less)        |
+| UI labels, form fields             | 1.4–1.5 (must accommodate longer Filipino text)          |
+| Captions, helper text              | 1.5–1.6 (often code-switched with parenthetical English) |
 
 _These are higher than typical English-only defaults (1.4–1.5 for
 body) because Filipino's longer average word length and affix-heavy
@@ -70,6 +70,7 @@ character sets that cover Filipino's accented characters (ñ, á, é, í,
 ó, ú) and common diacritics used in Spanish-derived loanwords.
 
 **Primary stack:**
+
 ```
 font-family: 'Inter', system-ui, -apple-system, sans-serif;
 ```
@@ -144,16 +145,16 @@ The type scale follows a standard **1.25 modular scale** (major
 third), consistent with Tailwind v4's defaults, but adjusted for
 Filipino text rendering:
 
-| Token | Size | Line Height | Usage |
-|---|---|---|---|
-| `text-xs` | 0.75rem (12px) | 1.5 | Captions, metadata, helper text |
-| `text-sm` | 0.875rem (14px) | 1.6 | Form labels, secondary text |
-| `text-base` | 1rem (16px) | 1.6 | Body text, paragraphs |
-| `text-lg` | 1.125rem (18px) | 1.5 | Lead / intro text |
-| `text-xl` | 1.25rem (20px) | 1.4 | Subheadings |
-| `text-2xl` | 1.5rem (24px) | 1.3 | Section headings |
-| `text-3xl` | 1.875rem (30px) | 1.2 | Page headings |
-| `text-4xl` | 2.25rem (36px) | 1.15 | Hero headings (sparingly) |
+| Token       | Size            | Line Height | Usage                           |
+| ----------- | --------------- | ----------- | ------------------------------- |
+| `text-xs`   | 0.75rem (12px)  | 1.5         | Captions, metadata, helper text |
+| `text-sm`   | 0.875rem (14px) | 1.6         | Form labels, secondary text     |
+| `text-base` | 1rem (16px)     | 1.6         | Body text, paragraphs           |
+| `text-lg`   | 1.125rem (18px) | 1.5         | Lead / intro text               |
+| `text-xl`   | 1.25rem (20px)  | 1.4         | Subheadings                     |
+| `text-2xl`  | 1.5rem (24px)   | 1.3         | Section headings                |
+| `text-3xl`  | 1.875rem (30px) | 1.2         | Page headings                   |
+| `text-4xl`  | 2.25rem (36px)  | 1.15        | Hero headings (sparingly)       |
 
 **Note on text-xs:** At 12px, Filipino text with diacritics and
 longer words may become difficult to read on low-resolution screens.
@@ -165,12 +166,12 @@ content, prefer `text-sm` (14px) as the smallest reliable size.
 
 ## Font Weight Defaults
 
-| Weight | Usage |
-|---|---|
-| 400 (Regular) | Body text, paragraphs, form values |
-| 500 (Medium) | Form labels, navigation items, emphasis |
-| 600 (Semi-Bold) | Subheadings, primary button labels |
-| 700 (Bold) | Headings, display text |
+| Weight          | Usage                                   |
+| --------------- | --------------------------------------- |
+| 400 (Regular)   | Body text, paragraphs, form values      |
+| 500 (Medium)    | Form labels, navigation items, emphasis |
+| 600 (Semi-Bold) | Subheadings, primary button labels      |
+| 700 (Bold)      | Headings, display text                  |
 
 Inter's weight distribution is consistent across Latin Extended
 characters, so no special Filipino-specific adjustments are needed

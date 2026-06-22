@@ -4,9 +4,18 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["**/.next/**", "**/node_modules/**", "**/.source/**", "**/next-env.d.ts", "packages/**"],
+    ignores: [
+      "**/.next/**",
+      "**/node_modules/**",
+      "**/.source/**",
+      "**/next-env.d.ts",
+      "**/dist/**",
+      "**/.turbo/**",
+    ],
   },
   {
+    name: "apps/site",
+    files: ["apps/site/**/*.{ts,tsx,mjs}"],
     plugins: {
       "@next/next": nextPlugin,
       "react-hooks": reactHooksPlugin,
@@ -18,5 +27,15 @@ export default tseslint.config(
       "@next/next/no-page-custom-font": "off",
     },
   },
-  ...tseslint.configs.recommended,
+  {
+    name: "packages/themes",
+    files: ["packages/themes/**/*.{ts,tsx}"],
+    rules: {
+      ...tseslint.configs.recommended.rules,
+    },
+  },
+  ...tseslint.configs.recommended.map((config) => ({
+    ...config,
+    files: ["apps/site/**/*.{ts,tsx,mjs}", "packages/themes/**/*.{ts,tsx}"],
+  }))
 );

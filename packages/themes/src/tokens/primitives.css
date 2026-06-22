@@ -1,37 +1,37 @@
 :root {
   /* --- Neutral scale (cool gray) --- */
-  --ph-neutral-0: oklch(1.000 0.000 90);
-  --ph-neutral-50: oklch(0.976 0.000 90);
-  --ph-neutral-100: oklch(0.922 0.000 90);
-  --ph-neutral-200: oklch(0.870 0.000 90);
-  --ph-neutral-300: oklch(0.715 0.000 90);
-  --ph-neutral-400: oklch(0.580 0.000 90);
-  --ph-neutral-500: oklch(0.475 0.000 90);
-  --ph-neutral-600: oklch(0.409 0.000 90);
-  --ph-neutral-700: oklch(0.360 0.000 90);
-  --ph-neutral-800: oklch(0.301 0.000 90);
-  --ph-neutral-900: oklch(0.218 0.000 90);
-  --ph-neutral-950: oklch(0.159 0.000 90);
+  --ph-neutral-0: oklch(1 0 90);
+  --ph-neutral-50: oklch(0.976 0 90);
+  --ph-neutral-100: oklch(0.922 0 90);
+  --ph-neutral-200: oklch(0.87 0 90);
+  --ph-neutral-300: oklch(0.715 0 90);
+  --ph-neutral-400: oklch(0.58 0 90);
+  --ph-neutral-500: oklch(0.475 0 90);
+  --ph-neutral-600: oklch(0.409 0 90);
+  --ph-neutral-700: oklch(0.36 0 90);
+  --ph-neutral-800: oklch(0.301 0 90);
+  --ph-neutral-900: oklch(0.218 0 90);
+  --ph-neutral-950: oklch(0.159 0 90);
 
   /* --- Blue scale (Bughaw — PH flag oklch(0.376 0.183 263)) --- */
   --ph-blue-50: oklch(0.945 0.012 260);
   --ph-blue-100: oklch(0.859 0.035 264);
   --ph-blue-200: oklch(0.758 0.063 266);
   --ph-blue-300: oklch(0.649 0.091 262);
-  --ph-blue-400: oklch(0.560 0.116 262);
+  --ph-blue-400: oklch(0.56 0.116 262);
   --ph-blue-500: oklch(0.376 0.183 263);
-  --ph-blue-600: oklch(0.335 0.160 262);
+  --ph-blue-600: oklch(0.335 0.16 262);
   --ph-blue-700: oklch(0.292 0.137 262);
-  --ph-blue-800: oklch(0.246 0.110 262);
+  --ph-blue-800: oklch(0.246 0.11 262);
   --ph-blue-900: oklch(0.196 0.084 261);
 
   /* --- Red scale (Pula — used for urgency/error/danger) --- */
   --ph-red-50: oklch(0.969 0.015 12);
-  --ph-red-100: oklch(0.941 0.030 13);
+  --ph-red-100: oklch(0.941 0.03 13);
   --ph-red-300: oklch(0.808 0.103 20);
   --ph-red-500: oklch(0.515 0.201 16);
   --ph-red-600: oklch(0.577 0.215 27);
-  --ph-red-700: oklch(0.505 0.190 28);
+  --ph-red-700: oklch(0.505 0.19 28);
   --ph-red-900: oklch(0.396 0.133 26);
 
   /* --- Gold scale (Ginto — used for warning/attention) --- */
@@ -48,10 +48,10 @@
   --ph-green-300: oklch(0.871 0.136 154);
   --ph-green-500: oklch(0.723 0.192 150);
   --ph-green-700: oklch(0.527 0.137 150);
-  --ph-green-900: oklch(0.393 0.090 153);
+  --ph-green-900: oklch(0.393 0.09 153);
 
   /* --- Legacy aliases (backward compat) --- */
-  --ph-yellow-500: oklch(0.876 0.160 91);
+  --ph-yellow-500: oklch(0.876 0.16 91);
   --ph-success: oklch(0.519 0.135 149);
   --ph-warning: oklch(0.628 0.133 74);
   --ph-error: oklch(0.506 0.188 22);
@@ -73,7 +73,7 @@
   --ph-space-24: 6rem;
 
   /* --- Font family --- */
-  --ph-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --ph-font-family: "Inter", system-ui, -apple-system, sans-serif;
 
   /* --- Type scale (1.25 major third) --- */
   --ph-text-xs: 0.75rem;

@@ -15,7 +15,8 @@ A dashboard showing the availability of common government digital services, usin
 
 <ShowcaseWrapper>
   <ServiceStatus status="success" />
-  <br /><br />
+  <br />
+  <br />
   <div className="flex gap-2 flex-wrap">
     <ServiceStatus status="success" />
     <ServiceStatus status="warning" />
@@ -38,28 +39,44 @@ const services = [
 
 <div className="border border-border-default rounded-lg">
   <div className="px-4 py-3 border-b border-border-subtle bg-surface-subtle">
-    <h3 className="m-0 text-sm font-semibold text-text-primary">
-      Government Service Status
-    </h3>
+    <h3 className="m-0 text-sm font-semibold text-text-primary">Government Service Status</h3>
   </div>
   <div className="px-4 py-3">
     {services.map((s) => (
       <div className="flex items-center gap-2 py-2 border-b border-border-subtle">
-        <span className="size-2 rounded-full" style={{ background: s.status === "success" ? "var(--ph-status-success)" : s.status === "warning" ? "var(--ph-status-warning)" : "var(--ph-status-error)" }} />
-        <span className="text-text-primary text-sm flex-1">{s.name}</span>
-        <span className="text-xs font-medium"
+        <span
+          className="size-2 rounded-full"
           style={{
-            color: s.status === "success" ? "var(--ph-status-success-text)" :
-                  s.status === "warning" ? "var(--ph-status-warning-text)" :
-                  "var(--ph-status-error-text)"
+            background:
+              s.status === "success"
+                ? "var(--ph-status-success)"
+                : s.status === "warning"
+                  ? "var(--ph-status-warning)"
+                  : "var(--ph-status-error)",
+          }}
+        />
+        <span className="text-text-primary text-sm flex-1">{s.name}</span>
+        <span
+          className="text-xs font-medium"
+          style={{
+            color:
+              s.status === "success"
+                ? "var(--ph-status-success-text)"
+                : s.status === "warning"
+                  ? "var(--ph-status-warning-text)"
+                  : "var(--ph-status-error-text)",
           }}
         >
-          {s.status === "success" ? "Available" : s.status === "warning" ? "Limited" : "Unavailable"}
+          {s.status === "success"
+            ? "Available"
+            : s.status === "warning"
+              ? "Limited"
+              : "Unavailable"}
         </span>
       </div>
     ))}
   </div>
-</div>
+</div>;
 ```
 
 ---
@@ -77,22 +94,22 @@ Service status dashboards appear in many Philippine digital contexts — from PS
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-status-success` | Available dot indicator |
-| `--ph-status-success-text` | "Available" label |
-| `--ph-status-warning` | Limited dot indicator |
-| `--ph-status-warning-text` | "Limited" label |
-| `--ph-status-error` | Unavailable dot indicator |
-| `--ph-status-error-text` | "Unavailable" label |
-| `--ph-surface-subtle` | Header background |
-| `--ph-surface-base` | Row backgrounds |
-| `--ph-text-primary` | Service names |
-| `--ph-border-default` | Container border |
-| `--ph-border-subtle` | Row dividers |
-| `--ph-radius-lg` | Container border radius |
-| `--ph-space-2` | Gap between dot and label |
-| `--ph-space-3` | Section padding |
-| `--ph-space-4` | Container padding |
+| Token                      | Usage                     |
+| -------------------------- | ------------------------- |
+| `--ph-status-success`      | Available dot indicator   |
+| `--ph-status-success-text` | "Available" label         |
+| `--ph-status-warning`      | Limited dot indicator     |
+| `--ph-status-warning-text` | "Limited" label           |
+| `--ph-status-error`        | Unavailable dot indicator |
+| `--ph-status-error-text`   | "Unavailable" label       |
+| `--ph-surface-subtle`      | Header background         |
+| `--ph-surface-base`        | Row backgrounds           |
+| `--ph-text-primary`        | Service names             |
+| `--ph-border-default`      | Container border          |
+| `--ph-border-subtle`       | Row dividers              |
+| `--ph-radius-lg`           | Container border radius   |
+| `--ph-space-2`             | Gap between dot and label |
+| `--ph-space-3`             | Section padding           |
+| `--ph-space-4`             | Container padding         |
 
 In dark mode, status indicators retain their hue saturation while backgrounds shift to dark surface tokens — making status colors equally visible in both modes.

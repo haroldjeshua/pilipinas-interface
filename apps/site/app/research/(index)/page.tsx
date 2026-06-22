@@ -1,8 +1,8 @@
-import { researchSource } from '@/lib/source'
-import Link from 'next/link'
+import { researchSource } from "@/lib/source";
+import Link from "next/link";
 
 export default function ResearchPage() {
-  const posts = researchSource.getPages().filter((p) => p.slugs.length > 0)
+  const posts = researchSource.getPages().filter((p) => p.slugs.length > 0);
 
   return (
     <main className="flex flex-1 flex-col items-center px-6 py-16">
@@ -34,5 +34,5 @@ export default function ResearchPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

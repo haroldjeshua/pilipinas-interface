@@ -71,6 +71,7 @@ of otherwise generic design decisions. It is the reason certain decisions
 are different from what a global design system would produce.
 
 It shows up as:
+
 - Contrast ratios calibrated for outdoor visibility in tropical light,
   not just WCAG minimums written for office conditions
 - Address input patterns that treat barangay/municipality/province as
@@ -100,7 +101,7 @@ fall far short of those expectations, which creates a trust and usability
 gap. Pilipinas Interface should help close that gap — not by making
 things "look like apps," but by bringing the same interaction quality and
 thoughtfulness to less-resourced contexts. At the same time, interfaces
-built on this foundation should feel *recognizable*, not foreign —
+built on this foundation should feel _recognizable_, not foreign —
 modernity in service of familiarity, not in replacement of it.
 
 **Minimal vs. Expressive** — Minimalism here is not restraint for its
@@ -114,8 +115,8 @@ choices are in service of clarity, not competing with it.
 **Prescriptive vs. Open** — Too prescriptive and the project becomes
 a brand rulebook nobody outside one institution can use. Too open and
 it provides nothing useful, just a pile of unresolved options. The
-balance: strong opinions about *reasoning*, lighter opinions about
-*implementation*. Document the "why" clearly enough that someone who
+balance: strong opinions about _reasoning_, lighter opinions about
+_implementation_. Document the "why" clearly enough that someone who
 wants to do it differently can make an informed, better choice — not
 just a different one.
 
@@ -157,8 +158,8 @@ just a different one.
 ## The Long Game
 
 This project is limited by one person's time and resources, and that is
-fine. The point is not to ship everything — it is to ship the *right
-small thing* that makes the next builder's starting point better than
+fine. The point is not to ship everything — it is to ship the _right
+small thing_ that makes the next builder's starting point better than
 yours was. If that happens consistently, over time, with enough rigor
 that others trust and contribute to it: the ecosystem grows, the
 multiplier effect compounds, and the overall quality of what gets built

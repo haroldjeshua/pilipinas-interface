@@ -1,16 +1,19 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 interface TOCItem {
-  title: ReactNode
-  url: string
-  depth: number
+  title: ReactNode;
+  url: string;
+  depth: number;
 }
 
 export function SideTOC({ items }: { items: TOCItem[] }) {
-  if (items.length === 0) return null
+  if (items.length === 0) return null;
 
   return (
-    <nav className="sticky top-24 w-48 shrink-0 self-start hidden xl:block" aria-label="Table of contents">
+    <nav
+      className="sticky top-24 w-48 shrink-0 self-start hidden xl:block"
+      aria-label="Table of contents"
+    >
       <p className="text-xs font-medium text-fd-muted-foreground mb-4 uppercase tracking-wider">
         On this page
       </p>
@@ -29,5 +32,5 @@ export function SideTOC({ items }: { items: TOCItem[] }) {
         ))}
       </ul>
     </nav>
-  )
+  );
 }
