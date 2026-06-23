@@ -21,7 +21,7 @@ function ThemeSync() {
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <RootProvider>
+    <RootProvider theme={{ defaultTheme: "light" }}>
       <ThemeSync />
       {children}
     </RootProvider>
