@@ -8,15 +8,14 @@
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens/index.css",
     "./theme.css": "./src/theme.css",
-    "./themes/default": {
-      "import": "./src/themes/default/light.css"
-    },
+    "./themes/default": "./src/themes/default/light.css",
     "./themes/agriculture": "./src/themes/sectors/agriculture.css",
     "./themes/healthcare": "./src/themes/sectors/healthcare.css",
     "./themes/education": "./src/themes/sectors/education.css"
   },
   "scripts": {
-    "build": "echo '@pilipinas/themes: no build step — CSS custom properties are runtime-native'",
+    "build": "tsup",
+    "dev": "tsup --watch",
     "lint": "echo '@pilipinas/themes: lint handled at root'"
   },
   "peerDependencies": {
@@ -26,9 +25,11 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "tsup": "^8.4.0",
     "typescript": "^5.0.0"
   },
   "files": [
-    "src"
+    "src",
+    "dist"
   ]
 }
