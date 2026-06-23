@@ -1,0 +1,26 @@
+## Description
+
+What does this change do and why?
+
+## Related issue
+
+Closes # (if applicable)
+
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature / pattern
+- [ ] Documentation / research note
+- [ ] Infrastructure / tooling
+- [ ] Other
+
+## Checklist
+
+- [ ] Tests pass (`pnpm run test`)
+- [ ] Lint passes (`pnpm run lint`)
+- [ ] Formatting passes (`pnpm run format:check`)
+- [ ] TypeScript checks pass (`pnpm exec tsc --noEmit -C apps/site && pnpm exec tsc --noEmit -C packages/themes`)
+- [ ] I have documented the reasoning behind this change (if applicable)
+- [ ] This change serves the current phase plan
+
+## Screenshots (if applicable)
