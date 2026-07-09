@@ -305,52 +305,52 @@ reasoning, research citations, and standalone reference code.
 
 **Tier 2 patterns — public status and information (promote from showcases):**
 
-- `patterns/status/disaster-alert` — urgency levels, visual hierarchy
+- [x] `patterns/status/disaster-alert` — urgency levels, visual hierarchy
   for emergency information, PAGASA/NDRRMC naming conventions reference.
-  Moves content from `themes/showcase/disaster-alert` into a full pattern
-  doc with problem statement and research citation.
-- `patterns/status/weather-bulletin` — full weather bulletin with PSWS
+  Promoted from showcase with problem statement and research citation.
+- [x] `patterns/status/weather-bulletin` — full weather bulletin with PSWS
   signal table, bulletin metadata, and alert token usage. Promoted from
   showcase with research context.
-- `patterns/status/public-service-status` — government service open/
+- [x] `patterns/status/public-service-status` — government service open/
   closed/limited status; holiday and suspension patterns using status
   tokens. Promoted from showcase.
-- `patterns/status/public-announcement` — (new) layout pattern for
+- [ ] `patterns/status/public-announcement` — (new) layout pattern for
   official announcements, date/source attribution, notice vs. advisory
   distinction.
 
 **Tier 2 patterns — directory and civic data (promote from showcases):**
 
-- `patterns/data/barangay-directory` — LGU information listing with
-  trust verification badges, search/filter patterns. Moves from showcase.
-- `patterns/data/election-results` — election results display with
-  proportional bars, party affiliation, leading indicators. Moves from
+- [x] `patterns/data/barangay-directory` — LGU information listing with
+  trust verification badges, search/filter patterns. Promoted from showcase.
+- [x] `patterns/data/election-results` — election results display with
+  proportional bars, party affiliation, leading indicators. Promoted from
   showcase.
-- `patterns/data/transportation-schedule` — transit schedule display
-  with on-time/delayed/cancelled status. Moves from showcase.
+- [x] `patterns/data/transportation-schedule` — transit schedule display
+  with on-time/delayed/cancelled status. Promoted from showcase.
 
 **Research notes:**
 
-- `content/research/06-urgency-signaling-ph.mdx` — how Filipinos receive
+- [x] `content/research/06-urgency-signaling-ph.mdx` — how Filipinos receive
   and respond to emergency information; signal vs. noise calibration;
   typhoon/disaster communication patterns
-- `content/research/07-public-info-ia.mdx` — information architecture
+- [x] `content/research/07-public-info-ia.mdx` — information architecture
   for public-facing government content; reading patterns; scan vs. read
   contexts
 
 **Community infrastructure:**
 
-- CONTRIBUTING.md — how to submit a pattern, what a pattern requires
+- [x] CONTRIBUTING.md — how to submit a pattern, what a pattern requires
   (problem statement, reasoning, reference code, research citation)
-- Pattern review criteria: what makes a pattern ready to publish vs.
-  still experimental
-- Acknowledgments system for contributors
+- [x] Pattern review criteria: what makes a pattern ready to publish vs.
+  still experimental (in both PHASES.md Gates and CONTRIBUTING.md)
+- [ ] Acknowledgments system for contributors
 
 **Site:**
 
-- Experiments section live: a place for published-but-not-yet-patterns
+- [x] Experiments section live: a place for published-but-not-yet-patterns
   work that signals the project is active and evolving
-- Restructure docs sidebar to surface patterns directly (patterns as a
+- [x] Seed experiment: Kudlit Compositing (Baybayin CSS exploration)
+- [ ] Restructure docs sidebar to surface patterns directly (patterns as a
   top-tier category alongside foundations)
 - Showcase pages stay as token-level demonstrations; pattern pages
   become the authoritative implementation reference
@@ -490,3 +490,4 @@ changelog with the restart date.
 | Phase 2 | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns |
 | Phase 2 | Docs restructured: removed theory-heavy introduction/, created action-first get-started/, created reference/, moved patterns under foundations/patterns/, added live demo components and token palette preview |
 | Phase 2 → 3 | Phase 2 declared complete. 6 Tier 2 showcase components exist (barangay-directory, disaster-alert, election-results, weather-bulletin, public-service-status, transportation-schedule) — need promotion to full pattern docs. Phase 3 extended to cover pattern promotion + community infrastructure per ECOSYSTEM_VISION.md |
+| Phase 3 | Research notes 06 (urgency signaling) and 07 (public info IA) written. 6 Tier 2 patterns promoted from showcases to full pattern docs (status/disaster-alert, status/weather-bulletin, status/public-service-status, data/barangay-directory, data/election-results, data/transportation-schedule). Experiments section seeded (kudlit-compositing). CONTRIBUTING.md review criteria validated. Remaining: public-announcement pattern, acknowledgments system, sidebar restructure |

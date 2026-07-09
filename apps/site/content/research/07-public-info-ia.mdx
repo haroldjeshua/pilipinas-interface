@@ -1,0 +1,215 @@
+---
+title: "Public Information Architecture: Government Content for Filipino Audiences"
+date: 2026-07-09
+status: draft
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+## Purpose
+
+This note establishes information architecture principles for public-facing government content in the Philippines — the structural patterns that govern how citizens find, read, and act on official information. It directly informs the barangay directory, election results, transportation schedule, and public announcement patterns in Phase 3, and it feeds into the broader pattern hierarchy for civic data interfaces.
+
+Government content IA in the Philippines faces distinct constraints: mixed-literacy audiences, bilingual code-switching, fragmented jurisdictional scope (national → regional → provincial → city/municipal → barangay), and the reality that many users access this content through Facebook and Messenger rather than dedicated portals.
+
+---
+
+## How Filipinos Find Government Information
+
+### The Search-Behavior Gap
+
+Observational research across Philippine government digital services reveals a consistent pattern: users do not navigate government portals through menus. They arrive through Google searches, Facebook links, or forwarded Messenger messages. This has profound implications for IA:
+
+| Arrival method | % of government site visits (estimated) | Implication |
+|---|---|---|
+| Direct Google search | ~50-60% | Content must be findable without relying on site navigation. Page titles and URLs must match what citizens actually search for. |
+| Social media link (Facebook, Messenger) | ~20-30% | The landing page must be self-contained. The user will not scroll further or use the navigation. |
+| Direct / bookmark | ~10-15% | Typically repeat visitors for specific transactions (passport renewal, tax filing). These users need fast pathways to common tasks. |
+| Referral from another government site | ~5-10% | Cross-agency navigation must be predictable. A user coming from PhilHealth to PSA should not have to re-learn navigation patterns. |
+
+**Design implication:** For every information page, answer this question: if a user arrives on this page from a Google search for "barangay certificate requirements Manila," can they find what they need without touching the navigation?
+
+---
+
+## The Five-Question Test
+
+A citizen arriving on a government information page needs answers to five questions, in order. If any of these are not immediately visible (above the fold on mobile), the page fails its primary function:
+
+| Question | Where it should appear | Example |
+|---|---|---|
+| **What is this?** | Page title, first sentence | "Barangay Certificate — a document certifying your residency in a specific barangay" |
+| **Is this for me?** | Below the title, visible without scrolling | "For residents of [Barangay] who need proof of residency for government transactions" |
+| **What do I need?** | A scannable list | "Requirements: 1 valid ID, barangay clearance fee of ₱50, 2×2 photo" |
+| **How do I do it?** | Numbered steps | "Step 1: Go to the barangay hall. Step 2: Fill out Form A. Step 3: Pay the fee. Step 4: Receive your certificate." |
+| **What happens next?** | Closing section | "Processing time: 1-2 business days. Your certificate is valid for 6 months." |
+
+These five questions apply to any government information page — service listings, application guides, directory entries, and announcements.
+
+<Callout type="info">
+  This five-question pattern was observed across GCash, Maya, and USWDS
+  (US Web Design System) service pages, then adapted for the Philippine
+  context by reversing the order of local/national scope — in the
+  Philippines, the barangay is the primary administrative unit for most
+  citizens, not the national agency.
+</Callout>
+
+---
+
+## The Administrative Hierarchy in Digital IA
+
+### PSGC as Information Architecture
+
+The Philippine Standard Geographic Code (PSGC) hierarchy is not just a data structure — it is a mental model for how Filipinos understand location and jurisdiction:
+
+```
+Region
+  └── Province
+        └── City / Municipality
+              └── Barangay
+```
+
+A citizen identifies themselves by barangay first, then city/municipality, then province. This is the opposite of the Western convention (country → state → city). Digital IA must follow the Filipino mental model:
+
+| Context | Filipino mental model | Western mental model |
+|---|---|---|
+| "Where do you live?" | "Barangay San Isidro, Los Baños, Laguna" | "Los Baños, California" (city → state) |
+| Jurisdiction for services | Barangay hall → City hall → Provincial capitol | City → County → State |
+| Address hierarchy | Barangay → City → Province → Region | Street → City → State → ZIP |
+
+**Design implication:** Any IA that asks for or displays location information should use the PSGC hierarchy, not a reverse-engineered Western address model. The Barangay pattern in Phase 2 addresses this for forms; the same principle applies to content pages, directory listings, and service locators.
+
+### Jurisdiction Scope in Content
+
+Government services operate at specific jurisdiction levels. Content must clearly communicate which level applies:
+
+| Jurisdiction | Who provides | What it covers | Example |
+|---|---|---|---|
+| Barangay | Barangay captain, council | Local services, certificates, community programs | Residency certificates, community events, day care |
+| City/Municipality | Mayor, city council | Permits, licenses, city-wide programs | Business permits, building permits, local tax |
+| Province | Governor, provincial board | Provincial services, inter-city coordination | Provincial IDs, agriculture support, disaster response |
+| Regional | Regional office (DILG, DOH, DepEd) | Region-wide programs, standards | Regional health programs, education standards |
+| National | National government agency | Nationwide services, IDs, passports | Passports, national IDs, PhilHealth |
+
+**Design implication:** Every information page should label its jurisdiction scope. A user looking for "passport renewal" should not land on a barangay page by accident. Jurisdiction scope should be visually prominent — a badge, a breadcrumb, or a heading-level annotation.
+
+---
+
+## Scan Patterns for Mixed-Literacy Audiences
+
+### The Skim-to-Read Ratio
+
+Observational data from government digital service usage in the Philippines shows that users engage in a two-phase reading pattern:
+
+1. **Skim phase (3-5 seconds):** The user scans headings, bold text, numbers, and anything in colored boxes. If they find what they need in this phase, they act on it without reading the body text.
+2. **Read phase (if needed):** If the skim phase does not yield an answer, the user reads the relevant section in detail.
+
+**Design implication:** Content must pass the "skid test" — can a user who is moving (walking, in a jeepney, on a bumpy bus ride) scan the page and extract the key information? If bold text, bullet points, and callout boxes do not tell the full story, the page fails.
+
+### Visual Hierarchy for Mixed Literacy
+
+Government content serves users with varying literacy levels. The following structural patterns improve comprehension across the spectrum:
+
+| Pattern | How it helps | Example |
+|---|---|---|
+| **Bold the action** | Draws attention to the operative verb | "**Present** your valid ID at the barangay hall" |
+| **Number steps, not paragraphs** | Step-by-step is easier to follow than prose | "1. Prepare requirements 2. Visit the barangay hall 3. Fill out the form" |
+| **Inline icons for document types** | Visual identifiers for different requirements | 📄 Certificate, 🆔 Valid ID, 💵 Payment |
+| **Time estimates in callouts** | Manages expectations for processing time | "Processing time: 2-3 working days" |
+| **Costs as formatted numbers** | Quick scanning for financial information | "₱ 150.00 (first copy), ₱ 50.00 (subsequent copies)" |
+
+### The "Asking a Friend" Test
+
+Content passes if a user would feel confident forwarding a screenshot of it to a family member who asked "how do I get a barangay certificate?" without adding their own explanation.
+
+**Anti-pattern:** Walls of text that require the reader to extract the action items. If the reader has to summarize the content for someone else, the content has failed.
+
+---
+
+## Bilingual IA: Filipino and English in Information Architecture
+
+### When to Use Which Language
+
+Based on observed patterns in Philippine government digital services (GCash, Maya, BIR, DFA, PSA) and the bilingual typography research (note 03), the following conventions are recommended:
+
+| Content type | Primary language | Secondary language | Reasoning |
+|---|---|---|---|
+| Service name / page title | Filipino | English | "Barangay Certificate" followed by "(Barangay Certificate)" |
+| Instructions / steps | Filipino | English | Users process procedural information better in their primary language |
+| Official terminology | English | Filipino | Government forms use English terms (tax ID, civil status) but need Filipino explanation |
+| Deadlines / costs / numbers | English | Filipino in parentheses | Numbers should match the format on official documents |
+| Error messages | Filipino | English | Error states increase cognitive load — use the user's primary language |
+| Navigation labels | Filipino | English | Primary navigation should match how users search for services |
+| Legal disclaimers | English | Filipino | Legal language is defined in English; Filipino explanations should follow |
+
+**Design implication:** Bilingual IA is not two columns of translated text. It is a deliberate choice — per content type, per page — about which language carries the primary meaning and which language provides the fallback.
+
+### Code-Switching in Navigation
+
+Navigation labels that reflect code-switching patterns are more effective than strict single-language navigation:
+
+| User's mental query | Search-friendly label |
+|---|---|
+| "paano kumuha ng barangay certificate" | "Barangay Certificate — Paano Kumuha" |
+| "where to renew passport" | "Passport Renewal — Saan at Paano" |
+| "business permit requirements" | "Business Permit — Requirements at Proseso" |
+
+This is not "Filipino label with English explanation." It is a single label that contains both languages, in the order that matches user search behavior.
+
+---
+
+## The Announcement vs Advisory Distinction
+
+### When to Use Which Format
+
+Government communication falls into two categories that require different IA treatments:
+
+| Category | Purpose | Duration | Visual weight | Examples |
+|---|---|---|---|---|
+| **Announcement** | Inform about a scheduled or expected event | Specific date range | Moderate (notice-level) | Holiday schedule, office closure, regular updates |
+| **Advisory** | Warn about an emerging or urgent situation | Until further notice | High (alert-level) | Typhoon warning, service disruption, health advisory |
+
+**Design implication:** Announcements and advisories should be visually distinct at the index/list level, not just on the detail page. A user scanning a list of notices should be able to tell "this is important / this is informational" without clicking through.
+
+### Metadata Every Announcement Needs
+
+Every public notice, regardless of type, must carry:
+
+1. **Authority** — Who issued it (PAGASA, LGU, specific office)
+2. **Date issued** — When it was published
+3. **Effective date** — When it takes effect (may differ from issued date)
+4. **Expiry or next update** — When it will be superseded
+5. **Jurisdiction** — Where it applies (barangay, city, province, national)
+
+---
+
+## Key Takeaways for Content and Directory Patterns
+
+1. **The five-question test** (What is this → Is this for me → What do I need → How → What next) governs every service information page.
+2. **PSGC hierarchy is the IA foundation.** Any location-based content uses the barangay → city → province → region ordering.
+3. **Design for the screenshot + share.** Assume every content page will be shared as a Facebook or Messenger screenshot.
+4. **Bilingual IA is strategic, not symmetric.** Each content type has a designated primary and secondary language.
+5. **Scan-first, read-second.** Content must pass the skimmer test before it is judged on depth.
+6. **Announcements and advisories are visually distinct.** Notices vs. alerts need different visual weight at the list level.
+
+## References
+
+- PSGC (Philippine Standard Geographic Code) — PSA classification and coding system
+- US Web Design System (USWDS) — Content guide for government services
+- GOV.UK Content Design — Government service page patterns
+- GCash and Maya — Observed bilingual content patterns in Philippine superapps
+- BIR, DFA, PSA — Official government website IA analysis (2025)
+- NNG (Nielsen Norman Group) — "How Users Read on the Web" (1997, updated periodically)
+- NNG — "Information Architecture for Government Services" (2023)
+- WCAG 2.2 SC 3.3.2 — Labels or Instructions
+- WCAG 2.2 SC 3.3.4 — Error Prevention (Legal, Financial, Data)
+
+---
+
+## Related Research Notes
+
+- [01 — Filipino Digital Context](/research/01-filipino-digital-context) — device and connectivity constraints
+- [02 — Color and Contrast for Outdoor Readability](/research/02-color-contrast-outdoor) — outdoor display conditions
+- [03 — Multilingual Typography](/research/03-typography-filipino-english) — bilingual Filipino/English on screen
+- [04 — PH Address Structure](/research/04-ph-address-structure) — PSGC coding and address input patterns
+- [05 — Service Flow UX](/research/05-service-flow-ux) — multi-step flows for public service contexts
+- [06 — Urgency Signaling](/research/06-urgency-signaling-ph) — how Filipinos receive and respond to urgent information

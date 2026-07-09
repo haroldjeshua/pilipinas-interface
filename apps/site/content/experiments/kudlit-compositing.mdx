@@ -1,0 +1,111 @@
+---
+title: "Kudlit Compositing: Baybayin Character Assembly for CSS-Driven Text"
+date: 2026-07-09
+status: experiment
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+## Overview
+
+Baybayin is a pre-colonial Philippine script that uses a system of base characters (mga titik) and diacritical marks (kudlit) to represent syllables. A character like ᜊ (ba) becomes ᜊᜒ (be/bi) or ᜊᜓ (bo/bu) by adding a kudlit above or below the base character.
+
+This experiment explores whether CSS `font-variant` properties or compositing techniques can render Baybayin text without requiring a dedicated OpenType font with GSUB (Glyph Substitution) tables — making it accessible to projects that cannot or should not depend on a specific font file.
+
+## The Problem
+
+Baybayin Unicode has been part of the Unicode Standard since 2010 (block U+1700–U+171F). However:
+
+- Most operating systems do not ship with a Baybayin font
+- OpenType fonts with the necessary GSUB rules to handle kudlit positioning are rare
+- Web fonts for Baybayin exist but are inconsistently licensed and maintained
+- A project that wants to display a barangay name in Baybayin on a government portal currently has very few options, none of them reliable across devices
+
+## The CSS Approach
+
+```css
+/* Attempt 1: Variable font with custom kudlit axis */
+@font-face {
+  font-family: "Baybayin Variable";
+  src: url("/fonts/baybayin-variable.woff2") format("woff2");
+  font-technology: "variations";
+}
+
+.baybayin-text {
+  font-family: "Bayvin Variable", "Noto Sans Baybayin", serif;
+  font-variation-settings: "KUDL" 1;
+}
+```
+
+This would be the ideal approach — a single variable font where the `KUDL` axis controls how aggressively kudlit marks interact with base characters. But it requires a type designer to build this font, which is outside the scope of this experiment.
+
+## The Compositing Fallback
+
+Without a custom font, the fallback uses CSS layered compositing:
+
+```html
+<!-- ba → be/bi: add kudlit above -->
+<div class="baybayin-composite" role="img" aria-label="bi (baybayin)">
+  <span class="base" aria-hidden="true">&#5888;</span>  <!-- ba (U+1700) -->
+  <span class="kudlit above" aria-hidden="true">&#5953;</span>  <!-- kudlit (U+1731) -->
+</div>
+```
+
+```css
+.baybayin-composite {
+  position: relative;
+  display: inline-block;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.baybayin-composite .base {
+  position: relative;
+  z-index: 1;
+}
+
+.baybayin-composite .kudlit {
+  position: absolute;
+  z-index: 2;
+}
+
+.baybayin-composite .kudlit.above {
+  /* Position kudlit above the base character */
+  bottom: 0.3em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.baybayin-composite .kudlit.below {
+  top: 0.1em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+```
+
+<Callout type="warn">
+  This compositing approach is fragile — it depends on the specific
+  metrics of the font being used. Different fonts render Baybayin
+  characters at different x-heights, so the kudlit offset would need
+  per-font calibration. This limits practical use to specific font
+  pairings.
+</Callout>
+
+## What Would Make This Work Well
+
+1. **A variable Baybayin font** with a `KUDL` or equivalent axis — this is the right long-term solution
+2. **Better OS-level Baybayin support** — if major operating systems include Baybayin in their default font stacks (as they do for CJK and Arabic), the compositing workaround becomes unnecessary
+3. **A CSS `text-combine-upright` extension** — if the CSS Working Group ever extends vertical text compositing to handle diacritic stacking for non-CJK scripts, Baybayin would benefit directly
+
+## What This Experiment Shows
+
+The compositing approach works as a proof of concept for specific font pairings but is not production-ready without the variable font. 
+
+**If you are a type designer interested in building a variable Baybayin font** — the `KUDL` axis concept addresses a real need in the Philippine digital ecosystem. If you want to work on this, the Pilipinas Interface project would be a natural distribution channel.
+
+## References
+
+- Unicode Block U+1700–U+171F: Baybayin
+- "Baybayin in the Modern Digital Age" — National Commission for Culture and the Arts (NCCA), 2019
+- Microsoft Typography — OpenType feature tags and registration
+- Google Fonts — Noto Sans Baybayin (available, but limited kudlit handling)
