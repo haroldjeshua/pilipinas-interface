@@ -1,0 +1,43 @@
+---
+title: Overview
+description: "A design and frontend foundation for Filipino builders"
+---
+
+import TokenPalettePreview from "@/components/token-palette-preview";
+
+Pilipinas Interface is a shared visual vocabulary, reusable UI patterns, and CSS token foundations for people building digital things for the Philippines.
+
+<TokenPalettePreview />
+
+<div className="not-prose flex flex-wrap gap-3 my-6">
+  <a
+    href="/docs/foundations/token-explorer"
+    className="inline-flex items-center gap-2 rounded-lg bg-ph-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-ph-blue-700 transition-colors no-underline"
+  >
+    Browse Tokens &rarr;
+  </a>
+  <a
+    href="/docs/foundations/patterns/ph-address-input"
+    className="inline-flex items-center gap-2 rounded-lg border border-border-default bg-surface-base px-5 py-2.5 text-sm font-medium text-text-primary hover:bg-surface-muted transition-colors no-underline"
+  >
+    See Patterns &rarr;
+  </a>
+</div>
+
+### What's in here
+
+- **`@pilipinas/themes`** — installable CSS token package with semantic colors, typography, spacing, and dark mode
+- **Pattern library** — copy-paste reference code for PH-specific UI (address input, ID validation, service flows, bilingual labels)
+- **Cultural themes** — Amihan, Habagat, Dagat, and more (experimental)
+
+### One command to start
+
+```bash
+pnpm add @pilipinas/themes
+```
+
+Then see [Installation](/docs/get-started/installation) for setup.
+
+---
+
+For the full story behind the project, see [Philosophy](/docs/philosophy).

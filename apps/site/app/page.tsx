@@ -34,7 +34,7 @@ export default function Home() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/docs/introduction/overview"
+            href="/docs/get-started/overview"
             className="inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium transition-colors bg-fd-primary text-fd-primary-foreground hover:opacity-90"
           >
             Get started

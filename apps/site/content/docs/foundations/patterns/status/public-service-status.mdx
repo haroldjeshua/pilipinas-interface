@@ -1,0 +1,100 @@
+---
+title: Public Service Status
+description: "Government service availability dashboard with three-state status indicators for open, limited, and closed services"
+---
+
+**Category:** Public Status
+**Status:** Draft
+**Depends on:** Tokens `--ph-status-*`, `--ph-surface-*`, `--ph-text-*`, `--ph-border-*`
+**Last updated:** 2026-07-09
+
+## Problem Statement
+
+Government service status information is scattered across agency websites, social media posts, and physical signage. When a service is limited or closed (holiday, system maintenance, suspension), citizens often discover this only after traveling to the office or filling out a form. A consistent, predictable status indicator pattern reduces this friction.
+
+## Reasoning
+
+Service status dashboards appear in many Philippine digital contexts — from PSA document requests to LGU permit applications. The design emphasizes three-state clarity:
+
+1. **Success (green)** — Available, operating normally
+2. **Warning (amber)** — Limited hours, partial service, or delays expected
+3. **Error (red)** — Closed, suspended, or unavailable
+
+These follow universal traffic-light conventions familiar across cultures and are reinforced with text labels for non-color-dependent identification.
+
+## Reference Implementation
+
+```tsx
+"use client";
+
+const services = [
+  { name: "Passport Renewal", status: "success" },
+  { name: "National ID Registration", status: "success" },
+  { name: "Birth Certificate Request", status: "warning" },
+  { name: "Driver's License Renewal", status: "error" },
+  { name: "Business Permit Application", status: "success" },
+];
+
+const statusMeta = {
+  success: { color: "var(--ph-status-success)", textColor: "var(--ph-status-success-text)", label: { fil: "Bukas", en: "Available" } },
+  warning: { color: "var(--ph-status-warning)", textColor: "var(--ph-status-warning-text)", label: { fil: "Limitado", en: "Limited" } },
+  error: { color: "var(--ph-status-error)", textColor: "var(--ph-status-error-text)", label: { fil: "Sarado", en: "Unavailable" } },
+};
+
+export function ServiceStatusDashboard({ lang = "en" }) {
+  return (
+    <div className="border border-border-default rounded-lg">
+      <div className="px-4 py-3 border-b border-border-subtle bg-surface-subtle">
+        <h3 className="m-0 text-sm font-semibold text-text-primary">Government Service Status</h3>
+      </div>
+      <div className="px-4 py-3">
+        {services.map((s, i) => (
+          <div key={i} className="flex items-center gap-2 py-2 border-b border-border-subtle last:border-none">
+            <span className="size-2 rounded-full" style={{ background: statusMeta[s.status].color }} />
+            <span className="text-text-primary text-sm flex-1">{s.name}</span>
+            <span className="text-xs font-medium" style={{ color: statusMeta[s.status].textColor }}>
+              {statusMeta[s.status].label[lang]}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+## Design Considerations
+
+### Dot + label pairing
+Status is communicated through both color (dot) and text (label), making it accessible to color-blind users. Never rely on color alone for status indication.
+
+### Consistent layout
+Name on the left, status on the right creates a scannable list pattern. On narrow viewports, the status label shifts to below the service name.
+
+### Bilingual status labels
+Each status has Filipino and English labels. The component accepts a `lang` prop matching the Bilingual Field Labels pattern convention.
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-status-success` | Available dot indicator |
+| `--ph-status-success-text` | "Available" label |
+| `--ph-status-warning` | Limited dot indicator |
+| `--ph-status-warning-text` | "Limited" label |
+| `--ph-status-error` | Unavailable dot indicator |
+| `--ph-status-error-text` | "Unavailable" label |
+| `--ph-surface-subtle` | Header background |
+| `--ph-surface-base` | Row backgrounds |
+| `--ph-text-primary` | Service names |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Row dividers |
+| `--ph-radius-lg` | Container border radius |
+
+## Adapting This Pattern
+
+1. Add a last-updated timestamp to the header
+2. Make service names link to agency pages or contact information
+3. Add per-service detail sections (hours, phone, location)
+4. Pair with holiday calendar data for automatic status updates
+5. Connect to the Disaster Alert pattern for emergency closures

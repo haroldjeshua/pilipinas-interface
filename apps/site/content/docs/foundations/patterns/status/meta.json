@@ -1,0 +1,9 @@
+{
+  "title": "Status & Alerts",
+  "pages": [
+    "index",
+    "disaster-alert",
+    "weather-bulletin",
+    "public-service-status"
+  ]
+}

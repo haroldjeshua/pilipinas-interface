@@ -1,0 +1,21 @@
+{
+  "title": "Patterns",
+  "pages": [
+    "index",
+    "---Forms---",
+    "ph-address-input",
+    "government-id-input",
+    "multi-step-service-flow",
+    "bilingual-field-labels",
+    "---Status & Alerts---",
+    "status/index",
+    "status/disaster-alert",
+    "status/weather-bulletin",
+    "status/public-service-status",
+    "---Data & Directories---",
+    "data/index",
+    "data/barangay-directory",
+    "data/election-results",
+    "data/transportation-schedule"
+  ]
+}

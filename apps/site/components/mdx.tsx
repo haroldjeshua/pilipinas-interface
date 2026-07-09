@@ -1,5 +1,7 @@
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
+import TokenPalettePreview from "@/components/token-palette-preview";
+import { PhAddressInputDemo, MultiStepFlowDemo, BilingualLabelsDemo } from "@/components/pattern-demos";
 import {
   BarangayCard,
   BarangayDirectory,
@@ -32,6 +34,10 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     TransportationSchedule,
     ShowcaseWrapper,
     ThemePreview,
+    TokenPalettePreview,
+    PhAddressInputDemo,
+    MultiStepFlowDemo,
+    BilingualLabelsDemo,
     ...components,
   };
 }

@@ -80,7 +80,7 @@ export default function PatternsPage() {
                   </span>
                   <h2 className="text-lg font-medium">
                     <Link
-                      href={`/docs/patterns/${pattern.slug}`}
+                      href={`/docs/foundations/patterns/${pattern.slug}`}
                       style={{ color: "var(--ph-text-link)" }}
                       className="hover:opacity-80 transition-opacity"
                     >

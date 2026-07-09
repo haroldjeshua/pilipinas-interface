@@ -5,7 +5,6 @@
     "philosophy",
     "---The System---",
     "./(the-system)/token-architecture",
-    "./(the-system)/installation",
     "./(the-system)/theme-provider",
     "./(the-system)/light-and-dark",
     "./(the-system)/accessibility",

@@ -1,0 +1,35 @@
+---
+title: Roadmap
+description: "What exists, what is next, and the logic that ties it together"
+---
+
+Pilipinas Interface follows a dependency chain: **Research → Tokens → Patterns → Templates**. Each layer informs the one after it, and nothing gets built downstream before the upstream layer is stable enough to build on.
+
+### Phase 0 — Foundation
+
+**Complete**
+Monorepo scaffold, site deployed, foundational docs in repo.
+
+### Phase 1 — @pilipinas/themes v0
+
+**Complete**
+Token package installable and documented — primitive color ramps, type/spacing/radii scales, semantic surface/text/border/status roles, light and dark mode, Tailwind v4 integration. Three research notes documenting constraints (device quality, outdoor contrast, bilingual typography).
+
+### Phase 2 — First Pattern: Forms and Service Flows
+
+**Complete**
+Four documented patterns with copy-adaptable reference code: Philippine address input, government ID input, multi-step service flow, and bilingual field labels. Each pattern ships with problem statement, reasoning, token usage, and accessibility notes. Site restructured: action-first `get-started/` section, `reference/` section, patterns moved under foundations, live demo components added, theory-heavy introduction section removed.
+
+### Phase 3 — Pattern Expansion and Community Foundation
+
+**In progress**
+Promote 6 showcase components to full pattern docs (disaster alerts, weather bulletins, service availability, barangay directories, election results, transport schedules). Add new patterns (public announcements). Two new research notes (urgency signaling, public info IA). Contribution guidelines, pattern review criteria, and experiments section live.
+
+### Phase 4 — Registry, Templates, and Open Release
+
+**Not started**
+Pattern registry with one-click copy (shadcn-style). First template scaffolds (nonprofit microsite, barangay info page, public announcement site). Reference application demonstrating the full ecosystem. Formal open-source release with LICENSE, versioned npm packages, and a stable contribution pipeline.
+
+### Ecosystem logic
+
+Every addition must pass four gates: **Is it for builders?** (not end users), **Does it need a backend to be useful?** (no), **Does it belong in this repo?** (or alongside it), and **Is this the right phase for it?** (not premature). Ideas that pass all four get a phase; everything else waits.

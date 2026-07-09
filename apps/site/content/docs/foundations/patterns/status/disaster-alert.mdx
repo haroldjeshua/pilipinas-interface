@@ -1,0 +1,94 @@
+---
+title: Disaster Alert
+description: "Multi-level alert banners matching PH storm signal system — urgency levels, visual hierarchy for emergency information, PAGASA naming conventions"
+---
+
+**Category:** Public Status
+**Status:** Draft
+**Depends on:** Research note 06 (urgency signaling), tokens `--ph-alert-*`, `--ph-surface-*`, `--ph-text-*`, `--ph-motion-*`
+**Last updated:** 2026-07-09
+
+## Problem Statement
+
+The Philippines experiences an average of 20 typhoons annually, and emergency alert systems are a routine part of digital interfaces — from weather apps to government portals to news sites. Despite this, most implementations hardcode alert colors, use culturally unfamiliar urgency signals, and fail to communicate escalation clearly on low-end devices under outdoor viewing conditions.
+
+Alert fatigue is a documented problem: when every notification uses the same red banner, users stop distinguishing between a PSWS #1 advisory and a Super Typhoon warning.
+
+## Reasoning
+
+The Philippine alert system uses four escalating levels matching PSWS (Public Storm Warning Signal) categories as defined by PAGASA. These map to the `--ph-alert-*` token family:
+
+| Alert Level | PSWS Equivalent | When to Use | Token |
+|---|---|---|---|
+| Advisory | PSWS #1 | Low-pressure area detected, no immediate threat | `--ph-alert-advisory` |
+| Watch | PSWS #2 | Tropical depression forming, monitor updates | `--ph-alert-watch` |
+| Warning | PSWS #3 | Typhoon approaching, prepare emergency supplies | `--ph-alert-warning` |
+| Danger | PSWS #4+ | Super typhoon imminent, evacuate immediately | `--ph-alert-danger` |
+
+The color progression (gold → orange → red → deep red) is designed to be distinguishable for color-blind users through both hue and brightness contrast. Each level also pairs with a text label for non-color-dependent identification.
+
+## Reference Implementation
+
+```tsx
+"use client";
+
+const alertLevels = [
+  { level: "advisory", label: "Advisory", psws: "PSWS #1", wind: "30–60 km/h" },
+  { level: "watch", label: "Watch", psws: "PSWS #2", wind: "61–120 km/h" },
+  { level: "warning", label: "Warning", psws: "PSWS #3", wind: "121–170 km/h" },
+  { level: "danger", label: "Danger", psws: "PSWS #4+", wind: "171+ km/h" },
+];
+
+const alertColorMap = {
+  advisory: { bg: "var(--ph-alert-advisory)", text: "var(--ph-alert-advisory-text)" },
+  watch: { bg: "var(--ph-alert-watch)", text: "var(--ph-alert-watch-text)" },
+  warning: { bg: "var(--ph-alert-warning)", text: "var(--ph-alert-warning-text)" },
+  danger: { bg: "var(--ph-alert-danger)", text: "var(--ph-alert-danger-text)" },
+};
+
+export function DisasterAlertBanner({ level = "advisory", children }) {
+  const colors = alertColorMap[level];
+  return (
+    <div
+      role="alert"
+      className="rounded-md px-4 py-3 flex items-start gap-3"
+      style={{ background: colors.bg, color: colors.text }}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+## Design Considerations
+
+### Color-blind accessibility
+The four-level progression is distinguishable through luminance shift even without hue. Bulletins should also include the PSWS signal number as a text label.
+
+### Mobile-first layout
+Alert banners must be readable on 720p displays in outdoor light. Use the alert tokens directly — they are already calibrated for the conditions established in research note 02.
+
+### Screen reader support
+Each alert banner uses `role="role"` for immediate announcement. The level text (Advisory / Watch / Warning / Danger) is always included as visible text, not conveyed through color alone.
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-alert-advisory` | Low-severity background (gold) |
+| `--ph-alert-advisory-text` | Text on advisory background |
+| `--ph-alert-watch` | Watch-level background (orange) |
+| `--ph-alert-watch-text` | Text on watch background |
+| `--ph-alert-warning` | Warning background (red) |
+| `--ph-alert-warning-text` | Text on warning background |
+| `--ph-alert-danger` | Critical alert background (deep red) |
+| `--ph-alert-danger-text` | Text on danger background |
+
+In dark mode, alert backgrounds stay consistent while text shifts to lighter shades for readability.
+
+## Adapting This Pattern
+
+1. Replace the simple color levels with full PAGASA bulletin data (wind speed, affected areas, next bulletin time)
+2. Add an interactive signal level table as shown in the [Weather Bulletin](/docs/foundations/themes/showcase/weather-bulletin) showcase
+3. Add a countdown or update timer for time-sensitive alerts
+4. Pair with location-based PSGC data to show alerts for specific regions

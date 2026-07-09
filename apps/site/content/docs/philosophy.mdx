@@ -1,0 +1,66 @@
+---
+title: Philosophy
+description: "The principles and vision behind Pilipinas Interface"
+---
+
+Pilipinas Interface is a design and frontend foundation for Filipino builders — developers, designers, civic technologists, students, startups, nonprofits, and independent builders. It exists to raise the starting point for anyone building digital things for the Philippines.
+
+### The model
+
+What [shadcn/ui](https://ui.shadcn.com) did for component libraries — turn thousands of small decisions people were remaking badly into good defaults you copy, own, and adapt — Pilipinas Interface does for the Filipino builder context. Not components, but the foundational choices that shape them.
+
+### Guiding principles
+
+1. **Foundations, not products.** The test: can someone use this without ever knowing Pilipinas Interface exists?
+2. **Reasoning is part of the deliverable.** Every token and pattern should be traceable to a documented reason.
+3. **Copy-and-adapt beats install-and-defer.** Output should be something builders own.
+4. **Accessibility is a starting condition.** Calibrated for real Filipino conditions, not global minimums.
+5. **Small and real beats large and theoretical.** One well-documented pattern from an actual need is worth more than a sprawling library.
+6. **Open by default.** Infrastructure gains value the more people can use, fork, and build on it.
+7. **Multiplier, not monopoly.** Success is measured by how many projects improve because this exists.
+
+### Guardrails
+
+1. If it requires live data or a backend to be useful → it is an application, not a foundation.
+2. If a package is being created before its patterns are proven through real use → wait.
+3. If something is named after a problem it solves for citizens rather than a thing it gives builders → pause.
+4. If a design decision has no traceable reason specific to the Filipino context → it should not be here.
+5. Could someone use this and never know Pilipinas Interface exists? If yes, it is working.
+
+### Internal ecosystem
+
+The project follows a three-pillar architecture as defined in ECOSYSTEM_VISION:
+
+```
+Pilipinas Interface
+
+Foundations
+├── @pilipinas/themes
+├── @pilipinas/tokens
+├── @pilipinas/icons        [in backlog]
+├── @pilipinas/typography   [in backlog]
+
+Implementations
+├── Patterns                [Phase 2 complete, Phase 3 in progress]
+├── Registries              [Phase 4]
+├── Templates               [Phase 4]
+├── Starter Kits            [Phase 4]
+├── Reference Applications  [Phase 4]
+
+Shared Knowledge
+├── Documentation           [active]
+├── Research                [5 notes published]
+├── Experiments             [empty — to seed]
+├── Open Ideas              [published]
+├── Community               [early]
+```
+
+Each layer feeds into the next: Research → Tokens → Patterns → Templates.
+
+| Phase | Description | Status |
+|-------|-------------|--------|
+| 0 — Foundation | Monorepo scaffold, site deployed, foundational docs | Complete |
+| 1 — @pilipinas/themes | Token package installed and documented | Complete |
+| 2 — First Patterns | Forms and service flows (address input, ID input, multi-step, bilingual labels) | Complete |
+| 3 — Pattern Expansion | Tier 2 patterns (disaster alerts, service availability, announcements, directory listings, election results, transport schedules) | In progress |
+| 4 — Registry & Templates | Pattern registry, template scaffolds, reference apps, formal open-source release | Not started |

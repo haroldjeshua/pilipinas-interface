@@ -66,8 +66,8 @@ The token foundation — color ramps, type scale, spacing, radii, motion, and se
 | ---------------------------------------------- | ----------- |
 | **0** — Foundation (monorepo, site, docs)      | Complete    |
 | **1** — @pilipinas/themes v0                   | Complete    |
-| **2** — First patterns (forms & service flows) | In progress |
-| **3** — Pattern expansion + community          | Not started |
+| **2** — First patterns (forms & service flows) | Complete    |
+| **3** — Pattern expansion + community          | In progress |
 | **4** — Registry, templates, open release      | Not started |
 
 [Detailed phase plan →](PHASES.md)

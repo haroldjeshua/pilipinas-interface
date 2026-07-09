@@ -127,12 +127,15 @@ _(Empty for now — add as they emerge)_
 _Potential future additions to the pattern library, beyond the current
 phase plan. Not scheduled yet._
 
-- Barangay directory layout — information architecture for local
-  government unit information pages
-- Election results display — data visualization pattern for precinct/
-  municipal/provincial breakdowns
-- Public transportation information — route and schedule display
-  patterns for MRT/LRT/bus/jeepney contexts
+**Promoted to Phase 3 (existing showcases → full patterns):**
+- ~~Barangay directory layout~~ → Showcase exists at `themes/showcase/barangay-directory`. Needs promotion to full pattern under `patterns/data/barangay-directory` (Phase 3).
+- ~~Election results display~~ — Showcase exists at `themes/showcase/election-results`. Needs promotion (Phase 3).
+- ~~Public transportation information~~ — Showcase exists at `themes/showcase/transportation-schedule`. Needs promotion (Phase 3).
+- ~~Disaster alert banners~~ — Showcase exists at `themes/showcase/disaster-alert`. Needs promotion (Phase 3).
+- ~~Weather bulletin~~ — Showcase exists at `themes/showcase/weather-bulletin`. Needs promotion (Phase 3).
+- ~~Public service status~~ — Showcase exists at `themes/showcase/public-service-status`. Needs promotion (Phase 3).
+
+**Still in backlog (not yet built, not even as showcases):**
 - Scholarship and application forms — multi-step flow patterns specific
   to Philippine government scholarship and benefits applications
 - Disaster preparedness checklist — structured list pattern with

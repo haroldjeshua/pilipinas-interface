@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function GovernmentIDInputRedirect() {
-  redirect("/docs/patterns/government-id-input");
+  redirect("/docs/foundations/patterns/government-id-input");
 }

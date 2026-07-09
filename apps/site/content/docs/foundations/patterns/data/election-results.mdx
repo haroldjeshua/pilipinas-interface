@@ -1,0 +1,109 @@
+---
+title: Election Results
+description: "Candidate vote tally display with proportional bar charts, leading-candidate highlighting, and party affiliation"
+---
+
+**Category:** Directories
+**Status:** Draft
+**Depends on:** Tokens `--ph-brand-*`, `--ph-status-*`, `--ph-surface-*`, `--ph-neutral-*`, `--ph-text-*`
+**Last updated:** 2026-07-09
+
+## Problem Statement
+
+Election results pages are among the highest-traffic pages in the Philippines during election season. Existing implementations often use tables that are difficult to scan on mobile, use party colors inconsistently, and fail to clearly communicate who is leading. On low-end devices and variable connections, complex data visualizations (canvas-based charts) may fail to load entirely.
+
+## Reasoning
+
+Election results need to prioritize scannability over density. The key design decisions:
+
+1. **Proportional bars** — Bar chart widths relative to the leading candidate's vote count make differences immediately visible, even without reading the numbers
+2. **Leading indicator** — A visual cue (star icon, brand color) on the leading candidate provides a quick anchor
+3. **Party affiliation** — Party name is included as supplementary text, not lost in a separate column
+4. **Precinct reporting** — A metadata line communicates completeness: "95% of precincts reporting" to set expectations
+
+## Reference Implementation
+
+```tsx
+"use client";
+
+const candidates = [
+  { name: "Maria Santos", votes: 8423102, pct: 38.2, party: "Partido ng Bayan", isLeading: true },
+  { name: "Juan Dela Cruz", votes: 6214591, pct: 28.1, party: "Ugnayan ng Mamamayan", isLeading: false },
+  { name: "Ana Gonzales", votes: 4432078, pct: 20.1, party: "Kilusan para sa Pagbabago", isLeading: false },
+  { name: "Pedro Reyes", votes: 3012845, pct: 13.6, party: "Samahang Makabansa", isLeading: false },
+];
+
+function fmt(n) { return n.toLocaleString(); }
+
+export function ElectionResults() {
+  const maxVotes = Math.max(...candidates.map((c) => c.votes));
+  return (
+    <div className="border border-border-default rounded-lg">
+      <div className="p-4 border-b border-border-subtle bg-surface-subtle">
+        <h3 className="m-0 text-base font-semibold text-text-primary">Presidential Election</h3>
+        <p className="mt-1 text-xs text-text-tertiary">
+          95% of precincts reporting · {fmt(candidates.reduce((s, c) => s + c.votes, 0))} total votes
+        </p>
+      </div>
+      <div className="px-4 py-3">
+        {candidates.map((c) => (
+          <div key={c.name} className="flex items-center gap-3 py-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill={c.isLeading ? "var(--ph-status-success)" : "transparent"}>
+              <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9" />
+            </svg>
+            <div className="flex-1">
+              <div className="flex justify-between">
+                <span className={`text-sm font-medium ${c.isLeading ? "text-text-primary" : "text-text-secondary"}`}>
+                  {c.name}
+                </span>
+                <span className="text-text-secondary text-xs">{fmt(c.votes)} ({c.pct}%)</span>
+              </div>
+              <div className="h-1.5 bg-surface-muted rounded mt-1">
+                <div
+                  className="h-full rounded transition-all duration-500"
+                  style={{ width: `${(c.votes / maxVotes) * 100}%`, background: c.isLeading ? "var(--ph-brand-default)" : "var(--ph-neutral-300)" }}
+                />
+              </div>
+              <span className="text-text-tertiary text-xs">{c.party}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+## Design Considerations
+
+### Proportional comparison
+Animated bar widths make differences immediately visible. The animation should be fast (300ms, `--ph-motion-duration-fast`) to avoid delay on slow connections.
+
+### Leading candidate emphasis
+The leading candidate row uses brand color (`--ph-brand-default`) for the bar fill and a filled star icon. Non-leading candidates use neutral-300. In dark mode, the brand color remains visible as a lighter variant.
+
+### Accessibility for color-blind users
+The combination of bar width, star icon, and position (first = leading) provides three independent channels of information. The star icon is the primary indicator, not the color.
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-text-primary` | Candidate names |
+| `--ph-text-secondary` | Vote counts, percentages |
+| `--ph-text-tertiary` | Party names, metadata |
+| `--ph-surface-subtle` | Section header background |
+| `--ph-surface-muted` | Bar chart background track |
+| `--ph-brand-default` | Leading candidate bar fill |
+| `--ph-neutral-300` | Non-leading bar fills |
+| `--ph-status-success` | Leading indicator star icon |
+| `--ph-border-default` | Container border |
+| `--ph-border-subtle` | Internal dividers |
+
+## Adapting This Pattern
+
+1. Add precinct reporting percentage as a progress bar
+2. Expand to multi-position view (president, vice president, senators)
+3. Add a regional breakdown tabset using the PSGC hierarchy
+4. Add historical comparison (previous election results for same position)
+5. Include a turnout meter showing total votes vs registered voters

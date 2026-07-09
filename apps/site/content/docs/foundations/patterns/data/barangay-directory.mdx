@@ -1,0 +1,120 @@
+---
+title: Barangay Directory
+description: "LGU information listing with trust verification badges, search capabilities, and contact information patterns"
+---
+
+**Category:** Directories
+**Status:** Draft
+**Depends on:** Research note 07 (public info IA), tokens `--ph-trust-*`, `--ph-surface-*`, `--ph-text-*`, `--ph-border-*`
+**Last updated:** 2026-07-09
+
+## Problem Statement
+
+Barangay information is fragmented across the web. There is no standard layout for presenting LGU information — contact details, office hours, services offered, officials, and location. Builders recreating barangay directory pages typically default to generic contact-card layouts that ignore the specific information hierarchy that Filipinos expect: official verification, location context, and quick access to essential services.
+
+## Reasoning
+
+A barangay directory entry needs to communicate multiple dimensions at a glance:
+
+1. **Trust verification** — Is this an official barangay page or an unofficial listing? The `--ph-trust-official` token provides immediate visual confidence.
+2. **Location context** — Province, city/municipality, region form the hierarchical breadcrumb. Listing the city alongside the barangay name prevents confusion (42+ barangays named "Poblacion" exist).
+3. **Key information** — Contact details, office hours, services offered, and local officials.
+4. **Population data** — Often used for demographic context and resource allocation.
+
+## Reference Implementation
+
+```tsx
+"use client";
+
+const barangays = [
+  {
+    name: "Barangay San Isidro",
+    location: "Los Baños, Laguna",
+    region: "CALABARZON",
+    trust: "official",
+    population: 8432,
+  },
+  {
+    name: "Barangay Poblacion",
+    location: "Lipa City, Batangas",
+    region: "CALABARZON",
+    trust: "official",
+    population: 12541,
+  },
+  {
+    name: "Barangay Maligaya",
+    location: "Tuguegarao, Cagayan",
+    region: "Cagayan Valley",
+    trust: "pending",
+    population: 3210,
+  },
+];
+
+export function BarangayDirectory() {
+  return (
+    <div className="space-y-3">
+      {barangays.map((b) => (
+        <div key={b.name} className="bg-surface-base border border-border-default rounded-lg">
+          <div className="flex justify-between items-start p-4">
+            <div>
+              <h3 className="text-text-primary text-base font-semibold m-0">{b.name}</h3>
+              <p className="text-text-secondary text-sm mt-1">
+                {b.location} · {b.region}
+              </p>
+            </div>
+            <span
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-xs font-semibold text-text-inverse"
+              style={{
+                background:
+                  b.trust === "official"
+                    ? "var(--ph-trust-official)"
+                    : "var(--ph-trust-pending)",
+              }}
+            >
+              {b.trust === "official" ? "Official" : "Pending"}
+            </span>
+          </div>
+          <div className="pb-4 px-4 text-xs text-text-tertiary border-t border-border-subtle pt-3">
+            Population: {b.population.toLocaleString()}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+## Design Considerations
+
+### Name disambiguation
+Display the parent city/municipality alongside the barangay name. "Poblacion" alone is ambiguous; "Poblacion, Lipa City" is specific. This follows the same pattern used in the PH Address Input.
+
+### Trust badges as a first-class element
+The trust badge (official/pending) should be visible without scrolling. It sits at the top-right of the card, opposite the barangay name, creating a scannable top row. Use `--ph-trust-official` (green) for verified LGUs and `--ph-trust-pending` (amber) for unverified listings.
+
+### Card structure
+Cards follow a consistent header → metadata → content → footer structure. The population and additional details sit at the bottom, separated by a subtle border — they are supplementary, not primary information.
+
+## Token Usage
+
+| Token | Usage |
+|---|---|
+| `--ph-surface-base` | Card backgrounds |
+| `--ph-border-default` | Card borders |
+| `--ph-border-subtle` | Internal dividers |
+| `--ph-text-primary` | Barangay name |
+| `--ph-text-secondary` | Location text |
+| `--ph-text-tertiary` | Population and metadata |
+| `--ph-text-inverse` | Text on trust badges |
+| `--ph-trust-official` | Official verification badge |
+| `--ph-trust-pending` | Pending verification badge |
+| `--ph-radius-sm` | Badge border radius |
+| `--ph-radius-lg` | Card border radius |
+
+## Adapting This Pattern
+
+1. Add a search bar with filtering by region, province, or trust status
+2. Expand to a full directory page with pagination
+3. Add contact information (phone, email, office hours) as expandable details
+4. Include key officials (barangay captain, councilors) with role badges
+5. Pair with PSGC data from the PH Address Input pattern for region/province/city hierarchy

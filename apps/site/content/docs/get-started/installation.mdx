@@ -1,0 +1,53 @@
+---
+title: Installation
+description: "How to install and configure @pilipinas/themes CSS tokens in your project"
+---
+
+```bash
+pnpm add @pilipinas/themes
+```
+
+### Import the CSS
+
+```css
+@import "@pilipinas/themes";
+```
+
+This pulls in primitives, semantic tokens, and default dark mode. For Tailwind v4 integration, import `theme.css`:
+
+```css
+@import "@pilipinas/themes/theme.css";
+@import "tailwindcss";
+```
+
+This maps every `ph-*` token to Tailwind utilities:
+
+```html
+<div class="bg-surface-base text-text-primary border border-border-default rounded-lg p-4">
+  <p class="text-text-secondary">This uses semantic tokens.</p>
+</div>
+```
+
+### Next.js setup
+
+Wrap your app with the theme provider to bridge dark mode to `data-ph-theme`:
+
+```tsx
+import { ThemeProvider } from "next-themes";
+
+export default function RootLayout({ children }) {
+  return (
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <PhThemeSync />
+      {children}
+    </ThemeProvider>
+  );
+}
+```
+
+The `PhThemeSync` component (see [Theme Provider docs](/docs/foundations/themes/theme-provider)) keeps `data-ph-theme` in sync with the `.dark` class.
+
+### What now
+
+- [Browse the token reference &rarr;](/docs/foundations/token-explorer)
+- [Copy your first pattern &rarr;](/docs/foundations/patterns/ph-address-input)

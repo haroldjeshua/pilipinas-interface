@@ -215,7 +215,7 @@ proven on the site with a minimal live example**
 
 ## Phase 2 — First Pattern: Forms and Service Flows
 
-**Status: In progress**
+**Status: Complete**
 **Exit condition: One complete, documented pattern with reference code
 is live on the site and has been used in at least one real context**
 
@@ -258,33 +258,76 @@ Each pattern ships with: problem statement, reasoning, reference code
 - [x] Pattern showcase section: each pattern rendered with description,
       problem statement, token usage table, and accessibility notes on the
       site at `/patterns`, linking to the research notes behind it
+- [x] Live demo components for each pattern (`components/pattern-demos.tsx`)
+- [x] Token palette preview component (`components/token-palette-preview.tsx`)
+
+**Docs restructure (post-ECOSYSTEM_VISION alignment):**
+
+- [x] Deleted verbose `introduction/` section (philosophy, vision, prerequisites, roadmap)
+- [x] Created action-first `get-started/` section with live token preview
+- [x] Created `reference/` section (typography, accessibility, localization)
+- [x] Converted top-level philosophy/roadmap to single pages
+- [x] Moved patterns under `foundations/patterns/`
+- [x] Added redirects from old `/patterns/*` routes to `/docs/foundations/patterns/*`
 
 ### What Does NOT Go in Phase 2
 
-- No Tier 2 patterns (public status/alerts) yet — complete Tier 1 first
+- No Tier 2 patterns as full pattern docs (public status/alerts) — they exist as theme
+  showcases but not yet as proper standalone patterns with problem statements
 - No `@pilipinas/patterns` package — still documenting, not packaging
 - No data visualization patterns — deferred to Phase 3+
 - No templates — premature until multiple patterns exist to compose from
+- No reference application scaffolds — premature
 
 ---
 
 ## Phase 3 — Pattern Expansion and Community Foundation
 
-**Status: Not started**
-**Exit condition: At least three pattern categories are documented;
-contribution guidelines exist; at least one external contributor has
-submitted or adapted a pattern**
+**Status: In progress**
+**Exit condition: At least three pattern categories are documented with
+full problem statements; contribution guidelines exist; experiments
+section has published content**
+
+### Scope Context
+
+Per ECOSYSTEM_VISION.md, this phase activates the **Implementations**
+pillar (Patterns + Registries + Templates) more fully while expanding
+**Shared Knowledge** (Research + Documentation + Experiments).
+
+Six Tier 2 showcases already exist as theme demonstrations under
+`foundations/themes/showcase/`: disaster-alert, weather-bulletin,
+public-service-status, barangay-directory, election-results,
+transportation-schedule. These need to be **promoted to proper pattern
+docs** under `foundations/patterns/status/` with full problem statements,
+reasoning, research citations, and standalone reference code.
 
 ### Deliverables
 
-**Tier 2 patterns — public status and information:**
+**Tier 2 patterns — public status and information (promote from showcases):**
 
 - `patterns/status/disaster-alert` — urgency levels, visual hierarchy
-  for emergency information, PAGASA/NDRRMC naming conventions reference
-- `patterns/status/service-availability` — government service open/
-  closed/limited status; holiday and suspension patterns
-- `patterns/status/public-announcement` — layout pattern for official
-  announcements, date/source attribution, notice vs. advisory distinction
+  for emergency information, PAGASA/NDRRMC naming conventions reference.
+  Moves content from `themes/showcase/disaster-alert` into a full pattern
+  doc with problem statement and research citation.
+- `patterns/status/weather-bulletin` — full weather bulletin with PSWS
+  signal table, bulletin metadata, and alert token usage. Promoted from
+  showcase with research context.
+- `patterns/status/public-service-status` — government service open/
+  closed/limited status; holiday and suspension patterns using status
+  tokens. Promoted from showcase.
+- `patterns/status/public-announcement` — (new) layout pattern for
+  official announcements, date/source attribution, notice vs. advisory
+  distinction.
+
+**Tier 2 patterns — directory and civic data (promote from showcases):**
+
+- `patterns/data/barangay-directory` — LGU information listing with
+  trust verification badges, search/filter patterns. Moves from showcase.
+- `patterns/data/election-results` — election results display with
+  proportional bars, party affiliation, leading indicators. Moves from
+  showcase.
+- `patterns/data/transportation-schedule` — transit schedule display
+  with on-time/delayed/cancelled status. Moves from showcase.
 
 **Research notes:**
 
@@ -307,34 +350,75 @@ submitted or adapted a pattern**
 
 - Experiments section live: a place for published-but-not-yet-patterns
   work that signals the project is active and evolving
+- Restructure docs sidebar to surface patterns directly (patterns as a
+  top-tier category alongside foundations)
+- Showcase pages stay as token-level demonstrations; pattern pages
+  become the authoritative implementation reference
 
 ### What Does NOT Go in Phase 3
 
 - No `@pilipinas/charts` or `@pilipinas/maps` packages — deferred until
   a pattern in one of those categories has proven demand through use
-- No templates — still premature
+- No templates — still premature (needs more patterns to compose from)
+- No reference applications — deferred to Phase 4
 - No sector-specific overrides in `@pilipinas/themes` until at least one
   external team has tried to adapt the base theme and hit a real blocker
+- No `@pilipinas/icons` package — still in companion backlog
 
 ---
 
 ## Phase 4 — Registry, Templates, and Open Release
 
 **Status: Not started**
-**Exit condition: Project is fully public, has a contribution pipeline,
-and at least one external project has shipped something using it**
+**Exit condition: Project is fully public with a contribution pipeline;
+at least one external project has shipped something using it**
+
+### Scope Context
+
+Per ECOSYSTEM_VISION.md, this phase activates the full **Implementations**
+pillar: Patterns → Registries → Templates → Starter Kits → Reference
+Applications. The internal ecosystem branches from Foundations-only to
+Foundations + Implementations + Shared Knowledge.
 
 ### Deliverables
 
-- Pattern registry: shadcn-style, where patterns can be browsed and
-  their reference code copied directly from the site
-- `@pilipinas/templates` v0: first two or three full scaffolds composing
-  themes + patterns for common project shapes (nonprofit microsite,
-  barangay info page, public announcement site)
-- Full docs site: research index, pattern catalogue, token explorer,
-  experiments, changelog
-- Formal open-source release: LICENSE, versioned packages on npm,
-  contribution pipeline stable
+**Pattern registry (shadcn-style):**
+- Patterns browsable with one-click copy of reference code
+- Filterable by category (forms, status, data, civic)
+- Each pattern page shows dependencies (tokens, research notes, related
+  patterns)
+
+**Templates (`@pilipinas/templates` v0):**
+
+- `create-pilipinas-app` CLI scaffolding tool or copy-and-adapt templates
+- First templates:
+  - Nonprofit microsite (donation page, about, blog)
+  - Barangay info page (directory, announcements, contact)
+  - Public announcement site (notices, advisories, alerts)
+- Each template composites themes + multiple patterns into a working
+  project skeleton
+
+**Reference applications:**
+
+- A single end-to-end reference application demonstrating all three
+  ecosystem pillars working together (e.g., a barangay services portal)
+- Documented as a learning resource, not shipped as a product
+- Links each UI element to its source pattern and token
+
+**Full docs site:**
+- Research index browseable by topic and phase
+- Pattern catalogue with search and filtering
+- Token explorer enhanced with live theme switching
+- Experiments section as a pattern pipeline
+- Changelog tracking project evolution
+
+**Formal open-source release:**
+- LICENSE file (MIT)
+- Versioned packages on npm with semantic versioning
+- Stable contribution pipeline (CONTRIBUTING.md, issue templates, PR
+  review process)
+- Community health files (CODE_OF_CONDUCT.md, SECURITY.md)
+- Dependents/references showcase — projects built with Pilipinas Interface
 
 ---
 
@@ -404,3 +488,5 @@ changelog with the restart date.
 | Phase 0 | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions                |
 | Phase 1 | Token architecture built (primitive + semantic + Tailwind v4 integration), research notes 01–03 written, token explorer live at /tokens                     |
 | Phase 2 | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns |
+| Phase 2 | Docs restructured: removed theory-heavy introduction/, created action-first get-started/, created reference/, moved patterns under foundations/patterns/, added live demo components and token palette preview |
+| Phase 2 → 3 | Phase 2 declared complete. 6 Tier 2 showcase components exist (barangay-directory, disaster-alert, election-results, weather-bulletin, public-service-status, transportation-schedule) — need promotion to full pattern docs. Phase 3 extended to cover pattern promotion + community infrastructure per ECOSYSTEM_VISION.md |
