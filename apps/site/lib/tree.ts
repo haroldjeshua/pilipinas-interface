@@ -7,6 +7,11 @@ export function getDocsTree() {
     ...tree,
     children: [
       ...tree.children,
+      {
+        type: "page" as const,
+        name: "Patterns",
+        url: "/docs/foundations/patterns",
+      },
       { type: "separator" as const },
       {
         type: "page" as const,
@@ -53,6 +58,11 @@ export function getDocsTree() {
             type: "page" as const,
             name: "Ideas & Backlog",
             url: "/contributing/ideas-and-backlog",
+          },
+          {
+            type: "page" as const,
+            name: "Acknowledgments",
+            url: "/contributing/acknowledgments",
           },
         ],
       },
