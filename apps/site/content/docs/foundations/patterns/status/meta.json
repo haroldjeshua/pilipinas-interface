@@ -4,6 +4,7 @@
     "index",
     "disaster-alert",
     "weather-bulletin",
-    "public-service-status"
+    "public-service-status",
+    "public-announcement"
   ]
 }

@@ -314,7 +314,7 @@ reasoning, research citations, and standalone reference code.
 - [x] `patterns/status/public-service-status` — government service open/
   closed/limited status; holiday and suspension patterns using status
   tokens. Promoted from showcase.
-- [ ] `patterns/status/public-announcement` — (new) layout pattern for
+- [x] `patterns/status/public-announcement` — (new) layout pattern for
   official announcements, date/source attribution, notice vs. advisory
   distinction.
 
@@ -490,4 +490,4 @@ changelog with the restart date.
 | Phase 2 | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns |
 | Phase 2 | Docs restructured: removed theory-heavy introduction/, created action-first get-started/, created reference/, moved patterns under foundations/patterns/, added live demo components and token palette preview |
 | Phase 2 → 3 | Phase 2 declared complete. 6 Tier 2 showcase components exist (barangay-directory, disaster-alert, election-results, weather-bulletin, public-service-status, transportation-schedule) — need promotion to full pattern docs. Phase 3 extended to cover pattern promotion + community infrastructure per ECOSYSTEM_VISION.md |
-| Phase 3 | Research notes 06 (urgency signaling) and 07 (public info IA) written. 6 Tier 2 patterns promoted from showcases to full pattern docs (status/disaster-alert, status/weather-bulletin, status/public-service-status, data/barangay-directory, data/election-results, data/transportation-schedule). Experiments section seeded (kudlit-compositing). CONTRIBUTING.md review criteria validated. Remaining: public-announcement pattern, acknowledgments system, sidebar restructure |
+| Phase 3 | Research notes 06 (urgency signaling) and 07 (public info IA) written. 6 Tier 2 patterns promoted from showcases to full pattern docs (status/disaster-alert, status/weather-bulletin, status/public-service-status, data/barangay-directory, data/election-results, data/transportation-schedule). Experiments section seeded (kudlit-compositing). CONTRIBUTING.md review criteria validated. Public announcement pattern created. Remaining: acknowledgments system, sidebar restructure |
