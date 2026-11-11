@@ -197,7 +197,29 @@ Suite: **48 passing**. `pnpm run lint` ✅ · `pnpm run build` ✅ ·
 (boundaries, file placement — no components in `@pilipinas/themes`, API/
 styling/accessibility/testing/docs contracts, definition of done).
 
-**Remaining in Phase 04:** component library implementation (Button audit and
-contextual components, e.g. address field), rendered-specimen validation
-(needs browser), research 02/03 Evidence Status resolution, and the Phase 04
-documentation updates once components land. Phase 04 is NOT complete.
+**Remaining in Phase 04:** rendered-specimen validation (needs a browser),
+research 02/03 Evidence Status resolution, remaining contextual components
+(address field is the priority), and further pushes once approved.
+
+---
+
+## 2026-11-11 — Phase 04: first component (AlertBanner) with tests
+
+Added `apps/site/components/ui/alert-banner.tsx` — the first PH-INT-native
+component, demonstrating the convention set end-to-end:
+
+- Props: `variant` (`advisory | watch | warning | danger`, interface urgency
+  roles — never color-only), required visible `title`, optional `children`,
+  `onDismiss` + `dismissLabel`; extends `HTMLAttributes<HTMLDivElement>`.
+- Semantics: `role="status"` (advisory/watch, polite) vs `role="alert"`
+  (warning/danger, assertive); decorative icons `aria-hidden`; visible text
+  always paired with urgency.
+- Styling: tokens only (`--ph-alert-*`, color-mix tonal backgrounds, 4px
+  urgency border, `--ph-focus-ring` on dismiss); dark-mode correct through
+  the tokens; no raw hex/oklch.
+- Tests: 6 cases (copy render, role per variant, aria-hidden icon, keyboard
+  dismiss via Tab+Enter, dismiss omission, urgency border). jest-dom matchers
+  are not wired in this repo; assertions use vanilla DOM queries.
+  `afterEach(cleanup)` added explicitly (auto-cleanup is not registered).
+
+Suite: **54 passing** (8 files). lint ✅ format:check ✅.
