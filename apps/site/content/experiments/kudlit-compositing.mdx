@@ -46,8 +46,10 @@ Without a custom font, the fallback uses CSS layered compositing:
 ```html
 <!-- ba → be/bi: add kudlit above -->
 <div class="baybayin-composite" role="img" aria-label="bi (baybayin)">
-  <span class="base" aria-hidden="true">&#5888;</span>  <!-- ba (U+1700) -->
-  <span class="kudlit above" aria-hidden="true">&#5953;</span>  <!-- kudlit (U+1731) -->
+  <span class="base" aria-hidden="true">&#5888;</span>
+  <!-- ba (U+1700) -->
+  <span class="kudlit above" aria-hidden="true">&#5953;</span>
+  <!-- kudlit (U+1731) -->
 </div>
 ```
 
@@ -84,11 +86,9 @@ Without a custom font, the fallback uses CSS layered compositing:
 ```
 
 <Callout type="warn">
-  This compositing approach is fragile — it depends on the specific
-  metrics of the font being used. Different fonts render Baybayin
-  characters at different x-heights, so the kudlit offset would need
-  per-font calibration. This limits practical use to specific font
-  pairings.
+  This compositing approach is fragile — it depends on the specific metrics of the font being used.
+  Different fonts render Baybayin characters at different x-heights, so the kudlit offset would need
+  per-font calibration. This limits practical use to specific font pairings.
 </Callout>
 
 ## What Would Make This Work Well
@@ -99,7 +99,7 @@ Without a custom font, the fallback uses CSS layered compositing:
 
 ## What This Experiment Shows
 
-The compositing approach works as a proof of concept for specific font pairings but is not production-ready without the variable font. 
+The compositing approach works as a proof of concept for specific font pairings but is not production-ready without the variable font.
 
 **If you are a type designer interested in building a variable Baybayin font** — the `KUDL` axis concept addresses a real need in the Philippine digital ecosystem. If you want to work on this, the Pilipinas Interface project would be a natural distribution channel.
 

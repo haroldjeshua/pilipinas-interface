@@ -86,5 +86,5 @@ Related plan: `plans/bilingual-field-labels.md`
 
 - Demo copy ("Tulad ng nakasulat sa iyong ID", "Naipadala ang form")
   is placeholder-quality Filipino written by a non-native reviewer. Real
-   user review and, ideally, native-speaker copy editing are prerequisites
-   for the piloted version.
+  user review and, ideally, native-speaker copy editing are prerequisites
+  for the piloted version.

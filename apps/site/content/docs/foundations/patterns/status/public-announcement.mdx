@@ -23,10 +23,10 @@ Per research note 07, public information must pass the **five-question test** (W
 
 The announcement/advisory distinction from research note 07 establishes two visual tiers:
 
-| Type | Purpose | Visual weight | Examples |
-|---|---|---|---|
-| **Notice** | Routine, scheduled, informational | Moderate (surface + border tokens) | Holiday schedules, office hours, regular updates |
-| **Advisory** | Urgent, action-requiring, time-sensitive | High (status tokens, emphasis) | Service disruptions, health warnings, closures |
+| Type         | Purpose                                  | Visual weight                      | Examples                                         |
+| ------------ | ---------------------------------------- | ---------------------------------- | ------------------------------------------------ |
+| **Notice**   | Routine, scheduled, informational        | Moderate (surface + border tokens) | Holiday schedules, office hours, regular updates |
+| **Advisory** | Urgent, action-requiring, time-sensitive | High (status tokens, emphasis)     | Service disruptions, health warnings, closures   |
 
 ## Reference Implementation
 
@@ -51,18 +51,24 @@ function AnnouncementCard({ announcement }: { announcement: Announcement }) {
   return (
     <article
       className={`rounded-lg border p-4 transition-colors ${
-        isAdvisory ? "border-status-error/30 bg-status-error/5" : "border-border-default bg-surface-base"
+        isAdvisory
+          ? "border-status-error/30 bg-status-error/5"
+          : "border-border-default bg-surface-base"
       }`}
       style={{
         borderColor: isAdvisory ? "var(--ph-status-error)" : "var(--ph-border-default)",
-        backgroundColor: isAdvisory ? "color-mix(in srgb, var(--ph-status-error) 5%, transparent)" : "var(--ph-surface-base)",
+        backgroundColor: isAdvisory
+          ? "color-mix(in srgb, var(--ph-status-error) 5%, transparent)"
+          : "var(--ph-surface-base)",
       }}
     >
       {/* Type badge + authority row */}
       <div className="flex items-center gap-2 mb-2">
         <span
           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold ${
-            isAdvisory ? "bg-status-error text-text-inverse" : "bg-surface-muted text-text-secondary"
+            isAdvisory
+              ? "bg-status-error text-text-inverse"
+              : "bg-surface-muted text-text-secondary"
           }`}
           style={{
             backgroundColor: isAdvisory ? "var(--ph-status-error)" : "var(--ph-surface-muted)",
@@ -122,7 +128,8 @@ const sampleAnnouncements = [
     issuedAt: "2026-07-01",
     effectiveAt: "2026-08-21",
     expiresAt: "2026-08-29",
-    summary: "The barangay hall will be closed from August 21–29 in observance of the annual fiesta and citywide holidays.",
+    summary:
+      "The barangay hall will be closed from August 21–29 in observance of the annual fiesta and citywide holidays.",
     body: "",
   },
   {
@@ -133,7 +140,8 @@ const sampleAnnouncements = [
     issuedAt: "2026-07-05",
     effectiveAt: "2026-07-10",
     expiresAt: "2026-08-10",
-    summary: "Registration hours extended to 7:00 PM on weekdays and 5:00 PM on Saturdays to accommodate more applicants before the school year starts.",
+    summary:
+      "Registration hours extended to 7:00 PM on weekdays and 5:00 PM on Saturdays to accommodate more applicants before the school year starts.",
     body: "",
   },
 ];
@@ -144,34 +152,39 @@ const sampleAnnouncements = [
 ## Design Considerations
 
 ### Authority visibility
+
 The issuing authority must be visible in the announcement card without clicking through. Users evaluate credibility based on who issued it — an LGU announcement and a national agency announcement carry different weight. Use the `--ph-trust-official` token for verified government sources.
 
 ### Temporal metadata as a scannable row
+
 The issued/effective/expires date triplet appears together as a single row, not scattered through the body text. This enables the "is this still relevant?" quick-check that research note 07 identifies as a primary user need.
 
 ### Type distinction at the list level
+
 The notice/advisory distinction is communicated through background tint and a type badge — not just an icon or a label — so a user scanning a list of 20 items can filter visually without reading individual titles. Advisory backgrounds use a `--ph-status-error` tint at 5% opacity; notice backgrounds remain at `--ph-surface-base`.
 
 ### Mobile layout for screenshots
+
 On narrow viewports, the authority badge + type badge stack to the top row, title follows, then metadata. This ensures the critical information (type, authority, date) fits in a single mobile screenshot. Date ranges use abbreviated month names to conserve horizontal space.
 
 ### Screen reader support
+
 The `<article>` element provides the semantic container. The type badge uses `aria-label` to clarify the distinction: "Type: Advisory" or "Type: Notice" in addition to the visible text. The temporal metadata uses `<time>` elements with `datetime` attributes.
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-surface-base` | Notice card background |
-| `--ph-border-default` | Notice card border |
-| `--ph-status-error` | Advisory card border and badge background |
-| `--ph-text-primary` | Announcement title |
-| `--ph-text-secondary` | Summary text |
-| `--ph-text-tertiary` | Authority name, temporal metadata |
-| `--ph-text-inverse` | Text on advisory badge |
-| `--ph-surface-muted` | Notice badge background |
-| `--ph-trust-official` | Verified authority badge |
-| `--ph-border-subtle` | Internal dividers |
+| Token                 | Usage                                     |
+| --------------------- | ----------------------------------------- |
+| `--ph-surface-base`   | Notice card background                    |
+| `--ph-border-default` | Notice card border                        |
+| `--ph-status-error`   | Advisory card border and badge background |
+| `--ph-text-primary`   | Announcement title                        |
+| `--ph-text-secondary` | Summary text                              |
+| `--ph-text-tertiary`  | Authority name, temporal metadata         |
+| `--ph-text-inverse`   | Text on advisory badge                    |
+| `--ph-surface-muted`  | Notice badge background                   |
+| `--ph-trust-official` | Verified authority badge                  |
+| `--ph-border-subtle`  | Internal dividers                         |
 
 ## Adapting This Pattern
 

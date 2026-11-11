@@ -123,7 +123,34 @@ phase.
 
 **Not done / unverified:** no code written (by design — this phase is
 specification); `tokens/*.css` unchanged; no rendered-specimen visual pass;
-`pnpm test` still unverified here; Interfere/Graphical studies are reference
-analysis, not browser re-verification. Phase 04 implements these specs and
-validates them (contrast matrix, reduced-motion, zoom, packed-artifact
-verification, `theme.css` regeneration).
+Interfere/Graphical studies are reference analysis, not browser
+re-verification. Phase 04 implements these specs and validates them (contrast
+matrix, reduced-motion, zoom, packed-artifact verification, `theme.css`
+regeneration).
+
+---
+
+## 2026-11-11 — Phase 03 verification run (post-specs)
+
+Executed on `phase-03/design-system-architecture` after pushing `e701de5`:
+
+- `pnpm run format:check` — **failed initially** (16 files, all pre-existing
+  content reformatted elsewhere, none authored in Phase 02/03). Fixed by
+  Prettier-writing those files and adding `.agents/docs/temp/` to
+  `.prettierignore` (the owner's attached brief is input material, not
+  canonical docs). Now passes.
+- `pnpm run lint` — passes (site + themes workspaces).
+- `pnpm run test` — **42 passing** across 7 files (type/token/provider
+  suites). This supersedes the audit-referenced "44 tests" claim; current
+  verified count is 42.
+- `pnpm run build` — passes; 9 static routes generated, docs limited to the
+  four published pages + `/`, `/api/search`, `/_not-found`, confirming the
+  reduction's route contract end-to-end.
+- `pnpm run test:package` — passes; packed `@pilipinas/themes@0.0.1`
+  installs and imports cleanly in a fresh temporary project; export map
+  asserted.
+- Vitest warns that `vitest.workspace.ts` is deprecated and should migrate to
+  `test.projects` in the root config (non-blocking; future hygiene item).
+
+No Phase 04 work was performed. `packages/themes` source is unchanged in this
+phase.

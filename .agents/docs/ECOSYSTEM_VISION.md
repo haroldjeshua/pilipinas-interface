@@ -22,9 +22,9 @@ Pilipinas Interface is an open-source ecosystem dedicated to improving software 
 
 It does this by providing three complementary layers:
 
-* Foundations
-* Implementations
-* Shared Knowledge
+- Foundations
+- Implementations
+- Shared Knowledge
 
 Together, these layers help designers and developers create software that is accessible, culturally grounded, practical, and easy to build upon.
 
@@ -38,12 +38,12 @@ Foundations establish the design language.
 
 Examples:
 
-* Themes
-* Tokens
-* Typography
-* Icons
-* Accessibility
-* Localization
+- Themes
+- Tokens
+- Typography
+- Icons
+- Accessibility
+- Localization
 
 These packages provide reusable building blocks that developers can install into their projects.
 
@@ -72,15 +72,15 @@ Instead, Pilipinas Interface should publish contextual implementations that are 
 
 Examples:
 
-* Barangay Directory
-* Disaster Alert
-* Election Results
-* Public Notice
-* Government Office Hours
-* Transportation Status
-* PhilSys-inspired Identity Card
-* Public Service Dashboard
-* Emergency Timeline
+- Barangay Directory
+- Disaster Alert
+- Election Results
+- Public Notice
+- Government Office Hours
+- Transportation Status
+- PhilSys-inspired Identity Card
+- Public Service Dashboard
+- Emergency Timeline
 
 These implementations may eventually be distributed through registries, templates, or starter kits.
 
@@ -94,13 +94,13 @@ Documentation exists to explain the thinking behind the work.
 
 Examples:
 
-* Research
-* Documentation
-* Accessibility Guides
-* Pattern Documentation
-* Experiments
-* Open Ideas
-* Design Decisions
+- Research
+- Documentation
+- Accessibility Guides
+- Pattern Documentation
+- Experiments
+- Open Ideas
+- Design Decisions
 
 Knowledge supports the ecosystem.
 
@@ -168,11 +168,11 @@ Each layer strengthens the others.
 
 Pilipinas Interface is **not** trying to become:
 
-* another React framework
-* another Tailwind framework
-* another design system
-* another component library
-* another CSS framework
+- another React framework
+- another Tailwind framework
+- another design system
+- another component library
+- another CSS framework
 
 Instead, it should become:
 
@@ -218,12 +218,12 @@ Registries are a natural extension of the ecosystem.
 
 Potential future registries include:
 
-* Theme Registry
-* Pattern Registry
-* Starter Templates
-* Example Applications
-* Reference Layouts
-* Government-inspired UI Patterns
+- Theme Registry
+- Pattern Registry
+- Starter Templates
+- Example Applications
+- Reference Layouts
+- Government-inspired UI Patterns
 
 Registries distribute practical implementations rather than abstract ideas.
 
@@ -235,13 +235,13 @@ Registries distribute practical implementations rather than abstract ideas.
 
 Its responsibilities include:
 
-* Theme provider
-* Semantic tokens
-* CSS variables
-* Light mode
-* Dark mode
-* Opinionated theme presets
-* Accessibility guidance
+- Theme provider
+- Semantic tokens
+- CSS variables
+- Light mode
+- Dark mode
+- Opinionated theme presets
+- Accessibility guidance
 
 It establishes the visual language of the ecosystem.
 
@@ -307,18 +307,18 @@ If Philippine builders still lack a thoughtful solution, that is where Pilipinas
 
 A developer should be able to:
 
-* Continue using React.
-* Continue using their preferred React framework.
-* Continue using Tailwind CSS.
-* Continue using shadcn/ui or another headless component layer.
+- Continue using React.
+- Continue using their preferred React framework.
+- Continue using Tailwind CSS.
+- Continue using shadcn/ui or another headless component layer.
 
 Then simply add Pilipinas Interface to gain:
 
-* Better foundations
-* Better defaults
-* Better implementations
-* Better documentation
-* Better Philippine context
+- Better foundations
+- Better defaults
+- Better implementations
+- Better documentation
+- Better Philippine context
 
 The project succeeds when it becomes a natural extension of the modern React workflow rather than a replacement for it.
 

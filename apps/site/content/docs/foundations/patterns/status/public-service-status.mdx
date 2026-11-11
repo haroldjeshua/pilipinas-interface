@@ -36,9 +36,21 @@ const services = [
 ];
 
 const statusMeta = {
-  success: { color: "var(--ph-status-success)", textColor: "var(--ph-status-success-text)", label: { fil: "Bukas", en: "Available" } },
-  warning: { color: "var(--ph-status-warning)", textColor: "var(--ph-status-warning-text)", label: { fil: "Limitado", en: "Limited" } },
-  error: { color: "var(--ph-status-error)", textColor: "var(--ph-status-error-text)", label: { fil: "Sarado", en: "Unavailable" } },
+  success: {
+    color: "var(--ph-status-success)",
+    textColor: "var(--ph-status-success-text)",
+    label: { fil: "Bukas", en: "Available" },
+  },
+  warning: {
+    color: "var(--ph-status-warning)",
+    textColor: "var(--ph-status-warning-text)",
+    label: { fil: "Limitado", en: "Limited" },
+  },
+  error: {
+    color: "var(--ph-status-error)",
+    textColor: "var(--ph-status-error-text)",
+    label: { fil: "Sarado", en: "Unavailable" },
+  },
 };
 
 export function ServiceStatusDashboard({ lang = "en" }) {
@@ -49,8 +61,14 @@ export function ServiceStatusDashboard({ lang = "en" }) {
       </div>
       <div className="px-4 py-3">
         {services.map((s, i) => (
-          <div key={i} className="flex items-center gap-2 py-2 border-b border-border-subtle last:border-none">
-            <span className="size-2 rounded-full" style={{ background: statusMeta[s.status].color }} />
+          <div
+            key={i}
+            className="flex items-center gap-2 py-2 border-b border-border-subtle last:border-none"
+          >
+            <span
+              className="size-2 rounded-full"
+              style={{ background: statusMeta[s.status].color }}
+            />
             <span className="text-text-primary text-sm flex-1">{s.name}</span>
             <span className="text-xs font-medium" style={{ color: statusMeta[s.status].textColor }}>
               {statusMeta[s.status].label[lang]}
@@ -66,30 +84,33 @@ export function ServiceStatusDashboard({ lang = "en" }) {
 ## Design Considerations
 
 ### Dot + label pairing
+
 Status is communicated through both color (dot) and text (label), making it accessible to color-blind users. Never rely on color alone for status indication.
 
 ### Consistent layout
+
 Name on the left, status on the right creates a scannable list pattern. On narrow viewports, the status label shifts to below the service name.
 
 ### Bilingual status labels
+
 Each status has Filipino and English labels. The component accepts a `lang` prop matching the Bilingual Field Labels pattern convention.
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-status-success` | Available dot indicator |
-| `--ph-status-success-text` | "Available" label |
-| `--ph-status-warning` | Limited dot indicator |
-| `--ph-status-warning-text` | "Limited" label |
-| `--ph-status-error` | Unavailable dot indicator |
-| `--ph-status-error-text` | "Unavailable" label |
-| `--ph-surface-subtle` | Header background |
-| `--ph-surface-base` | Row backgrounds |
-| `--ph-text-primary` | Service names |
-| `--ph-border-default` | Container border |
-| `--ph-border-subtle` | Row dividers |
-| `--ph-radius-lg` | Container border radius |
+| Token                      | Usage                     |
+| -------------------------- | ------------------------- |
+| `--ph-status-success`      | Available dot indicator   |
+| `--ph-status-success-text` | "Available" label         |
+| `--ph-status-warning`      | Limited dot indicator     |
+| `--ph-status-warning-text` | "Limited" label           |
+| `--ph-status-error`        | Unavailable dot indicator |
+| `--ph-status-error-text`   | "Unavailable" label       |
+| `--ph-surface-subtle`      | Header background         |
+| `--ph-surface-base`        | Row backgrounds           |
+| `--ph-text-primary`        | Service names             |
+| `--ph-border-default`      | Container border          |
+| `--ph-border-subtle`       | Row dividers              |
+| `--ph-radius-lg`           | Container border radius   |
 
 ## Adapting This Pattern
 

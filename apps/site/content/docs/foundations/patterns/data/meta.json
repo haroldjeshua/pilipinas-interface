@@ -1,9 +1,4 @@
 {
   "title": "Data & Directories",
-  "pages": [
-    "index",
-    "barangay-directory",
-    "election-results",
-    "transportation-schedule"
-  ]
+  "pages": ["index", "barangay-directory", "election-results", "transportation-schedule"]
 }

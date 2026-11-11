@@ -13,13 +13,13 @@ source was needed.
 - **Meaning of lead time:** Time before the expected wind threat begins, not
   the expected duration of the winds.
 
-| Signal | Wind threat | Warning lead time | PAGASA infographic impact wording |
-| --- | --- | --- | --- |
-| TCWS No. 1 | 39-61 km/h (22-33 kt; 10.8-17.1 m/s) | 36 hours | "Minimal to Minor threat to life and property" |
-| TCWS No. 2 | 62-88 km/h (34-47 kt; 17.2-24.4 m/s) | 24 hours | "Minor to Moderate threat to life and property" |
-| TCWS No. 3 | 89-117 km/h (48-63 kt; 24.5-32.6 m/s) | 18 hours | "Moderate to Significant threat to life and property" |
-| TCWS No. 4 | 118-184 km/h (64-99 kt; 32.7-51.2 m/s) | 12 hours | "Significant to Severe threat to life and property" |
-| TCWS No. 5 | 185 km/h or higher (100 kt or higher; 51.3 m/s or higher) | 12 hours | "Extreme Threat to life and property" |
+| Signal     | Wind threat                                               | Warning lead time | PAGASA infographic impact wording                     |
+| ---------- | --------------------------------------------------------- | ----------------- | ----------------------------------------------------- |
+| TCWS No. 1 | 39-61 km/h (22-33 kt; 10.8-17.1 m/s)                      | 36 hours          | "Minimal to Minor threat to life and property"        |
+| TCWS No. 2 | 62-88 km/h (34-47 kt; 17.2-24.4 m/s)                      | 24 hours          | "Minor to Moderate threat to life and property"       |
+| TCWS No. 3 | 89-117 km/h (48-63 kt; 24.5-32.6 m/s)                     | 18 hours          | "Moderate to Significant threat to life and property" |
+| TCWS No. 4 | 118-184 km/h (64-99 kt; 32.7-51.2 m/s)                    | 12 hours          | "Significant to Severe threat to life and property"   |
+| TCWS No. 5 | 185 km/h or higher (100 kt or higher; 51.3 m/s or higher) | 12 hours          | "Extreme Threat to life and property"                 |
 
 The current page also defines detailed potential impacts for structures,
 utilities, transport, vegetation, and crops. Its strongest concise damage

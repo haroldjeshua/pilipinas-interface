@@ -27,10 +27,38 @@ Transportation information is time-sensitive and needs to be scannable at a glan
 "use client";
 
 const trips = [
-  { route: "MRT-3", origin: "North Avenue", destination: "Taft Avenue", departure: "06:30", arrival: "07:15", status: "on-time" },
-  { route: "LRT-1", origin: "Roosevelt", destination: "Baclaran", departure: "07:00", arrival: "07:45", status: "on-time" },
-  { route: "LRT-2", origin: "Recto", destination: "Antipolo", departure: "06:45", arrival: "07:30", status: "delayed" },
-  { route: "PNR", origin: "Tutuban", destination: "Alabang", departure: "06:15", arrival: "07:50", status: "cancelled" },
+  {
+    route: "MRT-3",
+    origin: "North Avenue",
+    destination: "Taft Avenue",
+    departure: "06:30",
+    arrival: "07:15",
+    status: "on-time",
+  },
+  {
+    route: "LRT-1",
+    origin: "Roosevelt",
+    destination: "Baclaran",
+    departure: "07:00",
+    arrival: "07:45",
+    status: "on-time",
+  },
+  {
+    route: "LRT-2",
+    origin: "Recto",
+    destination: "Antipolo",
+    departure: "06:45",
+    arrival: "07:30",
+    status: "delayed",
+  },
+  {
+    route: "PNR",
+    origin: "Tutuban",
+    destination: "Alabang",
+    departure: "06:15",
+    arrival: "07:50",
+    status: "cancelled",
+  },
 ];
 
 const statusColor = {
@@ -54,8 +82,14 @@ export function TransportationSchedule() {
       </div>
       <div className="px-4 py-2">
         {trips.map((t, i) => (
-          <div key={i} className="flex items-center gap-3 py-3 border-b border-border-subtle last:border-none">
-            <span className="font-semibold text-sm min-w-14" style={{ color: "var(--ph-brand-default)" }}>
+          <div
+            key={i}
+            className="flex items-center gap-3 py-3 border-b border-border-subtle last:border-none"
+          >
+            <span
+              className="font-semibold text-sm min-w-14"
+              style={{ color: "var(--ph-brand-default)" }}
+            >
               {t.route}
             </span>
             <div className="flex-1">
@@ -66,8 +100,14 @@ export function TransportationSchedule() {
                 {t.departure} – {t.arrival}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: statusColor[t.status] }}>
-              <span className="size-1.5 rounded-full" style={{ background: statusColor[t.status] }} />
+            <span
+              className="inline-flex items-center gap-1 text-xs font-medium"
+              style={{ color: statusColor[t.status] }}
+            >
+              <span
+                className="size-1.5 rounded-full"
+                style={{ background: statusColor[t.status] }}
+              />
               {statusLabel[t.status]}
             </span>
           </div>
@@ -81,28 +121,31 @@ export function TransportationSchedule() {
 ## Design Considerations
 
 ### Route brand color
+
 Each transit line can optionally use its own brand color (e.g., MRT-3 blue, LRT-1 yellow, LRT-2 purple). The `--ph-brand-default` token serves when differentiation isn't needed. For color-coded routes, use `--ph-brand-*` tokens mapped per route in a theme file.
 
 ### Status as the primary action cue
+
 The status indicator is right-aligned and uses the most saturated color in the row. On slow connections where map views don't load, the status text is the most critical piece of information.
 
 ### Mobile layout
+
 On narrow screens, the route code stays fixed at the left while origin→destination and times stack below. The status indicator remains right-aligned.
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-brand-default` | Route code text (MRT-3, LRT-1) |
-| `--ph-text-primary` | Route descriptions |
-| `--ph-text-tertiary` | Schedule times, metadata |
-| `--ph-status-success` | On-time dot indicator |
-| `--ph-status-warning` | Delayed dot indicator |
-| `--ph-status-error` | Cancelled dot indicator |
-| `--ph-surface-subtle` | Header background |
-| `--ph-surface-base` | Row backgrounds |
-| `--ph-border-default` | Container border |
-| `--ph-border-subtle` | Row dividers |
+| Token                 | Usage                          |
+| --------------------- | ------------------------------ |
+| `--ph-brand-default`  | Route code text (MRT-3, LRT-1) |
+| `--ph-text-primary`   | Route descriptions             |
+| `--ph-text-tertiary`  | Schedule times, metadata       |
+| `--ph-status-success` | On-time dot indicator          |
+| `--ph-status-warning` | Delayed dot indicator          |
+| `--ph-status-error`   | Cancelled dot indicator        |
+| `--ph-surface-subtle` | Header background              |
+| `--ph-surface-base`   | Row backgrounds                |
+| `--ph-border-default` | Container border               |
+| `--ph-border-subtle`  | Row dividers                   |
 
 ## Adapting This Pattern
 

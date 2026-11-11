@@ -66,9 +66,7 @@ export function BarangayDirectory() {
               className="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-xs font-semibold text-text-inverse"
               style={{
                 background:
-                  b.trust === "official"
-                    ? "var(--ph-trust-official)"
-                    : "var(--ph-trust-pending)",
+                  b.trust === "official" ? "var(--ph-trust-official)" : "var(--ph-trust-pending)",
               }}
             >
               {b.trust === "official" ? "Official" : "Pending"}
@@ -87,29 +85,32 @@ export function BarangayDirectory() {
 ## Design Considerations
 
 ### Name disambiguation
+
 Display the parent city/municipality alongside the barangay name. "Poblacion" alone is ambiguous; "Poblacion, Lipa City" is specific. This follows the same pattern used in the PH Address Input.
 
 ### Trust badges as a first-class element
+
 The trust badge (official/pending) should be visible without scrolling. It sits at the top-right of the card, opposite the barangay name, creating a scannable top row. Use `--ph-trust-official` (green) for verified LGUs and `--ph-trust-pending` (amber) for unverified listings.
 
 ### Card structure
+
 Cards follow a consistent header → metadata → content → footer structure. The population and additional details sit at the bottom, separated by a subtle border — they are supplementary, not primary information.
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-surface-base` | Card backgrounds |
-| `--ph-border-default` | Card borders |
-| `--ph-border-subtle` | Internal dividers |
-| `--ph-text-primary` | Barangay name |
-| `--ph-text-secondary` | Location text |
-| `--ph-text-tertiary` | Population and metadata |
-| `--ph-text-inverse` | Text on trust badges |
+| Token                 | Usage                       |
+| --------------------- | --------------------------- |
+| `--ph-surface-base`   | Card backgrounds            |
+| `--ph-border-default` | Card borders                |
+| `--ph-border-subtle`  | Internal dividers           |
+| `--ph-text-primary`   | Barangay name               |
+| `--ph-text-secondary` | Location text               |
+| `--ph-text-tertiary`  | Population and metadata     |
+| `--ph-text-inverse`   | Text on trust badges        |
 | `--ph-trust-official` | Official verification badge |
-| `--ph-trust-pending` | Pending verification badge |
-| `--ph-radius-sm` | Badge border radius |
-| `--ph-radius-lg` | Card border radius |
+| `--ph-trust-pending`  | Pending verification badge  |
+| `--ph-radius-sm`      | Badge border radius         |
+| `--ph-radius-lg`      | Card border radius          |
 
 ## Adapting This Pattern
 

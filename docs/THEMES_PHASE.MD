@@ -30,13 +30,13 @@ pnpm add @pilipinas/themes
 
 Responsibilities:
 
-* Theme provider
-* CSS variables
-* Semantic color tokens
-* Light mode
-* Dark mode
-* Theme presets
-* Documentation
+- Theme provider
+- CSS variables
+- Semantic color tokens
+- Light mode
+- Dark mode
+- Theme presets
+- Documentation
 
 The package should remain intentionally small, stable, and easy to adopt.
 
@@ -48,9 +48,9 @@ A future application.
 
 Purpose:
 
-* Preview themes
-* Compare themes
-* Copy/export configuration
+- Preview themes
+- Compare themes
+- Copy/export configuration
 
 This is **not** part of the initial package.
 
@@ -64,13 +64,13 @@ The documentation is where the value is communicated.
 
 It should explain:
 
-* Why themes exist
-* Color philosophy
-* Accessibility decisions
-* Token structure
-* Design rationale
-* Usage examples
-* When to use each theme
+- Why themes exist
+- Color philosophy
+- Accessibility decisions
+- Token structure
+- Design rationale
+- Usage examples
+- When to use each theme
 
 The docs teach the thinking behind the package.
 
@@ -84,13 +84,13 @@ Themes communicate meaning, improve accessibility, establish consistency, and he
 
 Pilipinas Interface should produce themes that are:
 
-* Accessible
-* Opinionated
-* Practical
-* Easy to understand
-* Grounded in Philippine contexts
-* Small in number
-* Well documented
+- Accessible
+- Opinionated
+- Practical
+- Easy to understand
+- Grounded in Philippine contexts
+- Small in number
+- Well documented
 
 Prefer fewer excellent defaults over many mediocre choices.
 
@@ -102,34 +102,34 @@ Avoid reducing Philippine identity to only the national flag.
 
 Instead of generic presets such as:
 
-* Philippine Red
-* Philippine Blue
-* Philippine Yellow
+- Philippine Red
+- Philippine Blue
+- Philippine Yellow
 
 Explore culturally grounded inspirations.
 
 Examples:
 
-* Amihan
-* Habagat
-* Dagat
-* Sampaguita
-* Narra
-* Palay
-* Mayon
-* Abaca
-* Kawayan
-* Sierra
-* Taal
+- Amihan
+- Habagat
+- Dagat
+- Sampaguita
+- Narra
+- Palay
+- Mayon
+- Abaca
+- Kawayan
+- Sierra
+- Taal
 
 These names should represent thoughtful design systems rather than novelty palettes.
 
 Every theme should answer:
 
-* Why does this theme exist?
-* What context does it serve?
-* What design decisions informed it?
-* How does it improve usability?
+- Why does this theme exist?
+- What context does it serve?
+- What design decisions informed it?
+- How does it improve usability?
 
 ---
 
@@ -143,13 +143,13 @@ Eventually, themes may expand into domain-specific presets inspired by sectors t
 
 Examples:
 
-* Agriculture
-* Education
-* Healthcare
-* Disaster Response
-* Tourism
-* Transportation
-* Culture
+- Agriculture
+- Education
+- Healthcare
+- Disaster Response
+- Tourism
+- Transportation
+- Culture
 
 These are **not branding kits**.
 
@@ -159,12 +159,12 @@ Example:
 
 Agriculture may influence:
 
-* Color system
-* Charts
-* Maps
-* Data visualization
-* Status indicators
-* Accessibility guidance
+- Color system
+- Charts
+- Maps
+- Data visualization
+- Status indicators
+- Accessibility guidance
 
 Rather than simply making everything green.
 
@@ -180,14 +180,14 @@ Ship the smallest useful version of `@pilipinas/themes`.
 
 Deliverables:
 
-* Theme provider
-* CSS variables
-* Semantic tokens
-* Light mode
-* Dark mode
-* Installation guide
-* Documentation
-* Accessibility guidance
+- Theme provider
+- CSS variables
+- Semantic tokens
+- Light mode
+- Dark mode
+- Installation guide
+- Documentation
+- Accessibility guidance
 
 No presets beyond the default theme.
 
@@ -205,11 +205,11 @@ Define the design language of Pilipinas Interface.
 
 Deliverables:
 
-* One default theme
-* Theme rationale
-* Color philosophy
-* Token mapping
-* Usage examples
+- One default theme
+- Theme rationale
+- Color philosophy
+- Token mapping
+- Usage examples
 
 This becomes the reference implementation for future themes.
 
@@ -223,12 +223,12 @@ Demonstrate themes using familiar Philippine interface contexts.
 
 Examples:
 
-* Barangay Directory
-* Disaster Alert
-* Election Results
-* Weather Bulletin
-* Public Service Status
-* Transportation Schedule
+- Barangay Directory
+- Disaster Alert
+- Election Results
+- Weather Bulletin
+- Public Service Status
+- Transportation Schedule
 
 These are documentation examples only.
 
@@ -244,19 +244,19 @@ Introduce carefully researched presets for real-world domains.
 
 Possible future themes:
 
-* Agriculture
-* Healthcare
-* Education
-* Tourism
-* Disaster Response
-* Culture
+- Agriculture
+- Healthcare
+- Education
+- Tourism
+- Disaster Response
+- Culture
 
 Each theme must include:
 
-* Design rationale
-* Accessibility notes
-* Recommended usage
-* Token documentation
+- Design rationale
+- Accessibility notes
+- Recommended usage
+- Token documentation
 
 ---
 
@@ -274,16 +274,16 @@ Quality is prioritized over quantity.
 
 Themes
 
-* Overview
-* Philosophy
-* Installation
-* Theme Provider
-* Tokens
-* Light & Dark
-* Theme Gallery
-* Accessibility
-* Customization
-* Creating a Theme
+- Overview
+- Philosophy
+- Installation
+- Theme Provider
+- Tokens
+- Light & Dark
+- Theme Gallery
+- Accessibility
+- Customization
+- Creating a Theme
 
 ---
 
@@ -303,10 +303,10 @@ If the answer to these questions is unclear, the theme is not ready.
 
 # Core Principles
 
-* Favor thoughtful defaults over endless customization.
-* Earn complexity.
-* Build foundations before variations.
-* Documentation is part of the product.
-* Themes should teach, not merely decorate.
-* The package remains intentionally small and approachable.
-* Every addition should strengthen the Philippine digital ecosystem rather than increase maintenance or cognitive overhead.
+- Favor thoughtful defaults over endless customization.
+- Earn complexity.
+- Build foundations before variations.
+- Documentation is part of the product.
+- Themes should teach, not merely decorate.
+- The package remains intentionally small and approachable.
+- Every addition should strengthen the Philippine digital ecosystem rather than increase maintenance or cognitive overhead.
