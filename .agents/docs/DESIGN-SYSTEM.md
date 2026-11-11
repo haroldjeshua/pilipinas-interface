@@ -227,6 +227,17 @@ truth; no agent-exempt quality bar.
 - `ACCESSIBILITY-SPEC.md` — WCAG 2.2 AA floor, contrast matrix, localization,
   testing gates.
 
+## Design Intelligence Documents (drafts, 2026-11-12)
+
+- `DESIGN-QUALITY.md` — the two-column review bar (functional vs visual).
+- `DESIGN-WORKFLOW.md` — the 10-step loop for design work; visual inspection
+  required.
+- `SKILLS-MATRIX.md` — skill inventory, classifications, and compositions.
+- `references/design/INDEX.md` — curated reference library (link-out).
+
+All four are drafts pending owner review; they instruct the work, they do
+not replace the specs or the philosophy.
+
 ## What This Document Does Not Do
 
 It defines the architecture, not the final values — specs carry values, and

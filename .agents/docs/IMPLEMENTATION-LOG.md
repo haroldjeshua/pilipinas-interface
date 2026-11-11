@@ -253,3 +253,29 @@ Phase 04 remains in progress: Button/pattern-demos conformance check,
 research 02/03 Evidence Status resolution, browser QA pass, and a decision
 on whether the PSGC dataset gets imported from PSA (freshness-stamped) or
 stays consumer-injected.
+
+---
+
+## 2026-11-12 — Design intelligence preparation phase (drafts)
+
+Owner-directed preparation before proceeding past Phase 04, producing four
+draft documents for review (nothing binds until approved):
+
+- `.agents/docs/DESIGN-QUALITY.md` — two-column review (functional vs
+  visual), anti-slop standards with justified exceptions, ship rule.
+- `.agents/docs/DESIGN-WORKFLOW.md` — 10-step design engineering loop;
+  render-and-inspect is mandatory; interim QA is owner-run (agent browser
+  tooling unavailable this session).
+- `.agents/docs/SKILLS-MATRIX.md` — full inventory of `~/.agents/skills`
+  (41 + 12 HDF subskills), ADOPT/ADAPT/COMPLEMENT/DEFER classification,
+  compositions per workflow, standing conflict register, better-ui chosen
+  over make-interfaces-feel-better (owner decision), baseline-ui reduced to
+  a11y/semantics subset (owner directive; conflicts resolved in project
+  specs' favor), make-interfaces-feel-better marked superseded.
+- `references/design/INDEX.md` — curated R1–R12 reference index, capture
+  policy (no bundled assets until owner approves screenshots).
+- `DESIGN-SYSTEM.md` gains a drafts index; no specs changed.
+
+Open: DESIGN-QUALITY authority is draft until owner signs off; no reference
+screenshots captured; no browser-based verification of anything shipped —
+all claims here are code/test-level, explicitly not visual.
