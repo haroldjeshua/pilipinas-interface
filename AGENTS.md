@@ -9,28 +9,28 @@ Before substantial work, read in this order:
 
 1. `.agents/docs/PROJECT.md`
 2. `.agents/docs/PHILOSOPHY.md`
-3. `.agents/docs/PHASES.md`
-4. `.agents/docs/ARCHITECTURE.md`
-5. `.agents/docs/DECISIONS.md`
+3. `.agents/docs/DESIGN-SYSTEM.md`
+4. `.agents/docs/PHASES.md`
+5. `.agents/docs/ARCHITECTURE.md`
+6. `.agents/docs/DECISIONS.md`
 
 Use the remaining `.agents/docs/` files for extended ecosystem context after
-reading the core documents.
+reading the core documents. Execution history lives in
+`.agents/docs/IMPLEMENTATION-LOG.md`.
 
 ## Current Focus
 
-The project is in Phase 4: Reduction and Product Clarity. The current HDF loop
-is:
+The project follows the Phase 01–08 roadmap in `.agents/docs/PHASES.md`.
+Phase 01 (Repository Audit) is complete and accepted as the baseline; Phase 02
+(Strategic Realignment & Project Constitution) is current.
 
-```text
-Freeze -> Reduce -> Restyle -> Clarify -> Audit
-```
-
-Keep the public documentation to Overview, How to use, Themes, and Project.
-Research, experiments, and patterns remain non-routed source material until the
-core documentation and current package are clear and trustworthy. Do not add a
-public route until a mature artifact gives it a clear job. Registry, template,
-CLI, reference application, new package, and pattern expansion remain deferred
-until `.agents/docs/PHASES.md` is updated through discussion.
+The Phase 4 reduction to four public pages stands as a completed checkpoint,
+not a permanent posture. Public artifacts resume publication incrementally,
+one mature artifact at a time, under the Phase 05 gates (see
+`.agents/docs/DECISIONS.md` D-009 and D-015). Do not add a public route until
+a mature artifact gives it a clear job. Registry, template, CLI, reference
+application, new package, and pattern expansion remain deferred until
+`.agents/docs/PHASES.md` gates allow them.
 
 ## Decision Check
 

@@ -1,33 +1,53 @@
 # Pilipinas Interface — PROJECT.md
 
+**Status:** Authoritative project definition (Phase 02 · Strategic Realignment).
+Supersedes the pre-realignment version. History preserved in git and in
+`.agents/docs/PHASES.md` (Appendix: legacy phase record).
+
 ## What This Is
 
-Pilipinas Interface is an open-source design and frontend foundation for
-Filipino builders — developers, designers, civic technologists, students,
-startups, nonprofits, and independent makers.
+Pilipinas Interface (PH-INT) is a design engineering initiative exploring and
+enhancing the state of design in the Philippines.
 
-It is not a product, a portal, a redesign showcase, or a civic tech
-application. It is infrastructure: a shared vocabulary, a set of reusable
-primitives and patterns, and a body of documented thinking that others can
-build on, fork, remix, and eventually outgrow.
+Its mission is to help Filipino designers, frontend developers, independent
+builders, and product teams create better digital products through:
 
-The closest analogy is what shadcn/ui became for frontend development — not
-a component library to install and defer to, but a foundation that removed
-the blank-page problem, established good defaults grounded in real reasoning,
-and created a multiplier effect across an entire ecosystem of builders. That
-is the shape Pilipinas Interface is trying to take, scoped specifically to
-the Filipino digital context.
+- A well-defined, opinionated, modern design system.
+- A reusable and thoughtfully engineered React UI component library.
+- Practical, reusable interface patterns.
+- High-quality interactive documentation.
+- Modern design engineering principles.
+- Agent-native development workflows.
+- Accessible, responsive, and contextually relevant interfaces.
 
-## The Core Hypothesis
+The project is Philippines-first in audience and context, but globally
+expandable in architecture, implementation, and distribution.
 
-> Improving the foundations of design and frontend development in the
-> Philippines creates a multiplier effect across civic tech, startups,
-> education, nonprofits, public services, and independent builders.
+## Original Motivation
 
-Success is not measured by how many products Pilipinas Interface builds
-directly. Success is measured by how many projects become meaningfully
-better because Pilipinas Interface exists — and whether those projects
-eventually produce things that were never anticipated here.
+The initiative originated from an observation in 2023.
+
+While helping a family member browse a Philippine government website, the
+project owner noticed poor visual presentation, slow loading experiences,
+inadequate optimization, and an overall lack of thoughtful user experience.
+
+The original ambition extended beyond aesthetics into:
+
+- Security and citizen data protection.
+- Privacy and legal compliance.
+- Accessibility and inclusion.
+- Performance and infrastructure.
+- Data management, archiving, and open data.
+- Maintenance and digital community.
+
+This motivation is preserved as the project's historical foundation. It is
+particularly relevant to PH.GOV, the flagship implementation (see below).
+
+The central principle is:
+
+**Philippine digital experiences deserve better. Not just better-looking
+interfaces, but better-designed, better-engineered, and more useful digital
+products.**
 
 ## The Problem This Responds To
 
@@ -38,142 +58,191 @@ decisions that should already have good answers:
   context — without defaulting to flag colors, generic SaaS palettes, or
   accessibility-blind choices?
 - How do you structure an address form when barangay/municipality/province
-  hierarchies don't map to any off-the-shelf component's assumptions?
+  hierarchies do not map to any off-the-shelf component's assumptions?
 - How do you handle Filipino/English code-switching in UI copy without it
   looking like an afterthought?
 - What does a disaster alert pattern look like that is urgent without being
   panicked, clear on a low-end Android, and readable in outdoor light?
-- What interaction models exist for public information — election results,
-  service status, transportation, barangay directories — that don't just
-  copy foreign patterns built for different contexts?
+- What interaction models exist for public information — service status,
+  transportation, barangay directories — that do not just copy foreign
+  patterns built for different contexts?
 
 Nobody has answered these questions well _and_ published the answer as a
 reusable foundation. That gap is what this project exists to fill.
 
 ## What This Is Not
 
-- A redesign of existing government websites ("I made DepEd.gov.ph look
-  better"). Individual redesign concepts are not the deliverable.
-- A competitor to BetterGov.ph or any other civic tech initiative.
-  BetterGov focuses on delivering working services and data access.
-  Pilipinas Interface focuses on the foundations those services (and many
-  others) could be built on. Complementary, not competing.
+- A redesign of existing government websites. Individual redesign concepts
+  are not the deliverable.
+- A competitor to BetterGov.ph or any other civic tech initiative. BetterGov
+  focuses on delivering working services and data access. Pilipinas Interface
+  focuses on the foundations those services (and many others) could be built
+  on. Complementary, not competing.
 - A traditional government design system (a brand rulebook for a single
   institution). This is a shared vocabulary for an entire ecosystem of
   independent builders.
 - A framework to install and defer to. Output should be something people
-  fork, own, and adapt — not a dependency they're locked into.
+  fork, own, and adapt — not a dependency they are locked into.
 - Anything that requires live data, a backend, or ongoing operational
-  responsibility to remain useful. The moment a piece of Pilipinas
-  Interface needs to be "kept running" rather than "kept documented," it
-  has drifted into application territory.
+  responsibility to remain useful. The moment a piece of Pilipinas Interface
+  needs to be "kept running" rather than "kept documented," it has drifted
+  into application territory.
 
-## Ecosystem Structure
+## Audience
 
-The ecosystem is organized as a monorepo. Not all packages exist yet —
-this is the intended long-term shape, not a build order. Packages get
-created when a body of documented patterns is stable enough that
-_installing_ it is more useful than copy-pasting it.
+**Primary:** Filipino frontend developers, UI/UX designers, independent
+builders, students, startups, nonprofits, and civic technologists — people
+making digital products that Filipino users depend on.
 
-```
-pilipinas-interface/
-├── apps/
-│   └── site/              → public-facing site: docs, research,
-│                             pattern showcase, experiments, registry
-├── packages/
-│   └── themes/            → @pilipinas/themes (first real package)
-│   └── [future packages as patterns mature and usage warrants]
-├── content/
-│   ├── research/          → legacy Phase 1-2 source; no new content
-│   │                        context, reasoning, and evidence behind
-│   │                        every design decision in the ecosystem
-│   ├── patterns/          → legacy placeholder; no new content
-│   └── experiments/       → legacy placeholder; no new content
-└── apps/site/content/     → authoritative public research, patterns,
-                             experiments, docs, and contribution guidance
-```
+**Secondary:** Product teams and agencies building for Philippine contexts;
+international builders who need a Philippines-first reference or want to
+adapt the foundations; AI agents working on PH-INT-based codebases (as
+consumers of the same standards, not as first-class users).
 
-**Current packages:**
+**Global expansion strategy:** The architecture does not assume the
+Philippines. Localization, regional variants, and sector overrides are
+explicitly anticipated in the theme and pattern layers. The Philippines is
+the proving ground — where the opinions come from — not a provincial ceiling.
 
-`@pilipinas/themes` — the token foundation. Three-layer architecture:
+## Target Audience and Goals Are Not Negotiable
 
-- Primitive tokens: raw values (color ramps, spacing, type scale,
-  radii, motion durations)
-- Semantic tokens: role-based mappings shaped by Philippine-specific
-  contexts (status/alert urgency levels, trust/verification indicators,
-  outdoor-readable contrast, semantic roles for public information)
-- Component tokens: scoped per pattern, referencing semantic tokens
+Philippines-first is a constraint on _content and defaults_, not on
+_engineering quality_. Everything here should be usable by a builder who has
+never been to the Philippines; it should just be unusually well considered
+for one who has.
 
-**Planned future packages** (labels only until patterns mature):
-`@pilipinas/patterns`, `@pilipinas/icons`, `@pilipinas/maps`,
-`@pilipinas/charts`, `@pilipinas/templates`
+## The Ecosystem: PH-INT and PH.GOV
 
-## Content Layers
+Pilipinas Interface owns the foundations. PH.GOV demonstrates them.
 
-**Research** (`apps/site/content/research/`) — the credibility and reasoning layer.
-Every token choice, every pattern decision, every accessibility default
-should be traceable to a research note. Topics include: device and
-connectivity realities for Filipino users, multilingual typography for
-Filipino/English, color/contrast for outdoor and low-end screen
-conditions, content design for code-switching, PH address/geographic
-data structures, urgency and trust signaling in a local context.
-Research notes can be published _before_ any code exists.
+### PH-INT — Foundation
 
-**Patterns** (`apps/site/content/docs/foundations/patterns/`) — interaction models and information
-architecture for Filipino digital contexts. Not a component library.
-Patterns are documented with: the problem being solved, the reasoning,
-reference code (copy-and-adapt, shadcn-style), and what tokens from
-`@pilipinas/themes` are in use. Priority order:
+Owns:
 
-- Tier 1 (start here): Forms and service flows — address inputs,
-  government ID validation, multi-step flows, Filipino/English field
-  labels. Highest utility across the broadest range of builders.
-- Tier 2: Public status patterns — disaster/emergency alerts, service
-  availability, public announcement layouts.
-- Tier 3: Data and directory patterns — election results, barangay
-  directories, transportation information, public procurement display.
+- Design foundations (tokens, themes, typography, layout, motion).
+- Design tokens and themes.
+- React UI components.
+- Reusable interface patterns.
+- Design and engineering standards.
+- Documentation.
+- Distribution (packages, registry, copyable source).
+- Agent-native capabilities.
 
-**Experiments** (`apps/site/content/experiments/`) — the lab. Motion studies,
-typographic explorations, half-formed ideas, things that might inform a
-future pattern but make no commitment to being one. Published without
-the pressure of being "the answer."
+PH-INT must remain independently useful. It does not need any single
+application — including PH.GOV — to justify its existence.
 
-## Monorepo Stack
+### PH.GOV — Application (pilipinas.gov)
 
-- **Package manager**: pnpm workspaces
-- **Build orchestration**: Turborepo
-- **Site**: Next.js 16, TypeScript, Tailwind v4
-- **Tokens**: CSS Custom Properties (three-layer architecture)
-- **Docs/content**: MDX
+An independent, unofficial public-service portal concept that demonstrates
+the practical application of PH-INT.
 
-## Build Order (Phase Overview — see `.agents/docs/PHASES.md` for detail)
+Its goal is to explore a simpler, more accessible, understandable, and
+coherent way for Filipinos to discover government information and services.
 
-- **Phase 0 — Foundation**: docs, monorepo scaffold,
-  `apps/site` as minimal "coming soon" — reflects the visual values
-  in `.agents/docs/PHILOSOPHY.md`, not a generic placeholder
-- **Phase 1 — `@pilipinas/themes` v0**: primitive + semantic token
-  layers, first research notes, theme provider, visual proof
-- **Phase 2 — Pattern library begins**: first Tier 1 pattern (forms/
-  service flows), fully documented with reference code on the site
-- **Phase 3 — Ecosystem growth**: additional patterns, experiments
-  become patterns, community feedback shapes priorities
-- **Phase 4 — Registry + open-source release**: public pattern
-  registry, contribution guidelines, docs site complete
+It is **not** an official government website or an authorized government
+transaction platform, and must never be presented as one.
 
-## Governance Principle
+PH.GOV consumes PH-INT foundations. Its implementation may reveal gaps and
+generate improvements for PH-INT, but it must not dictate the entire
+foundation. PH-INT stays independently useful regardless of PH.GOV's fate.
 
-Nothing gets added to the ecosystem because "a project like this should
-have X." Every addition must answer: what specific blank-page problem
-does this solve for a builder in the Philippines, and why does it need to
-live here rather than in the project that needed it?
+PH.GOV is a future phase of this roadmap (Phase 07), not the present subject
+of this repository. It does not live in this repository yet.
 
-## Relationship to Other PH Civic Tech Work
+## Product Capabilities
 
-Pilipinas Interface is not in competition with BetterGov.ph, OpenBayan,
-or any other initiative in the Philippine civic tech space. Those projects
-build working services and data infrastructure — the "plumbing" of civic
-tech. Pilipinas Interface builds the foundations those services (and
-countless other projects) could run on. The aim is coexistence and,
-eventually, contribution: once this project has something concrete to
-point at, it becomes a much easier conversation to have with existing
-communities.
+Pilipinas Interface provides, in dependency order:
+
+1. **Foundations** — primitive and semantic tokens, light/dark themes,
+   typography, spacing, shape, motion, accessibility defaults. (`@pilipinas/themes`)
+2. **Components** — thoughtfully engineered React + TypeScript components for
+   Philippine-context interface problems. Copyable first; packaged when stable.
+3. **Patterns** — documented, reusable solutions to recurring interface
+   problems (forms and service flows, public status communication, data and
+   directory displays). Patterns solve problems; they are not visual examples.
+4. **Documentation** — high-quality interactive documentation that serves
+   designers, developers, product teams, contributors, and AI agents.
+5. **Distribution** — hybrid: registry + packages + copyable source, matched
+   to the maturity of the artifact.
+6. **Agent-native workflows** — machine-readable specifications, copyable
+   prompts, portable Agent Skills, and eventually MCP resources — layered on
+   top of, never instead of, the human experience.
+
+## Philippines-First Positioning
+
+Filipino identity in this project is not a visual motif applied on top of
+otherwise generic design decisions. It is the reason certain decisions are
+different from what a global design system would produce.
+
+It shows up as contrast ratios calibrated for outdoor visibility, address
+input patterns that treat barangay/municipality/province as first-class
+structure, UI copy guidance for Filipino/English code-switching, status and
+urgency patterns shaped by how Filipinos actually receive emergency
+information, and typography informed by bilingual reading rhythms.
+
+Research is part of the deliverable: every token choice and pattern decision
+should be traceable to documented reasoning (`apps/site/content/research/`).
+
+## Distribution Strategy
+
+Hybrid, matched to maturity (see `DECISIONS.md` D-002, D-009, D-010):
+
+- **Copyable source** — first. Patterns and components ship as
+  copy-and-adapt reference code before they are packaged.
+- **Packages** — when a contract is stable and repeated real use justifies
+  versioning (`@pilipinas/themes` is pre-release; publish when Phase 04
+  foundations are approved and verified).
+- **Registry** — when there is a meaningful set of source-distributed
+  artifacts worth installing through shadcn-compatible tooling (Phase 06).
+
+No distribution channel ships speculative or unverified artifacts.
+
+## Technical Preferences
+
+- React + TypeScript, strict mode. No unnecessary `any`.
+- Semantic HTML and accessible interaction. Accessibility is a baseline.
+- CSS Custom Properties as the token contract; Tailwind v4 as the styling
+  integration; framework-agnostic variables underneath.
+- Composition over configuration; predictable, documented component APIs.
+- pnpm + Turborepo monorepo; Next.js + fumadocs for documentation.
+- Evaluate existing dependencies before introducing alternatives.
+- Avoid overengineering and premature abstraction.
+
+## Explicit Non-Goals
+
+- Not a component library that recreates Button, Card, or Input for their own
+  sake. Where the React ecosystem already solves a problem well, integrate
+  with it.
+- Not a brand rulebook for one institution.
+- Not a maintained product with uptime obligations. No live data, no backends,
+  no operational responsibility.
+- Not an official government service, and PH.GOV must not appear as one.
+- Not an AI-first tool. Agents consume the same standards as human
+  contributors; AI does not get a private source of truth.
+- Not a vehicle for decorative Filipino branding. Identity must improve the
+  interface in specific, traceable ways or it does not belong.
+- Not a registry/package/template/starter-kit factory ahead of demonstrated
+  need (see `DECISIONS.md` and `PHASES.md` for sequencing gates).
+
+## Long-Term Ambition
+
+Pilipinas Interface succeeds when it becomes a natural, optional extension of
+the modern React workflow for building for the Philippines — foundations
+people build on, patterns people copy, and knowledge people trust — without
+anyone needing to know or care that it exists.
+
+Success is measured by how many projects become meaningfully better because
+Pilipinas Interface exists, not by how central it becomes. PH.GOV is the
+demonstration; PH-INT is the foundation; the community is the point.
+
+## Where Things Live
+
+| Concern                                          | Location                                              |
+| ------------------------------------------------ | ----------------------------------------------------- |
+| Project identity, philosophy, roadmap, decisions | `.agents/docs/` (authoritative)                       |
+| Public documentation content                     | `apps/site/content/`                                  |
+| `@pilipinas/themes` source                       | `packages/themes/`                                    |
+| Research and experiment source                   | `apps/site/content/research/`, `content/experiments/` |
+| Bounded implementation plans                     | `plans/`                                              |
+| Execution log                                    | `.agents/docs/IMPLEMENTATION-LOG.md`                  |
+| Legacy root `content/`                           | Pending migration (see D-004); do not add to it       |
