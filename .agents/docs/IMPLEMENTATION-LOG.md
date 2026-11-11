@@ -279,3 +279,21 @@ draft documents for review (nothing binds until approved):
 Open: DESIGN-QUALITY authority is draft until owner signs off; no reference
 screenshots captured; no browser-based verification of anything shipped —
 all claims here are code/test-level, explicitly not visual.
+
+---
+
+## 2026-11-12 — Phase 05 groundwork (no public artifacts yet)
+
+- Fixed the two broken public pages (truncated sentences in `index.mdx` and
+  `how-to-use.mdx`).
+- `PATTERN-SPEC.md` drafted: pattern definition, MDX/frontmatter conventions,
+  five publication gates (problem traced to research, reference code runs,
+  accessibility review, verified terminology, real-use evidence), candidate
+  ranking (bilingual labels first, address field second), anti-pattern
+  rejection criteria, governance (maturity transitions recorded in the log).
+- `references/design/screens/` added to `.gitignore` — screenshots remain
+  local to the owner's machine (public repo; screenshots stay out of git).
+- Branch `phase-05/pattern-docs` cut from `prep/design-intelligence`.
+- PHASES.md status: Phase 04 → foundation-complete with owner-deferred
+  visual-QA gate (browser tooling unavailable); Phase 05 → in progress,
+  groundwork only; **nothing is published, no routes added.**

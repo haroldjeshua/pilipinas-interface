@@ -7,3 +7,6 @@ dist/
 .agents/*
 !.agents/docs/
 !.agents/docs/**
+
+# Reference screenshots stay local (owner captures; never published)
+references/design/screens/

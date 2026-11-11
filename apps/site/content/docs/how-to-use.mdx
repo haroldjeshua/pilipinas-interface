@@ -23,7 +23,9 @@ Use plain CSS if you only need custom properties. Add `theme.css` if the project
 uses Tailwind v4. Use `PhThemeProvider` only when a React application needs a
 system, light, and dark preference controller.
 
-The package keeps those layers separate so a CSS consumer does not need to adopt
+The package keeps those layers separate so a CSS consumer does not need to
+adopt Tailwind, and a Tailwind consumer does not need the React provider.
+Import only the entry points your stack uses; the rest stay dormant by design.
 
 ## What it does not replace
 
