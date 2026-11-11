@@ -223,3 +223,33 @@ component, demonstrating the convention set end-to-end:
   `afterEach(cleanup)` added explicitly (auto-cleanup is not registered).
 
 Suite: **54 passing** (8 files). lint ✅ format:check ✅.
+
+---
+
+## 2026-11-11 — Phase 04: AddressField (PSGC cascade) + PSGC regions dataset
+
+New: `apps/site/lib/psgc-regions.ts` (17 regions from our `research/04`
+source, NCR first — alphabetical sort is failure mode #3; provinces/cities
+deliberately NOT bundled) and `apps/site/components/ui/address-field.tsx`:
+
+- Cascade region → province → city/municipality → freeform barangay
+  (barangay is text: ~42k entries, "Poblacion" everywhere — needs
+  search-within data, not a naive dropdown).
+- Controlled component (`value`/`onChange`), `street` + `barangay`
+  autoComplete hints, resets downstream values on upstream change.
+- Data is **injected** (`provinces`/`cities` props) with `PSGC_REGIONS` as the
+  only bundled level — never invents or silently guesses stale PSA data;
+  explicit Filipino-language notices when lists are missing rather than
+  pretending to work.
+- Bilingual labels (`language: "fil" | "en"`, default `fil`, `lang` attrs),
+  `aria-invalid`/`aria-describedby` error wiring, `role="alert"` errors,
+  focus-visible ring, disabled states with honest explanations.
+- Tests: 7 cases (region list + NCR-first ordering, disabled cascade,
+  cascade reset semantics, data-missing warnings, error semantics, lang
+  attributes). Suite: **61 passing** (9 files). Result: `lint` ✅ ·
+  `build` ✅ (site compiled with component) · `format:check` ✅.
+
+Phase 04 remains in progress: Button/pattern-demos conformance check,
+research 02/03 Evidence Status resolution, browser QA pass, and a decision
+on whether the PSGC dataset gets imported from PSA (freshness-stamped) or
+stays consumer-injected.
