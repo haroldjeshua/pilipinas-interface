@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 
@@ -123,5 +123,68 @@ describe("dark theme CSS", () => {
     const darkCSS = readCSS("themes/default/dark.css");
     expect(darkCSS).toContain('[data-ph-theme="dark"]');
     expect(darkCSS).toContain(".dark");
+  });
+
+  it("dark theme re-maps brand roles (not light inheritance)", () => {
+    const darkCSS = readCSS("themes/default/dark.css");
+    const semanticCSS = readCSS("tokens/semantic.css");
+    for (const role of [
+      "--ph-brand-default",
+      "--ph-brand-hover",
+      "--ph-brand-muted",
+      "--ph-brand-text",
+      "--ph-focus-ring",
+    ] as const) {
+      expect(darkCSS).toContain(role);
+      expect(semanticCSS).toContain(role);
+    }
+  });
+
+  it("dark trust roles are lighter than light-mode equivalents", () => {
+    const darkCSS = readCSS("themes/default/dark.css");
+    const darkDefs = extractDefinitions(darkCSS);
+    expect(darkDefs.get("--ph-trust-official")).toBe("var(--ph-blue-300)");
+    expect(darkDefs.get("--ph-trust-verified")).toBe("var(--ph-green-300)");
+    expect(darkDefs.get("--ph-trust-pending")).toBe("var(--ph-gold-300)");
+  });
+
+  it("declares color-scheme per mode", () => {
+    expect(readCSS("tokens/semantic.css")).toContain("color-scheme: light");
+    expect(readCSS("themes/default/dark.css")).toContain("color-scheme: dark");
+  });
+});
+
+describe("extended token contract", () => {
+  it("defines elevation, tracking, and extended motion tokens", () => {
+    const defs = extractDefinitions(readCSS("tokens/primitives.css"));
+    for (const token of [
+      "--ph-shadow-sm",
+      "--ph-shadow-md",
+      "--ph-shadow-lg",
+      "--ph-tracking-tight",
+      "--ph-tracking-caps",
+      "--ph-duration-instant",
+      "--ph-duration-slower",
+      "--ph-easing-out",
+      "--ph-easing-in-out",
+    ] as const) {
+      expect(defs.has(token), `missing ${token}`).toBe(true);
+    }
+  });
+
+  it("theme.css only references defined vars", () => {
+    const themeCSS = readCSS("theme.css");
+    const primitives = extractDefinitions(readCSS("tokens/primitives.css"));
+    const semantic = extractDefinitions(readCSS("tokens/semantic.css"));
+    const dark = extractDefinitions(readCSS("themes/default/dark.css"));
+    const defined = new Map([...primitives, ...semantic, ...dark]);
+    const refs = extractVarReferences(themeCSS);
+    const unresolved = refs.filter((ref) => !defined.has(ref));
+    expect(unresolved).toEqual([]);
+  });
+
+  it("removed modular token directories do not exist", () => {
+    expect(existsSync(resolve(__dirname, "..", "tokens", "primitive"))).toBe(false);
+    expect(existsSync(resolve(__dirname, "..", "tokens", "semantic"))).toBe(false);
   });
 });

@@ -16,16 +16,16 @@ project run by one person, is the harder and more important discipline.
 
 ## Status Overview
 
-| Phase | Name                                              | Status                                           |
-| ----- | ------------------------------------------------- | ------------------------------------------------ |
-| 01    | Repository Audit & Strategic Assessment           | Complete (audit accepted as baseline)            |
-| 02    | Strategic Realignment & Project Constitution      | Complete                                         |
-| 03    | Design System Architecture                        | Complete (specs; browser validation in Phase 04) |
-| 04    | Foundations & Component Library Implementation    | Planned                                          |
-| 05    | Interface Patterns & Documentation Experience     | Planned                                          |
-| 06    | Agent-Native Workflows & Hybrid Distribution      | Planned                                          |
-| 07    | PH.GOV Product Discovery, Design & Implementation | Planned                                          |
-| 08    | Case Study, Publication & Community               | Planned                                          |
+| Phase | Name                                              | Status                                                 |
+| ----- | ------------------------------------------------- | ------------------------------------------------------ |
+| 01    | Repository Audit & Strategic Assessment           | Complete (audit accepted as baseline)                  |
+| 02    | Strategic Realignment & Project Constitution      | Complete                                               |
+| 03    | Design System Architecture                        | Complete                                               |
+| 04    | Foundations & Component Library Implementation    | In progress — foundations implemented; components next |
+| 05    | Interface Patterns & Documentation Experience     | Planned                                                |
+| 06    | Agent-Native Workflows & Hybrid Distribution      | Planned                                                |
+| 07    | PH.GOV Product Discovery, Design & Implementation | Planned                                                |
+| 08    | Case Study, Publication & Community               | Planned                                                |
 
 ## Operating Guardrails
 

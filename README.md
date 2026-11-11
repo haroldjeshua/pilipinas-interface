@@ -24,8 +24,10 @@ published to npm yet.
 The project follows a phased roadmap (see [phases and status][phases]):
 strategic realignment → design-system architecture → foundations and components
 → patterns and documentation → agent-native workflows and distribution → PH.GOV
-→ case study and publication. Phases 01–03 are complete at the specification
-level; Phase 04 (foundations and component library implementation) is next.
+→ case study and publication. Phases 01–03 are complete; Phase 04 (foundations
+and component library implementation) is in progress — `@pilipinas/themes` now
+ships a single token source, a dark-mode brand remap, and a regenerated
+Tailwind v4 binding.
 
 [phases]: .agents/docs/PHASES.md
 

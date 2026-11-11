@@ -154,3 +154,50 @@ Executed on `phase-03/design-system-architecture` after pushing `e701de5`:
 
 No Phase 04 work was performed. `packages/themes` source is unchanged in this
 phase.
+
+---
+
+## 2026-11-11 — Phase 04 started: foundations implemented and verified
+
+Branch `phase-04/foundations` (from `phase-03/design-system-architecture`).
+
+**Token consolidation (D-017):** deleted the dead, divergent modular token
+trees (`tokens/primitive/*.css`, `tokens/semantic/*.css`, 11 files). The
+monolith (`tokens/primitives.css`, `tokens/semantic.css`,
+`themes/default/dark.css`) remains the single source. Verified zero repo
+references to the removed layer and zero references to the removed legacy
+`theme.css` aliases (`--color-surface-page`, `--color-urgent-*`, ...).
+
+**Dark-mode brand remap (D-018):** `dark.css` now defines
+`--ph-brand-default/hover/muted/text` (blue-300/200/900/200) and
+`--ph-focus-ring` (blue-300); trust roles lightened (blue/green/gold-300).
+`color-scheme: light|dark` declared per mode.
+
+**New primitives:** `--ph-tracking-tight/caps`, extended motion
+(`instant`, `slower`, `easing-out`, `easing-in-out` adopted from the deleted
+modular set — D-020), restrained elevation (`--ph-shadow-sm/md/lg`).
+
+**`theme.css` regenerated (TOKEN-SPEC §5):** Tailwind v4 namespaces corrected
+(`--font-sans`, `--text-*` with paired line-heights, `--ease-*`); all
+semantic roles now exposed (`--color-brand-*`, `--color-border-subtle/strong`,
+`--color-focus-ring`, `--color-neutral-0/950`, full status/alert/trust);
+legacy alias bindings removed. References-only — no raw values.
+
+**Types:** `PrimitiveTypography` (+tracking), `PrimitiveMotion` (extended),
+new `PrimitiveElevation`, `SemanticFocus`; `SemanticTokens`/`ThemeTokens`
+updated.
+
+**Tests:** `tokens.test.ts` extended to 13 cases (dark brand remap, dark
+trust lightening, color-scheme declaration, new primitive tokens, `theme.css`
+references resolve against shipped definitions, removed modular dirs absent).
+Suite: **48 passing**. `pnpm run lint` ✅ · `pnpm run build` ✅ ·
+`pnpm run test:package` ✅ (packed artifact installs in a clean temp project).
+
+**Component conventions:** `.agents/docs/COMPONENT-CONVENTIONS.md` created
+(boundaries, file placement — no components in `@pilipinas/themes`, API/
+styling/accessibility/testing/docs contracts, definition of done).
+
+**Remaining in Phase 04:** component library implementation (Button audit and
+contextual components, e.g. address field), rendered-specimen validation
+(needs browser), research 02/03 Evidence Status resolution, and the Phase 04
+documentation updates once components land. Phase 04 is NOT complete.

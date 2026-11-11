@@ -83,6 +83,8 @@ export interface PrimitiveTypography {
   "--ph-font-weight-medium": string;
   "--ph-font-weight-semibold": string;
   "--ph-font-weight-bold": string;
+  "--ph-tracking-tight": string;
+  "--ph-tracking-caps": string;
 }
 
 export interface PrimitiveRadii {
@@ -95,16 +97,32 @@ export interface PrimitiveRadii {
 }
 
 export interface PrimitiveMotion {
+  "--ph-duration-instant": string;
   "--ph-duration-fast": string;
   "--ph-duration-base": string;
   "--ph-duration-slow": string;
+  "--ph-duration-slower": string;
   "--ph-easing-default": string;
   "--ph-easing-enter": string;
   "--ph-easing-exit": string;
+  "--ph-easing-out": string;
+  "--ph-easing-in-out": string;
+}
+
+export interface PrimitiveElevation {
+  "--ph-shadow-sm": string;
+  "--ph-shadow-md": string;
+  "--ph-shadow-lg": string;
 }
 
 export interface PrimitiveTokens
-  extends PrimitiveColors, PrimitiveSpacing, PrimitiveTypography, PrimitiveRadii, PrimitiveMotion {}
+  extends
+    PrimitiveColors,
+    PrimitiveSpacing,
+    PrimitiveTypography,
+    PrimitiveRadii,
+    PrimitiveMotion,
+    PrimitiveElevation {}
 
 export interface SemanticSurface {
   "--ph-surface-base": string;
@@ -185,6 +203,11 @@ export interface SemanticTrust {
   "--ph-trust-unverified-bg": string;
 }
 
+export interface SemanticFocus {
+  "--ph-focus-ring": string;
+  "--ph-focus-ring-width": string;
+}
+
 export interface SemanticUrgency {
   "--ph-urgent-critical": string;
   "--ph-urgent-critical-bg": string;
@@ -205,6 +228,7 @@ export interface SemanticTokens
     SemanticStatus,
     SemanticAlert,
     SemanticTrust,
+    SemanticFocus,
     SemanticUrgency {}
 
 export type ThemeTokens = PrimitiveTokens & SemanticTokens;

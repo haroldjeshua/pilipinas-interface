@@ -21,10 +21,11 @@ reading the core documents. Execution history lives in
 ## Current Focus
 
 The project follows the Phase 01–08 roadmap in `.agents/docs/PHASES.md`.
-Phase 01 (Repository Audit) is complete and accepted as the baseline;
-Phase 02 (Strategic Realignment) is complete; Phase 03 (Design System
-Architecture — principles and specs in `.agents/docs/`) is complete at the
-specification level, with browser validation in Phase 04.
+Phases 01–03 are complete (audit; realignment constitution; design-system
+specs). Phase 04 (Foundations & Component Library Implementation) is in
+progress: foundations are implemented (single token source, dark-mode brand
+remap, regenerated `theme.css`, verified packed artifact) and component
+conventions are documented.
 
 The Phase 4 reduction to four public pages stands as a completed checkpoint,
 not a permanent posture. Public artifacts resume publication incrementally,

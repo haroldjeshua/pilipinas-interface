@@ -91,6 +91,10 @@
   --ph-leading-normal: 1.6;
   --ph-leading-relaxed: 1.75;
 
+  /* --- Letter tracking --- */
+  --ph-tracking-tight: -0.025em;
+  --ph-tracking-caps: 0.06em;
+
   /* --- Font weights --- */
   --ph-font-weight-regular: 400;
   --ph-font-weight-medium: 500;
@@ -124,10 +128,19 @@
   --ph-radius-full: 9999px;
 
   /* --- Motion --- */
+  --ph-duration-instant: 0ms;
   --ph-duration-fast: 150ms;
   --ph-duration-base: 200ms;
   --ph-duration-slow: 300ms;
+  --ph-duration-slower: 500ms;
   --ph-easing-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ph-easing-enter: cubic-bezier(0, 0, 0.2, 1);
   --ph-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ph-easing-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ph-easing-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* --- Elevation (restrained — separate tonally first) --- */
+  --ph-shadow-sm: 0 1px 2px oklch(0 0 0 / 0.06), 0 1px 1px oklch(0 0 0 / 0.04);
+  --ph-shadow-md: 0 2px 4px oklch(0 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.05);
+  --ph-shadow-lg: 0 8px 16px oklch(0 0 0 / 0.1), 0 2px 4px oklch(0 0 0 / 0.06);
 }

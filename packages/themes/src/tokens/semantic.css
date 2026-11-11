@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* --- Surface (4-tier) --- */
   --ph-surface-base: var(--ph-neutral-0);
   --ph-surface-subtle: var(--ph-neutral-50);
@@ -52,6 +54,10 @@
   --ph-trust-verified: var(--ph-green-700);
   --ph-trust-pending: var(--ph-gold-600);
   --ph-trust-unverified: var(--ph-neutral-400);
+
+  /* --- Focus ring --- */
+  --ph-focus-ring: var(--ph-blue-600);
+  --ph-focus-ring-width: 2px;
 
   /* --- Legacy surface aliases (backward compat) --- */
   --ph-surface-page: var(--ph-surface-base);

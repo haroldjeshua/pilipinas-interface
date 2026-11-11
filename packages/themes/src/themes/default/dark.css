@@ -1,5 +1,7 @@
 [data-ph-theme="dark"],
 .dark {
+  color-scheme: dark;
+
   /* --- Surface --- */
   --ph-surface-base: var(--ph-neutral-950);
   --ph-surface-subtle: var(--ph-neutral-900);
@@ -19,7 +21,13 @@
   --ph-border-strong: var(--ph-neutral-500);
 
   /* --- Brand --- */
+  --ph-brand-default: var(--ph-blue-300);
+  --ph-brand-hover: var(--ph-blue-200);
   --ph-brand-muted: var(--ph-blue-900);
+  --ph-brand-text: var(--ph-blue-200);
+
+  /* --- Focus ring --- */
+  --ph-focus-ring: var(--ph-blue-300);
 
   /* --- Status --- */
   --ph-status-success: var(--ph-green-500);
@@ -46,9 +54,9 @@
   --ph-alert-danger-text: var(--ph-neutral-0);
 
   /* --- Trust --- */
-  --ph-trust-official: var(--ph-blue-500);
-  --ph-trust-verified: var(--ph-green-500);
-  --ph-trust-pending: var(--ph-gold-500);
+  --ph-trust-official: var(--ph-blue-300);
+  --ph-trust-verified: var(--ph-green-300);
+  --ph-trust-pending: var(--ph-gold-300);
   --ph-trust-unverified: var(--ph-neutral-500);
 
   /* --- Legacy surface aliases --- */
