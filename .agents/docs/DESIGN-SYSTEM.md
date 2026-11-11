@@ -85,9 +85,10 @@ Rules:
   Plain CSS consumers need no provider.
 - Sector/cultural theme variants are an extension point, not part of the
   shipped contract until one is fixed, tested, and documented.
-- Brand semantics in dark mode are specified in Phase 03 (the audit found
-  dark mode does not currently re-map brand roles; that is a defect, not a
-  decision).
+- Dark remaps semantic roles; primitives are constant. Dark brand roles are
+  normatively specified in `THEME-SPEC.md` (Phase 04 implements the fix; the
+  package's dark mode previously inherited light brand values — an
+  implementation gap, now closed in the contract).
 
 ## Typography and Color Responsibilities
 
@@ -209,9 +210,26 @@ and copyable prompts (Phase 06) → portable Agent Skills → MCP resources →
 registry tooling. Agents consume the same standards as humans; no separate
 truth; no agent-exempt quality bar.
 
+## Specs Produced in Phase 03
+
+- `DESIGN-PRINCIPLES.md` — eight principles with review questions and a
+  conflict-resolution order.
+- `TOKEN-SPEC.md` — layers, primitive/semantic/component tokens, naming,
+  Tailwind v4 binding, verification gates.
+- `THEME-SPEC.md` — light/dark model, normative semantic remap, override
+  rules, verification.
+- `TYPOGRAPHY-SPEC.md` — Inter / Newsreader / IBM Plex Mono, scale,
+  bilingual rhythm, responsive behavior.
+- `LAYOUT-SPEC.md` — spacing scale application, breakpoints, containers,
+  density, mobile behavior.
+- `MOTION-SPEC.md` — durations, easings, states, hierarchy, reduced motion.
+- `ICONOGRAPHY-SPEC.md` — Lucide, conventions, exclusions.
+- `ACCESSIBILITY-SPEC.md` — WCAG 2.2 AA floor, contrast matrix, localization,
+  testing gates.
+
 ## What This Document Does Not Do
 
-It defines the architecture, not the values. Phase 03 produces
-DESIGN-PRINCIPLES.md, TOKEN-SPEC.md, THEME-SPEC.md, TYPOGRAPHY-SPEC.md,
-MOTION-SPEC.md, ACCESSIBILITY-SPEC.md and updates this document to match
-reality as it is implemented.
+It defines the architecture, not the final values — specs carry values, and
+Phase 04 validates them against rendered specimens. Any divergence between
+specs and implementation is tracked in `IMPLEMENTATION-LOG.md`, not silently
+tolerated.

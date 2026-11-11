@@ -21,8 +21,10 @@ reading the core documents. Execution history lives in
 ## Current Focus
 
 The project follows the Phase 01–08 roadmap in `.agents/docs/PHASES.md`.
-Phase 01 (Repository Audit) is complete and accepted as the baseline; Phase 02
-(Strategic Realignment & Project Constitution) is current.
+Phase 01 (Repository Audit) is complete and accepted as the baseline;
+Phase 02 (Strategic Realignment) is complete; Phase 03 (Design System
+Architecture — principles and specs in `.agents/docs/`) is complete at the
+specification level, with browser validation in Phase 04.
 
 The Phase 4 reduction to four public pages stands as a completed checkpoint,
 not a permanent posture. Public artifacts resume publication incrementally,

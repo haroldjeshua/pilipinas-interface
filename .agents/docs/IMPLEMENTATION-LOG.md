@@ -100,3 +100,30 @@ approves this Phase 02 deliverable set and answers outstanding audit
 questions (D-016 execution; publication timing of `@pilipinas/themes`;
 refresh of pattern maturity statuses). No Phase 03 work is performed in this
 phase.
+
+---
+
+## 2026-11-11 — Phase 02 approved and pushed; Phase 03 specs delivered
+
+- `ef49235` (Phase 02 deliverables) pushed to `origin/phase-02/strategic-realignment`.
+- New branch `phase-03/design-system-architecture` created from it.
+- Delivered Phase 03 specification set in `.agents/docs/`: `DESIGN-PRINCIPLES.md`
+  (8 principles + conflict order), `TOKEN-SPEC.md` (layers, merged motion
+  values, new elevation/focus tokens, dark-mode brand remap, Tailwind v4
+  binding rules), `THEME-SPEC.md` (normative dark remap, dual-selector
+  transition), `TYPOGRAPHY-SPEC.md` (Inter/Newsreader/Plex Mono contract),
+  `LAYOUT-SPEC.md`, `MOTION-SPEC.md`, `ICONOGRAPHY-SPEC.md`,
+  `ACCESSIBILITY-SPEC.md` (WCAG 2.2 AA floor, contrast matrix, verification gates).
+- `DESIGN-SYSTEM.md` updated to index the specs; decision log extended with
+  D-017…D-022 (single token source = monolith; dark brand remap; Inter/
+  Newsreader/Plex Mono; unified motion contract; Tailwind default breakpoints;
+  Lucide-only icons).
+- PHASES.md/AGENTS.md/README.md status updated (Phase 02 complete, Phase 03
+  complete at spec level; browser validation deferred to Phase 04).
+
+**Not done / unverified:** no code written (by design — this phase is
+specification); `tokens/*.css` unchanged; no rendered-specimen visual pass;
+`pnpm test` still unverified here; Interfere/Graphical studies are reference
+analysis, not browser re-verification. Phase 04 implements these specs and
+validates them (contrast matrix, reduced-motion, zoom, packed-artifact
+verification, `theme.css` regeneration).

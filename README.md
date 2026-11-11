@@ -24,7 +24,8 @@ published to npm yet.
 The project follows a phased roadmap (see [phases and status][phases]):
 strategic realignment → design-system architecture → foundations and components
 → patterns and documentation → agent-native workflows and distribution → PH.GOV
-→ case study and publication. Current focus: Phase 02 (Strategic Realignment).
+→ case study and publication. Phases 01–03 are complete at the specification
+level; Phase 04 (foundations and component library implementation) is next.
 
 [phases]: .agents/docs/PHASES.md
 

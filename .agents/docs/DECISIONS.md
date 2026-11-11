@@ -336,3 +336,133 @@ of truth.
 **Consequences:** Deletion of tracked files requires explicit human approval at
 execution time (see approval boundaries). Until then, root `content/` remains
 read-only legacy; no new material may be added.
+
+---
+
+## D-017: Single Token Source — Monolith Set Retained, Modular Set Deprecated
+
+**Date:** 2026-11-11
+**Status:** Accepted
+**Context:** The audit found two parallel, divergent token trees in
+`packages/themes/src`: the imported/tested monolith (`primitives.css`,
+`semantic.css`, `themes/default/dark.css`) and a dead "modular" split
+(`tokens/primitive/*`, `tokens/semantic/*`) with different names, values, and
+no test coverage, both shipped in `dist/`.
+**Problem:** Two sources of truth make every token change a coin flip.
+**Options considered:** (a) keep modular, port tests; (b) keep monolith,
+absorb the modular set's better easing/duration values, delete modular in
+Phase 04; (c) merge both into a third reorganized tree.
+**Decision:** (b). Phase 04 deletes the modular files from build and repo;
+ease-out/in-out curves and `instant`/`slower` durations are re-homed into the
+monolith (TOKEN-SPEC §2.8). No other modular values are adopted.
+**Rationale:** The monolith is what tests, types, the build, and consumers
+already use; (a) doubles migration cost for unproven gains; (c) churns names
+in the public contract for zero functional benefit.
+**Consequences:** `dist/` shrinks; `tsup.config.ts` copy list and exports map
+are unaffected at the contract level; TOKEN-SPEC.md is authoritative for the
+merged values.
+
+---
+
+## D-018: Dark-Mode Brand Roles Are Part of the Semantic Contract
+
+**Date:** 2026-11-11
+**Status:** Accepted
+**Context:** The package's dark theme remapped surfaces/text/border/status/
+alert/trust but not brand roles (`--ph-brand-default/hover/text`); dark UIs
+inherited light blue-600/700 on dark surfaces regardless of intent.
+**Problem:** Undefined behavior masquerading as a constant; contrast and
+hierarchy in dark mode were accidental.
+**Options considered:** (a) document brand as light-only constant; (b) define
+dark brand remap in the contract; (c) remove brand roles entirely.
+**Decision:** (b): dark = blue-300/200/900/200 (THEME-SPEC.md §3). Verified by
+Phase 04 contrast tests (≥4.5:1 brand text on brand-muted dark).
+**Rationale:** The remap is already required by the package's own claim of
+feature parity in light/dark; (a) legitimizes the gap; (c) destroys a role the
+docs teach.
+**Consequences:** Phase 04 adds the remap to `themes/default/dark.css` and the
+test suite; THEME-SPEC.md remains the normative reference.
+
+---
+
+## D-019: Typography — Inter / Newsreader / IBM Plex Mono
+
+**Date:** 2026-11-11
+**Status:** Accepted
+**Context:** TYPOGRAPHY-SPEC needs a strategy that supports dense bilingual
+(Filipino/English) UI and an editorial-adjacent docs voice without fashion.
+**Problem:** The site shipped three Google-Fonts-linked families via `<link>`
+(IBM Plex Mono, Inter, Newsreader) with no documented rationale or fallback
+contract; the package claims `"Inter", system-ui` only.
+**Options considered:** (a) Inter-only; (b) Inter (workhorse) + Newsreader
+(display/editorial) + IBM Plex Mono (code), all with system fallbacks;
+(c) introduce a Filipino-foundry display face now.
+**Decision:** (b). No new families without a DECISIONS.md entry; webfont
+delivery (`next/font` vs self-hosted) decided in Phase 04 performance review;
+fallback-metric CLS ≈ 0 is the gate. (c) is deferred to the Filipino Free
+Fonts Directory companion project and research 03's resolution.
+**Rationale:** Matches existing implementation; each family has a job; all are
+open/OFL; fallbacks specified.
+**Consequences:** Phase 04 audits loading/preload strategy; docs specimens
+demonstrate every style pair in both modes.
+
+---
+
+## D-020: Motion — Unified Duration/Easing Contract
+
+**Date:** 2026-11-11
+**Status:** Accepted
+**Context:** Two divergent motion token sets existed (monolith: `default/enter/
+exit`; modular dead set: `ease-out/ease-in-out`, `instant`, `slower`). Phase 03
+had to pick one contract.
+**Problem:** Drift between spec and CSS; reduced-motion behavior unspecified.
+**Options considered:** (a) keep monolith as-is; (b) merge: durations
+`instant/fast(150)/base(200)/slow(300)/slower(500)`; easings `default/enter/
+exit/out/in-out`; (c) adopt a spring system now.
+**Decision:** (b). Reduced motion mandatory via MOTION-SPEC §6; animations use
+`transform`/`opacity` only; feedback ≤200ms.
+**Rationale:** (b) is the minimal complete set; (c) violates "no premature
+abstraction" and the restrained-interaction principle; springs belong to
+demonstratable patterns (Phase 05), not foundations.
+**Consequences:** TOKEN-SPEC §2.8 is authoritative; Phase 04 implements
+`prefers-reduced-motion` handling at the variable level.
+
+---
+
+## D-021: Breakpoints Are Tailwind's Defaults; No Custom Regime
+
+**Date:** 2026-11-11
+**Status:** Accepted
+**Context:** LAYOUT-SPEC requires documented breakpoints; the repo had none.
+**Problem:** Inventing PH-INT-specific breakpoints would fragment utility
+classnames and confuse Tailwind consumers.
+**Options considered:** (a) custom 360/480/768/1024/1280; (b) adopt Tailwind
+v4 defaults (sm 640 / md 768 / lg 1024 / xl 1280); (c) viewportless
+container-query-only design.
+**Decision:** (b), mobile-first, content tested at 320/360/414px. Container
+queries may be used inside components in Phase 04 but do not replace the
+breakpoint contract.
+**Rationale:** Familiarity beats novelty; Tailwind defaults are battle-tested
+on the device classes research 01 targets.
+**Consequences:** Docs and patterns must render at all four breakpoints;
+container queries are additive, not substitutive.
+
+---
+
+## D-022: Icons — Lucide Only
+
+**Date:** 2026-11-11
+**Status:** Accepted
+**Context:** ICONOGRAPHY-SPEC requires a convention; the repo already uses
+lucide-react and ships `iconLibrary: lucide` in shadcn config.
+**Problem:** Mixed icon families would leak visual inconsistency for zero
+benefit; an icon package is premature.
+**Options considered:** (a) build `@pilipinas/icons`; (b) Lucide as a
+dependency under PH-INT conventions (stroke 2, sizes 16/20/24,
+`currentColor`); (c) no icon convention.
+**Decision:** (b). `@pilipinas/icons` stays deferred until repeated real need
+exists (D-002/D-006 gates).
+**Rationale:** Lucide is MIT, consistent, and already present; inventing an
+icon set before components demand it is speculative.
+**Consequences:** Icon usage follows ICONOGRAPHY-SPEC.md; no second family
+without a DECISIONS.md entry.
