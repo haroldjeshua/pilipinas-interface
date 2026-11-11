@@ -84,12 +84,13 @@ pilipinas-interface/
 │   └── themes/            → @pilipinas/themes (first real package)
 │   └── [future packages as patterns mature and usage warrants]
 ├── content/
-│   ├── research/          → standalone research notes (MDX)
+│   ├── research/          → legacy Phase 1-2 source; no new content
 │   │                        context, reasoning, and evidence behind
 │   │                        every design decision in the ecosystem
-│   ├── patterns/          → pattern docs + reference code
-│   │                        documented thinking, not enforced components
-│   └── experiments/       → lab work, no commitment implied
+│   ├── patterns/          → legacy placeholder; no new content
+│   └── experiments/       → legacy placeholder; no new content
+└── apps/site/content/     → authoritative public research, patterns,
+                             experiments, docs, and contribution guidance
 ```
 
 **Current packages:**
@@ -109,7 +110,7 @@ pilipinas-interface/
 
 ## Content Layers
 
-**Research** (`content/research/`) — the credibility and reasoning layer.
+**Research** (`apps/site/content/research/`) — the credibility and reasoning layer.
 Every token choice, every pattern decision, every accessibility default
 should be traceable to a research note. Topics include: device and
 connectivity realities for Filipino users, multilingual typography for
@@ -118,7 +119,7 @@ conditions, content design for code-switching, PH address/geographic
 data structures, urgency and trust signaling in a local context.
 Research notes can be published _before_ any code exists.
 
-**Patterns** (`content/patterns/`) — interaction models and information
+**Patterns** (`apps/site/content/docs/foundations/patterns/`) — interaction models and information
 architecture for Filipino digital contexts. Not a component library.
 Patterns are documented with: the problem being solved, the reasoning,
 reference code (copy-and-adapt, shadcn-style), and what tokens from
@@ -132,7 +133,7 @@ reference code (copy-and-adapt, shadcn-style), and what tokens from
 - Tier 3: Data and directory patterns — election results, barangay
   directories, transportation information, public procurement display.
 
-**Experiments** (`content/experiments/`) — the lab. Motion studies,
+**Experiments** (`apps/site/content/experiments/`) — the lab. Motion studies,
 typographic explorations, half-formed ideas, things that might inform a
 future pattern but make no commitment to being one. Published without
 the pressure of being "the answer."
@@ -141,15 +142,15 @@ the pressure of being "the answer."
 
 - **Package manager**: pnpm workspaces
 - **Build orchestration**: Turborepo
-- **Site**: Next.js 15, TypeScript, Tailwind v4
+- **Site**: Next.js 16, TypeScript, Tailwind v4
 - **Tokens**: CSS Custom Properties (three-layer architecture)
 - **Docs/content**: MDX
 
-## Build Order (Phase Overview — see PHASES.md for detail)
+## Build Order (Phase Overview — see `.agents/docs/PHASES.md` for detail)
 
-- **Phase 0 — Foundation** (now): docs, monorepo scaffold,
+- **Phase 0 — Foundation**: docs, monorepo scaffold,
   `apps/site` as minimal "coming soon" — reflects the visual values
-  in PHILOSOPHY.md, not a generic placeholder
+  in `.agents/docs/PHILOSOPHY.md`, not a generic placeholder
 - **Phase 1 — `@pilipinas/themes` v0**: primitive + semantic token
   layers, first research notes, theme provider, visual proof
 - **Phase 2 — Pattern library begins**: first Tier 1 pattern (forms/

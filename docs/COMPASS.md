@@ -54,7 +54,7 @@ longer the _only_ use case the project validates against.
   the broader framing.
 - **Ecosystem structure is aspirational** — The `content/` directories
   (research, patterns, experiments) and future packages don't exist.
-  Translating structure from PROJECT.md to actual files is the first
+  Translating structure from `.agents/docs/PROJECT.md` to actual files is the first
   concrete test.
 - **Pattern quality is the hardest thing** — Unlike code, which compiles or
   doesn't, a "good pattern" is subjective. The project will live or die on
@@ -156,7 +156,7 @@ not designed upfront.
 3. **Create content directory structure** — `content/research/`,
    `content/patterns/`, `content/experiments/` as MDX-ready folders.
 4. **Build the coming-soon page** — Visually reflects the values in
-   PHILOSOPHY.md (warm minimalism, dark-leaning, motion-considered).
+   `.agents/docs/PHILOSOPHY.md` (warm minimalism, dark-leaning, motion-considered).
    Uses real design tokens inline or as CSS custom properties.
 5. **Publish first research note** — something concrete and useful even
    without code. Device realities for Filipino users, or the address

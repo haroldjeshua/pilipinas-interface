@@ -1,0 +1,61 @@
+---
+title: How to use
+description: "Where Pilipinas Interface fits in an existing frontend stack"
+---
+
+# How to use
+
+Pilipinas Interface is an additive layer. Keep your framework, CSS, UI
+primitives, and product identity.
+
+```txt
+React application
+  → React framework, if needed
+  → Tailwind or existing CSS
+  → shadcn, Base UI, Radix, or your own components
+  → @pilipinas/themes semantic roles
+  → Your application
+```
+
+## Choose the smallest integration
+
+Use plain CSS if you only need custom properties. Add `theme.css` if the project
+uses Tailwind v4. Use `PhThemeProvider` only when a React application needs a
+system, light, and dark preference controller.
+
+The package keeps those layers separate so a CSS consumer does not need to adopt
+
+## What it does not replace
+
+- Your CSS reset or Tailwind setup
+- Generic controls such as buttons, dialogs, and inputs
+- Your application's visual identity
+- Product-specific decisions and content
+
+## Evaluate the package today
+
+The package is not published to npm. From a repository clone:
+
+```bash
+pnpm install
+pnpm test:package
+```
+
+`test:package` builds a tarball, installs it in a clean temporary project, checks
+the public entry points, and removes the temporary project. This tests the
+artifact builders would receive rather than relying on workspace links.
+
+For local site development:
+
+```bash
+pnpm dev
+```
+
+## Availability
+
+Inside this monorepo, the site consumes `@pilipinas/themes` through the workspace.
+External installation documentation will appear only after a public release
+exists.
+
+Continue to [Themes](/docs/themes) for the implemented entry points and semantic
+surface model.

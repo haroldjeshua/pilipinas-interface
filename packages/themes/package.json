@@ -3,20 +3,25 @@
   "version": "0.0.1",
   "description": "Design token foundation for Filipino builders",
   "type": "module",
-  "main": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./tokens.css": "./src/tokens/index.css",
-    "./theme.css": "./src/theme.css",
-    "./themes/default": "./src/themes/default/light.css",
-    "./themes/agriculture": "./src/themes/sectors/agriculture.css",
-    "./themes/healthcare": "./src/themes/sectors/healthcare.css",
-    "./themes/education": "./src/themes/sectors/education.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens/index.css",
+    "./theme.css": "./dist/theme.css",
+    "./themes/default": "./dist/themes/default/light.css",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsup",
+    "prepack": "pnpm run build",
     "dev": "tsup --watch",
-    "lint": "echo '@pilipinas/themes: lint handled at root'"
+    "lint": "echo '@pilipinas/themes: lint handled at root'",
+    "verify:package": "node scripts/verify-package.mjs"
   },
   "peerDependencies": {
     "next-themes": ">=0.4.0",
@@ -29,7 +34,6 @@
     "typescript": "^5.0.0"
   },
   "files": [
-    "src",
     "dist"
   ]
 }

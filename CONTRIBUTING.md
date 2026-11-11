@@ -1,6 +1,7 @@
 # Contributing to Pilipinas Interface
 
-Thanks for your interest. This project is early-stage and every contribution — a fix, a pattern, a research note, a typo correction — moves it forward.
+Thanks for your interest. The current contribution focus is the primary
+documentation and the `@pilipinas/themes` package contract.
 
 ---
 
@@ -32,6 +33,7 @@ Opens the site at [http://localhost:3000](http://localhost:3000).
 | `pnpm dev`              | Start dev servers (site + packages) |
 | `pnpm build`            | Build all packages and apps         |
 | `pnpm test`             | Run all tests                       |
+| `pnpm run test:package` | Verify the packed public package    |
 | `pnpm run lint`         | Lint all workspaces                 |
 | `pnpm run format:check` | Check formatting (Prettier)         |
 | `pnpm run format`       | Auto-format all files               |
@@ -44,6 +46,7 @@ pnpm run lint
 pnpm exec tsc --noEmit -C apps/site
 pnpm exec tsc --noEmit -C packages/themes
 pnpm run test
+pnpm run test:package
 ```
 
 ---
@@ -52,11 +55,10 @@ pnpm run test
 
 ```
 pilipinas-interface/
-├── apps/site/           → Next.js app
+├── apps/site/           → Next.js documentation app
 ├── packages/themes/     → @pilipinas/themes
-├── content/research/    → MDX research notes
-├── content/patterns/    → Pattern documentation
-└── content/experiments/ → Experimental work
+├── apps/site/content/   → Public docs and deferred source material
+└── plans/               → Bounded implementation plans
 ```
 
 ---
@@ -66,7 +68,7 @@ pilipinas-interface/
 ### Issues
 
 - **Bug report** — open an issue with steps to reproduce, expected vs. actual behavior, and environment details.
-- **Feature request** — describe the problem you're solving, not just the feature. Reference which [guardrail](PHASES.md#the-guardrail-framework) it serves.
+- **Feature request** — describe the problem you're solving, not just the feature. Explain how it serves the project's builder-first, backend-free, Philippine-context guardrails.
 
 ### Pull Requests
 
@@ -76,17 +78,18 @@ pilipinas-interface/
 4. Open a PR with a clear title and description.
 5. In the description, note which phase this serves (if applicable).
 
-### Pattern Submissions
+### Current priorities
 
-Patterns are the highest-value contribution. Each pattern must include:
+- Fix inaccurate or unclear primary documentation.
+- Improve the tested `@pilipinas/themes` package contract.
+- Add package tests that exercise the packed artifact.
+- Report accessibility, integration, or documentation defects with a
+  reproducible example.
 
-- **Problem statement** — what blank-page problem does this solve?
-- **Reasoning** — why was this approach chosen over alternatives?
-- **Reference code** — copy-and-adapt, not a black-box dependency
-- **Token usage** — which `@pilipinas/themes` tokens are in use
-- **Accessibility notes** — contrast, keyboard, screen reader considerations
-
-Patterns live in `content/patterns/` as MDX files with companion reference code. See existing patterns for the format.
+Research, experiments, patterns, registries, templates, and additional packages
+are deferred. Discuss work in those areas before opening a pull request. Existing
+source remains in `apps/site/content/` for later review; the root `content/` tree
+is legacy and must not receive new contributions.
 
 ---
 
@@ -105,7 +108,7 @@ Patterns live in `content/patterns/` as MDX files with companion reference code.
 
 ## Review Criteria
 
-Before a pattern or feature is accepted, it should pass these checks:
+Before a contribution is accepted, it should pass these checks:
 
 1. **Is it for builders, not end users?** — The output should help someone build, not serve as a finished product.
 2. **Does it need a backend to be useful?** — If yes, it's an application. Defer it.

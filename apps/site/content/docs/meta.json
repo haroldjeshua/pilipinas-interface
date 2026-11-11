@@ -1,3 +1,11 @@
 {
-  "pages": ["get-started", "foundations", "reference", "philosophy", "roadmap", "future"]
+  "pages": [
+    "---START---",
+    "index",
+    "how-to-use",
+    "---PACKAGE---",
+    "themes",
+    "---REPOSITORY---",
+    "project"
+  ]
 }

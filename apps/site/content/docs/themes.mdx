@@ -1,0 +1,105 @@
+---
+title: Themes
+description: "Optional semantic surfaces and tokens for an existing application"
+---
+
+import TokenPalettePreview from "@/components/token-palette-preview";
+
+# Themes
+
+`@pilipinas/themes` adds semantic CSS variables and light/dark behavior to an
+existing styling system. Your application styles remain yours.
+
+<TokenPalettePreview />
+
+## I. Current status
+
+The package is pre-release and is not available on npm. Its build and public
+entry points are verified from a packed tarball in a clean temporary project.
+
+## II. Entry points
+
+Once a packed artifact is available to a project, these are the implemented
+imports:
+
+| Entry point                    | Adds                                           |
+| ------------------------------ | ---------------------------------------------- |
+| `@pilipinas/themes/index.css`  | Primitive and semantic tokens plus dark mode   |
+| `@pilipinas/themes/tokens.css` | The same token layer through its direct export |
+| `@pilipinas/themes/theme.css`  | Tokens plus Tailwind v4 `@theme` bindings      |
+| `@pilipinas/themes`            | React provider, hook, and TypeScript types     |
+
+```css
+/* Plain CSS tokens */
+@import "@pilipinas/themes/index.css";
+```
+
+```css
+/* Tailwind v4 bindings plus the underlying theme */
+@import "@pilipinas/themes/theme.css";
+@import "tailwindcss";
+```
+
+These imports do not remove or reset existing application styles.
+
+## III. Optional React provider
+
+```tsx
+import { PhThemeProvider } from "@pilipinas/themes";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <PhThemeProvider>{children}</PhThemeProvider>;
+}
+```
+
+The provider uses `next-themes` and writes the selected mode to
+`data-ph-theme`. Plain CSS consumers do not need it.
+
+## IV. Surfaces
+
+Four roles provide a small depth scale:
+
+- `--ph-surface-base`
+- `--ph-surface-subtle`
+- `--ph-surface-muted`
+- `--ph-surface-overlay`
+
+Use the role that describes the interface relationship. Do not select a surface
+only because its raw color looks right.
+
+## V. Theme behavior
+
+Light and dark modes remap semantic roles while component code stays the same.
+Primitives remain fixed; dark mode changes the semantic assignments.
+
+## VI. Use semantic roles
+
+```css
+.notice {
+  background: var(--ph-surface-subtle);
+  border: 1px solid var(--ph-border-default);
+  color: var(--ph-text-primary);
+  padding: var(--ph-space-4);
+}
+```
+
+The package also implements semantic text, border, brand, status, alert, and
+trust roles. Alert tokens are generic interface roles, not official PAGASA or
+government warning classifications. A full public token reference is deferred
+until the core theme explanation is stable.
+
+## VII. Verification
+
+```bash
+pnpm test:package
+```
+
+The verification script checks JavaScript and declaration entry points, CSS
+exports, package contents, and installation from the generated tarball.
+
+## VIII. Limits
+
+- Keep visible labels for status and urgency; color is supporting information.
+- Test both modes in the application that consumes the package.
+- Sector and cultural themes are not part of the package contract.
+- Do not present the package as published until an npm release exists.

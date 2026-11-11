@@ -6,6 +6,7 @@ function copyCSS(srcDir: string, outDir: string) {
   for (const entry of readdirSync(srcDir)) {
     const fullPath = join(srcDir, entry);
     if (statSync(fullPath).isDirectory()) {
+      if (relative("src", fullPath) === join("themes", "sectors")) continue;
       copyCSS(fullPath, outDir);
     } else if (entry.endsWith(".css")) {
       const rel = relative("src", fullPath);

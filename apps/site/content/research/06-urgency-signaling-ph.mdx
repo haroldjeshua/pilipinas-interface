@@ -1,6 +1,6 @@
 ---
 title: "Urgency Signaling in the Philippine Context: Alerts, Warnings, and Public Communication"
-date: 2026-07-09
+date: 2026-09-17
 status: draft
 ---
 
@@ -20,11 +20,11 @@ Understanding urgency signaling in the Philippine context means understanding ho
 
 Filipinos receive urgent information through at least three parallel channels, and effective alert design must account for all of them:
 
-| Channel | Characteristics | Reach | Reliability |
-|---|---|---|---|
-| Official alerts (PAGASA, NDRRMC, LGU) | Formal, structured, text-heavy bulletins | High (TV/radio) to medium (digital) | High for broadcast, variable for digital |
-| Social media (Facebook, Twitter/X, Messenger) | Viral, fast, informal, often visual | Very high | Low — misinformation is common |
-| Peer networks (family GCs, barangay groups) | Trusted, local, immediate | High within communities | Medium — secondhand, may be imprecise |
+| Channel                                       | Characteristics                          | Reach                               | Reliability                              |
+| --------------------------------------------- | ---------------------------------------- | ----------------------------------- | ---------------------------------------- |
+| Official alerts (PAGASA, NDRRMC, LGU)         | Formal, structured, text-heavy bulletins | High (TV/radio) to medium (digital) | High for broadcast, variable for digital |
+| Social media (Facebook, Twitter/X, Messenger) | Viral, fast, informal, often visual      | Very high                           | Low — misinformation is common           |
+| Peer networks (family GCs, barangay groups)   | Trusted, local, immediate                | High within communities             | Medium — secondhand, may be imprecise    |
 
 **Design implication:** Alert interfaces must be designed for screenshot sharing. A user who sees an alert on a government portal will screenshot it and share it in a family Messenger group. The alert must be self-contained — all critical information (level, location, time, action) must be visible in a single screenshot without scrolling.
 
@@ -39,44 +39,45 @@ An alert UI passes the screenshot test if, when captured as a single image and s
 5. What the recipient should do (evacuate, monitor, proceed as normal)
 
 <Callout type="info">
-  This screenshot sharing behavior is not an edge case — it is the primary
-  distribution mechanism for urgent information in the Philippines. If your
-  alert UI fails the screenshot test, it fails the Philippine context.
+  This screenshot sharing behavior is not an edge case — it is the primary distribution mechanism
+  for urgent information in the Philippines. If your alert UI fails the screenshot test, it fails
+  the Philippine context.
 </Callout>
 
 ---
 
-## The PSWS System and Visual Familiarity
+## The TCWS System and Visual Familiarity
 
-### Signal Levels Are Cultural Knowledge
+### Use the Authority's Current Terminology
 
-The Public Storm Warning Signal (PSWS) system is one of the most widely understood visual hierarchies in the Philippines. PAGASA's four-level scale — PSWS #1 through #4 — is taught in schools, broadcast on news, and referenced in everyday conversation. The signals map to specific wind speeds, damage expectations, and recommended actions.
+PAGASA's current Tropical Cyclone Wind Signal (TCWS) system has five locality-specific levels. This system replaced the older Public Storm Warning Signal terminology. The current ranges have been in effect since March 23, 2022.
 
-This existing mental model is a design asset that `@pilipinas/themes` alert tokens build on:
+| Signal     | Wind threat        | Warning lead time | Threat to life and property |
+| ---------- | ------------------ | ----------------- | --------------------------- |
+| TCWS No. 1 | 39–61 km/h         | 36 hours          | Minimal to minor            |
+| TCWS No. 2 | 62–88 km/h         | 24 hours          | Minor to moderate           |
+| TCWS No. 3 | 89–117 km/h        | 18 hours          | Moderate to significant     |
+| TCWS No. 4 | 118–184 km/h       | 12 hours          | Significant to severe       |
+| TCWS No. 5 | 185 km/h or higher | 12 hours          | Extreme                     |
 
-| Token | PSWS Equivalent | Cultural Association | Color |
-|---|---|---|---|
-| `--ph-alert-advisory` | PSWS #1 | Monitor, not yet alarming | Gold/yellow |
-| `--ph-alert-watch` | PSWS #2 | Prepare, take seriously | Orange |
-| `--ph-alert-warning` | PSWS #3 | Take action, danger approaching | Red |
-| `--ph-alert-danger` | PSWS #4+ | Evacuate, life-threatening situation | Deep red/crimson |
+The lead time is the period before the expected wind threat begins, not the duration of the winds. A signal describes forecast wind over a specific land area; it is not interchangeable with the tropical cyclone's category.
 
-The gold → orange → red → deep red progression is not arbitrary. It maps to a color temperature progression that Filipinos recognize from PAGASA broadcasts, news graphics, and school drills.
+PAGASA's graphics use a consistent five-color progression, but the current guidance does not publish normative color names or values. Interfaces must identify a signal by its official number and text rather than color alone.
 
-**Design implication:** Do not invent a new urgency scale. The PSWS four-level model is already understood. Any alert pattern that deviates from this progression — using blue for warnings, for example — introduces cognitive friction during a high-stress moment.
+**Design implication:** Preserve the exact authority-issued warning name, number, scope, issuance time, and action. The four generic `--ph-alert-*` tokens are supporting presentation primitives, not a replacement classification system.
 
-### Beyond Typhoons: Applying the Same Scale
+### Do Not Reuse TCWS Outside Tropical Cyclones
 
-The same four-level urgency scale works for non-weather alerts because the underlying cognitive pattern is familiar:
+TCWS has a precise meteorological meaning and should not be reused for unrelated alerts. Other authorities may define different classifications and actions. Generic interface severity can still use the alert tokens without claiming equivalence:
 
-| Context | Advisory | Watch | Warning | Danger |
-|---|---|---|---|---|
-| Earthquake | Post-earthquake advisory | Aftershock watch | Tsunami warning | Evacuation order |
-| Service status | Scheduled maintenance | Intermittent service | Service disruption | System down |
-| Health | Precautionary advisory | Watch for symptoms | Outbreak warning | Lockdown |
-| Flood | River monitoring | Flood watch | Flash flood warning | Rescue |
+| Context        | Advisory                 | Watch                | Warning             | Danger           |
+| -------------- | ------------------------ | -------------------- | ------------------- | ---------------- |
+| Earthquake     | Post-earthquake advisory | Aftershock watch     | Tsunami warning     | Evacuation order |
+| Service status | Scheduled maintenance    | Intermittent service | Service disruption  | System down      |
+| Health         | Precautionary advisory   | Watch for symptoms   | Outbreak warning    | Lockdown         |
+| Flood          | River monitoring         | Flood watch          | Flash flood warning | Rescue           |
 
-The visual language is consistent; only the labels and iconography change per context.
+Use the issuing authority's exact terminology whenever one exists. Generic labels should describe interface urgency only and must not overwrite an official classification.
 
 ---
 
@@ -86,8 +87,6 @@ The visual language is consistent; only the labels and iconography change per co
 
 The Philippines has frequent typhoons (20+ annually), earthquakes, volcanic eruptions, and seasonal flooding. An alert system that treats every event with the same urgency creates alert fatigue: users stop distinguishing between a routine LPA (Low Pressure Area) advisory and a Super Typhoon danger warning.
 
-**Evidence:** During Typhoon Kristine (2024) and Typhoon Pepito (2025), social media monitoring showed that users actively filtered out "Advisory" and "Watch" level notifications from official apps, assuming they were routine. Only "Warning" and "Danger" levels triggered attention.
-
 ### Calibration Principles for Digital Alerts
 
 1. **Reserve the top two levels for life- and property-threatening events.** If an alert can be safely ignored, it should not use Warning or Danger colors. Overuse of red banners for non-critical information erodes the signal.
@@ -96,13 +95,12 @@ The Philippines has frequent typhoons (20+ annually), earthquakes, volcanic erup
 
 3. **Time-sensitive differentiation.** A 2-hour-old "Danger" alert that has not been updated should not render at full visual salience. Alert tokens should support a decay function — diminishing opacity or shifting toward neutral colors for stale alerts.
 
-4. **Location-aware filtering.** A PSWS #2 warning for a province 500 km away should not appear at the same visual weight as a PSWS #2 warning for the user's own barangay. The token system should support distance-based salience.
+4. **Location-aware filtering.** A TCWS warning outside the user's locality should not appear at the same visual weight as one that applies to their location. Use the geographic scope in the authority's bulletin rather than inferring relevance from distance alone.
 
 <Callout type="warn">
-These calibration mechanisms are not yet implemented in `@pilipinas/themes`
-v0. They are documented here as requirements for v1. The current
-`--ph-alert-*` tokens provide the building blocks — the calibration layer
-needs to be designed and tested before implementation.
+  These calibration mechanisms are not yet implemented in `@pilipinas/themes` v0. They are
+  documented here as requirements for v1. The current `--ph-alert-*` tokens provide the building
+  blocks — the calibration layer needs to be designed and tested before implementation.
 </Callout>
 
 ---
@@ -113,7 +111,7 @@ needs to be designed and tested before implementation.
 
 Despite high mobile penetration, TV and radio remain the primary channels for emergency information in the Philippines, especially during typhoons when power outages and network congestion affect digital access. PAGASA bulletins are designed for broadcast first, digital second.
 
-**Design implication:** Digital alert patterns should mirror broadcast convention wherever possible — PAGASA's bulletin format (typhoon name, signal number, wind speed, affected areas, issued at / next bulletin) should be the default layout, not a creative reinterpretation of it.
+**Design implication:** Digital alert patterns should preserve the operational fields in PAGASA bulletins: cyclone name, TCWS number, expected wind threat, affected areas, issuance time, and next bulletin time.
 
 ### Facebook and Messenger as Alert Infrastructure
 
@@ -125,7 +123,7 @@ During Typhoon Ulysses (2020) and subsequent major weather events, Facebook and 
 
 Cell Broadcast (CB) for emergency alerts is available in the Philippines through the National Disaster Risk Reduction and Management Council (NDRRMC) system. However, CB messages are limited to 90 characters and cannot include formatting, colors, or interactive elements.
 
-**Design implication:** The alert token hierarchy should work even in environments where only text is available. The four-level scale (Advisory → Watch → Warning → Danger) must be communicated through the escalation labels themselves, not through visual styling that may be stripped in SMS/CB delivery.
+**Design implication:** Alert content must work when formatting is removed. State the authority, exact warning classification, location, time, and action in text rather than relying on token colors.
 
 ---
 
@@ -143,7 +141,7 @@ This is not a legacy system to be replaced. It is the most reliable alert channe
 
 ## Key Takeaways for Alert Patterns
 
-1. **Use the PSWS four-level scale.** It is the most widely understood urgency hierarchy in the Philippines. Do not invent a new one.
+1. **Use the current five-level TCWS terminology for tropical cyclone wind warnings.** Do not translate it into the generic four-level token scale.
 2. **Design for the screenshot.** Assume the alert will be shared as a screenshot in Messenger. Critical information must be visible in a single image without scrolling.
 3. **Calibrate salience.** Not every event deserves "Danger" level visibility. Token salience should adapt to frequency, time, and location.
 4. **Match PAGASA conventions.** Digital layouts should mirror broadcast bulletin formats where possible.
@@ -152,11 +150,9 @@ This is not a legacy system to be replaced. It is the most reliable alert channe
 
 ## References
 
-- PAGASA — Tropical Cyclone Warning System (PSWS) classification guidelines
+- PAGASA — [Tropical Cyclone Wind Signal](https://www.pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal), current five-level system and impacts
+- PAGASA — [About Tropical Cyclones](https://www.pagasa.dost.gov.ph/information/about-tropical-cyclone), cyclone classifications
 - NDRRMC — National Disaster Risk Reduction and Management Plan 2020–2030
-- Rappler — "Typhoon Kristine: Social media monitoring and alert fatigue" (2024)
-- GMA News Research — "How Filipinos received emergency information during Typhoon Ulysses" (2020)
-- Oxford Internet Institute — "Misinformation in the Philippine emergency information ecosystem" (2023)
-- Philippine Statistics Authority — "ICT indicators for households 2024" (mobile penetration and device data)
+- Philippine Statistics Authority — ICT indicators for households
 - WCAG 2.2 SC 1.4.1 — Use of Color
-- WCAG 2.2 SC 2.2.1 — Timing Adjustable (for alert decay)
+- WCAG 2.2 SC 2.2.1 — Timing Adjustable

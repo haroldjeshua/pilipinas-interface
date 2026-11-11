@@ -124,17 +124,4 @@ describe("dark theme CSS", () => {
     expect(darkCSS).toContain('[data-ph-theme="dark"]');
     expect(darkCSS).toContain(".dark");
   });
-
-  it("sector themes define brand color", () => {
-    const sectorFiles = [
-      "themes/sectors/agriculture.css",
-      "themes/sectors/education.css",
-      "themes/sectors/healthcare.css",
-    ];
-    for (const file of sectorFiles) {
-      const css = readCSS(file);
-      expect(css).toContain("--ph-brand-default");
-      expect(css).toContain("--ph-brand-hover");
-    }
-  });
 });

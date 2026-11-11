@@ -1,32 +1,13 @@
-import { defineDocs, defineCollections, defineConfig } from "fumadocs-mdx/config";
-import { pageSchema } from "fumadocs-core/source/schema";
-import { z } from "zod";
+import { defineDocs, defineConfig } from "fumadocs-mdx/config";
 
 export const docs = defineDocs({
   dir: "content/docs",
-});
-
-const noteSchema = pageSchema.extend({
-  title: z.string(),
-  description: z.string().optional(),
-});
-
-export const research = defineCollections({
-  type: "doc",
-  dir: "content/research",
-  schema: noteSchema,
-});
-
-export const experiments = defineCollections({
-  type: "doc",
-  dir: "content/experiments",
-  schema: noteSchema,
-});
-
-export const contributing = defineCollections({
-  type: "doc",
-  dir: "content/contributing",
-  schema: noteSchema,
+  docs: {
+    files: ["index.mdx", "how-to-use.mdx", "themes.mdx", "project.mdx"],
+  },
+  meta: {
+    files: ["meta.json"],
+  },
 });
 
 export default defineConfig();

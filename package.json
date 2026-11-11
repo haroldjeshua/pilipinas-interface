@@ -1,7 +1,7 @@
 {
   "name": "pilipinas-interface",
   "private": true,
-  "description": "A design and frontend foundation for Filipino builders — tokens, patterns, research.",
+  "description": "An open-source theme and frontend foundation for people building software in the Philippines.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -16,6 +16,7 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "vitest run",
+    "test:package": "pnpm --filter @pilipinas/themes run verify:package",
     "test:watch": "vitest",
     "format": "prettier --write \"**/*.{ts,tsx,mjs,json,css,md,mdx}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,mjs,json,css,md,mdx}\""

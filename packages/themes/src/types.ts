@@ -1,14 +1,5 @@
 export type PhTheme = "light" | "dark" | "system";
 
-export type PhSectorTheme =
-  | "default"
-  | "agriculture"
-  | "education"
-  | "healthcare"
-  | "disaster-response"
-  | "tourism"
-  | "culture";
-
 export interface PrimitiveColors {
   "--ph-blue-50": string;
   "--ph-blue-100": string;
@@ -217,14 +208,3 @@ export interface SemanticTokens
     SemanticUrgency {}
 
 export type ThemeTokens = PrimitiveTokens & SemanticTokens;
-
-export interface ThemeDefinition {
-  name: string;
-  tokens: Partial<ThemeTokens>;
-}
-
-export type ThemeMode = "light" | "dark";
-
-export interface ThemeConfig {
-  defaultMode: ThemeMode;
-}

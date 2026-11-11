@@ -1,59 +1,63 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-const swatches = [
-  { name: "Brand", light: "#2563eb", dark: "#3b82f6" },
-  { name: "Surface", light: "#ffffff", dark: "#0a0a0a" },
-  { name: "Text", light: "#171717", dark: "#fafafa" },
-  { name: "Border", light: "#e5e5e5", dark: "#404040" },
-  { name: "Success", light: "#22c55e", dark: "#22c55e" },
-  { name: "Warning", light: "#eab308", dark: "#eab308" },
-  { name: "Error", light: "#ef4444", dark: "#ef4444" },
-  { name: "Info", light: "#3b82f6", dark: "#3b82f6" },
+const surfaces = [
+  { name: "Base", token: "--ph-surface-base" },
+  { name: "Subtle", token: "--ph-surface-subtle" },
+  { name: "Muted", token: "--ph-surface-muted" },
+  { name: "Overlay", token: "--ph-surface-overlay" },
 ];
 
 export default function TokenPalettePreview() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Theme state is unavailable until the client mounts.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
-  const toggle = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  }, [theme, setTheme]);
-
-  if (!mounted) return <div className="h-16" />;
-
-  const isDark = theme === "dark";
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="not-prose rounded-xl border border-border-subtle overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-surface-muted border-b border-border-subtle">
-        <span className="text-xs font-medium text-text-tertiary uppercase tracking-wider">
-          Semantic Tokens
+    <div className="not-prose my-8 overflow-hidden border border-[var(--site-line)] bg-[var(--site-paper-raised)]">
+      <div className="flex min-h-11 items-center justify-between border-b border-[var(--site-line)] px-4">
+        <span className="font-mono text-[0.65rem] uppercase tracking-[0.13em] text-[var(--site-ink-secondary)]">
+          Semantic surface scale
         </span>
         <button
-          onClick={toggle}
-          className="text-xs text-text-secondary hover:text-text-primary transition-colors"
+          type="button"
+          onClick={() => setTheme(isDark ? "light" : "dark")}
+          className="min-h-11 px-2 text-xs font-medium text-[var(--site-ink-secondary)] transition-colors hover:text-[var(--site-ink)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ph-border-focus)]"
         >
-          {isDark ? "Light mode" : "Dark mode"}
+          {mounted ? (isDark ? "Use light" : "Use dark") : "Theme"}
         </button>
       </div>
-      <div className="grid grid-cols-4 sm:grid-cols-8 divide-x divide-border-subtle">
-        {swatches.map((s) => (
-          <div key={s.name} className="flex flex-col items-center gap-1.5 px-2 py-4">
+
+      <div className="grid grid-cols-2 sm:grid-cols-4">
+        {surfaces.map((surface, index) => (
+          <div
+            key={surface.token}
+            className="border-e border-b border-[var(--site-line)] p-3 last:border-e-0 sm:p-4"
+          >
             <div
-              className="size-8 sm:size-10 rounded-lg border border-border-subtle shadow-xs"
-              style={{ backgroundColor: isDark ? s.dark : s.light }}
+              className="aspect-[4/3] border border-black/10 dark:border-white/10"
+              style={{ background: `var(${surface.token})` }}
             />
-            <span className="text-[10px] font-medium text-text-tertiary text-center leading-tight">
-              {s.name}
-            </span>
+            <div className="mt-3 flex items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-medium">{surface.name}</p>
+                <code className="mt-1 block text-[0.62rem] text-[var(--site-ink-tertiary)]">
+                  {surface.token}
+                </code>
+              </div>
+              <span className="font-mono text-[0.62rem] text-[var(--site-ink-tertiary)]">
+                0{index}
+              </span>
+            </div>
           </div>
         ))}
       </div>

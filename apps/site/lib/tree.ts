@@ -1,71 +1,14 @@
-import { source } from "@/lib/source";
-
 export function getDocsTree() {
-  const tree = source.getPageTree();
-
   return {
-    ...tree,
+    name: "Docs",
     children: [
-      ...tree.children,
-      {
-        type: "page" as const,
-        name: "Patterns",
-        url: "/docs/foundations/patterns",
-      },
-      { type: "separator" as const },
-      {
-        type: "page" as const,
-        name: "Research",
-        url: "/research",
-      },
-      {
-        type: "page" as const,
-        name: "Experiments",
-        url: "/experiments",
-      },
-      { type: "separator" as const },
-      {
-        type: "folder" as const,
-        name: "Contributing",
-        children: [
-          { type: "page" as const, name: "Overview", url: "/contributing" },
-          {
-            type: "page" as const,
-            name: "Themes",
-            url: "/contributing/themes",
-          },
-          {
-            type: "page" as const,
-            name: "Patterns",
-            url: "/contributing/patterns",
-          },
-          {
-            type: "page" as const,
-            name: "Research",
-            url: "/contributing/research",
-          },
-          {
-            type: "page" as const,
-            name: "Localization",
-            url: "/contributing/localization",
-          },
-          {
-            type: "page" as const,
-            name: "Experiments",
-            url: "/contributing/experiments",
-          },
-          {
-            type: "page" as const,
-            name: "Ideas & Backlog",
-            url: "/contributing/ideas-and-backlog",
-          },
-          {
-            type: "page" as const,
-            name: "Acknowledgments",
-            url: "/contributing/acknowledgments",
-          },
-        ],
-      },
+      { type: "separator" as const, name: "Start" },
+      { type: "page" as const, name: "Overview", url: "/docs" },
+      { type: "page" as const, name: "How to use", url: "/docs/how-to-use" },
+      { type: "separator" as const, name: "Package" },
+      { type: "page" as const, name: "Themes", url: "/docs/themes" },
+      { type: "separator" as const, name: "Repository" },
+      { type: "page" as const, name: "Project", url: "/docs/project" },
     ],
   };
 }

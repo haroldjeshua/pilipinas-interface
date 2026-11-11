@@ -1,29 +1,38 @@
 # @pilipinas/themes
 
-Design token foundation for Filipino builders. CSS Custom Properties with
-light/dark mode, Tailwind v4 integration, and civic-context tokens (alert
-levels, trust indicators) for Philippine digital services.
+Pre-release design-token foundation for Filipino builders. It provides CSS
+custom properties, light and dark semantic roles, Tailwind v4 bindings, and an
+optional React theme provider.
 
-## Installation
+## Current status
+
+The package is not published to npm. Do not use `pnpm add @pilipinas/themes`
+until a release exists.
+
+From the repository root, verify the packed artifact with:
 
 ```bash
-pnpm add @pilipinas/themes
+pnpm install
+pnpm test:package
 ```
 
-## Quick Start
+The verification script builds a tarball, installs it in a clean temporary
+project, and checks the public JavaScript, declaration, and CSS entry points.
+
+## Intended usage
 
 ### 1. Import the CSS
 
 ```css
 /* All tokens + dark mode support */
-@import "@pilipinas/themes/tokens.css";
+@import "@pilipinas/themes/index.css";
 ```
 
 Or with Tailwind v4:
 
 ```css
-@import "tailwindcss";
 @import "@pilipinas/themes/theme.css";
+@import "tailwindcss";
 ```
 
 ### 2. Add the provider
@@ -59,6 +68,8 @@ export default function RootLayout({ children }) {
 }
 ```
 
+`PhThemeProvider` is optional. Plain CSS consumers only need a CSS entry point.
+
 ## Architecture
 
 Three layers, strict order:
@@ -81,7 +92,9 @@ Three layers, strict order:
 
 **Status**: `success`, `warning`, `error`, `info` — each with `-muted` (bg) and `-text` variants
 
-**Alert** (PH urgency scale): `advisory` → `watch` → `warning` → `danger`
+**Alert** (generic interface urgency): `advisory` → `watch` → `warning` → `danger`
+
+These alert roles are not official PAGASA or government warning levels.
 
 **Trust** (civic verification): `official`, `verified`, `pending`, `unverified`
 
@@ -93,12 +106,12 @@ primitives stay the same across modes.
 
 ## Tailwind v4
 
-After `@import "tailwindcss"`, import `theme.css` to make all tokens available
-as utility classes:
+Import `theme.css` and Tailwind to make the token bindings available as utility
+classes:
 
 ```css
-@import "tailwindcss";
 @import "@pilipinas/themes/theme.css";
+@import "tailwindcss";
 ```
 
 Then use:
@@ -107,9 +120,10 @@ Then use:
 <div class="bg-surface-base text-text-primary border-border-default rounded-md"></div>
 ```
 
-## What This Is Not
+## What this is not
 
 - Not a component library
 - Not a color generator or theme marketplace
 - Not a shadcn/ui re-skin
-- The theme playground/explorer is separate — this package is the foundation
+- Not a bundle of sector or cultural themes
+- Not a published package yet

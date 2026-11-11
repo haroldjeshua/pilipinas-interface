@@ -1,0 +1,60 @@
+---
+title: Project
+description: "What exists in the repository, how it is verified, and what comes later"
+---
+
+# Project
+
+Pilipinas Interface is a small monorepo for builder-facing design and frontend
+foundations. It does not operate a public service or depend on live civic data.
+
+## What exists
+
+| Area                 | Current status                                                     |
+| -------------------- | ------------------------------------------------------------------ |
+| Documentation site   | Four primary pages describing the project and current package      |
+| `@pilipinas/themes`  | Pre-release package with verified CSS, Tailwind, and React exports |
+| Research             | Source material, not a public product                              |
+| Experiments          | Deferred source material                                           |
+| Patterns             | Draft source material; no public pattern is claimed                |
+| Registries/templates | Deferred                                                           |
+| Additional packages  | Deferred                                                           |
+
+## Repository structure
+
+```txt
+apps/site/          Documentation site and source material
+packages/themes/   @pilipinas/themes source and package verification
+plans/             Bounded implementation plans
+```
+
+## What builders can do now
+
+- Read how the package fits into an existing frontend stack.
+- Inspect the theme source and public exports.
+- Run the packed-package verification locally.
+- Use the repository under the MIT license.
+- Open an issue when the current package contract is unclear or incorrect.
+
+## Verification
+
+The repository checks formatting, lint, TypeScript, tests, package installation,
+and the production site build. The package test deliberately installs a tarball
+in a clean temporary project.
+
+```bash
+pnpm lint
+pnpm test
+pnpm test:package
+pnpm --filter site build
+```
+
+## What comes later
+
+Research, experiments, and patterns will return to the public site only when
+each section has a clear job and reviewed material. New packages, registries,
+templates, and reference applications remain deferred until actual use shows a
+specific distribution need.
+
+Development and contribution instructions live in
+[CONTRIBUTING.md](https://github.com/haroldjeshua/pilipinas-interface/blob/main/CONTRIBUTING.md).

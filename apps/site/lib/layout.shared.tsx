@@ -5,10 +5,16 @@ function NavTitle() {
   return (
     <span className="inline-flex items-center gap-2.5">
       <Logo width={28} height={28} />
-      <span className="font-semibold text-base">Pilipinas Interface</span>
+      <span className="text-sm font-semibold tracking-[-0.01em]">Pilipinas Interface</span>
     </span>
   );
 }
+
+const links: NonNullable<BaseLayoutProps["links"]> = [
+  { text: "Docs", url: "/docs" },
+  { text: "Themes", url: "/docs/themes" },
+  { text: "Project", url: "/docs/project" },
+];
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -16,24 +22,7 @@ export function baseOptions(): BaseLayoutProps {
       title: <NavTitle />,
     },
     githubUrl: "https://github.com/haroldjeshua/pilipinas-interface",
-    links: [
-      {
-        text: "Docs",
-        url: "/docs",
-      },
-      {
-        text: "Research",
-        url: "/research",
-      },
-      {
-        text: "Experiments",
-        url: "/experiments",
-      },
-      {
-        text: "Contributing",
-        url: "/contributing",
-      },
-    ],
+    links,
   };
 }
 

@@ -1,10 +1,15 @@
-import { source } from "@/lib/source";
+import { getPublicDocs, isPublicDoc, source } from "@/lib/source";
 import { getMDXComponents } from "@/components/mdx";
 import { DocsBody, DocsPage } from "fumadocs-ui/layouts/docs/page";
 import { notFound } from "next/navigation";
 
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
+
+  if (!isPublicDoc(slug)) {
+    notFound();
+  }
+
   const page = source.getPage(slug);
 
   if (!page) {
@@ -23,11 +28,16 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  return getPublicDocs().map((page) => ({
+    slug: page.slugs.length > 0 ? page.slugs : undefined,
+  }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
+  if (!isPublicDoc(slug)) return null;
   const page = source.getPage(slug);
   if (!page) return null;
 

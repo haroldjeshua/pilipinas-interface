@@ -1,102 +1,33 @@
 ---
-title: Pilipinas Interface
-description: A design and frontend foundation for Filipino builders.
+title: Overview
+description: "What Pilipinas Interface is and what exists today"
 ---
 
-## Welcome
+# Pilipinas Interface
 
-This is the documentation site for Pilipinas Interface — a shared vocabulary, a set of reusable primitives and patterns, and a body of documented thinking for Filipino builders.
+Pilipinas Interface is an open-source design and frontend foundation for people
+building software in the Philippines.
 
-<Cards>
-  <Card
-    title="Get Started"
-    description="Overview, installation, and live token preview"
-    href="/docs/get-started/overview"
-    icon={
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 16v-4" />
-        <path d="M12 8h.01" />
-      </svg>
-    }
-  />
-  <Card
-    title="Foundations"
-    description="Themes, tokens, and patterns"
-    href="/docs/foundations/themes"
-    icon={
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect width="7" height="7" x="3" y="3" rx="1" />
-        <rect width="7" height="7" x="14" y="3" rx="1" />
-        <rect width="7" height="7" x="3" y="14" rx="1" />
-        <rect width="7" height="7" x="14" y="14" rx="1" />
-      </svg>
-    }
-  />
-  <Card
-    title="Patterns"
-    description="Reference implementations for common Philippine digital service needs"
-    href="/docs/foundations/patterns/ph-address-input"
-    icon={
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect width="18" height="18" x="3" y="3" rx="2" />
-        <path d="M3 9h18" />
-        <path d="M9 21V9" />
-      </svg>
-    }
-  />
-  <Card
-    title="Future"
-    description="Open ideas, wishlist, potential packages, and RFCs"
-    href="/docs/future/open-ideas"
-    icon={
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M9 2C5.686 2 3 4.686 3 8c0 3.527 2.318 6.733 5 9.278V22l3-1.5L14 22v-4.722c2.682-2.545 5-5.751 5-9.278 0-3.314-2.686-6-6-6-2.5 0-4.522 1.494-5.5 3.5" />
-        <path d="M12 6v4" />
-        <path d="M12 14h.01" />
-      </svg>
-    }
-  />
-</Cards>
+The project currently offers one implemented artifact: `@pilipinas/themes`, a
+pre-release package of CSS tokens with Tailwind v4 bindings and an optional React
+replace your framework, CSS, components, or visual identity.
 
-Browse the sections in the sidebar or use search (<kbd>Ctrl</kbd>+<kbd>K</kbd>) to find specific topics.
+## Available now
+
+- Source for the `@pilipinas/themes` package
+- Verified CSS, Tailwind v4, and React entry points
+- Light and dark semantic roles for surfaces, text, borders, brand, and status
+- A packed-package test that installs the artifact in a clean temporary project
+- MIT-licensed code that builders can inspect and adapt
+
+The package is not published to npm. Public installation instructions will not
+appear until a release exists.
+
+## Not offered yet
+
+Patterns, research notes, experiments, registries, templates, and additional
+packages remain internal source material. Their presence in the repository does
+not make them public products.
+
+Start with [How to use](/docs/how-to-use), inspect the [Themes package](/docs/themes),
+or read the current [Project status](/docs/project).

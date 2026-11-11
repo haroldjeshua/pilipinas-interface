@@ -4,4 +4,6 @@ dist/
 .turbo/
 *.tsbuildinfo
 .DS_Store
-.agents/
+.agents/*
+!.agents/docs/
+!.agents/docs/**

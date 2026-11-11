@@ -3,317 +3,320 @@ title: Bilingual Field Labels
 description: "Form field wrapper with Filipino/English labels, helper text, and error messages with per-form language toggle"
 ---
 
-import { BilingualLabelsDemo } from "@/components/pattern-demos";
+import { BilingualFieldLabelsDemo } from "@/components/patterns/bilingual-field-labels-demo";
 
-<BilingualLabelsDemo />
+<BilingualFieldLabelsDemo />
 
 ---
 
 **Category:** Forms
 **Status:** Draft
-**Depends on:** Research note 03 (bilingual typography), tokens `--ph-space-*`, `--ph-font-size-*`, `--ph-text-*`, `--ph-motion-*`
-**Last updated:** 2026-06-16
+**Depends on:** Research note 03 (bilingual typography), tokens `--ph-space-*`, `--ph-font-size-*`, `--ph-text-*`, `--ph-surface-*`, `--ph-border-*`, `--ph-status-*`, `--ph-radius-*`, `--ph-duration-*`, `--ph-easing-*`
+**Last updated:** 2026-09-18
 
 ## Problem Statement
 
-Philippine digital interfaces nearly always operate in a bilingual or
+Philippine digital interfaces often operate in a bilingual or
 code-switching mode. A single form may shift between Filipino and
-English multiple times. Most form implementations default to English-only
-labels with Filipino as an afterthought — or provide a clunky language
-toggle that breaks the visual rhythm. Neither approach serves the
-Filipino user who code-switches naturally.
+English several times. Most form implementations default to English-only
+labels with Filipino as an afterthought — or provide a language toggle
+that breaks the visual rhythm and the accessibility contract at the
+same time.
+
+The smaller, bounded problem this pattern solves is a text input whose
+label, helper text, and error message can be read in a chosen language,
+with a quiet translation of the label always present, and with the
+label, helper, and error actually associated with the input in the
+document.
 
 ## Reasoning
 
-Per research note 03, code-switching in Philippine digital interfaces is
-the default, not an edge case. For form fields specifically:
+Code-switching in Philippine digital interfaces is the default, not an
+edge case. For form fields, this pattern starts from assumptions that
+should be tested with real users rather than treated as standards:
 
-1. **The label language sets expectations** — a Filipino label ("Pangalan")
-   signals that the form is for a Filipino-speaking user, reducing anxiety
-2. **Helper text often works best in the other language** — "Ilagay ang
-   iyong pangalan" (label) + "As shown on your government ID" (helper)
-3. **Error messages must be in the user's primary language** — an error
-   in English adds cognitive load when the user is already stressed
+1. **The label language sets expectations** — a Filipino label
+   ("Pangalan") signals to a Filipino-speaking user that the form is
+   theirs to fill in.
+2. **Helper text works best in the selected language** — the helper
+   explains the format, so mixing languages can add load.
+3. **Error messages should be in the selected language** — an error is
+   already stressful; forcing a language switch on top of it adds load.
 
-This pattern provides a bilingual field wrapper that shows primary label
-in Filipino with English fallback, supports language toggling at the form
-level or per-field, and handles the visual alignment differences between
-Filipino and English text (Filipino labels tend to be longer per note 03).
+These are hypotheses to validate, not established findings.
 
 ## Reference Code (React + CSS Variables)
+
+This reference owns the native `<input>` so it can guarantee label
+association, `aria-describedby`, and `aria-invalid`. It does not clone
+children, use render props, or depend on a form library.
 
 ```tsx
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
-
-// --- Types ---
-
 type Language = "fil" | "en";
 
-interface BilingualText {
-  fil: string;
-  en: string;
-}
+type BilingualText = { fil: string; en: string };
 
-interface BilingualFieldProps {
+type BilingualInputProps = Omit<React.ComponentPropsWithoutRef<"input">, "id"> & {
+  id: string;
+  language: Language;
   label: BilingualText;
   helper?: BilingualText;
   error?: BilingualText;
-  htmlFor: string;
-  required?: boolean;
-  lang?: Language;
-  children: ReactNode;
-}
+  invalid?: boolean;
+};
 
-// --- Language context ---
-
-interface LangContextValue {
-  lang: Language;
-  setLang: (lang: Language) => void;
-}
-
-const LangContext = createContext<LangContextValue>({
-  lang: "fil",
-  setLang: () => {},
-});
-
-export function BilingualFormProvider({
-  defaultLang = "fil",
-  children,
-}: {
-  defaultLang?: Language;
-  children: ReactNode;
-}) {
-  const [lang, setLang] = useState<Language>(defaultLang);
-
-  return (
-    <LangContext.Provider value={{ lang, setLang }}>
-      {/* Language toggle */}
-      <div
-        style={{ display: "flex", justifyContent: "flex-end", marginBottom: "var(--ph-space-4)" }}
-      >
-        <button
-          onClick={() => setLang(lang === "fil" ? "en" : "fil")}
-          aria-label={lang === "fil" ? "Switch to English" : "Lumipat sa Filipino"}
-          style={{
-            padding: "var(--ph-space-1) var(--ph-space-3)",
-            fontSize: "var(--ph-font-size-xs)",
-            fontWeight: 500,
-            border: "1px solid var(--ph-border-default)",
-            borderRadius: "var(--ph-radius-md)",
-            backgroundColor: "var(--ph-surface-page)",
-            color: "var(--ph-text-primary)",
-            cursor: "pointer",
-            transition: "all var(--ph-motion-duration-fast) var(--ph-motion-easing-decelerate)",
-          }}
-        >
-          {lang === "fil" ? "English" : "Filipino"}
-        </button>
-      </div>
-      {children}
-    </LangContext.Provider>
-  );
-}
-
-// --- Bilingual field component ---
-
-export default function BilingualField({
+function BilingualInput({
+  id,
+  language,
   label,
   helper,
   error,
-  htmlFor,
-  required = false,
-  lang: explicitLang,
-  children,
-}: BilingualFieldProps) {
-  const ctx = useContext(LangContext);
-  const lang = explicitLang ?? ctx.lang;
+  invalid = false,
+  ...inputProps
+}: BilingualInputProps) {
+  const secondary = language === "fil" ? "en" : "fil";
 
-  const labelText = label[lang];
-  const helperText = helper?.[lang];
-  const errorText = error?.[lang];
-  const oppositeLabel = label[lang === "fil" ? "en" : "fil"];
+  // Helper text is not rendered while an error is active, so the input
+  // is always described by exactly one paragraph.
+  const describedBy = [
+    invalid && error ? `${id}-error` : undefined,
+    !invalid && helper ? `${id}-helper` : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-1)" }}>
-      {/* Label */}
-      <label
-        htmlFor={htmlFor}
-        style={{
-          fontSize: "var(--ph-font-size-sm)",
-          fontWeight: 500,
-          color: "var(--ph-text-primary)",
-          display: "flex",
-          alignItems: "baseline",
-          gap: "var(--ph-space-1)",
-        }}
-      >
-        <span lang={lang === "fil" ? "fil" : "en"}>{labelText}</span>
-        {/* Secondary language hint (dimmed) */}
-        <span
-          lang={lang === "fil" ? "en" : "fil"}
-          style={{
-            fontSize: "var(--ph-font-size-xs)",
-            color: "var(--ph-text-tertiary)",
-            fontWeight: 400,
-          }}
-        >
-          ({oppositeLabel})
+    <div className="ph-bi-field">
+      <label htmlFor={id} className="ph-bi-label">
+        <span lang={language}>{label[language]}</span>
+        <span lang={secondary} className="ph-bi-label-secondary">
+          ({label[secondary]})
         </span>
-        {required && (
-          <span aria-hidden="true" style={{ color: "var(--ph-status-error)" }}>
+        {inputProps.required && (
+          <span aria-hidden="true" className="ph-bi-required">
             *
           </span>
         )}
       </label>
 
-      {/* Input area */}
-      {children}
+      <input
+        {...inputProps}
+        id={id}
+        lang={language}
+        className="ph-bi-input"
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy || undefined}
+      />
 
-      {/* Helper text */}
-      {helperText && (
-        <p
-          id={`${htmlFor}-helper`}
-          style={{
-            fontSize: "var(--ph-font-size-xs)",
-            color: "var(--ph-text-tertiary)",
-            margin: 0,
-            lineHeight: 1.5,
-          }}
-          lang={lang === "fil" ? "fil" : "en"}
-        >
-          {helperText}
+      {!invalid && helper ? (
+        <p id={`${id}-helper`} lang={language} className="ph-bi-helper">
+          {helper[language]}
         </p>
-      )}
+      ) : null}
 
-      {/* Error text */}
-      {errorText && (
-        <p
-          id={`${htmlFor}-error`}
-          role="alert"
-          style={{
-            fontSize: "var(--ph-font-size-xs)",
-            color: "var(--ph-status-error)",
-            margin: 0,
-            lineHeight: 1.5,
-          }}
-          lang={lang === "fil" ? "fil" : "en"}
-        >
-          {errorText}
+      {invalid && error ? (
+        <p id={`${id}-error`} lang={language} className="ph-bi-error">
+          {error[language]}
         </p>
-      )}
+      ) : null}
     </div>
   );
+}
+```
+
+### Required CSS
+
+```css
+.ph-bi-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ph-space-1);
+}
+
+.ph-bi-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ph-space-1);
+  font-size: var(--ph-font-size-sm);
+  font-weight: 500;
+  color: var(--ph-text-primary);
+}
+
+.ph-bi-label-secondary {
+  font-size: var(--ph-font-size-xs);
+  font-weight: 400;
+  color: var(--ph-text-tertiary);
+}
+
+.ph-bi-required {
+  color: var(--ph-status-error);
+}
+
+.ph-bi-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ph-space-2) var(--ph-space-3);
+  font-size: var(--ph-font-size-sm);
+  background: var(--ph-surface-page);
+  color: var(--ph-text-primary);
+  border: 1px solid var(--ph-border-default);
+  border-radius: var(--ph-radius-md);
+  outline: none;
+  transition: border-color var(--ph-duration-fast) var(--ph-easing-default);
+}
+
+.ph-bi-input:focus-visible {
+  border-color: var(--ph-border-focus);
+  box-shadow: 0 0 0 2px var(--ph-border-focus);
+}
+
+.ph-bi-input[aria-invalid="true"] {
+  border-color: var(--ph-status-error);
+}
+
+.ph-bi-helper {
+  margin: 0;
+  font-size: var(--ph-font-size-xs);
+  line-height: 1.5;
+  color: var(--ph-text-tertiary);
+}
+
+.ph-bi-error {
+  margin: 0;
+  font-size: var(--ph-font-size-xs);
+  line-height: 1.5;
+  color: var(--ph-status-error-text);
 }
 ```
 
 ## Usage Example
 
 ```tsx
-<BilingualFormProvider defaultLang="fil">
-  <form style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-4)" }}>
-    <BilingualField
-      label={{ fil: "Buong Pangalan", en: "Full Name" }}
-      helper={{ fil: "Tulad ng nakasulat sa iyong ID", en: "As shown on your ID" }}
-      error={{ fil: "Kinakailangan ang buong pangalan", en: "Full name is required" }}
-      htmlFor="full-name"
-      required
-    >
-      <input
-        id="full-name"
-        type="text"
-        style={{
-          width: "100%",
-          padding: "var(--ph-space-2) var(--ph-space-3)",
-          fontSize: "var(--ph-font-size-sm)",
-          border: "1px solid var(--ph-border-default)",
-          borderRadius: "var(--ph-radius-md)",
-          backgroundColor: "var(--ph-surface-page)",
-          color: "var(--ph-text-primary)",
-          outline: "none",
-        }}
-      />
-    </BilingualField>
+import { useState } from "react";
 
-    <BilingualField
-      label={{ fil: "Numero ng Telepono", en: "Phone Number" }}
-      helper={{ fil: "Halimbawa: 09171234567", en: "Example: 09171234567" }}
-      htmlFor="phone"
+export function BilingualFormExample() {
+  const [language, setLanguage] = useState<Language>("fil");
+  const [values, setValues] = useState({ name: "" });
+  const [attempted, setAttempted] = useState(false);
+
+  const nameInvalid = attempted && values.name.trim() === "";
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setAttempted(true);
+      }}
+      style={{ display: "flex", flexDirection: "column", gap: "var(--ph-space-4)" }}
     >
-      <input
-        id="phone"
-        type="tel"
-        style={{
-          width: "100%",
-          padding: "var(--ph-space-2) var(--ph-space-3)",
-          fontSize: "var(--ph-font-size-sm)",
-          border: "1px solid var(--ph-border-default)",
-          borderRadius: "var(--ph-radius-md)",
-          backgroundColor: "var(--ph-surface-page)",
-          color: "var(--ph-text-primary)",
-          outline: "none",
+      <button
+        type="button"
+        onClick={() => setLanguage((current) => (current === "fil" ? "en" : "fil"))}
+      >
+        {language === "fil" ? "Switch to English" : "Lumipat sa Filipino"}
+      </button>
+
+      <BilingualInput
+        id="full-name"
+        language={language}
+        required
+        label={{ fil: "Buong Pangalan", en: "Full Name" }}
+        helper={{ fil: "Tulad ng nakasulat sa iyong ID", en: "As shown on your ID" }}
+        error={{
+          fil: "Kinakailangan ang buong pangalan",
+          en: "Full name is required",
         }}
+        invalid={nameInvalid}
+        value={values.name}
+        onChange={(event) => setValues({ ...values, name: event.target.value })}
       />
-    </BilingualField>
-  </form>
-</BilingualFormProvider>
+
+      <button type="submit">{language === "fil" ? "Isumite" : "Submit"}</button>
+    </form>
+  );
+}
 ```
 
 ## Design Considerations
 
-### Label Length Difference
+### Bilingual Labels Wrap
 
-Filipino labels are typically 20–40% longer than their English equivalents.
-This means:
+Filipino copy is often, but not always, longer than the English
+equivalent. There is no reliable public measure of the difference for
+UI labels, so design for wrapping instead of assuming headroom:
 
-- Labels may wrap on narrow viewports — use `text-pretty` for wrapping
-- Flex layouts with label + input side by side will break — stack labels
-  above inputs (which is already the recommended pattern for accessibility)
-- The secondary language hint in parentheses must not push the primary
-  label to a new line — it uses `display: flex` with `align-items: baseline`
+- Keep labels stacked above inputs. A side-by-side label column breaks
+  as soon as one language wraps.
+- Use `flex-wrap` on the label row so the translated label and the
+  required mark reflow instead of overflowing.
+- Test every field with both languages at 320 px width and 200% zoom.
+- The translated label stays on one baseline with the primary label; it
+  should never push the primary label onto a second line.
 
-### Helper Text Language Strategy
+### Helper Text and Error Language
 
-The most effective bilingual form pattern (observed in GCash, Maya, and
-Shopee PH):
-
-- **Label:** Filipino primary, English secondary (dimmed)
-- **Helper text:** In the language that best communicates the information
-  (e.g., format instructions in English, contextual guidance in Filipino)
-- **Error messages:** In the user's selected language
-
-This is configurable in the pattern via the `lang` prop on each field.
+A language toggle plus a quiet translation is one workable model, not a
+demonstrated standard. Different products will make different calls
+about which language should own labels, helpers, and errors. This
+pattern keeps all three in the selected language and shows only the
+secondary label as a translation hint, because that is the simplest
+contract to keep consistent. Validate the mix with the people who will
+read your forms instead of treating any single combination as the
+Philippine default.
 
 ### Screen Reader Considerations
 
-- Each text element carries a `lang` attribute matching its content
-  (`lang="fil"` or `lang="en"`) — this ensures correct pronunciation
-- The `aria-hidden="true"` on the required asterisk prevents screen
-  readers from announcing "asterisk" — the `required` prop sets
-  `aria-required` on the input separately
-- Error messages use `role="alert"` for immediate announcement
+- Every label fragment and paragraph carries `lang="fil"` or `lang="en"`
+  so a screen reader switches pronunciation for that fragment. The
+  document-level `lang` attribute stays as you authored it; the
+  component never changes it.
+- The label is associated with its input through `htmlFor` + `id`, and
+  helper and error paragraphs are linked with `aria-describedby`.
+- `aria-invalid="true"` is set only while an error is active.
+- While an error is shown, helper text is not rendered, so
+  `aria-describedby` always points at exactly one paragraph.
+- The required asterisk is `aria-hidden`, because the native `required`
+  attribute already conveys the requirement to assistive technology.
+- Errors are not present on initial render. They appear after a submit
+  or blur attempt, and focus should move to the first invalid field.
+
+## Scope and Limits
+
+- Filipino and English only. Regional-language coverage (Cebuano,
+  Ilocano, Hiligaynon, and others) is a separate, unsolved problem.
+- Text, email, and telephone inputs. Fields with strong formatting
+  conventions (dates, flags, segmented inputs) need their own patterns.
+- No translation management, no preference persistence, no i18n
+  integration, and no runtime translation dictionary.
 
 ## Token Usage
 
-| Token                                           | Usage               |
-| ----------------------------------------------- | ------------------- |
-| `--ph-space-1, -2, -3, -4`                      | Padding and gaps    |
-| `--ph-font-size-xs, -sm`                        | Helper text, labels |
-| `--ph-text-primary, -tertiary`                  | Labels and hints    |
-| `--ph-surface-page`                             | Form background     |
-| `--ph-border-default`                           | Input borders       |
-| `--ph-status-error`                             | Error text          |
-| `--ph-radius-md`                                | Input corner radius |
-| `--ph-motion-duration-fast, -easing-decelerate` | Toggle button hover |
+| Token                                 | Usage                                   |
+| ------------------------------------- | --------------------------------------- |
+| `--ph-space-1, -2, -3, -4`            | Gaps and padding                        |
+| `--ph-font-size-xs, -sm`              | Secondary label + helper, label + input |
+| `--ph-text-primary, -tertiary`        | Labels and helper text                  |
+| `--ph-surface-page`                   | Input background                        |
+| `--ph-border-default, -focus`         | Input border and focus state            |
+| `--ph-status-error, -text`            | Required mark and error copy            |
+| `--ph-radius-md`                      | Input corner radius                     |
+| `--ph-duration-fast, -easing-default` | Border transition                       |
 
 ## Adapting This Pattern
 
-1. Replace the simple language toggle with a more prominent one (e.g.,
-   radio buttons, segmented control)
-2. Add language persistence (store preference in localStorage)
-3. Extend to support more language pairs (Filipino + English + Cebuano,
-   Filipino + English + Ilocano, etc.)
-4. Integrate with the form framework's validation messages
-5. Use the `setLang` from context for form-level language switching
-   that also affects validation messages, date formats, etc.
+Supported:
+
+- Change copy per field without touching the component.
+- Add more fields of the same input types.
+- Pass through any native input prop (`placeholder`, `inputMode`,
+  `autoComplete`, `type`, and others).
+
+Out of scope:
+
+- Storing the language preference between sessions.
+- Supporting more than two languages.
+- Connecting to a translation or i18n library.
+- Extracting this into a shared component package.

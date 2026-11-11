@@ -1,9 +1,9 @@
 ---
 title: Disaster Alert
-description: "Multi-level alert banners matching PH storm signal system — advisory, watch, warning, danger"
+description: "Generic multi-level alert banners for public-safety information"
 ---
 
-The Philippine alert system uses four escalating levels, matching PSWS (Public Storm Warning Signal) categories. These banners demonstrate the `--ph-alert-*` token family.
+These generic banners demonstrate the `--ph-alert-*` token family. They do not reproduce PAGASA's Tropical Cyclone Wind Signal system and must not replace an authority's exact warning label.
 
 <ShowcaseWrapper>
   <DisasterAlertShowcase />
@@ -37,16 +37,16 @@ function AlertBanner({ level }) {
 
 ## Design Rationale
 
-The four alert levels map to the Philippines' tropical cyclone warning system used by PAGASA:
+The four alert levels express generic interface severity:
 
-| Alert Level | PSWS Equivalent | When to Use                                     |
-| ----------- | --------------- | ----------------------------------------------- |
-| Advisory    | PSWS #1         | Low-pressure area detected, no immediate threat |
-| Watch       | PSWS #2         | Tropical depression forming, monitor updates    |
-| Warning     | PSWS #3         | Typhoon approaching, prepare emergency supplies |
-| Danger      | PSWS #4+        | Super typhoon imminent, evacuate immediately    |
+| Alert Level | When to Use                                                |
+| ----------- | ---------------------------------------------------------- |
+| Advisory    | Important information with no immediate action             |
+| Watch       | Conditions may worsen; monitor an identified source        |
+| Warning     | A defined threat requires preparation or protective action |
+| Danger      | An authorized instruction requires immediate action        |
 
-The color progression (gold → orange → red → deep red) is designed to be distinguishable for color-blind users through both hue and brightness contrast. Each level also pairs with a text label for non-color-dependent identification.
+Color supports the hierarchy but never defines it. Pair every level with visible severity, scope, issue time, source, and action text. Preserve official terminology such as `TCWS No. 3` when presenting an authority-issued warning.
 
 ---
 

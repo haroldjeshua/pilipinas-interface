@@ -66,7 +66,7 @@ Example: a Filipino free fonts directory is a legitimate resource for
 Filipino builders. But it has its own browsing UI, its own curation
 scope, and its own maintenance burden. It belongs in the companion
 backlog, not in a package here. The typography insight it produces
-belongs in `content/research/` now, feeding `@pilipinas/themes`
+belongs in `apps/site/content/research/` now, feeding `@pilipinas/themes`
 typography guidance.
 
 ### Gate 4 — Is this the right phase for it?
@@ -78,7 +78,7 @@ has shipped something real and testable.
 - No `@pilipinas/patterns` package before at least one pattern is fully
   documented, has reference code, and has been used in at least one real
   context (internal or external).
-- No `content/experiments/` items promoted to `content/patterns/` before
+- No `apps/site/content/experiments/` items promoted to documented patterns before
   they have a documented problem statement and reasoning — not just code.
 - No new research notes that don't connect to a current or next phase
   deliverable (exception: notes that directly feed an imminent token or
@@ -135,11 +135,11 @@ Ordering guardrails:
 
 ### Deliverables
 
-- [x] PROJECT.md — project scope, ecosystem structure, build order
-- [x] PHILOSOPHY.md — design values, guiding principles, guardrails
-- [x] PHASES.md — this document
+- [x] `.agents/docs/PROJECT.md` — project scope, ecosystem structure, build order
+- [x] `.agents/docs/PHILOSOPHY.md` — design values, guiding principles, guardrails
+- [x] `.agents/docs/PHASES.md` — this document
 - [x] Monorepo scaffold: pnpm workspaces + Turborepo, directory
-      structure as defined in PROJECT.md (apps/site, packages/themes,
+      structure as defined in `.agents/docs/PROJECT.md` (apps/site, packages/themes,
       content/research, content/patterns, content/experiments)
 - [x] `apps/site` — minimal "coming soon" deployment. Not a generic
       placeholder. Communicates what this is, why it exists, that it
@@ -148,8 +148,8 @@ Ordering guardrails:
       inline tokens** (commented `/* provisional — formalized in Phase 1 */`)
       so the page has visual cohesion without pretending decisions are
       final.
-- [x] README.md at repo root — brief, links to PROJECT.md and
-      PHILOSOPHY.md, no hype
+- [x] README.md at repo root — brief, links to public site documentation,
+      no hype
 
 ### What Does NOT Go in Phase 0
 
@@ -173,13 +173,13 @@ proven on the site with a minimal live example**
 
 **Research notes (write before code):**
 
-- `content/research/01-filipino-digital-context.mdx` — device realities,
+- `apps/site/content/research/01-filipino-digital-context.mdx` — device realities,
   connectivity, browser/OS distribution for Filipino users. This note
   sets the baseline constraints every token decision is made against.
-- `content/research/02-color-contrast-outdoor.mdx` — contrast ratios
+- `apps/site/content/research/02-color-contrast-outdoor.mdx` — contrast ratios
   for outdoor tropical light conditions; why WCAG minimums are a floor,
   not a target.
-- `content/research/03-typography-filipino-english.mdx` — type scale,
+- `apps/site/content/research/03-typography-filipino-english.mdx` — type scale,
   line height, and font guidance for bilingual Filipino/English
   interfaces. Seeds the typography section of `@pilipinas/themes`.
 
@@ -232,14 +232,14 @@ makes the multiplier hypothesis testable fastest.
 
 **Research notes:**
 
-- [x] `content/research/04-ph-address-structure.mdx` — Philippine
+- [x] `apps/site/content/research/04-ph-address-structure.mdx` — Philippine
       administrative divisions, PSGC (Philippine Standard Geographic Code)
       structure, common input failure modes in existing implementations
-- [x] `content/research/05-service-flow-ux.mdx` — multi-step flow patterns
+- [x] `apps/site/content/research/05-service-flow-ux.mdx` — multi-step flow patterns
       for public service contexts; progress indication; error handling for
       users unfamiliar with bureaucratic terminology
 
-**Patterns (`content/patterns/`):**
+**Patterns (`apps/site/content/docs/foundations/patterns/`):**
 
 - [x] `forms/ph-address-input` — address field structure, PSGC-aware
       cascade, validation, accessible label handling
@@ -306,52 +306,52 @@ reasoning, research citations, and standalone reference code.
 **Tier 2 patterns — public status and information (promote from showcases):**
 
 - [x] `patterns/status/disaster-alert` — urgency levels, visual hierarchy
-  for emergency information, PAGASA/NDRRMC naming conventions reference.
-  Promoted from showcase with problem statement and research citation.
+      for emergency information, PAGASA/NDRRMC naming conventions reference.
+      Promoted from showcase with problem statement and research citation.
 - [x] `patterns/status/weather-bulletin` — full weather bulletin with PSWS
-  signal table, bulletin metadata, and alert token usage. Promoted from
-  showcase with research context.
+      signal table, bulletin metadata, and alert token usage. Promoted from
+      showcase with research context.
 - [x] `patterns/status/public-service-status` — government service open/
-  closed/limited status; holiday and suspension patterns using status
-  tokens. Promoted from showcase.
+      closed/limited status; holiday and suspension patterns using status
+      tokens. Promoted from showcase.
 - [x] `patterns/status/public-announcement` — (new) layout pattern for
-  official announcements, date/source attribution, notice vs. advisory
-  distinction.
+      official announcements, date/source attribution, notice vs. advisory
+      distinction.
 
 **Tier 2 patterns — directory and civic data (promote from showcases):**
 
 - [x] `patterns/data/barangay-directory` — LGU information listing with
-  trust verification badges, search/filter patterns. Promoted from showcase.
+      trust verification badges, search/filter patterns. Promoted from showcase.
 - [x] `patterns/data/election-results` — election results display with
-  proportional bars, party affiliation, leading indicators. Promoted from
-  showcase.
+      proportional bars, party affiliation, leading indicators. Promoted from
+      showcase.
 - [x] `patterns/data/transportation-schedule` — transit schedule display
-  with on-time/delayed/cancelled status. Promoted from showcase.
+      with on-time/delayed/cancelled status. Promoted from showcase.
 
 **Research notes:**
 
-- [x] `content/research/06-urgency-signaling-ph.mdx` — how Filipinos receive
-  and respond to emergency information; signal vs. noise calibration;
-  typhoon/disaster communication patterns
-- [x] `content/research/07-public-info-ia.mdx` — information architecture
-  for public-facing government content; reading patterns; scan vs. read
-  contexts
+- [x] `apps/site/content/research/06-urgency-signaling-ph.mdx` — how Filipinos receive
+      and respond to emergency information; signal vs. noise calibration;
+      typhoon/disaster communication patterns
+- [x] `apps/site/content/research/07-public-info-ia.mdx` — information architecture
+      for public-facing government content; reading patterns; scan vs. read
+      contexts
 
 **Community infrastructure:**
 
 - [x] CONTRIBUTING.md — how to submit a pattern, what a pattern requires
-  (problem statement, reasoning, reference code, research citation)
+      (problem statement, reasoning, reference code, research citation)
 - [x] Pattern review criteria: what makes a pattern ready to publish vs.
-  still experimental (in both PHASES.md Gates and CONTRIBUTING.md)
-- [ ] Acknowledgments system for contributors
+      still experimental (in both `.agents/docs/PHASES.md` Gates and CONTRIBUTING.md)
+- [x] Acknowledgments system for contributors
 
 **Site:**
 
 - [x] Experiments section live: a place for published-but-not-yet-patterns
-  work that signals the project is active and evolving
+      work that signals the project is active and evolving
 - [x] Seed experiment: Kudlit Compositing (Baybayin CSS exploration)
-- [ ] Restructure docs sidebar to surface patterns directly (patterns as a
-  top-tier category alongside foundations)
+- [x] Restructure docs navigation to surface the pattern catalogue and its
+      categories from the foundations section
 - Showcase pages stay as token-level demonstrations; pattern pages
   become the authoritative implementation reference
 
@@ -367,58 +367,74 @@ reasoning, research citations, and standalone reference code.
 
 ---
 
-## Phase 4 — Registry, Templates, and Open Release
+## Phase 4 — Reduction and Product Clarity
 
-**Status: Not started**
-**Exit condition: Project is fully public with a contribution pipeline;
-at least one external project has shipped something using it**
+**Status: In progress**
+**Exit condition: The public product has four manually audited documentation
+pages; navigation exposes only the current project and package; themes clearly
+explain their additive role; the documentation shell is neutral, restrained,
+and usable on mobile and desktop; no unfinished idea is presented as a shipped
+product.**
 
-### Scope Context
+The previous registry, template, and open-release scope is paused. Adoption
+validation remains useful, but it no longer drives expansion while the public
+product is unclear.
 
-Per ECOSYSTEM_VISION.md, this phase activates the full **Implementations**
-pillar: Patterns → Registries → Templates → Starter Kits → Reference
-Applications. The internal ecosystem branches from Foundations-only to
-Foundations + Implementations + Shared Knowledge.
+### 4.1 Freeze
 
-### Deliverables
+- Stop new public documentation pages and generated copy.
+- Stop new package, registry, template, and CLI work.
+- Stop adding navigation destinations.
+- Preserve deeper planning, research, experiments, and pattern work internally
+  without mirroring it in the public information architecture.
 
-**Pattern registry (shadcn-style):**
-- Patterns browsable with one-click copy of reference code
-- Filterable by category (forms, status, data, civic)
-- Each pattern page shows dependencies (tokens, research notes, related
-  patterns)
+### 4.2 Reduce
 
-**Templates (`@pilipinas/templates` v0):**
+- Audit public routes and allow only pages with a current artifact or immediate
+  use.
+- Reduce the docs interface to Overview, How to use, Themes, and Project.
+- Keep Research, Experiments, and Patterns as non-routed source material.
+- Remove contribution, roadmap, future-package, token-reference, research,
+  experiment, and draft-pattern pages from public navigation and search.
 
-- `create-pilipinas-app` CLI scaffolding tool or copy-and-adapt templates
-- First templates:
-  - Nonprofit microsite (donation page, about, blog)
-  - Barangay info page (directory, announcements, contact)
-  - Public announcement site (notices, advisories, alerts)
-- Each template composites themes + multiple patterns into a working
-  project skeleton
+### 4.3 Restyle
 
-**Reference applications:**
+- Use `oklch(0.89 0 0)` as the light shell's neutral base reference.
+- Keep the shell achromatic; use Philippine blue, red, and yellow only as small
+  accents or meaningful semantic colors.
+- Keep the sidebar sparse, the right table of contents quiet, and the main
+  content dominant.
 
-- A single end-to-end reference application demonstrating all three
-  ecosystem pillars working together (e.g., a barangay services portal)
-- Documented as a learning resource, not shipped as a product
-- Links each UI element to its source pattern and token
+### 4.4 Clarify
 
-**Full docs site:**
-- Research index browseable by topic and phase
-- Pattern catalogue with search and filtering
-- Token explorer enhanced with live theme switching
-- Experiments section as a pattern pipeline
-- Changelog tracking project evolution
+The four public documentation pages answer, in order:
 
-**Formal open-source release:**
-- LICENSE file (MIT)
-- Versioned packages on npm with semantic versioning
-- Stable contribution pipeline (CONTRIBUTING.md, issue templates, PR
-  review process)
-- Community health files (CODE_OF_CONDUCT.md, SECURITY.md)
-- Dependents/references showcase — projects built with Pilipinas Interface
+1. What is Pilipinas Interface?
+2. How does it fit into an existing frontend stack?
+3. What does `@pilipinas/themes` add, and how is it used?
+4. What exists in the repository now, how is it verified, and what is deferred?
+
+### 4.5 Make Themes Real
+
+- Show the implemented surface system before the token reference.
+- Document only install and import paths verified by the packed-package test.
+- State explicitly that the package augments existing CSS, Tailwind, and UI
+  layers rather than replacing them.
+
+### 4.6 Make the Project Legible
+
+- Keep package and project status synchronized across the site, root README, and
+  package README.
+- Do not publish Research, Experiments, or Patterns until the four primary pages
+  and the current package contract have completed manual review.
+- When secondary work resumes, publish one mature artifact, stop, measure, and
+  improve it before adding another.
+
+### Deferred Scope
+
+Registry, templates, starter kits, reference applications, new packages, and
+additional pattern navigation remain deferred. Reconsider them only after this
+phase exits and actual use identifies a specific distribution need.
 
 ---
 
@@ -435,7 +451,7 @@ and type foundries. Links out to authors' own pages/repositories — no
 hosting of font files. Free tier only (no grifting, no aggregating paid
 fonts). For Filipino builders and designers who need a reference that
 isn't Google Fonts. Typography insights from curation feed back into
-`content/research/03-typography-filipino-english.mdx`.
+`apps/site/content/research/03-typography-filipino-english.mdx`.
 
 **Why companion, not core:** Has its own browsing UI, curation scope,
 and maintenance pattern separate from the token/pattern work.
@@ -473,8 +489,8 @@ kind (not even an inbox entry), the project is paused by default, not
 come back, the pause is captured in the changelog and there is no
 ambiguity about where things stand.
 
-**How to restart after a pause:** Read PROJECT.md and PHILOSOPHY.md
-(30 min). Read PHASES.md (10 min). Check the idea inbox for anything
+**How to restart after a pause:** Read `.agents/docs/PROJECT.md` and
+`.agents/docs/PHILOSOPHY.md` (30 min). Read `.agents/docs/PHASES.md` (10 min). Check the idea inbox for anything
 that aged well. Decide: resume current phase, or re-scope. Update the
 changelog with the restart date.
 
@@ -482,12 +498,12 @@ changelog with the restart date.
 
 ## Phase Changelog
 
-| Date    | Change                                                                                                                                                      |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase 0 | Initial PHASES.md written — project vision locked                                                                                                           |
-| Phase 0 | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions                |
-| Phase 1 | Token architecture built (primitive + semantic + Tailwind v4 integration), research notes 01–03 written, token explorer live at /tokens                     |
-| Phase 2 | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns |
-| Phase 2 | Docs restructured: removed theory-heavy introduction/, created action-first get-started/, created reference/, moved patterns under foundations/patterns/, added live demo components and token palette preview |
-| Phase 2 → 3 | Phase 2 declared complete. 6 Tier 2 showcase components exist (barangay-directory, disaster-alert, election-results, weather-bulletin, public-service-status, transportation-schedule) — need promotion to full pattern docs. Phase 3 extended to cover pattern promotion + community infrastructure per ECOSYSTEM_VISION.md |
-| Phase 3 | Research notes 06 (urgency signaling) and 07 (public info IA) written. 6 Tier 2 patterns promoted from showcases to full pattern docs (status/disaster-alert, status/weather-bulletin, status/public-service-status, data/barangay-directory, data/election-results, data/transportation-schedule). Experiments section seeded (kudlit-compositing). CONTRIBUTING.md review criteria validated. Public announcement pattern created. Acknowledgments system created (ACKNOWLEDGMENTS.md, contributing page, all-contributors spec). Sidebar restructured — Patterns surfaced as top-level category. Phase 3 complete. |
+| Date        | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase 0     | Initial PHASES.md written — project vision locked                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Phase 0     | Added dependency ordering, provisional token allowance for coming-soon page, effort cap, health check mechanism — per COMPASS.md resolutions                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Phase 1     | Token architecture built (primitive + semantic + Tailwind v4 integration), research notes 01–03 written, token explorer live at /tokens                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Phase 2     | Research notes 04–05 written, 4 form patterns documented (address input, government ID, service flow, bilingual labels), pattern showcase live at /patterns                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Phase 2     | Docs restructured: removed theory-heavy introduction/, created action-first get-started/, created reference/, moved patterns under foundations/patterns/, added live demo components and token palette preview                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Phase 2 → 3 | Phase 2 declared complete. 6 Tier 2 showcase components exist (barangay-directory, disaster-alert, election-results, weather-bulletin, public-service-status, transportation-schedule) — need promotion to full pattern docs. Phase 3 extended to cover pattern promotion + community infrastructure per ECOSYSTEM_VISION.md                                                                                                                                                                                                                                                                                          |
+| Phase 3     | Research notes 06 (urgency signaling) and 07 (public info IA) written. 6 Tier 2 patterns promoted from showcases to full pattern docs (status/disaster-alert, status/weather-bulletin, status/public-service-status, data/barangay-directory, data/election-results, data/transportation-schedule). Experiments section seeded (kudlit-compositing). CONTRIBUTING.md review criteria validated. Public announcement pattern created. Acknowledgments system created (ACKNOWLEDGMENTS.md, contributing page, all-contributors spec). Sidebar restructured — Patterns surfaced as top-level category. Phase 3 complete. |

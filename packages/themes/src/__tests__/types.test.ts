@@ -1,23 +1,10 @@
 import { describe, it, expect } from "vitest";
-import type { PhTheme, PhSectorTheme, ThemeTokens } from "../types";
+import type { PhTheme, ThemeTokens } from "../types";
 
 describe("TypeScript type integrity", () => {
   it("PhTheme is a union of valid strings", () => {
     const valid: PhTheme[] = ["light", "dark", "system"];
     expect(valid.length).toBe(3);
-  });
-
-  it("PhSectorTheme includes all planned sectors", () => {
-    const sectors: PhSectorTheme[] = [
-      "default",
-      "agriculture",
-      "education",
-      "healthcare",
-      "disaster-response",
-      "tourism",
-      "culture",
-    ];
-    expect(sectors.length).toBe(7);
   });
 
   it("ThemeTokens combines PrimitiveTokens and SemanticTokens", () => {

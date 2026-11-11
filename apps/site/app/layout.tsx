@@ -5,13 +5,19 @@ import { AgentationWrapper } from "@/components/agentation-wrapper";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Pilipinas Interface",
+  title: {
+    default: "Pilipinas Interface",
+    template: "%s · Pilipinas Interface",
+  },
   description:
-    "A design and frontend foundation for Filipino builders — color, typography, interaction patterns, and documented thinking.",
+    "An open-source theme and frontend foundation for people building software in the Philippines.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#d8d8d8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1b1b" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -21,11 +27,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="flex flex-col min-h-screen">
+      <body className="flex min-h-screen flex-col">
         <Providers>{children}</Providers>
         <Toaster
           position="bottom-right"

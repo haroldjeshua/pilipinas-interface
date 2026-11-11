@@ -265,7 +265,7 @@ export function WeatherBulletin() {
           opacity: 0.9,
         }}
       >
-        Signal No. 3 — Northern Luzon. Prepare emergency supplies. Evacuate if advised by local
+        TCWS No. 3 — Northern Luzon. Prepare emergency supplies. Evacuate if advised by local
         authorities.
       </p>
     </div>
@@ -278,37 +278,37 @@ export function WeatherBulletin() {
 
 const levels = [
   {
-    signal: "PSWS #1",
-    wind: "30–60 km/h",
-    impact: "Very light damage",
+    signal: "TCWS No. 1",
+    wind: "39–61 km/h",
+    impact: "Minimal to minor threat",
     color: "var(--ph-alert-advisory)",
     textColor: "var(--ph-alert-advisory-text)",
   },
   {
-    signal: "PSWS #2",
-    wind: "61–120 km/h",
-    impact: "Light to moderate damage",
+    signal: "TCWS No. 2",
+    wind: "62–88 km/h",
+    impact: "Minor to moderate threat",
     color: "var(--ph-alert-watch)",
     textColor: "var(--ph-alert-watch-text)",
   },
   {
-    signal: "PSWS #3",
-    wind: "121–170 km/h",
-    impact: "Moderate to heavy damage",
+    signal: "TCWS No. 3",
+    wind: "89–117 km/h",
+    impact: "Moderate to significant threat",
     color: "var(--ph-alert-warning)",
     textColor: "var(--ph-alert-warning-text)",
   },
   {
-    signal: "PSWS #4",
-    wind: "171–220 km/h",
-    impact: "Heavy to very heavy damage",
+    signal: "TCWS No. 4",
+    wind: "118–184 km/h",
+    impact: "Significant to severe threat",
     color: "var(--ph-alert-danger)",
     textColor: "var(--ph-alert-danger-text)",
   },
   {
-    signal: "Super Typhoon",
-    wind: "220+ km/h",
-    impact: "Catastrophic damage",
+    signal: "TCWS No. 5",
+    wind: "185+ km/h",
+    impact: "Extreme threat",
     color: "var(--ph-alert-danger)",
     textColor: "var(--ph-alert-danger-text)",
   },
@@ -464,7 +464,7 @@ const alertConfigs = [
   {
     level: "warning" as const,
     title: "WARNING",
-    message: "Signal No. 3 — Northern Luzon. Prepare emergency supplies.",
+    message: "TCWS No. 3 — Northern Luzon. Prepare emergency supplies.",
     icon: "M12 9v4m0 4h.01",
   },
   {

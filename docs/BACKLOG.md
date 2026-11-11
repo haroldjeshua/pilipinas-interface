@@ -24,7 +24,7 @@ Each idea is tagged with a rough category:
 
 - `[companion]` — a standalone project that could live alongside
   Pilipinas Interface; related in spirit but separate in scope
-- `[experiment]` — something to explore inside `content/experiments/`
+- `[experiment]` — something to explore inside `apps/site/content/experiments/`
   before deciding if it belongs anywhere larger
 - `[pattern]` — a future pattern candidate for the pattern library
 - `[research]` — a research note that should be written before anything
@@ -46,7 +46,7 @@ A curated, browsable directory of free fonts made by Filipino designers
 and type foundries. Links only — no font file hosting. Free tier only.
 For Filipino builders and designers who need a reference beyond Google
 Fonts. Curation criteria should be grounded in the typography research
-from `content/research/03-typography-filipino-english.mdx`.
+from `apps/site/content/research/03-typography-filipino-english.mdx`.
 
 **Why it matters:** There is no single, well-maintained reference for
 Filipino-made free fonts. Builders default to Google Fonts not because
@@ -115,7 +115,7 @@ carefully before starting.
 
 ## Experiment Ideas
 
-_Ideas that belong in `content/experiments/` first — explore before
+_Ideas that belong in `apps/site/content/experiments/` first — explore before
 committing to a larger scope._
 
 _(Empty for now — add as they emerge)_
@@ -127,15 +127,10 @@ _(Empty for now — add as they emerge)_
 _Potential future additions to the pattern library, beyond the current
 phase plan. Not scheduled yet._
 
-**Promoted to Phase 3 (existing showcases → full patterns):**
-- ~~Barangay directory layout~~ → Showcase exists at `themes/showcase/barangay-directory`. Needs promotion to full pattern under `patterns/data/barangay-directory` (Phase 3).
-- ~~Election results display~~ — Showcase exists at `themes/showcase/election-results`. Needs promotion (Phase 3).
-- ~~Public transportation information~~ — Showcase exists at `themes/showcase/transportation-schedule`. Needs promotion (Phase 3).
-- ~~Disaster alert banners~~ — Showcase exists at `themes/showcase/disaster-alert`. Needs promotion (Phase 3).
-- ~~Weather bulletin~~ — Showcase exists at `themes/showcase/weather-bulletin`. Needs promotion (Phase 3).
-- ~~Public service status~~ — Showcase exists at `themes/showcase/public-service-status`. Needs promotion (Phase 3).
+**Completed in Phase 3:** Barangay directory, election results, public transportation information, disaster alerts, weather bulletins, and public service status were promoted from showcases to full pattern documentation.
 
 **Still in backlog (not yet built, not even as showcases):**
+
 - Scholarship and application forms — multi-step flow patterns specific
   to Philippine government scholarship and benefits applications
 - Disaster preparedness checklist — structured list pattern with
@@ -164,7 +159,7 @@ _Topics worth a dedicated research note that haven't been scheduled yet._
 
 _Drop new ideas here as they arrive. Do not open files or branches for
 them. Review at the next natural break and route to the appropriate
-section above or to PHASES.md if they are current-phase relevant._
+section above or to `.agents/docs/PHASES.md` if they are current-phase relevant._
 
 | Idea                       | Date noted | Routed to   |
 | -------------------------- | ---------- | ----------- |

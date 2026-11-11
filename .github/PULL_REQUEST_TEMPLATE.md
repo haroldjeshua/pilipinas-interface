@@ -9,9 +9,10 @@ Closes # (if applicable)
 ## Type of change
 
 - [ ] Bug fix
-- [ ] New feature / pattern
-- [ ] Documentation / research note
+- [ ] Package change
+- [ ] Documentation change
 - [ ] Infrastructure / tooling
+- [ ] Deferred-area proposal discussed with the maintainer
 - [ ] Other
 
 ## Checklist

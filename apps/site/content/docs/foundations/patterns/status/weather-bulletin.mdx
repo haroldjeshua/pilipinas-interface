@@ -6,7 +6,7 @@ description: "Full weather bulletin with storm signal level table, bulletin meta
 **Category:** Public Status
 **Status:** Draft
 **Depends on:** Research note 06 (urgency signaling), tokens `--ph-alert-*`, `--ph-surface-*`, `--ph-text-*`, `--ph-border-*`
-**Last updated:** 2026-07-09
+**Last updated:** 2026-09-17
 
 ## Problem Statement
 
@@ -18,7 +18,7 @@ PAGASA's bulletin format is deeply familiar to Filipinos who have grown up with 
 
 1. **Header** — Typhoon name + signal level at a glance (the highest signal currently hoisted)
 2. **Metadata** — Issued at / Next bulletin — sets expectations for updates
-3. **Signal table** — All PSWS levels with wind speeds and impact, allowing the user to understand the full escalation path
+3. **Signal table** — All five TCWS levels with wind speeds and threat descriptions, allowing the user to understand the full escalation path
 4. **Affected areas** — Geographic scope by region/province
 
 The design follows PAGASA formatting conventions using the `--ph-alert-*` token family to match the danger level visually.
@@ -29,17 +29,50 @@ The design follows PAGASA formatting conventions using the `--ph-alert-*` token 
 "use client";
 
 const levels = [
-  { signal: "PSWS #1", wind: "30–60 km/h", impact: "Very light damage", color: "var(--ph-alert-advisory)", textColor: "var(--ph-alert-advisory-text)" },
-  { signal: "PSWS #2", wind: "61–120 km/h", impact: "Light to moderate damage", color: "var(--ph-alert-watch)", textColor: "var(--ph-alert-watch-text)" },
-  { signal: "PSWS #3", wind: "121–170 km/h", impact: "Moderate to heavy damage", color: "var(--ph-alert-warning)", textColor: "var(--ph-alert-warning-text)" },
-  { signal: "PSWS #4", wind: "171–220 km/h", impact: "Heavy to very heavy damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
-  { signal: "Super Typhoon", wind: "220+ km/h", impact: "Catastrophic damage", color: "var(--ph-alert-danger)", textColor: "var(--ph-alert-danger-text)" },
+  {
+    signal: "TCWS No. 1",
+    wind: "39–61 km/h",
+    impact: "Minimal to minor threat",
+    color: "var(--ph-alert-advisory)",
+    textColor: "var(--ph-alert-advisory-text)",
+  },
+  {
+    signal: "TCWS No. 2",
+    wind: "62–88 km/h",
+    impact: "Minor to moderate threat",
+    color: "var(--ph-alert-watch)",
+    textColor: "var(--ph-alert-watch-text)",
+  },
+  {
+    signal: "TCWS No. 3",
+    wind: "89–117 km/h",
+    impact: "Moderate to significant threat",
+    color: "var(--ph-alert-warning)",
+    textColor: "var(--ph-alert-warning-text)",
+  },
+  {
+    signal: "TCWS No. 4",
+    wind: "118–184 km/h",
+    impact: "Significant to severe threat",
+    color: "var(--ph-alert-danger)",
+    textColor: "var(--ph-alert-danger-text)",
+  },
+  {
+    signal: "TCWS No. 5",
+    wind: "185+ km/h",
+    impact: "Extreme threat",
+    color: "var(--ph-alert-danger)",
+    textColor: "var(--ph-alert-danger-text)",
+  },
 ];
 
 export function WeatherBulletin({ typhoonName, issuedAt, nextBulletin }) {
   return (
     <div className="border border-border-default rounded-lg overflow-hidden">
-      <div className="p-4" style={{ background: "var(--ph-alert-danger)", color: "var(--ph-alert-danger-text)" }}>
+      <div
+        className="p-4"
+        style={{ background: "var(--ph-alert-danger)", color: "var(--ph-alert-danger-text)" }}
+      >
         <strong className="text-base">{typhoonName}</strong>
         <p className="m-0 text-sm opacity-90">
           Issued: {issuedAt} · Next bulletin: {nextBulletin}
@@ -58,7 +91,10 @@ export function WeatherBulletin({ typhoonName, issuedAt, nextBulletin }) {
             {levels.map((l) => (
               <tr key={l.signal} className="text-text-primary border-b border-border-subtle">
                 <td className="p-2">
-                  <span className="px-2 py-1 rounded-sm text-xs font-semibold" style={{ background: l.color, color: l.textColor }}>
+                  <span
+                    className="px-2 py-1 rounded-sm text-xs font-semibold"
+                    style={{ background: l.color, color: l.textColor }}
+                  >
                     {l.signal}
                   </span>
                 </td>
@@ -77,28 +113,31 @@ export function WeatherBulletin({ typhoonName, issuedAt, nextBulletin }) {
 ## Design Considerations
 
 ### Header urgency signaling
-The bulletin header uses `--ph-alert-danger` even when the current signal is lower, because the bulletin represents the active threat. When multiple signals are hoisted for different areas, the header shows the highest.
+
+Match the header's semantic severity to the active warning rather than rendering every bulletin as danger. When multiple signals apply to different areas, state both the highest signal and its affected area in text.
 
 ### Signal badges as progression
-Each PSWS level is rendered as a colored badge matching its severity, making the escalation visually scannable. The table format follows PAGASA print bulletins so users recognize the structure.
+
+Each TCWS level is stated as text. Token colors provide an illustrative severity progression but are not official PAGASA colors; do not depend on them for identification.
 
 ### Metadata positioning
+
 Issuance time and next bulletin time follow PAGASA's format: top-right of the header, in smaller text. This allows regular users to quickly check if the bulletin is current.
 
 ## Token Usage
 
-| Token | Usage |
-|---|---|
-| `--ph-alert-advisory` | PSWS #1 badge |
-| `--ph-alert-watch` | PSWS #2 badge |
-| `--ph-alert-warning` | PSWS #3 badge |
-| `--ph-alert-danger` | PSWS #4+ badges, bulletin header background |
-| `--ph-alert-danger-text` | Header text |
-| `--ph-text-primary` | Table body data |
-| `--ph-text-secondary` | Table headers, impact descriptions |
-| `--ph-surface-base` | Table area background |
-| `--ph-border-default` | Container border |
-| `--ph-border-subtle` | Table row dividers |
+| Token                    | Usage                                 |
+| ------------------------ | ------------------------------------- |
+| `--ph-alert-advisory`    | Low-severity supporting treatment     |
+| `--ph-alert-watch`       | Elevated supporting treatment         |
+| `--ph-alert-warning`     | Warning supporting treatment          |
+| `--ph-alert-danger`      | Highest-severity supporting treatment |
+| `--ph-alert-danger-text` | Header text                           |
+| `--ph-text-primary`      | Table body data                       |
+| `--ph-text-secondary`    | Table headers, impact descriptions    |
+| `--ph-surface-base`      | Table area background                 |
+| `--ph-border-default`    | Container border                      |
+| `--ph-border-subtle`     | Table row dividers                    |
 
 ## Adapting This Pattern
 
@@ -106,3 +145,7 @@ Issuance time and next bulletin time follow PAGASA's format: top-right of the he
 2. Include a timeline visualization showing the storm path
 3. Add historical comparison (previous bulletin vs current)
 4. Integrate with PSGC data to show alerts for specific regions
+
+## Source
+
+Signal names and ranges follow PAGASA's current [Tropical Cyclone Wind Signal](https://www.pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal) guidance, introduced on March 23, 2022. Verify operational data against the latest PAGASA bulletin before publication.

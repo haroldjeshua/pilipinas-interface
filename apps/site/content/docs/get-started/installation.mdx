@@ -10,14 +10,14 @@ pnpm add @pilipinas/themes
 ### Import the CSS
 
 ```css
-@import "@pilipinas/themes";
+@import "@pilipinas/themes/index.css";
 ```
 
 This pulls in primitives, semantic tokens, and default dark mode. For Tailwind v4 integration, import `theme.css`:
 
 ```css
-@import "@pilipinas/themes/theme.css";
 @import "tailwindcss";
+@import "@pilipinas/themes/theme.css";
 ```
 
 This maps every `ph-*` token to Tailwind utilities:
@@ -30,22 +30,23 @@ This maps every `ph-*` token to Tailwind utilities:
 
 ### Next.js setup
 
-Wrap your app with the theme provider to bridge dark mode to `data-ph-theme`:
+Wrap your app with the package theme provider:
 
 ```tsx
-import { ThemeProvider } from "next-themes";
+import { PhThemeProvider } from "@pilipinas/themes";
 
 export default function RootLayout({ children }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <PhThemeSync />
-      {children}
-    </ThemeProvider>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <PhThemeProvider>{children}</PhThemeProvider>
+      </body>
+    </html>
   );
 }
 ```
 
-The `PhThemeSync` component (see [Theme Provider docs](/docs/foundations/themes/theme-provider)) keeps `data-ph-theme` in sync with the `.dark` class.
+`PhThemeProvider` uses `next-themes` and keeps `data-ph-theme` on the document element in sync with light, dark, or system preference. See [Theme Provider docs](/docs/foundations/themes/theme-provider).
 
 ### What now
 

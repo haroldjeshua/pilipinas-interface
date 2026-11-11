@@ -1,23 +1,24 @@
-import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
 import { loader } from "fumadocs-core/source";
-import { docs, research, experiments, contributing } from "collections/server";
+import { docs } from "collections/server";
 
 export const source = loader({
   baseUrl: "/docs",
   source: docs.toFumadocsSource(),
 });
 
-export const researchSource = loader({
-  baseUrl: "/research",
-  source: toFumadocsSource(research, []),
-});
+const publicDocPaths = new Set(["", "how-to-use", "themes", "project"]);
 
-export const experimentsSource = loader({
-  baseUrl: "/experiments",
-  source: toFumadocsSource(experiments, []),
-});
+export function isPublicDoc(slugs?: string[]) {
+  return publicDocPaths.has(slugs?.join("/") ?? "");
+}
 
-export const contributingSource = loader({
-  baseUrl: "/contributing",
-  source: toFumadocsSource(contributing, []),
+export function getPublicDocs() {
+  return source.getPages().filter((page) => isPublicDoc(page.slugs));
+}
+
+export const publicSource = new Proxy(source, {
+  get(target, property, receiver) {
+    if (property === "getPages") return getPublicDocs;
+    return Reflect.get(target, property, receiver);
+  },
 });

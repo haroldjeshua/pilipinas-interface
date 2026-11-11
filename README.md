@@ -3,27 +3,14 @@
 [![CI](https://github.com/haroldjeshua/pilipinas-interface/actions/workflows/ci.yml/badge.svg)](https://github.com/haroldjeshua/pilipinas-interface/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A design and frontend foundation for Filipino builders — developers, designers, civic technologists, students, startups, nonprofits, and independent makers.
+An open-source design and frontend foundation for people building software in
+the Philippines.
 
-**It is infrastructure, not a product.** Tokens, patterns, research, and reference code that anyone can copy, adapt, and build on.
+The current artifact is `@pilipinas/themes`, a pre-release package of semantic
+CSS tokens with Tailwind v4 bindings and an optional React provider. It is not
+published to npm yet.
 
----
-
-## What This Is
-
-Every builder of Filipino digital products starts from zero on decisions that should already have good answers:
-
-- What color system communicates trust and urgency in a Filipino context?
-- How do you structure an address form when barangay/municipality/province hierarchies don't map to off-the-shelf components?
-- How do you handle Filipino/English code-switching in UI copy without it looking like an afterthought?
-
-Pilipinas Interface answers these questions once, publishes them openly, grounds them in documented reasoning, and makes them easy to adopt.
-
-[Read the full project scope →](PROJECT.md)
-
----
-
-## Quick Start
+## Run the repository
 
 ```bash
 git clone https://github.com/haroldjeshua/pilipinas-interface.git
@@ -32,55 +19,47 @@ pnpm install
 pnpm dev
 ```
 
-Opens [http://localhost:3000](http://localhost:3000) with the site and token explorer.
+Open [http://localhost:3000](http://localhost:3000) to view the documentation
+site.
 
----
+## Verify the package
 
-## Project Structure
+```bash
+pnpm test:package
+```
+
+This builds a tarball and installs it in a clean temporary project. It verifies
+the artifact rather than relying only on workspace links.
+
+## Project structure
 
 ```
 pilipinas-interface/
 ├── apps/
-│   └── site/              → Public site: docs, token explorer, patterns
+│   └── site/              → Public documentation and internal source material
 ├── packages/
-│   └── themes/            → @pilipinas/themes (token foundation)
-├── content/
-│   ├── research/          → Research notes (MDX)
-│   ├── patterns/          → Pattern docs + reference code
-│   └── experiments/       → Lab work, no commitment implied
+│   └── themes/            → @pilipinas/themes
+└── plans/                 → Bounded implementation plans
 ```
 
----
-
-## Packages
+## Current scope
 
 ### @pilipinas/themes
 
-The token foundation — color ramps, type scale, spacing, radii, motion, and semantic roles for light and dark mode. Ships as CSS custom properties with TypeScript types and Tailwind v4 integration.
+The package provides primitive and semantic tokens, light and dark mode, a
+Tailwind v4 entry point, and React theme preference handling.
 
----
+Research, experiments, patterns, registries, templates, and additional packages
+are not public artifacts yet. Their source may exist in the repository while it
+is reviewed or deferred.
 
-## Phases
-
-| Phase                                          | Status      |
-| ---------------------------------------------- | ----------- |
-| **0** — Foundation (monorepo, site, docs)      | Complete    |
-| **1** — @pilipinas/themes v0                   | Complete    |
-| **2** — First patterns (forms & service flows) | Complete    |
-| **3** — Pattern expansion + community          | In progress |
-| **4** — Registry, templates, open release      | Not started |
-
-[Detailed phase plan →](PHASES.md)
-
----
+Read the [documentation](https://pilipinas-interface.vercel.app/docs) and
+[project status](https://pilipinas-interface.vercel.app/docs/project).
 
 ## Contributing
 
-This is an early-stage, solo-built project looking for its first contributors.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions, coding conventions, and how to submit a pattern.
-
----
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and coding
+conventions.
 
 ## License
 
