@@ -15,7 +15,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         defaultOpenLevel: 0,
       }}
     >
-      {children}
+      <main id="main-content" tabIndex={-1} className="contents">
+        {children}
+      </main>
     </DocsLayout>
   );
 }

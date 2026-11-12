@@ -14,7 +14,11 @@ const surfaces = [
 export default function Home() {
   return (
     <HomePageLayout>
-      <main className="w-full min-w-0 max-w-[100vw] flex-1 overflow-x-clip">
+      <div
+        id="main-content"
+        tabIndex={-1}
+        className="w-full min-w-0 max-w-[100vw] flex-1 overflow-x-clip outline-none"
+      >
         <section className="box-border mx-auto grid min-h-[calc(100svh-3.5rem)] w-screen max-w-[100vw] grid-cols-[minmax(0,1fr)] items-center gap-14 px-6 py-16 lg:max-w-[1380px] lg:grid-cols-[minmax(0,1fr)_minmax(26rem,0.78fr)] lg:px-12 xl:px-16">
           <div className="w-[calc(100vw-3rem)] min-w-0 max-w-2xl lg:w-auto">
             <div className="mb-10 flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-[var(--site-ink-secondary)]">
@@ -100,7 +104,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </HomePageLayout>
   );
 }

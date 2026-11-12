@@ -353,3 +353,34 @@ Tests: 61 passing. No behavior change; conformance + honesty fixes.
 **Lesson recorded:** the "classes exist in source but never compile"
 failure mode was real and caught in our own newest demo. Token references
 must be validated against the compiled output, not against source intent.
+
+---
+
+## 2026-11-12 — Phase 05: a11y static audit of public pages + llms.txt draft
+
+**Static audit (no browser this session — server-rendered HTML inspected):**
+
+| Check                                                            | Result                                                                                     |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `lang="en"` on `<html>`                                          | pass                                                                                       |
+| `<title>` correct (template `%s · Pilipinas Interface`)          | pass                                                                                       |
+| Meta description                                                 | pass                                                                                       |
+| viewport + themeColor light/dark                                 | pass                                                                                       |
+| Exactly one `<h1>` per page; ordered headings                    | pass                                                                                       |
+| Landmarks: home has `<main>` (→ `nd-home-layout`); docs had none | **fixed — added `<main id="main-content">` in docs layout**                                |
+| Skip-to-content link                                             | **missing → added** (visually hidden until focused; `:focus-visible` reveal, token colors) |
+| Nested `<main>` landmark bug (home)                              | fixed — home div is the skip-link target; fumadocs main remains the single landmark        |
+| `<img>` without alt; inaccessible logo link                      | pass (inline SVG; link has text)                                                           |
+| og/twitter meta                                                  | still absent — noted, not fixed (needs a real art decision)                                |
+
+Home and docs HTML re-inspected post-fix. `lint` ✅ · 61 tests ✅ ·
+`format:check` ✅ · build ✅.
+
+**llms.txt / llms-full.txt groundwork:** `.agents/docs/LLM-TXT-PLAN.md`
+drafted — references, not restatement; generated, never hand-written; publish
+in Phase 06 behind the same common gate (D-015). Nothing published yet.
+
+**Environment note:** Turbo prints `WARNING IO error: not enough space on the
+disk (os error 112)` despite ~400GB free; builds complete fully and artifacts
+are correct. Suspected Turborepo/temp-volume quirk on Windows; non-fatal,
+tracked here in case it regresses.
