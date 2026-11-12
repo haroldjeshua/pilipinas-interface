@@ -384,3 +384,18 @@ in Phase 06 behind the same common gate (D-015). Nothing published yet.
 disk (os error 112)` despite ~400GB free; builds complete fully and artifacts
 are correct. Suspected Turborepo/temp-volume quirk on Windows; non-fatal,
 tracked here in case it regresses.
+
+---
+
+## 2026-11-12 — Phase 05 #3: Button + pattern-demos conformance audit
+
+**Button (`components/ui/button.tsx`)** — shadcn base-nova, predates conventions. Conforms through its documented globals.css mapping chain (`--primary` → `var(--ph-brand-default)`, `--destructive` → `var(--ph-status-error)`). Fixes:
+
+- `transition-all` → `transition-[colors,transform] duration-150` (MOTION-SPEC: no unbounded property animation).
+- `focus-visible:ring-3 ring-ring/50` → `focus-visible:ring-2 ring-[var(--ph-focus-ring)]` (D-018/ACCESSIBILITY-SPEC: 2px semantic focus ring).
+
+Kept as-is (documented, not broken): shadcn namespace classes, cva variants/sizes, base-ui primitive.
+
+**pattern-demos.tsx** — `PhAddressInputDemo` was obsolete and broken: superseded by `AddressField`, referenced nowhere after the pattern elevation, and its helper `Field` rendered `<label>` elements **without** `htmlFor` association. Deleted (git history retains it). `MultiStepFlowDemo` fixed: step indicator is now a semantic `<ol aria-label="Progress">` with `aria-current="step"`, status line is `role="status" aria-live="polite"`, dots `aria-hidden`, buttons got `type="button"` and the semantic focus ring.
+
+Verification: 61 tests ✅ · lint ✅ · build compiles ✅ · no routed pages touched.
