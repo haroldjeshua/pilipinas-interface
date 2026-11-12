@@ -1,5 +1,9 @@
 # Pilipinas Interface — BACKLOG.md
 
+> **Historical (2026-11).** Idea inventory from the Phase 0–3 era. Status
+> lines inside are no longer current. For live sequencing see
+> `.agents/docs/PHASES.md`; for notable decisions see `.agents/docs/DECISIONS.md`.
+
 ## Open Ideas and Future Directions
 
 This document is a living record of ideas that have emerged from the

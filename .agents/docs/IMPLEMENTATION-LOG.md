@@ -297,3 +297,25 @@ all claims here are code/test-level, explicitly not visual.
 - PHASES.md status: Phase 04 → foundation-complete with owner-deferred
   visual-QA gate (browser tooling unavailable); Phase 05 → in progress,
   groundwork only; **nothing is published, no routes added.**
+
+---
+
+## 2026-11-12 — CI, test-runner, and hygiene batch (owner: "keep the project moving")
+
+- **CI now runs the build and the packed-artifact gate.** Trigger fixed for
+  slashed branch names (`phase-**`, `prep/**`) — previously no phase branch
+  ever matched `phase-*`. Steps: format:check → lint → tsc (site+themes) →
+  test → **build** → **test:package**. CI on this branch should now see
+  everything we run locally.
+- **Vitest deprecation resolved:** `vitest.workspace.ts` removed; projects
+  declared in root `vitest.config.ts` (`test.projects`). Suite: **61
+  passing**, no warnings.
+- **`.gitattributes` added** — LF normalization for text, binaries flagged;
+  eliminates the perpetual LF→CRLF churn. `git add --renormalize .` found
+  no content diffs (warnings were stat-level noise).
+- **Root steering docs bannered as historical** without rewriting them:
+  `docs/COMPASS.md`, `docs/BACKLOG.md` (superseded by `.agents/docs/PHASES.md`);
+  `docs/OPEN_IDEAS.md` dead `/docs/future/open-ideas` link fixed to point at
+  the source file (route still does not exist, by design).
+- INVARIANT: public site, `main`, npm, and registry remain untouched. No
+  route was added; no pattern was published.

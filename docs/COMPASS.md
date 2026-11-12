@@ -1,5 +1,10 @@
 # COMPASS — Keeping Pilipinas Interface On Course
 
+> **Historical (2026-11).** Phase 0 steering document. Much of its advice
+> remains sound, but sequencing is now governed by `.agents/docs/PHASES.md`
+> (Phase 02–08 roadmap) and identity by `.agents/docs/PROJECT.md` and
+> `.agents/docs/PHILOSOPHY.md`. Kept for reasoning, not for order of work.
+
 A steering document to consult when the project drifts. Written in Phase 0
 after the vision was clarified from "civic design system for government
 websites" to "design and frontend foundation for Filipino builders."
