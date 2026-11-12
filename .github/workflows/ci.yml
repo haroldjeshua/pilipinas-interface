@@ -2,13 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main, "phase-*"]
+    branches: [main, "phase-**", "prep/**"]
   pull_request:
     branches: [main]
 
 jobs:
   lint-typecheck-test:
-    name: Lint + Typecheck + Test
+    name: Lint + Typecheck + Test + Build
     runs-on: ubuntu-latest
 
     steps:
@@ -41,3 +41,9 @@ jobs:
 
       - name: Run tests
         run: pnpm run test
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Verify packed package (clean consumer)
+        run: pnpm run test:package
