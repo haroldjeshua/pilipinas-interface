@@ -10,8 +10,13 @@ import { BilingualFieldLabelsDemo } from "@/components/patterns/bilingual-field-
 ---
 
 **Category:** Forms
-**Status:** Draft
-**Depends on:** Research note 03 (bilingual typography), tokens `--ph-space-*`, `--ph-font-size-*`, `--ph-text-*`, `--ph-surface-*`, `--ph-border-*`, `--ph-status-*`, `--ph-radius-*`, `--ph-duration-*`, `--ph-easing-*`
+**Status:** Draft — usable for evaluation; NOT validated in any real product.
+**Evidence:** executable reference lives at
+`components/patterns/bilingual-field-labels-demo.tsx` with tests at
+`components/patterns/__tests__/bilingual-field-labels-demo.test.tsx`.
+No external usage recorded. Publication gate: real-use pilot (see
+`.agents/docs/PATTERN-SPEC.md`).
+**Depends on:** Research note 03 (bilingual typography), tokens `--ph-space-*`, `--ph-text-*`, `--ph-leading-*`, `--ph-surface-*`, `--ph-border-*`, `--ph-status-*`, `--ph-radius-*`, `--ph-duration-*`, `--ph-easing-*`
 **Last updated:** 2026-09-18
 
 ## Problem Statement
@@ -140,13 +145,13 @@ function BilingualInput({
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--ph-space-1);
-  font-size: var(--ph-font-size-sm);
+  font-size: var(--ph-text-sm);
   font-weight: 500;
   color: var(--ph-text-primary);
 }
 
 .ph-bi-label-secondary {
-  font-size: var(--ph-font-size-xs);
+  font-size: var(--ph-text-xs);
   font-weight: 400;
   color: var(--ph-text-tertiary);
 }
@@ -159,8 +164,8 @@ function BilingualInput({
   width: 100%;
   box-sizing: border-box;
   padding: var(--ph-space-2) var(--ph-space-3);
-  font-size: var(--ph-font-size-sm);
-  background: var(--ph-surface-page);
+  font-size: var(--ph-text-sm);
+  background: var(--ph-surface-base);
   color: var(--ph-text-primary);
   border: 1px solid var(--ph-border-default);
   border-radius: var(--ph-radius-md);
@@ -179,14 +184,14 @@ function BilingualInput({
 
 .ph-bi-helper {
   margin: 0;
-  font-size: var(--ph-font-size-xs);
+  font-size: var(--ph-text-xs);
   line-height: 1.5;
   color: var(--ph-text-tertiary);
 }
 
 .ph-bi-error {
   margin: 0;
-  font-size: var(--ph-font-size-xs);
+  font-size: var(--ph-text-xs);
   line-height: 1.5;
   color: var(--ph-status-error-text);
 }
@@ -297,9 +302,9 @@ Philippine default.
 | Token                                 | Usage                                   |
 | ------------------------------------- | --------------------------------------- |
 | `--ph-space-1, -2, -3, -4`            | Gaps and padding                        |
-| `--ph-font-size-xs, -sm`              | Secondary label + helper, label + input |
+| `--ph-text-xs, -sm`                   | Secondary label + helper, label + input |
 | `--ph-text-primary, -tertiary`        | Labels and helper text                  |
-| `--ph-surface-page`                   | Input background                        |
+| `--ph-surface-base`                   | Input background                        |
 | `--ph-border-default, -focus`         | Input border and focus state            |
 | `--ph-status-error, -text`            | Required mark and error copy            |
 | `--ph-radius-md`                      | Input corner radius                     |

@@ -28,7 +28,7 @@ const emailFormatError: BilingualText = {
 };
 
 const inputClasses =
-  "w-full rounded-md border bg-surface-page px-3 py-2 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary hover:border-border-hover focus-visible:ring-2 focus-visible:ring-ph-blue-500";
+  "w-full rounded-md border bg-surface-base px-3 py-2 text-sm text-text-primary outline-none transition-colors placeholder:text-text-tertiary hover:border-border-strong focus-visible:ring-2 focus-visible:ring-[var(--ph-focus-ring)]";
 
 type BilingualInputProps = Omit<ComponentPropsWithoutRef<"input">, "id" | "ref"> & {
   id: string;
@@ -153,7 +153,7 @@ export function BilingualFieldLabelsDemo() {
         <button
           type="button"
           onClick={toggleLanguage}
-          className="rounded-md border border-border-default bg-surface-page px-2.5 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-base focus-visible:ring-2 focus-visible:ring-ph-blue-500"
+          className="rounded-md border border-border-default bg-surface-base px-2.5 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-[var(--ph-focus-ring)]"
         >
           {language === "fil" ? "Switch to English" : "Lumipat sa Filipino"}
         </button>
@@ -211,7 +211,7 @@ export function BilingualFieldLabelsDemo() {
           ) : null}
           <button
             type="submit"
-            className="rounded-md bg-ph-blue-600 px-3 py-2 text-sm font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-ph-blue-500 hover:bg-ph-blue-700"
+            className="rounded-md bg-ph-blue-600 px-3 py-2 text-sm font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ph-focus-ring)] hover:bg-ph-blue-700"
           >
             {language === "fil" ? "Isumite" : "Submit"}
           </button>

@@ -319,3 +319,37 @@ all claims here are code/test-level, explicitly not visual.
   the source file (route still does not exist, by design).
 - INVARIANT: public site, `main`, npm, and registry remain untouched. No
   route was added; no pattern was published.
+
+---
+
+## 2026-11-12 — Phase 05 #1/#2: pattern hardening + address-field elevation
+
+**#1 Bilingual-field-labels hardening** (components/patterns/
+bilingual-field-labels-demo.tsx, MDX updated):
+
+| Before                                                            | After                                                      |
+| ----------------------------------------------------------------- | ---------------------------------------------------------- |
+| bg-surface-page (dead class — no utility generated post-Phase-04) | bg-surface-base                                            |
+| hover:border-border-hover (dead class)                            | hover:border-border-strong                                 |
+| focus-visible:ring-ph-blue-500 (primitive as focus ring)          | focus-visible:ring-[var(--ph-focus-ring)] (semantic token) |
+| Reference code and token tables used legacy --ph-font-size-\*     | --ph-text-\* (primitives.css contract)                     |
+| MDX status "Draft" with no evidence note                          | Evidence block: impl + test paths, real-use pilot gate     |
+
+Tests: 61 passing. No behavior change; conformance + honesty fixes.
+
+**#2 AddressField → pattern elevation:**
+
+- New specimen component components/patterns/address-field-demo.tsx
+  (NCR-first sample data explicitly labeled as sample; real PSGC data stays
+  consumer-injected).
+- ph-address-input.mdx rewritten to current architecture: Reference
+  Implementation (typed source at components/ui/address-field.tsx), Data
+  Freshness section (PSA quarterly; inject, never bundle), accessibility
+  notes replaced with verified implementation behavior (native selects +
+  lang + role=alert + cascade reset), token table modernized, evidence
+  block added. Status stays Draft — NOT published.
+- Nothing routed or published; patterns remain non-routed source.
+
+**Lesson recorded:** the "classes exist in source but never compile"
+failure mode was real and caught in our own newest demo. Token references
+must be validated against the compiled output, not against source intent.
