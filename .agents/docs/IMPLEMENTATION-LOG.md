@@ -399,3 +399,20 @@ Kept as-is (documented, not broken): shadcn namespace classes, cva variants/size
 **pattern-demos.tsx** — `PhAddressInputDemo` was obsolete and broken: superseded by `AddressField`, referenced nowhere after the pattern elevation, and its helper `Field` rendered `<label>` elements **without** `htmlFor` association. Deleted (git history retains it). `MultiStepFlowDemo` fixed: step indicator is now a semantic `<ol aria-label="Progress">` with `aria-current="step"`, status line is `role="status" aria-live="polite"`, dots `aria-hidden`, buttons got `type="button"` and the semantic focus ring.
 
 Verification: 61 tests ✅ · lint ✅ · build compiles ✅ · no routed pages touched.
+
+---
+
+## 2026-11-12 — Phase 05 #5: dependency hygiene
+
+Removed declared-but-unused dependencies (verified zero source references):
+
+| Package                              | Where     | Finding                                                                                                                                                                                                                                                       |
+| ------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zod` (^4.4.3)                       | apps/site | Zero imports; fumadocs-core's zod peer is only used for collection schemas, which Phase 4 removed (source.config.ts no longer declares zod). Removal surfaced an "unmet peer" note; build + 61 tests pass without it. Peer kept optional-by-absence honestly. |
+| `@radix-ui/react-direction` (^1.1.2) | apps/site | Zero references anywhere — leftover from a superseded direction experiment.                                                                                                                                                                                   |
+| `@testing-library/jest-dom` (^6.6.3) | root      | Zero imports; test assertions are vanilla DOM queries by decision.                                                                                                                                                                                            |
+
+lockfile regenerated (−85 lines). Verification: build ✅ · 61 tests ✅ ·
+lint ✅. Kept intentionally: `shadcn` (CSS-build input, devDependency),
+`agentation` (dev-only annotation harness), `next-themes` (site + package
+peer), `@base-ui/react` (Button primitive).
