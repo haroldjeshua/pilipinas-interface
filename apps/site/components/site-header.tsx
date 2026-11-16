@@ -9,9 +9,9 @@ export function LogoMark() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ action }: { action?: React.ReactNode }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200/70 bg-white/80 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80">
+    <header className="sticky top-0 z-40 border-b border-neutral-200/70 bg-[var(--surface-1)]/80 backdrop-blur-md dark:border-neutral-800 dark:bg-[var(--surface-1)]/80">
       <div className="mx-auto flex h-12 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
@@ -34,6 +34,7 @@ export function SiteHeader() {
           >
             GitHub
           </a>
+          {action}
         </nav>
       </div>
     </header>
