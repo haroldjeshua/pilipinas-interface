@@ -10,16 +10,18 @@ const catalog = [
   {
     group: "Foundation",
     items: [
-      { label: "Get Started", href: "/docs/get-started", note: "Install the CLI, requirements, first install", status: "Ready" },
-      { label: "Surfaces, Type & Motion", href: "/docs/foundation", note: "Elevation ladder, type scale, springs", status: "Ready" },
+      { label: "Get Started", href: "/docs/get-started", note: "Install the CLI, requirements, first install", status: "Ready" as const },
+      { label: "Colors", href: "/docs/colors", note: "Surface ladder, accent, destructive", status: "Ready" as const },
+      { label: "Typography", href: "/docs/typography", note: "Display, text and mono roles", status: "Ready" as const },
+      { label: "Icons", href: "/docs/icons", note: "HugeIcons slot map", status: "Ready" as const },
     ],
   },
   {
     group: "Components",
     items: [
-      { label: "Button", href: "/docs/components/button", note: "Primary action; press-flatten, no layout shift", status: "Ready" },
-      { label: "Text Field", href: "/docs/components/field", note: "Label / helper / error contract, aria-wired", status: "Ready" },
-      { label: "Combobox", href: "/docs/components/combobox", note: "Type to filter, keyboard-first pick", status: "Draft" },
+      { label: "Button", href: "/docs/components/button", note: "Primary action; press-flatten, no layout shift", status: "Ready" as const },
+      { label: "Combobox", href: "/docs/components/combobox", note: "Type to filter, keyboard-first pick", status: "Draft" as const },
+      { label: "Text Field", href: "/docs/components/field", note: "Label / helper / error contract, aria-wired", status: "Ready" as const },
     ],
   },
 ];
@@ -27,13 +29,16 @@ const catalog = [
 export default function DocsIndexPage() {
   return (
     <DocsArticle kicker="Documentation" title="Pilipinas Interface">
-      <ul className="not-prose my-6 flex flex-col gap-8">
+      <div className="my-6 flex flex-col gap-8">
         {catalog.map((group) => (
-          <li key={group.group}>
-            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
+          <section key={group.group} aria-labelledby={`group-${group.group.toLowerCase()}`}>
+            <h2
+              id={`group-${group.group.toLowerCase()}`}
+              className="m-0 text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500"
+            >
               {group.group}
-            </p>
-            <ul className="mt-2 divide-y divide-neutral-200 border border-neutral-200 rounded-lg dark:divide-neutral-800 dark:border-neutral-800">
+            </h2>
+            <ul className="m-0 mt-2 list-none divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 p-0 dark:divide-neutral-800 dark:border-neutral-800">
               {group.items.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -61,9 +66,9 @@ export default function DocsIndexPage() {
                 </li>
               ))}
             </ul>
-          </li>
+          </section>
         ))}
-      </ul>
+      </div>
       <p className="text-[12px] text-neutral-500">More components land as they pass review.</p>
     </DocsArticle>
   );
