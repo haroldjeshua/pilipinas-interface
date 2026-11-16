@@ -1,15 +1,41 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { Newsreader } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
-import { Inter } from "next/font/google";
 
-const inter = Inter({
+const inter = localFont({
+  src: [
+    { path: "../assets/fonts/inter/InterVariable.woff2", weight: "100 900", style: "normal" },
+    { path: "../assets/fonts/inter/InterVariable-Italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const geistSerif = localFont({
+  src: "../assets/fonts/geist-serif/GeistSerifVF.woff2",
+  variable: "--font-geist-serif",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: [
+    { path: "../assets/fonts/geist-mono/GeistMono[wght].woff2", weight: "100 900", style: "normal" },
+    { path: "../assets/fonts/geist-mono/GeistMono-Italic[wght].woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
   subsets: ["latin"],
   axes: ["opsz"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -22,7 +48,7 @@ export const metadata: Metadata = {
     "A design and component system for interfaces built in the Philippines. Foundations, components, and patterns — installed with the shadcn CLI.",
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#171717" },
@@ -31,7 +57,11 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${geistSerif.variable} ${geistMono.variable} ${newsreader.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
         <SiteHeader action={<ThemeToggle />} />
         <Providers>{children}</Providers>

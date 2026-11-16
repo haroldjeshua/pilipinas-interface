@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useIcons } from "@/lib/icon-context";
 
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);
@@ -15,6 +15,9 @@ function subscribe(callback: () => void) {
 
 export function ThemeToggle() {
   const { setTheme } = useTheme();
+  const icons = useIcons();
+  const MoonIcon = icons.moon;
+  const SunIcon = icons.sun;
   const isDark = useSyncExternalStore(
     subscribe,
     () => document.documentElement.classList.contains("dark"),
@@ -44,7 +47,7 @@ export function ThemeToggle() {
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className="flex size-8 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none dark:text-neutral-400 dark:hover:text-neutral-100"
     >
-      {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      {isDark ? <SunIcon size={16} strokeWidth={1.5} className="size-4" /> : <MoonIcon size={16} strokeWidth={1.5} className="size-4" />}
     </button>
   );
 }

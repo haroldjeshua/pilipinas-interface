@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { useIcons } from "@/lib/icon-context";
 
 export function CopyButton({ value, label = "Copy" }: { value: string; label?: string }) {
+  const icons = useIcons();
+  const CheckIcon = icons.check;
+  const CopyIcon = icons.copy;
   const [copied, setCopied] = useState(false);
 
   return (
@@ -21,7 +24,11 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
         }
       }}
     >
-      {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+      {copied ? (
+        <CheckIcon size={14} strokeWidth={2} className="size-3.5" />
+      ) : (
+        <CopyIcon size={14} strokeWidth={1.5} className="size-3.5" />
+      )}
     </button>
   );
 }
