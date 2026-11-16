@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { LogoMark } from "@/components/site-header";
 import { DocsSearch } from "@/components/docs-search";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { DocsThemeSegment } from "@/components/docs-theme-segment";
+import { useIcons } from "@/lib/icon-context";
 
 interface Group {
   title: string;
@@ -29,19 +32,18 @@ const groups: Group[] = [
   },
 ];
 
-const related = [
-  { label: "Fluid Functionalism", href: "https://www.fluidfunctionalism.com" },
-];
-
 export function DocsSidebar({ current }: { current?: string }) {
+  const icons = useIcons();
+  const GithubIcon = icons.github;
+
   return (
     <nav aria-label="Documentation" className="flex h-full flex-col gap-5 py-4">
       <Link
         href="/"
         className="flex items-center gap-2 px-2 text-[13px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
       >
-        <span className="flex size-6 items-center justify-center rounded-md bg-neutral-900 text-neutral-50 dark:bg-neutral-100 dark:text-neutral-900">
-          <LogoMark />
+        <span className="size-6">
+          <LogoMark size={24} />
         </span>
         Pilipinas Interface
       </Link>
@@ -75,25 +77,17 @@ export function DocsSidebar({ current }: { current?: string }) {
         ))}
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-1 border-t border-neutral-200 pt-4 text-[12px] dark:border-neutral-800">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+        <DocsThemeSegment />
         <a
           href="https://github.com/haroldjeshua/pilipinas-interface"
           rel="noreferrer"
-          className="block rounded-md px-2 py-1.5 text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+          aria-label="GitHub repository"
+          title="GitHub"
+          className="flex size-8 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         >
-          GitHub
+          <GithubIcon size={18} strokeWidth={1.5} aria-hidden />
         </a>
-        {related.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            rel="noreferrer"
-            className="block rounded-md px-2 py-1.5 text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            {item.label}
-          </a>
-        ))}
-        <ThemeToggle />
       </div>
     </nav>
   );

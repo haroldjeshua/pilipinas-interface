@@ -12,7 +12,7 @@ export function DocsArticle({
   children: ReactNode;
 }) {
   return (
-    <article className="typeset min-w-0 px-6 py-8 md:px-10 lg:px-14">
+    <article className="typeset mx-auto w-full max-w-[1080px] min-w-0 px-6 py-8 md:px-10 lg:px-14">
       <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
       <h1>{title}</h1>
       {lede ? <p>{lede}</p> : null}

@@ -77,6 +77,7 @@ import HiTag from "@hugeicons/core-free-icons/Tag01Icon";
 // The funnel, like the other libraries' filter: FilterHorizontalIcon is a
 // sliders glyph, next to the Columns button's sliders it read as a twin.
 import HiFilter from "@hugeicons/core-free-icons/FilterIcon";
+import HiGithub from "@hugeicons/core-free-icons/GithubIcon";
 import type { IconComponent, IconComponentProps, IconName } from "@/lib/icon-context";
 
 // HugeIcons: wraps icon definition in HugeiconsIcon renderer
@@ -163,4 +164,5 @@ export const hugeiconsIcons: Record<IconName, IconComponent> = {
   "grip-vertical": hugeicons(HiGripVertical),
   tag: hugeicons(HiTag),
   filter: hugeicons(HiFilter),
+  github: hugeicons(HiGithub),
 };
