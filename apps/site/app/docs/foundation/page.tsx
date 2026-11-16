@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DocsArticle } from "@/components/docs-article";
 
 export const metadata: Metadata = {
   title: "Surfaces, Type & Motion",
@@ -6,14 +7,7 @@ export const metadata: Metadata = {
 
 export default function FoundationPage() {
   return (
-    <article className="typeset max-w-2xl">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">Foundation</p>
-      <h1>Surfaces, Type &amp; Motion</h1>
-      <p>
-        Pilipinas Interface builds on one system: the Fluid Functionalism layer — springs, surfaces,
-        a two-step size ladder, and six type roles — tuned for interfaces that feel alive instead of
-        static.
-      </p>
+    <DocsArticle kicker="Foundation" title="Surfaces, Type & Motion" lede="Pilipinas Interface builds on one system: the Fluid Functionalism layer — springs, surfaces, a two-step size ladder, and six type roles — tuned for interfaces that feel alive instead of static.">
 
       <h2>Surfaces</h2>
       <p>
@@ -45,6 +39,6 @@ export default function FoundationPage() {
         explains state — nothing moves for decoration. Reduced-motion settings are respected
         automatically.
       </p>
-    </article>
+    </DocsArticle>
   );
 }

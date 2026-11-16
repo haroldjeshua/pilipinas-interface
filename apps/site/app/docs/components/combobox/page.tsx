@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DocsArticle } from "@/components/docs-article";
 import { InstallCommand } from "@/components/copy-button";
 import { ComboboxDemo } from "./combobox-demo";
 import { LocationDemo } from "./location-demo";
@@ -9,13 +10,7 @@ export const metadata: Metadata = {
 
 export default function ComboboxPage() {
   return (
-    <article className="typeset max-w-2xl">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">Components</p>
-      <h1>Combobox</h1>
-      <p>
-        Type to filter, arrow to move, Enter to pick. The list lives one keyboard journey away —
-        never a separate dialog, never a dead end with no results.
-      </p>
+    <DocsArticle kicker="Components" title="Combobox" lede="Type to filter, arrow to move, Enter to pick. The list lives one keyboard journey away — never a separate dialog, never a dead end with no results.">
 
       <div className="not-prose my-5 max-w-xs">
         <ComboboxDemo />
@@ -42,6 +37,6 @@ export default function ComboboxPage() {
       <div className="not-prose my-4 w-72">
         <LocationDemo />
       </div>
-    </article>
+    </DocsArticle>
   );
 }

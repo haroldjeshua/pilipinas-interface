@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DocsArticle } from "@/components/docs-article";
 import { InstallCommand } from "@/components/copy-button";
 
 export const metadata: Metadata = {
@@ -7,14 +8,11 @@ export const metadata: Metadata = {
 
 export default function GetStartedPage() {
   return (
-    <article className="typeset max-w-2xl">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">Foundation</p>
-      <h1>Get Started</h1>
-      <p>
-        Pilipinas Interface ships components through the shadcn registry model: you install source
-        into your project, not a package dependency. You own the files.
-      </p>
-
+    <DocsArticle
+      kicker="Foundation"
+      title="Get Started"
+      lede="Pilipinas Interface ships components through the shadcn registry model: you install source into your project, not a package dependency. You own the files."
+    >
       <h2>Install your first component</h2>
       <p>Button ships as an installable unit:</p>
       <div className="not-prose my-4">
@@ -32,9 +30,9 @@ export default function GetStartedPage() {
       <h2>What you get</h2>
       <p>
         Each component installs its own source: button.tsx, the supporting lib files, springs, and
-        surfaces are resolved automatically. Compose with props and className — don&apos;t edit the
+        surfaces are resolved automatically. Compose with props and className. Don&apos;t edit the
         installed files in place.
       </p>
-    </article>
+    </DocsArticle>
   );
 }

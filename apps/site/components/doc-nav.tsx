@@ -9,6 +9,7 @@ export const docNav: DocNavGroup[] = [
   {
     title: "Foundation",
     items: [
+      { label: "Overview", href: "/docs" },
       { label: "Get Started", href: "/docs/get-started" },
       { label: "Surfaces, Type & Motion", href: "/docs/foundation" },
     ],

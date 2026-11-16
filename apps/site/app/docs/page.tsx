@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { DocsArticle } from "@/components/docs-article";
+
+export const metadata: Metadata = {
+  title: "Documentation",
+};
+
+const catalog = [
+  {
+    group: "Foundation",
+    items: [
+      { label: "Get Started", href: "/docs/get-started", note: "Install the CLI, requirements, first install", status: "Ready" },
+      { label: "Surfaces, Type & Motion", href: "/docs/foundation", note: "Elevation ladder, type scale, springs", status: "Ready" },
+    ],
+  },
+  {
+    group: "Components",
+    items: [
+      { label: "Button", href: "/docs/components/button", note: "Primary action; press-flatten, no layout shift", status: "Ready" },
+      { label: "Text Field", href: "/docs/components/field", note: "Label / helper / error contract, aria-wired", status: "Ready" },
+      { label: "Combobox", href: "/docs/components/combobox", note: "Type to filter, keyboard-first pick", status: "Draft" },
+    ],
+  },
+];
+
+export default function DocsIndexPage() {
+  return (
+    <DocsArticle kicker="Documentation" title="Pilipinas Interface">
+      <ul className="not-prose my-6 flex flex-col gap-8">
+        {catalog.map((group) => (
+          <li key={group.group}>
+            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
+              {group.group}
+            </p>
+            <ul className="mt-2 divide-y divide-neutral-200 border border-neutral-200 rounded-lg dark:divide-neutral-800 dark:border-neutral-800">
+              {group.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-[var(--hover)]"
+                  >
+                    <span>
+                      <span className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100">
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 block text-[12px] text-neutral-500 dark:text-neutral-400">
+                        {item.note}
+                      </span>
+                    </span>
+                    <span
+                      className={
+                        item.status === "Ready"
+                          ? "rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
+                          : "rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400"
+                      }
+                    >
+                      {item.status}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[12px] text-neutral-500">More components land as they pass review.</p>
+    </DocsArticle>
+  );
+}

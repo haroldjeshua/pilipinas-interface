@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DocsArticle } from "@/components/docs-article";
 import { Button } from "@/components/ui/button";
 import { InstallCommand } from "@/components/copy-button";
 
@@ -8,13 +9,7 @@ export const metadata: Metadata = {
 
 export default function ButtonPage() {
   return (
-    <article className="typeset max-w-2xl">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">Components</p>
-      <h1>Button</h1>
-      <p>
-        A press requires instant, quiet acknowledgment. Pilipinas Interface buttons compress by 1px,
-        never shift layout, and only read as active when a popup is being held open.
-      </p>
+    <DocsArticle kicker="Components" title="Button" lede="A press requires instant, quiet acknowledgment. Pilipinas Interface buttons compress by 1px, never shift layout, and only read as active when a popup is being held open.">
 
       <div className="not-prose my-5 flex flex-wrap items-center gap-3">
         <Button variant="primary">Save changes</Button>
@@ -53,6 +48,6 @@ export default function ButtonPage() {
         Two steps: <code>default</code> (36px) and <code>compact</code> (28px) for dense panels and
         toolbars. <code>icon</code> and <code>icon-compact</code> are square.
       </p>
-    </article>
+    </DocsArticle>
   );
 }
