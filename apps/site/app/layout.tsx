@@ -3,8 +3,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Newsreader } from "next/font/google";
 import { Providers } from "@/components/providers";
-import { HeaderGate } from "@/components/header-gate";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
 
 const inter = localFont({
@@ -45,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s · Pilipinas Interface",
   },
   description:
-    "A design and component system for interfaces built in the Philippines. Foundations, components, and patterns — installed with the shadcn CLI.",
+    "Foundations, components, and patterns for the Philippines, installed with the shadcn CLI.",
 };
 
 export const viewport: Viewport = {
@@ -63,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
-        <HeaderGate action={<ThemeToggle />} />
         <Providers>{children}</Providers>
         <AgentationWrapper />
       </body>
