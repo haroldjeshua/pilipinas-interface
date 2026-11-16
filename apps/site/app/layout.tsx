@@ -1,56 +1,37 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/providers";
-import { AgentationWrapper } from "@/components/agentation-wrapper";
-import { Toaster } from "sonner";
+import { SiteHeader } from "@/components/site-header";
+
+const inter = Inter({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Pilipinas Interface",
+  title: {
+    default: "Pilipinas Interface",
+    template: "%s · Pilipinas Interface",
+  },
   description:
-    "A design and frontend foundation for Filipino builders — color, typography, interaction patterns, and documented thinking.",
+    "A design and component system for interfaces built in the Philippines. Foundations, components, and patterns — installed with the shadcn CLI.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#171717" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="flex flex-col min-h-screen">
-        <Providers>{children}</Providers>
-        <Toaster
-          position="bottom-right"
-          toastOptions={{
-            style: {
-              fontFamily: "var(--font-mono, 'IBM Plex Mono', monospace)",
-              fontSize: "0.75rem",
-              background: "var(--ph-surface-base)",
-              color: "var(--ph-text-secondary)",
-              border: "1px solid var(--ph-border-subtle)",
-            },
-          }}
-        />
-        <AgentationWrapper />
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+        <SiteHeader />
+        {children}
       </body>
     </html>
   );
