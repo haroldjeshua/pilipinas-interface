@@ -53,9 +53,9 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
             onClick={onHide}
             aria-label="Hide sidebar"
             title="Hide sidebar"
-            className="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none dark:text-neutral-400 dark:hover:text-neutral-100"
+            className="flex size-9 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none hover:text-current focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
           >
-            <PanelLeftIcon size={15} strokeWidth={1.5} aria-hidden />
+            <PanelLeftIcon size={18} strokeWidth={1.5} aria-hidden />
           </button>
         ) : null}
       </div>

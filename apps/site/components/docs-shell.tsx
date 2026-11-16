@@ -2,8 +2,10 @@
 
 import { createContext, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { DocsSidebar } from "@/components/docs-sidebar";
 import { LogoMark } from "@/components/site-header";
+import { spring } from "@/lib/springs";
 
 interface SidebarCtx {
   hidden: boolean;
@@ -33,11 +35,20 @@ export function DocsShell({ children }: { children: ReactNode }) {
   return (
     <DocsSidebarContext.Provider value={{ hidden, toggle: () => setHidden((v) => !v) }}>
       <div className="flex h-[100svh] overflow-hidden bg-[var(--surface-2)] dark:bg-[var(--surface-1)]">
-        {!hidden && (
-          <aside className="hidden w-[240px] shrink-0 flex-col overflow-y-auto px-3 md:flex">
-            <DocsSidebar onHide={() => setHidden(true)} />
-          </aside>
-        )}
+        <AnimatePresence initial={false} mode="popLayout">
+          {!hidden && (
+            <motion.aside
+              key="sidebar"
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={spring.fast}
+              className="hidden h-full w-[240px] shrink-0 flex-col overflow-y-auto px-3 md:flex"
+            >
+              <DocsSidebar onHide={() => setHidden(true)} />
+            </motion.aside>
+          )}
+        </AnimatePresence>
 
         <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 outline-none h-full p-2 sm:p-2">
           <div className="flex h-full w-full flex-col overflow-y-auto rounded-xl border border-black/5 bg-white shadow-[var(--shadow-6)] dark:border-white/10 dark:bg-[var(--surface-1)]">
@@ -45,19 +56,26 @@ export function DocsShell({ children }: { children: ReactNode }) {
           </div>
         </main>
 
-        {hidden && (
-          <button
-            type="button"
-            aria-label="Show sidebar"
-            onClick={() => setHidden(false)}
-            className="fixed bottom-4 left-4 z-50 flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white py-1.5 pl-1.5 pr-3.5 shadow-[var(--shadow-4)] transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
-          >
-            <LogoMark size={18} />
-            <span className="text-[12px] font-medium text-neutral-700 dark:text-neutral-200">Pilipinas Interface</span>
-            <span aria-hidden className="text-neutral-300 dark:text-neutral-600">/</span>
-            <span className="text-[12px] text-neutral-500 dark:text-neutral-400">{currentTitle(pathname)}</span>
-          </button>
-        )}
+        <AnimatePresence initial={false}>
+          {hidden && (
+            <motion.button
+              key="breadcrumb"
+              type="button"
+              aria-label="Show sidebar"
+              initial={{ opacity: 0, y: -8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.96 }}
+              transition={spring.fast}
+              onClick={() => setHidden(false)}
+              className="fixed top-4 left-4 z-50 flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white py-1.5 pl-1.5 pr-3.5 shadow-[var(--shadow-3)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+            >
+              <LogoMark size={18} />
+              <span className="text-[12px] font-medium text-neutral-700 dark:text-neutral-200">Pilipinas Interface</span>
+              <span aria-hidden className="text-neutral-300 dark:text-neutral-600">/</span>
+              <span className="text-[12px] text-neutral-500 dark:text-neutral-400">{currentTitle(pathname)}</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
     </DocsSidebarContext.Provider>
   );
