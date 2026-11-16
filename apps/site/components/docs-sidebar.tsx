@@ -32,21 +32,33 @@ const groups: Group[] = [
   },
 ];
 
-export function DocsSidebar({ current }: { current?: string }) {
+export function DocsSidebar({ onHide }: { onHide?: () => void }) {
   const icons = useIcons();
   const GithubIcon = icons.github;
+  const PanelLeftIcon = icons["panel-left"];
 
   return (
     <nav aria-label="Documentation" className="flex h-full flex-col gap-5 py-4">
-      <Link
-        href="/"
-        className="flex items-center gap-2 px-2 text-[13px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
-      >
-        <span className="size-6">
+      <div className="flex items-center justify-between gap-2 px-2">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-[13px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+        >
           <LogoMark size={24} />
-        </span>
-        Pilipinas Interface
-      </Link>
+          Pilipinas Interface
+        </Link>
+        {onHide ? (
+          <button
+            type="button"
+            onClick={onHide}
+            aria-label="Hide sidebar"
+            title="Hide sidebar"
+            className="flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none dark:text-neutral-400 dark:hover:text-neutral-100"
+          >
+            <PanelLeftIcon size={15} strokeWidth={1.5} aria-hidden />
+          </button>
+        ) : null}
+      </div>
 
       <DocsSearch />
 
@@ -61,12 +73,7 @@ export function DocsSidebar({ current }: { current?: string }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={current === item.href ? "page" : undefined}
-                    className={
-                      current === item.href
-                        ? "block rounded-md bg-neutral-100 px-2 py-1.5 text-[13px] font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                        : "block rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                    }
+                    className="block rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                   >
                     {item.label}
                   </Link>

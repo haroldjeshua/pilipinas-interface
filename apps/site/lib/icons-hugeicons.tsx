@@ -58,7 +58,7 @@ import HiScaling from "@hugeicons/core-free-icons/Resize01Icon";
 import HiSkipForward from "@hugeicons/core-free-icons/NextIcon";
 import HiCornerDownRight from "@hugeicons/core-free-icons/ArrowMoveDownRightIcon";
 import HiCornerDownLeft from "@hugeicons/core-free-icons/ArrowMoveDownLeftIcon";
-import HiPanelLeft from "@hugeicons/core-free-icons/SidebarLeft01Icon";
+import HiGripVertical from "@hugeicons/core-free-icons/DragDropVerticalIcon";
 import HiPanelRight from "@hugeicons/core-free-icons/SidebarRight01Icon";
 import HiChevronsUpDown from "@hugeicons/core-free-icons/UnfoldMoreIcon";
 import HiMoreHorizontal from "@hugeicons/core-free-icons/MoreHorizontalIcon";
@@ -72,7 +72,7 @@ import HiFile from "@hugeicons/core-free-icons/File01Icon";
 import HiMinus from "@hugeicons/core-free-icons/MinusSignIcon";
 import HiMaximize from "@hugeicons/core-free-icons/ArrowExpand01Icon";
 import HiMinimize from "@hugeicons/core-free-icons/ArrowShrink02Icon";
-import HiGripVertical from "@hugeicons/core-free-icons/DragDropVerticalIcon";
+import HiPanelLeft from "@hugeicons/core-free-icons/SidebarLeft01Icon";
 import HiTag from "@hugeicons/core-free-icons/Tag01Icon";
 // The funnel, like the other libraries' filter: FilterHorizontalIcon is a
 // sliders glyph, next to the Columns button's sliders it read as a twin.
@@ -168,3 +168,4 @@ export const hugeiconsIcons: Record<IconName, IconComponent> = {
   github: hugeicons(HiGithub),
   external: hugeicons(HiExternal),
 };
+
