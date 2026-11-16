@@ -24,6 +24,7 @@ const pages: readonly CommandMenuItemData[] = [
   { value: "/docs/components/button", label: "Button", description: "Variants, sizes, press behavior", group: "Components", keywords: ["cta", "action"] },
   { value: "/docs/components/field", label: "Text Field", description: "Label, helper, error contract", group: "Components", keywords: ["input", "form", "label"] },
   { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
+  { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"] },
 ];
 
 export function DocsSearch() {

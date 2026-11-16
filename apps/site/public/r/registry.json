@@ -1,0 +1,107 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pilipinas-interface",
+  "homepage": "https://pilipinas-interface.vercel.app",
+  "items": [
+    {
+      "name": "core",
+      "title": "Pilipinas Interface Core",
+      "description": "The shared lib + hook modules every Pilipinas Interface component depends on. Installed offline — no Fluid fetch required.",
+      "type": "registry:lib",
+      "dependencies": [
+        "motion",
+        "next-themes",
+        "class-variance-authority",
+        "@base-ui/react",
+        "lucide-react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes (default/compact/icon), loading state, and icon slots. Installed source — not a package dependency.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json",
+        "https://www.fluidfunctionalism.com/r/base/button.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "Text input. Use <Field> to wrap it for label / description / error wiring.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Multi-line text field. Use <Field> to wrap it for label / description / error wiring.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "description": "Label + control + description / error row with aria-describedby wiring. The row every form uses.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Type-to-filter field, keyboard highlight, spring open/close, fluid hover. Philippine-context consumer-injected options.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json",
+        "https://www.fluidfunctionalism.com/r/base/combobox.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    }
+  ]
+}

@@ -30,6 +30,12 @@ const groups: Group[] = [
       { label: "Text Field", href: "/docs/components/field" },
     ],
   },
+  {
+    title: "Resources",
+    items: [
+      { label: "Registry", href: "/docs/registry" },
+    ],
+  },
 ];
 
 export function DocsSidebar({ onHide }: { onHide?: () => void }) {
