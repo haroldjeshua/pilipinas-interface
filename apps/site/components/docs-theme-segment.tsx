@@ -67,7 +67,7 @@ export function DocsThemeSegment() {
             onClick={() => apply(option.value)}
             className={
               active
-                ? "flex size-7 items-center justify-center rounded-sm bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200 transition-colors dark:bg-neutral-800 dark:text-neutral-100 dark:ring-neutral-700"
+                ? "flex size-7 items-center justify-center rounded-sm bg-neutral-900 text-neutral-50 transition-colors dark:bg-neutral-100 dark:text-neutral-900"
                 : "flex size-7 items-center justify-center rounded-sm text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-100"
             }
           >
