@@ -44,6 +44,11 @@ export const metadata: Metadata = {
   },
   description:
     "Foundations, components, and patterns for the Philippines, installed with the shadcn CLI.",
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
