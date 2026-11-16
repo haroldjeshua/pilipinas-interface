@@ -1,4 +1,0 @@
-/* Light mode is the default defined in tokens/semantic.css.
-   This file exists as the export target for @pilipinas/themes/themes/default
-   so consumers can explicitly import the light preset. */
-@import "../../tokens/index.css";
