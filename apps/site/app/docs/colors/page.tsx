@@ -5,53 +5,76 @@ export const metadata: Metadata = {
   title: "Colors",
 };
 
-const ramp = [
-  { name: "surface-1", value: "#FAFAFA", dark: "#171717", role: "Page ground" },
-  { name: "surface-2", value: "#FCFCFC", dark: "#1E1E1E", role: "Subtle fill" },
-  { name: "surface-3", value: "#FFFFFF", dark: "#252525", role: "Elevated" },
-  { name: "surface-5", value: "#FFFFFF", dark: "#333333", role: "Card" },
-  { name: "surface-7", value: "#FFFFFF", dark: "#414141", role: "Popover" },
-  { name: "surface-8", value: "#FFFFFF", dark: "#484848", role: "Modal" },
+const surfaces = [
+  { name: "surface-1", role: "Page ground", light: "#FAFAFA", dark: "#171717" },
+  { name: "surface-2", role: "Subtle fill", light: "#FCFCFC", dark: "#1E1E1E" },
+  { name: "surface-3", role: "Elevated", light: "#FFFFFF", dark: "#252525" },
+  { name: "surface-4", role: "Card", light: "#FFFFFF", dark: "#2C2C2C" },
+  { name: "surface-5", role: "Card raised", light: "#FFFFFF", dark: "#333333" },
+  { name: "surface-6", role: "Popover", light: "#FFFFFF", dark: "#3A3A3A" },
+  { name: "surface-7", role: "Overlay", light: "#FFFFFF", dark: "#414141" },
+  { name: "surface-8", role: "Modal", light: "#FFFFFF", dark: "#484848" },
 ];
 
-const accents = [
-  { name: "--fluid-accent", value: "#6B97FF", role: "Focus ring, selected" },
-  { name: "--destructive", value: "oklch(0.65 0.21 27)", role: "Destructive" },
-  { name: "--selection", value: "color-mix(in oklab, var(--fluid-accent) 25%, transparent)", role: "Text selection" },
+const interaction = [
+  { token: "--hover", role: "Hover wash", valueLight: "rgb(0 0 0 / 0.04)", valueDark: "rgb(255 255 255 / 0.06)" },
+  { token: "--active", role: "Pressed wash", valueLight: "rgb(0 0 0 / 0.07)", valueDark: "rgb(255 255 255 / 0.10)" },
+  { token: "--selected", role: "Selected fill", valueLight: "#D4D4D4", valueDark: "#525252" },
+  { token: "--fluid-accent", role: "Focus ring · accent", valueLight: "#6B97FF", valueDark: "#6B97FF" },
+  { token: "--destructive-light", role: "Destructive surface", valueLight: "#FEF2F2", valueDark: "#450A0A" },
+  { token: "--tint", role: "Secondary tint", valueLight: "rgb(0 0 0 / 0.08)", valueDark: "rgb(255 255 255 / 0.25)" },
+  { token: "--tint-hover", role: "Tint hover", valueLight: "rgb(0 0 0 / 0.065)", valueDark: "rgb(255 255 255 / 0.20)" },
 ];
+
+function Swatch({ token, role, light, dark }: { token: string; role: string; light: string; dark: string }) {
+  return (
+    <figure className="flex flex-col overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800">
+      <div className="flex flex-1">
+        <div className="h-14 flex-1" style={{ background: light }} />
+        <div className="h-14 flex-1" style={{ background: dark }} />
+      </div>
+      <figcaption className="border-t border-neutral-200 bg-surface-2 p-2 text-[10px] leading-tight dark:border-neutral-800">
+        <p className="font-mono text-neutral-500">{token}</p>
+        <p className="text-neutral-600 dark:text-neutral-400">{role}</p>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function ColorsPage() {
   return (
-    <DocsArticle kicker="Foundation" title="Colors" lede="Surfaces lift or recede; accent is reserved for focus and selection. No decorative color lives here.">
+    <DocsArticle kicker="Foundation" title="Colors" lede="Every surface, wash and ring the site renders — read straight from globals.css. Nothing below is aspirational.">
       <h2>Surface ladder</h2>
-      <div className="not-prose my-4 grid max-w-lg grid-cols-2 gap-2 sm:grid-cols-3">
-        {ramp.map((s) => (
-          <figure
-            key={s.name}
-            className="flex min-h-[88px] flex-col justify-between rounded-md border border-neutral-200 p-3 text-[11px] dark:border-neutral-800"
-            style={{ background: s.value }}
-          >
-            <span className="font-mono text-neutral-500">{s.name}</span>
-            <span className="font-medium text-neutral-700">{s.value}</span>
-          </figure>
+      <div className="not-prose my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {surfaces.map((s) => (
+          <Swatch key={s.name} token={s.name} role={s.role} light={s.light} dark={s.dark} />
         ))}
       </div>
 
       <h2>Interaction</h2>
-      <div className="not-prose my-4 flex flex-col gap-2 max-w-md">
-        {accents.map((a) => (
-          <div key={a.name} className="flex items-center gap-3 rounded-md border border-neutral-200 px-3 py-2 dark:border-neutral-800">
-            <span className="size-6 rounded-sm border border-neutral-200 dark:border-neutral-800" style={{ background: a.value }} />
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] text-neutral-500">{a.name}</p>
-              <p className="text-[12px] text-neutral-700 dark:text-neutral-300">{a.role}</p>
+      <div className="not-prose my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {interaction.map((i) => (
+          <figure
+            key={i.token}
+            className="flex flex-col overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800"
+          >
+            <div className="flex flex-1">
+              <div className="h-14 flex-1" style={{ background: i.valueLight }} aria-hidden />
+              <div className="h-14 flex-1" style={{ background: i.valueDark }} aria-hidden />
             </div>
-          </div>
+            <figcaption className="border-t border-neutral-200 bg-surface-2 p-2 text-[10px] leading-tight dark:border-neutral-800">
+              <p className="font-mono text-neutral-500">{i.token}</p>
+              <p className="text-neutral-600 dark:text-neutral-400">{i.role}</p>
+            </figcaption>
+          </figure>
         ))}
       </div>
-      <p className="text-[13px] text-neutral-500">
-        Hover: <code>--hover</code> and <code>--active</code> tints, derived from the foreground. Destructive text uses{" "}
-        <code>--color-red-700</code> (light) / <code>--color-red-400</code> (dark). Ink roles come from Tailwind&apos;s neutral ramp.
+
+      <h2>Ink</h2>
+      <p className="max-w-md text-[13px] text-neutral-600 dark:text-neutral-400">
+        Foreground, muted and border derive from the same warm OKLCH neutral ramp{" "}
+        (<code>oklch(0.21 0.01 70)</code> fg · <code>oklch(0.55 0.008 70)</code> muted ·{" "}
+        <code>oklch(0.915 0.005 90)</code> border, light; inverted in dark). Accent is reserved for focus and selection — nothing else carries color.
       </p>
     </DocsArticle>
   );
