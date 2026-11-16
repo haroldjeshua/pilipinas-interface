@@ -6,19 +6,16 @@
     {
       "name": "core",
       "title": "Pilipinas Interface Core",
-      "description": "The shared lib + hook modules every Pilipinas Interface component depends on. Installed offline — no Fluid fetch required.",
+      "description": "The shared lib + hook modules every Pilipinas Interface component depends on, copied from the same source. Installed offline — no registry round-trip required once it is in your project.",
       "type": "registry:lib",
       "dependencies": [
         "motion",
-        "next-themes",
-        "class-variance-authority",
-        "@base-ui/react",
-        "lucide-react",
         "@hugeicons/react",
         "@hugeicons/core-free-icons",
         "clsx",
         "tailwind-merge"
       ],
+      "registryDependencies": [],
       "categories": [
         "lib"
       ]
@@ -26,7 +23,7 @@
     {
       "name": "button",
       "title": "Button",
-      "description": "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes (default/compact/icon), loading state, and icon slots. Installed source — not a package dependency.",
+      "description": "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source — not a package dependency.",
       "type": "registry:ui",
       "dependencies": [
         "motion",
@@ -34,9 +31,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://www.fluidfunctionalism.com/r/springs.json",
-        "https://www.fluidfunctionalism.com/r/tokens.json",
-        "https://www.fluidfunctionalism.com/r/base/button.json"
+        "https://pilipinas-interface.vercel.app/r/core.json"
       ],
       "categories": [
         "components"
@@ -45,12 +40,11 @@
     {
       "name": "input",
       "title": "Input",
-      "description": "Text input. Use <Field> to wrap it for label / description / error wiring.",
+      "description": "Text input with hover-fill focus state. Use <Field> for label / description / error wiring.",
       "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [
-        "https://www.fluidfunctionalism.com/r/springs.json",
-        "https://www.fluidfunctionalism.com/r/tokens.json"
+        "https://pilipinas-interface.vercel.app/r/core.json"
       ],
       "categories": [
         "components"
@@ -59,12 +53,11 @@
     {
       "name": "textarea",
       "title": "Textarea",
-      "description": "Multi-line text field. Use <Field> to wrap it for label / description / error wiring.",
+      "description": "Multi-line text field. Use with <Field> for label / description / error wiring.",
       "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [
-        "https://www.fluidfunctionalism.com/r/springs.json",
-        "https://www.fluidfunctionalism.com/r/tokens.json"
+        "https://pilipinas-interface.vercel.app/r/core.json"
       ],
       "categories": [
         "components"
@@ -73,12 +66,11 @@
     {
       "name": "field",
       "title": "Field",
-      "description": "Label + control + description / error row with aria-describedby wiring. The row every form uses.",
+      "description": "Label + control + description/error row with aria-describedby wiring. The building block every form row uses.",
       "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [
-        "https://www.fluidfunctionalism.com/r/springs.json",
-        "https://www.fluidfunctionalism.com/r/tokens.json"
+        "https://pilipinas-interface.vercel.app/r/core.json"
       ],
       "categories": [
         "components"
@@ -87,7 +79,7 @@
     {
       "name": "combobox",
       "title": "Combobox",
-      "description": "Type-to-filter field, keyboard highlight, spring open/close, fluid hover. Philippine-context consumer-injected options.",
+      "description": "Type-to-filter field with keyboard highlight, spring open/close and fluid hover. Consumer-injected options.",
       "type": "registry:ui",
       "dependencies": [
         "motion",
@@ -95,9 +87,107 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://www.fluidfunctionalism.com/r/springs.json",
-        "https://www.fluidfunctionalism.com/r/tokens.json",
-        "https://www.fluidfunctionalism.com/r/base/combobox.json"
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "description": "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary.",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Hover/focus popup with key-cap shortcut row, motion pointer, spring open/close and reduced-motion fallbacks.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Tabs with a sliding active pill (spring), fluid hover and keyboard navigation. Sizes via the shared size context.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "Modal dialog with spring scale-in/out, esc and outside-press close, focus trap and a close button. Composes the Button primitive.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "Single-select field with typeahead, spring popup, animated checkmark acknowledgment and consumer-injected options.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/scroll-area.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "description": "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json",
+        "https://pilipinas-interface.vercel.app/r/tooltip.json",
+        "https://pilipinas-interface.vercel.app/r/scroll-area.json"
       ],
       "categories": [
         "components"

@@ -1,5 +1,17 @@
 // Pilipinas Interface — registry build
 // Emits public/r/<name>.json items and public/r/registry.json.
+//
+// Items never reference third-party registries. Every @pilipinas item ships
+// against this repo's own copies of the shared runtime (the "core" item), so
+// a consumer's install is fully self-contained: no surprise writes from
+// fluidfunctionalism.com, and our HugeIcons context never gets clobbered by
+// another registry's lucide-based icon-context.
+//
+// Usage:
+//   node scripts/build-registry.mjs                  # production URLs (committed artifacts)
+//   SITE_URL=http://localhost:3000 node scripts/build-registry.mjs
+//     ^ for local smoke tests only — the committed site/r/*.json must be
+//     regenerated with the default SITE_URL before committing.
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -8,54 +20,62 @@ const ROOT = resolve(import.meta.dirname, "..");
 const PUBLIC = resolve(ROOT, "public", "r");
 mkdirSync(PUBLIC, { recursive: true });
 
+const SITE_URL = (process.env.SITE_URL ?? "https://pilipinas-interface.vercel.app").replace(/\/$/, "");
+const self = (name) => `${SITE_URL}/r/${name}.json`;
+
 function src(rel) { return readFileSync(resolve(ROOT, rel), "utf-8"); }
 
-const FLUID = "https://www.fluidfunctionalism.com/r";
-const f = (name) => `${FLUID}/${name}.json`;
-const fb = (name) => `${FLUID}/base/${name}.json`;
-
+// Shared runtime bundled by the "core" item. These are verbatim repo copies —
+// never edit them just to fix the registry; fix the source and regenerate.
 const SHARED_FILES = [
-  { name: "utils",            target: "lib/utils.ts",          deps: ["clsx", "tailwind-merge"] },
-  { name: "springs",          target: "lib/springs.ts" },
-  { name: "fluid-provider",   target: "lib/fluid-provider.tsx",deps: ["motion"] },
-  { name: "font-weight",      target: "lib/font-weight.ts" },
-  { name: "shape-context",    target: "lib/shape-context.tsx" },
-  { name: "size-context",     target: "lib/size-context.tsx" },
-  { name: "icon-context",     target: "lib/icon-context.tsx" },
-  { name: "icons-hugeicons",  target: "lib/icons-hugeicons.tsx",deps: ["@hugeicons/react", "@hugeicons/core-free-icons"] },
-  { name: "omit",             target: "lib/omit.ts" },
-  { name: "elevated",         target: "lib/elevated.tsx" },
-  { name: "popup",            target: "lib/popup.ts" },
-  { name: "surface-context",  target: "lib/surface-context.tsx" },
-  { name: "surface-classes",  target: "lib/surface-classes.ts" },
-  { name: "type-scale",       target: "lib/type-scale.ts" },
-  { name: "key-cap",          target: "lib/key-cap.tsx" },
-  { name: "use-fluid-hover",  target: "hooks/use-fluid-hover.ts" },
-  { name: "use-merge-split",  target: "hooks/use-merge-split.tsx" },
-  { name: "use-touch-primary",target: "hooks/use-touch-primary.tsx" },
-  { name: "use-keyboard-nav-gate",target:"hooks/use-keyboard-nav-gate.ts" },
-  { name: "fluid-hover-highlight",target:"components/fluid-hover-highlight.tsx" },
+  { target: "lib/utils.ts", deps: ["clsx", "tailwind-merge"] },
+  { target: "lib/springs.ts" },
+  { target: "lib/fluid-provider.tsx", deps: ["motion"] },
+  { target: "lib/font-weight.ts" },
+  { target: "lib/shape-context.tsx" },
+  { target: "lib/size-context.tsx" },
+  { target: "lib/icon-context.tsx" },
+  { target: "lib/icons-hugeicons.tsx", deps: ["@hugeicons/react", "@hugeicons/core-free-icons"] },
+  { target: "lib/omit.ts" },
+  { target: "lib/elevated.tsx" },
+  { target: "lib/popup.ts" },
+  { target: "lib/surface-context.tsx" },
+  { target: "lib/surface-classes.ts" },
+  { target: "lib/type-scale.ts" },
+  { target: "lib/key-cap.tsx" },
+  { target: "hooks/use-fluid-hover.ts" },
+  { target: "hooks/use-merge-split.tsx", deps: ["motion"] },
+  { target: "hooks/use-touch-primary.tsx" },
+  { target: "hooks/use-keyboard-nav-gate.ts" },
+  { target: "components/fluid-hover-highlight.tsx" },
 ];
 
-function readShipped(target) {
-  return src(target);
-}
+// registry:ui files this repo ships. Each is `components/ui/<name>.tsx`
+// in both repo and target, so cross-component `@/components/ui/<name>`
+// imports keep resolving for the consumer.
+const UI_ITEMS = [
+  "button", "input", "textarea", "field", "combobox",
+  "scroll-area", "tooltip", "tabs", "dialog", "select", "code-block",
+];
 
 const ITEMS = [
   {
     name: "core",
     title: "Pilipinas Interface Core",
     description:
-      "The shared lib + hook modules every Pilipinas Interface component depends on. Installed offline — no Fluid fetch required.",
+      "The shared lib + hook modules every Pilipinas Interface component depends on, copied from the same source. Installed offline — no registry round-trip required once it is in your project.",
     type: "registry:lib",
     dependencies: [
-      "motion", "next-themes", "class-variance-authority", "@base-ui/react",
-      "lucide-react", "@hugeicons/react", "@hugeicons/core-free-icons",
-      "clsx", "tailwind-merge",
+      "motion",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons",
+      "clsx",
+      "tailwind-merge",
     ],
+    registryDependencies: [],
     files: SHARED_FILES.map(({ target }) => ({
-      path: `registry/default/${target.startsWith("hooks/") ? "hooks" : "lib"}/${target.split("/").pop()}`,
-      content: readShipped(target),
+      path: `registry/default/${target}`,
+      content: src(target),
       type: "registry:lib",
       target,
     })),
@@ -65,15 +85,15 @@ const ITEMS = [
     name: "button",
     title: "Button",
     description:
-      "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes (default/compact/icon), loading state, and icon slots. Installed source — not a package dependency.",
+      "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source — not a package dependency.",
     type: "registry:ui",
     dependencies: ["motion", "@base-ui/react", "class-variance-authority"],
-    registryDependencies: [f("springs"), f("tokens"), fb("button")],
+    registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/button.tsx", content: src("components/ui/button.tsx"), type: "registry:ui", target: "components/ui/button.tsx" },
     ],
-    // The button file spins up two @keyframes; re-emit them verbatim here
-    // so the stdlib CSS utilities ship with the component.
+    // The button spins up two keyframes for its spinner; re-emit them so the
+    // classes it references resolve for consumers.
     css: {
       "@keyframes spinner-turn": { to: { transform: "rotate(360deg)" } },
       "@keyframes spinner-breathe": {
@@ -87,10 +107,10 @@ const ITEMS = [
     name: "input",
     title: "Input",
     description:
-      "Text input. Use <Field> to wrap it for label / description / error wiring.",
+      "Text input with hover-fill focus state. Use <Field> for label / description / error wiring.",
     type: "registry:ui",
     dependencies: [],
-    registryDependencies: [f("springs"), f("tokens")],
+    registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/input.tsx", content: src("components/ui/input.tsx"), type: "registry:ui", target: "components/ui/input.tsx" },
     ],
@@ -99,11 +119,10 @@ const ITEMS = [
   {
     name: "textarea",
     title: "Textarea",
-    description:
-      "Multi-line text field. Use <Field> to wrap it for label / description / error wiring.",
+    description: "Multi-line text field. Use with <Field> for label / description / error wiring.",
     type: "registry:ui",
     dependencies: [],
-    registryDependencies: [f("springs"), f("tokens")],
+    registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/textarea.tsx", content: src("components/ui/textarea.tsx"), type: "registry:ui", target: "components/ui/textarea.tsx" },
     ],
@@ -112,11 +131,10 @@ const ITEMS = [
   {
     name: "field",
     title: "Field",
-    description:
-      "Label + control + description / error row with aria-describedby wiring. The row every form uses.",
+    description: "Label + control + description/error row with aria-describedby wiring. The building block every form row uses.",
     type: "registry:ui",
     dependencies: [],
-    registryDependencies: [f("springs"), f("tokens")],
+    registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/field.tsx", content: src("components/ui/field.tsx"), type: "registry:ui", target: "components/ui/field.tsx" },
     ],
@@ -126,18 +144,110 @@ const ITEMS = [
     name: "combobox",
     title: "Combobox",
     description:
-      "Type-to-filter field, keyboard highlight, spring open/close, fluid hover. Philippine-context consumer-injected options.",
+      "Type-to-filter field with keyboard highlight, spring open/close and fluid hover. Consumer-injected options.",
     type: "registry:ui",
     dependencies: ["motion", "@base-ui/react", "class-variance-authority"],
-    registryDependencies: [f("springs"), f("tokens"), fb("combobox")],
+    registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/combobox.tsx", content: src("components/ui/combobox.tsx"), type: "registry:ui", target: "components/ui/combobox.tsx" },
     ],
     categories: ["components"],
   },
+  {
+    name: "scroll-area",
+    title: "Scroll Area",
+    description:
+      "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary.",
+    type: "registry:ui",
+    dependencies: ["@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/scroll-area.tsx", content: src("components/ui/scroll-area.tsx"), type: "registry:ui", target: "components/ui/scroll-area.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "tooltip",
+    title: "Tooltip",
+    description:
+      "Hover/focus popup with key-cap shortcut row, motion pointer, spring open/close and reduced-motion fallbacks.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/tooltip.tsx", content: src("components/ui/tooltip.tsx"), type: "registry:ui", target: "components/ui/tooltip.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "tabs",
+    title: "Tabs",
+    description:
+      "Tabs with a sliding active pill (spring), fluid hover and keyboard navigation. Sizes via the shared size context.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/tabs.tsx", content: src("components/ui/tabs.tsx"), type: "registry:ui", target: "components/ui/tabs.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "dialog",
+    title: "Dialog",
+    description:
+      "Modal dialog with spring scale-in/out, esc and outside-press close, focus trap and a close button. Composes the Button primitive.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core"), self("button")],
+    files: [
+      { path: "registry/default/ui/dialog.tsx", content: src("components/ui/dialog.tsx"), type: "registry:ui", target: "components/ui/dialog.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "select",
+    title: "Select",
+    description:
+      "Single-select field with typeahead, spring popup, animated checkmark acknowledgment and consumer-injected options.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react", "class-variance-authority"],
+    registryDependencies: [self("core"), self("scroll-area")],
+    files: [
+      { path: "registry/default/ui/select.tsx", content: src("components/ui/select.tsx"), type: "registry:ui", target: "components/ui/select.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "code-block",
+    title: "Code Block",
+    description:
+      "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    registryDependencies: [self("core"), self("button"), self("tooltip"), self("scroll-area")],
+    files: [
+      { path: "registry/default/ui/code-block.tsx", content: src("components/ui/code-block.tsx"), type: "registry:ui", target: "components/ui/code-block.tsx" },
+    ],
+    categories: ["components"],
+  },
 ];
 
-mkdirSync(PUBLIC, { recursive: true });
+// Guard: nothing may reach back out to a third-party registry.
+for (const item of ITEMS) {
+  for (const dep of item.registryDependencies ?? []) {
+    if (!dep.startsWith(SITE_URL)) {
+      throw new Error(`${item.name}: registryDependency "${dep}" does not point at ${SITE_URL}`);
+    }
+  }
+}
+
+// Guard: every embedded UI item must exist on disk in this repo.
+const missing = UI_ITEMS.filter((name) => !ITEMS.some((item) => item.name === name));
+if (missing.length > 0) {
+  throw new Error(`missing registry items: ${missing.join(", ")}`);
+}
+
 for (const item of ITEMS) {
   const file = resolve(PUBLIC, `${item.name}.json`);
   writeFileSync(file, JSON.stringify(item, null, 2) + "\n");
@@ -153,4 +263,4 @@ const index = {
 };
 writeFileSync(resolve(PUBLIC, "registry.json"), JSON.stringify(index, null, 2) + "\n");
 
-console.log(`Wrote ${ITEMS.length} items to public/r/`);
+console.log(`Wrote ${ITEMS.length} items to public/r/ (registryDependencies -> ${SITE_URL})`);

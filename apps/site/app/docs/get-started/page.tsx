@@ -26,8 +26,8 @@ export default function GetStartedPage() {
       <h2>What you get</h2>
       <ul>
         <li>Source files under <code>components/ui/button.tsx</code>, owned by your repo</li>
-        <li>Fluid Functionalism runtime in <code>lib/</code> and <code>hooks/</code></li>
-        <li>Tailwind <code>@theme</code> blocks injected into your <code>globals.css</code></li>
+        <li>The shared runtime in <code>lib/</code> and <code>hooks/</code>, via the <code>@pilipinas/core</code> item — no third-party registry fetch</li>
+        <li>Only the CSS the component needs: Button injects its spinner keyframes into <code>globals.css</code></li>
         <li>An <code>npx shadcn@latest doctor</code> that comes back clean</li>
       </ul>
 

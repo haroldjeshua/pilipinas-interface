@@ -23,18 +23,36 @@ export default function RegistryPage() {
       <h2>Install components</h2>
       <div className="not-prose my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/textarea" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/combobox" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/scroll-area" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/tooltip" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/tabs" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/dialog" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/select" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
       </div>
+
+      <h2>The core item</h2>
+      <p>
+        Every component pulls in <code>@pilipinas/core</code> automatically: the shared lib and
+        hooks (<code>utils</code>, <code>springs</code>, shape and size contexts, the HugeIcons
+        <code>icon-context</code>, <code>fluid-provider</code>, <code>popup</code>, elevation,
+        surface classes, the type scale). Nothing reaches out to a third-party registry, so what
+        you install is exactly what ships in this repo.
+      </p>
 
       <h2>What the install does</h2>
       <ul>
-        <li>Writes <code>components/ui/{`{button,input,textarea,field,combobox}`}.tsx</code> into your project</li>
-        <li>Writes the shared Fluid runtime to <code>lib/</code> and <code>hooks/</code></li>
-        <li>Registers the Tailwind <code>@theme</code> blocks from Fluid in your <code>globals.css</code></li>
-        <li>Targets <code>@/</code> alias via your <code>components.json</code></li>
+        <li>
+          Writes <code>components/ui/{`{button,input,textarea,field,combobox,scroll-area,tooltip,tabs,dialog,select,code-block}`}.tsx</code> into your project
+        </li>
+        <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
+        <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>
+        <li>Cross-component imports (<code>dialog</code> → <code>button</code>, <code>code-block</code> → <code>button</code>, <code>tooltip</code>, <code>scroll-area</code>, <code>select</code> → <code>scroll-area</code>) resolve inside your project — no registry round-trip after the first install</li>
+        <li>Targets the <code>@/</code> alias from your <code>components.json</code></li>
       </ul>
 
       <h2>Why a registry, not packages</h2>
