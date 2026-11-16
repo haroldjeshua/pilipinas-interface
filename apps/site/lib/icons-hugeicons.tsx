@@ -78,6 +78,7 @@ import HiTag from "@hugeicons/core-free-icons/Tag01Icon";
 // sliders glyph, next to the Columns button's sliders it read as a twin.
 import HiFilter from "@hugeicons/core-free-icons/FilterIcon";
 import HiGithub from "@hugeicons/core-free-icons/GithubIcon";
+import HiExternal from "@hugeicons/core-free-icons/ExternalLinkIcon";
 import type { IconComponent, IconComponentProps, IconName } from "@/lib/icon-context";
 
 // HugeIcons: wraps icon definition in HugeiconsIcon renderer
@@ -165,4 +166,5 @@ export const hugeiconsIcons: Record<IconName, IconComponent> = {
   tag: hugeicons(HiTag),
   filter: hugeicons(HiFilter),
   github: hugeicons(HiGithub),
+  external: hugeicons(HiExternal),
 };

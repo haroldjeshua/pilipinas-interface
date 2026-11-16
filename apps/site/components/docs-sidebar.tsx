@@ -34,7 +34,7 @@ const groups: Group[] = [
 
 export function DocsSidebar({ current }: { current?: string }) {
   const icons = useIcons();
-  const GithubIcon = icons.github;
+  const ExternalIcon = icons.external;
 
   return (
     <nav aria-label="Documentation" className="flex h-full flex-col gap-5 py-4">
@@ -80,13 +80,11 @@ export function DocsSidebar({ current }: { current?: string }) {
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800">
         <DocsThemeSegment />
         <a
-          href="https://github.com/haroldjeshua/pilipinas-interface"
-          rel="noreferrer"
-          aria-label="GitHub repository"
-          title="GitHub"
-          className="flex size-8 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+          href="/"
+          className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         >
-          <GithubIcon size={18} strokeWidth={1.5} aria-hidden />
+          Website
+          <ExternalIcon size={11} strokeWidth={1.5} aria-hidden />
         </a>
       </div>
     </nav>

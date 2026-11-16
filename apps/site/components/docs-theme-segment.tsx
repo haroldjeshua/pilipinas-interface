@@ -6,9 +6,9 @@ import { useIcons } from "@/lib/icon-context";
 
 type ThemePref = "light" | "dark" | "system";
 
-const options: { value: ThemePref; icon: "moon" | "sun" | "monitor"; label: string }[] = [
-  { value: "dark", icon: "moon", label: "Dark theme" },
+const options: { value: ThemePref; icon: "sun" | "moon" | "monitor"; label: string }[] = [
   { value: "light", icon: "sun", label: "Light theme" },
+  { value: "dark", icon: "moon", label: "Dark theme" },
   { value: "system", icon: "monitor", label: "System theme" },
 ];
 
@@ -51,7 +51,7 @@ export function DocsThemeSegment() {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className="inline-flex items-center rounded-md border border-neutral-200 p-1 dark:border-neutral-800"
+      className="inline-flex items-center gap-0.5 rounded-md border border-neutral-200 bg-neutral-50 p-1 dark:border-neutral-800 dark:bg-neutral-900/60"
     >
       {options.map((option) => {
         const Icon = icons[option.icon];
@@ -67,8 +67,8 @@ export function DocsThemeSegment() {
             onClick={() => apply(option.value)}
             className={
               active
-                ? "flex size-7 items-center justify-center rounded-sm bg-[var(--hover)] text-neutral-900 transition-colors dark:text-neutral-100"
-                : "flex size-7 items-center justify-center rounded-sm text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                ? "flex size-7 items-center justify-center rounded-sm bg-white text-neutral-900 shadow-sm ring-1 ring-neutral-200 transition-colors dark:bg-neutral-800 dark:text-neutral-100 dark:ring-neutral-700"
+                : "flex size-7 items-center justify-center rounded-sm text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-100"
             }
           >
             <Icon size={14} strokeWidth={1.5} aria-hidden />

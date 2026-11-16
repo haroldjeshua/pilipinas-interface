@@ -39,7 +39,7 @@ export type IconName =
   | "pencil" | "scaling" | "skip-forward" | "corner-down-right" | "corner-down-left"
   | "panel-left" | "panel-right" | "chevrons-up-down" | "more-horizontal" | "more-vertical" | "calendar" | "folder"
   | "sliders-horizontal" | "info" | "circle-alert" | "file" | "minus"
-  | "maximize" | "minimize" | "grip-vertical" | "tag" | "filter" | "github";
+  | "maximize" | "minimize" | "grip-vertical" | "tag" | "filter" | "github" | "external";
 
 export const defaultIcons: Record<IconName, IconComponent> = hugeiconsIcons;
 
