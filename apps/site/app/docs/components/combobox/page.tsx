@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { InstallCommand } from "@/components/copy-button";
 import { ComboboxDemo } from "./combobox-demo";
+import { LocationDemo } from "./location-demo";
 
 export const metadata: Metadata = {
   title: "Combobox",
@@ -31,6 +32,16 @@ export default function ComboboxPage() {
         categories — but small enough to enumerate. For a closed set of three to seven, use a
         select or segmented control instead.
       </p>
+
+      <h2>For Philippine locations</h2>
+      <p>
+        Administrative region selection from the PSGC hierarchy. Provinces, cities and barangays
+        are injected by the consumer from a verified PSA export (quarterly, no official API) — they
+        are never bundled stale.
+      </p>
+      <div className="not-prose my-4 w-72">
+        <LocationDemo />
+      </div>
     </article>
   );
 }
