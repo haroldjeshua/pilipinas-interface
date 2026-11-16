@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Newsreader } from "next/font/google";
 import { Providers } from "@/components/providers";
-import { SiteHeader } from "@/components/site-header";
+import { HeaderGate } from "@/components/header-gate";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
 
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
-        <SiteHeader action={<ThemeToggle />} />
+        <HeaderGate action={<ThemeToggle />} />
         <Providers>{children}</Providers>
         <AgentationWrapper />
       </body>

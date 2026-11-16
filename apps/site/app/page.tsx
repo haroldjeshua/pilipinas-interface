@@ -1,43 +1,87 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/site-header";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-col px-4">
-      <section className="flex min-h-[calc(100svh-3rem)] flex-col justify-center py-16">
-        <div className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-neutral-900 text-neutral-50 dark:bg-neutral-100 dark:text-neutral-900">
+    <main className="mx-auto flex max-w-6xl flex-col px-6">
+      {/* ── Brand strip ─────────────────────────────────────────────── */}
+      <header className="flex h-14 items-center justify-between border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center gap-2 text-[13px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
           <LogoMark />
+          Pilipinas Interface
         </div>
-        <h1 className="text-[42px] font-semibold leading-[1.02] tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-6xl">
-          Pilipinas<br />Interface
-        </h1>
-        <p className="mt-5 max-w-md text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
-          A design and component system for interfaces built in the
-          Philippines — foundations, components, and patterns, installed
-          with the shadcn CLI.
-        </p>
-        <div className="mt-8 flex items-center gap-3">
-          <Link
-            href="/docs/get-started"
-            className="inline-flex h-9 items-center rounded-md bg-neutral-900 px-4 text-[13px] font-medium text-neutral-50 transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
-          >
-            Get Started
+        <nav className="flex items-center gap-4 text-[12px] text-neutral-600 dark:text-neutral-400">
+          <Link href="/docs" className="rounded-md px-2 py-1 hover:bg-[var(--hover)] hover:text-neutral-900 dark:hover:text-neutral-100">
+            Documentation
           </Link>
-          <Link
-            href="/docs/components/button"
-            className="inline-flex h-9 items-center rounded-md border border-neutral-200 px-4 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-900"
-          >
-            Button
-          </Link>
+          <a href="https://github.com/haroldjeshua/pilipinas-interface" rel="noreferrer" className="rounded-md px-2 py-1 hover:bg-[var(--hover)] hover:text-neutral-900 dark:hover:text-neutral-100">
+            GitHub
+          </a>
+        </nav>
+      </header>
+
+      {/* ── Hero ────────────────────────────────────────────────────── */}
+      <section className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16 lg:py-24">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">
+              A design and component system
+            </p>
+            <h1 className="mt-3 text-balance font-display text-[48px] font-medium leading-[0.98] tracking-[-0.02em] text-neutral-900 dark:text-neutral-50 sm:text-[72px] lg:text-[88px]">
+              Interfaces<br />that behave<br />like the intent.
+            </h1>
+            <p className="mt-6 max-w-md text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
+              A Philippines-led component system — springs, surfaces, type scale — installed with
+              the shadcn CLI. Copy the source, own the result.
+            </p>
+            <div className="mt-8 flex items-center gap-3">
+              <Link
+                href="/docs/get-started"
+                className="inline-flex h-10 items-center rounded-md bg-neutral-900 px-5 text-[13px] font-medium text-neutral-50 transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
+              >
+                Get started
+              </Link>
+              <Link
+                href="/docs/components/button"
+                className="inline-flex h-10 items-center rounded-md border border-neutral-200 px-5 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-900"
+              >
+                Browse components
+              </Link>
+            </div>
+          </div>
+
+          {/* ── Specimen grid: one page, three components, real behavior ── */}
+          <div className="flex w-full max-w-md flex-col gap-3 rounded-xl border border-neutral-200 bg-neutral-50/40 p-4 dark:border-neutral-800 dark:bg-neutral-900/30 lg:max-w-sm">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">
+              Specimen
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="primary">Publish</Button>
+              <Button variant="secondary">Preview</Button>
+              <Button variant="ghost">Discard</Button>
+            </div>
+            <Input placeholder="Declare intent…" />
+            <p className="text-[11px] text-neutral-500">
+              Springs, focus rings, <code className="font-mono">aria-live</code> announcements — not overlays.
+            </p>
+          </div>
         </div>
-        <dl className="mt-14 grid max-w-lg grid-cols-2 gap-6 border-t border-neutral-200 pt-6 text-[12px] text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+
+        {/* ── Distribution line ──────────────────────────────────────── */}
+        <dl className="mt-16 flex flex-col gap-6 border-t border-neutral-200 pt-8 text-[12px] dark:border-neutral-800 md:flex-row md:items-center md:justify-between">
           <div>
             <dt className="font-medium text-neutral-700 dark:text-neutral-300">Distribution</dt>
-            <dd className="mt-1">shadcn registry + copyable source</dd>
+            <dd className="mt-0.5 text-neutral-500 dark:text-neutral-400">shadcn registry + copyable source</dd>
           </div>
           <div>
             <dt className="font-medium text-neutral-700 dark:text-neutral-300">Primitives</dt>
-            <dd className="mt-1">Radix / Base UI, motion via springs</dd>
+            <dd className="mt-0.5 text-neutral-500 dark:text-neutral-400">Base UI, motion springs</dd>
+          </div>
+          <div>
+            <dt className="font-medium text-neutral-700 dark:text-neutral-300">Font</dt>
+            <dd className="mt-0.5 font-serif text-neutral-700 dark:text-neutral-300">Inter · Newsreader</dd>
           </div>
         </dl>
       </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CommandMenu,
@@ -16,14 +17,17 @@ import { KeyCaps } from "@/lib/key-cap";
 
 const pages: readonly CommandMenuItemData[] = [
   { value: "/", label: "Home", description: "Overview and highlights", group: "Pages", keywords: ["overview", "landing"] },
-  { value: "/docs/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Pages", keywords: ["install", "shadcn", "setup"] },
-  { value: "/docs/foundation", label: "Foundation", description: "Surfaces, type scale and motion", group: "Pages", keywords: ["surfaces", "colors", "typography", "motion"] },
+  { value: "/docs", label: "Overview", description: "Documentation catalog", group: "Pages", keywords: ["index", "catalog"] },
+  { value: "/docs/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
+  { value: "/docs/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
+  { value: "/docs/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
+  { value: "/docs/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
   { value: "/docs/components/button", label: "Button", description: "Variants, sizes, press behavior", group: "Components", keywords: ["cta", "action"] },
   { value: "/docs/components/field", label: "Text Field", description: "Label, helper, error contract", group: "Components", keywords: ["input", "form", "label"] },
   { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
 ];
 
-export function SiteSearch() {
+export function DocsSearch() {
   const router = useRouter();
   const icons = useIcons();
   const SearchIcon = icons.search;
@@ -34,14 +38,14 @@ export function SiteSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Search documentation"
-        className="flex h-8 items-center gap-2 rounded-md border border-neutral-200 px-2 text-[12px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none dark:border-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-100"
+        aria-label="Search the docs"
+        className="flex h-8 w-full items-center justify-between rounded-md border border-neutral-200 bg-neutral-50 px-2 text-[12px] text-neutral-500 transition-colors hover:bg-neutral-100 focus-visible:outline-none dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400 dark:hover:bg-neutral-800"
       >
-        <SearchIcon size={14} strokeWidth={1.5} aria-hidden />
-        <span className="hidden sm:inline">Search</span>
-        <span className="hidden items-center md:inline-flex">
-          <KeyCaps keys="mod+k" />
+        <span className="flex items-center gap-2">
+          <SearchIcon size={13} strokeWidth={1.5} aria-hidden />
+          Search
         </span>
+        <KeyCaps keys="mod+k" />
       </button>
       <CommandMenuDialog
         open={open}

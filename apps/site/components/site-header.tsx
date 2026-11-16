@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SiteSearch } from "@/components/site-search";
 
 export function LogoMark() {
   return (
@@ -28,7 +27,7 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
           <Link href="/docs/components/button" className="transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
             Components
           </Link>
-          <SiteSearch />
+
           <a
             href="https://github.com/haroldjeshua/pilipinas-interface"
             className="transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
