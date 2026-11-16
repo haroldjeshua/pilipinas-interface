@@ -17,6 +17,7 @@ export const docNav: DocNavGroup[] = [
     title: "Components",
     items: [
       { label: "Button", href: "/docs/components/button" },
+      { label: "Text Field", href: "/docs/components/field" },
       { label: "Combobox", href: "/docs/components/combobox" },
     ],
   },
