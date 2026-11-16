@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AgentationWrapper } from "@/components/agentation-wrapper";
 import { Inter } from "next/font/google";
 
 const inter = Inter({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
         <SiteHeader action={<ThemeToggle />} />
         <Providers>{children}</Providers>
+        <AgentationWrapper />
       </body>
     </html>
   );
