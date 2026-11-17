@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
 import { useIcons } from "@/lib/icon-context";
 
 type ThemePref = "light" | "dark" | "system";
@@ -20,13 +19,12 @@ function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["class", "style"],
   });
   return () => observer.disconnect();
 }
 
 export function DocsThemeSegment() {
-  const { setTheme } = useTheme();
   const icons = useIcons();
 
   const stored = useSyncExternalStore(
@@ -37,14 +35,14 @@ export function DocsThemeSegment() {
 
   function apply(pref: ThemePref) {
     const isDark = pref === "dark" || (pref === "system" && systemIsDark());
-    document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.style.setProperty("color-scheme", isDark ? "dark" : "light");
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.style.setProperty("color-scheme", isDark ? "dark" : "light");
     try {
       localStorage.setItem("theme", pref);
     } catch {
       // private mode — the in-memory class still works
     }
-    setTheme(pref);
   }
 
   return (
