@@ -18,6 +18,12 @@ const catalog = [
     ],
   },
   {
+    group: "Research",
+    items: [
+      { label: "Research index", href: "/docs/research", note: "Five notes; assumptions before components", status: "Ready" as const },
+    ],
+  },
+  {
     group: "Implementations",
     items: [
       { label: "Scholarship Application", href: "/docs/implementation", note: "Worked flow, registry-composed, PH-service shaped", status: "Ready" as const },

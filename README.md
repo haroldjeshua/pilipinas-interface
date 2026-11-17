@@ -19,9 +19,10 @@ Early. `@pilipinas/*` ships registry items (components + `core` runtime) includi
 - Filipino builders first; Philippine public-service context is a consumer, not the project's skin.
 - Built on [Fluid Functionalism](https://www.fluidfunctionalism.com/) (MIT, Micka Touillaud); see [ATTRIBUTION.md](./ATTRIBUTION.md).
 
-## Contributing
+## Working files
 
-[CONTRIBUTING.md](./CONTRIBUTING.md): the one-sentence admission rule and the smoke-install acceptance check.
+- [SKILL.md](./SKILL.md); the same instinct as this README, packaged for agents: registry install commands, the item map, the fixed rules, and how to verify a component actually ships.
+- [CONTRIBUTING.md](./CONTRIBUTING.md); the one-sentence admission rule and the smoke-install acceptance check.
 
 ## License
 
