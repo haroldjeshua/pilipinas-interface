@@ -7,9 +7,7 @@ import {
   BreadcrumbLink,
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
-import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Checkbox } from "@/components/ui/checkbox";
 
 /**
  * Decorative cluster for the landing page: registry components shown the
@@ -36,21 +34,32 @@ export function HomeCollage() {
         </Breadcrumb>
       </div>
 
-      {/* Badge pair: the two states a citizen sees on their application */}
-      <div className="absolute right-[0%] top-[46%] flex rotate-[2deg] flex-col gap-1.5">
-        <Badge color="amber" variant="solid">For review</Badge>
-        <Badge color="emerald" variant="solid">Released</Badge>
-      </div>
-
       {/* Switch specimen: consent preference rendered as a row */}
-      <div className="absolute left-[0%] top-[68%] -rotate-[2deg] rounded-xl border border-black/[0.08] bg-white px-3 py-2 shadow-sm dark:border-white/[0.09] dark:bg-neutral-800">
+      <div className="absolute left-[-1%] top-[68%] -rotate-[2deg] rounded-xl border border-black/[0.08] bg-white px-3 py-2 shadow-sm dark:border-white/[0.09] dark:bg-neutral-800">
         <Switch checked onToggle={() => undefined} label="DSWD cross-check" size="compact" />
       </div>
 
-      {/* Checkbox specimen: the certification every application makes */}
-      <div className="absolute right-[6%] top-[72%] flex rotate-[1deg] items-center gap-2 rounded-xl border border-black/[0.08] bg-white px-3 py-2 shadow-sm dark:border-white/[0.09] dark:bg-neutral-800">
-        <Checkbox defaultChecked onCheckedChange={() => undefined} />
-        <span className="text-[11px] text-neutral-600 dark:text-neutral-300">I certify this is true</span>
+      {/* Receipt: closes the cycle the /docs/implementation flow opens */}
+      <div
+        aria-hidden="true"
+        className="absolute right-[-2%] top-[52%] w-52 rotate-[2deg] rounded-sm border border-neutral-200 bg-neutral-50 text-[10px] shadow-lg dark:border-neutral-700 dark:bg-neutral-800"
+      >
+        <div className="border-b border-dashed border-neutral-300 px-3 py-1.5 text-[8px] uppercase tracking-[0.18em] text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
+          e-gov receipt · Republic of the Philippines
+        </div>
+        <dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-0.5 px-3 py-2 text-neutral-700 dark:text-neutral-200">
+          <dt className="text-neutral-500 dark:text-neutral-400">Grant</dt>
+          <dd className="text-right font-mono">2026-0271</dd>
+          <dt className="text-neutral-500 dark:text-neutral-400">Program</dt>
+          <dd className="text-right">Scholarships 2026</dd>
+          <dt className="text-neutral-500 dark:text-neutral-400">Amount</dt>
+          <dd className="text-right font-mono">₱12,000</dd>
+        </dl>
+        <div className="border-t border-dashed border-neutral-300 px-3 py-1.5 text-center dark:border-neutral-700">
+          <span className="inline-flex rotate-[-1.5deg] items-center gap-1 rounded-[3px] border border-emerald-300 bg-emerald-50 px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400">
+            ✓ Released
+          </span>
+        </div>
       </div>
     </>
   );
