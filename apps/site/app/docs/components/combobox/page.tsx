@@ -12,12 +12,12 @@ export default function ComboboxPage() {
   return (
     <DocsArticle kicker="Components" title="Combobox" lede="Type to filter, arrow to move, Enter to pick. The list lives one keyboard journey away; never a separate dialog, never a dead end with no results.">
 
-      <div className="not-prose my-5 max-w-xs">
+      <div className="not-typeset my-5 max-w-xs">
         <ComboboxDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/combobox" />
       </div>
 
@@ -34,7 +34,7 @@ export default function ComboboxPage() {
         are injected by the consumer from a verified PSA export (quarterly, no official API); they
         are never bundled stale.
       </p>
-      <div className="not-prose my-4 w-72">
+      <div className="not-typeset my-4 w-72">
         <LocationDemo />
       </div>
     </DocsArticle>

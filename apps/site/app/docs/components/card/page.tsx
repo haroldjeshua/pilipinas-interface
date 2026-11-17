@@ -14,12 +14,12 @@ export default function CardPage() {
       title="Card"
       lede="A surface, not a frame: header/title/description, optional media and actions, fluid slot separation. Tiles for dashboards, applicant summaries and records."
     >
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <CardDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/card" />
       </div>
 

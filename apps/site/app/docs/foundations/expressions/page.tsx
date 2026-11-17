@@ -24,7 +24,7 @@ export default function ExpressionsPage() {
       </p>
 
       <h2>PH-GOV expression</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/ph-gov-theme" />
       </div>
       <p>
@@ -36,7 +36,7 @@ export default function ExpressionsPage() {
       </p>
 
       <h2>What the expression covers</h2>
-      <table className="not-prose my-4 w-full text-[12px]">
+      <table className="not-typeset my-4 w-full text-[12px]">
         <thead>
           <tr className="text-left text-neutral-500">
             <th className="py-2 pr-4 font-medium">Family</th>
