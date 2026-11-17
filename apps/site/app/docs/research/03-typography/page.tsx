@@ -21,7 +21,7 @@ export default function Research03TypographyPage() {
       </ul>
 
       <h2>Measure and line height</h2>
-      <table className="not-prose my-4 w-full text-[12px]">
+      <table className="not-typeset my-4 w-full text-[12px]">
         <thead>
           <tr className="text-left text-neutral-500">
             <th className="py-2 pr-4 font-medium">Context</th>

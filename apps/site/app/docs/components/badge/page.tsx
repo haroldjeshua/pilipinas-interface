@@ -14,7 +14,7 @@ export default function BadgePage() {
       title="Badge"
       lede="State you scan before you read: status of an application, a subscription flag, a notice. Shrinks to its box and trims its label with an ellipsis."
     >
-      <div className="not-prose my-5 flex flex-wrap items-center gap-2">
+      <div className="not-typeset my-5 flex flex-wrap items-center gap-2">
         <Badge color="amber">For review</Badge>
         <Badge color="emerald">Published</Badge>
         <Badge color="blue">Budget approved</Badge>
@@ -24,7 +24,7 @@ export default function BadgePage() {
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/badge" />
       </div>
 

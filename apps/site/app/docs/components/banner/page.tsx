@@ -14,12 +14,12 @@ export default function BannerPage() {
       title="Banner"
       lede="Citizen-facing advisories: release schedules, payment deadlines, maintenance windows. Collapses on dismiss so content below slides up; never a dead overlay that eats the fold."
     >
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <BannerDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
       </div>
 

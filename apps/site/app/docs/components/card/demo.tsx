@@ -10,7 +10,7 @@ import {
 
 export function CardDemo() {
   return (
-    <div className="not-prose grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="not-typeset grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle>Scholarships</CardTitle>
