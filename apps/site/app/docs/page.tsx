@@ -1,104 +1,123 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
+import { IconsTile } from "@/components/icons-tile";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Documentation",
 };
 
-const catalog = [
-  {
-    group: "Foundation",
-    items: [
-      { label: "Get Started", href: "/docs/get-started", note: "Install the CLI, requirements, first install", status: "Ready" as const },
-      { label: "Colors", href: "/docs/colors", note: "Surface ladder, accent, destructive", status: "Ready" as const },
-      { label: "Typography", href: "/docs/typography", note: "Display, text and mono roles", status: "Ready" as const },
-      { label: "Icons", href: "/docs/icons", note: "HugeIcons slot map", status: "Ready" as const },
-      { label: "Expressions", href: "/docs/foundations/expressions", note: "Opt-in PH-GOV theme layer; never the default", status: "Ready" as const },
-    ],
-  },
-  {
-    group: "Research",
-    items: [
-      { label: "Research index", href: "/docs/research", note: "Five notes; assumptions before components", status: "Ready" as const },
-    ],
-  },
-  {
-    group: "Implementations",
-    items: [
-      { label: "Scholarship Application", href: "/docs/implementation", note: "Worked flow, registry-composed, PH-service shaped", status: "Ready" as const },
-    ],
-  },
-  {
-    group: "Patterns",
-    items: [
-      { label: "Location Selector", href: "/docs/patterns/ph-address-input", note: "PSGC address cascade, consumer-injected", status: "Ready" as const },
-    ],
-  },
-  {
-    group: "Components",
-    items: [
-      { label: "Accordion", href: "/docs/components/accordion", note: "FAQ-style progressive disclosure, spring chevron", status: "Ready" as const },
-      { label: "Badge", href: "/docs/components/badge", note: "Status label for tables and lists", status: "Ready" as const },
-      { label: "Banner", href: "/docs/components/banner", note: "Citizen advisories, dismiss collapses cleanly", status: "Ready" as const },
-      { label: "Breadcrumb", href: "/docs/components/breadcrumb", note: "Overflow trail for nested admin surfaces", status: "Ready" as const },
-      { label: "Button", href: "/docs/components/button", note: "Primary action; press-flatten, no layout shift", status: "Ready" as const },
-      { label: "Card", href: "/docs/components/card", note: "One shape for dashboard tiles and records", status: "Ready" as const },
-      { label: "Checkbox", href: "/docs/components/checkbox", note: "Requirement checklists, consent rows", status: "Ready" as const },
-      { label: "Table", href: "/docs/components/table", note: "Applicant ledger, dense by default", status: "Ready" as const },
-      { label: "Radio Group", href: "/docs/components/radio-group", note: "Single-select channel choice", status: "Ready" as const },
-      { label: "Scroll Area", href: "/docs/components/scroll-area", note: "Bespoke scrollbars; scroll-fade edges", status: "Ready" as const },
-      { label: "Switch", href: "/docs/components/switch", note: "Preference toggle, mobile-holdable", status: "Ready" as const },
-      { label: "Combobox", href: "/docs/components/combobox", note: "Type to filter, keyboard-first pick", status: "Draft" as const },
-      { label: "Text Field", href: "/docs/components/field", note: "Label / helper / error contract, aria-wired", status: "Ready" as const },
-    ],
-  },
-];
+const tile =
+  "group flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-700";
+
+const tileCaption = "mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100";
+const tileNote = "mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400";
 
 export default function DocsIndexPage() {
   return (
-    <DocsArticle kicker="Documentation" title="Pilipinas Interface" titleClassName="font-display">
-      <div className="my-6 flex flex-col gap-8">
-        {catalog.map((group) => (
-          <section key={group.group} aria-labelledby={`group-${group.group.toLowerCase()}`}>
-            <h2
-              id={`group-${group.group.toLowerCase()}`}
-              className="m-0 text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500"
-            >
-              {group.group}
-            </h2>
-            <ul className="m-0 mt-2 list-none divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 p-0 dark:divide-neutral-800 dark:border-neutral-800">
-              {group.items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-[var(--hover)]"
-                  >
-                    <span>
-                      <span className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100">
-                        {item.label}
-                      </span>
-                      <span className="mt-0.5 block text-[12px] text-neutral-500 dark:text-neutral-400">
-                        {item.note}
-                      </span>
-                    </span>
-                    <span
-                      className={
-                        item.status === "Ready"
-                          ? "rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
-                          : "rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400"
-                      }
-                    >
-                      {item.status}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+    <DocsArticle kicker="Pilipinas Interface" title="Pilipinas Interface" titleClassName="font-display">
+      <p>
+        The components, tokens, icons and guidelines every project on this registry ships from.
+        Open-source, copy-in source, installable with one shadcn command.
+      </p>
+
+      <div className="not-prose my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Link href="/docs/colors" className={tile} aria-label="Colors">
+          <div className="flex h-28 items-center justify-center gap-2">
+            <div className="size-9 rounded-lg" style={{ background: "var(--surface-1)", outline: "1px solid var(--border)" }} />
+            <div className="size-9 rounded-lg" style={{ background: "var(--surface-3)", outline: "1px solid var(--border)" }} />
+            <div className="size-9 rounded-lg" style={{ background: "var(--surface-5)", outline: "1px solid var(--border)" }} />
+            <div className="size-9 rounded-lg" style={{ background: "var(--surface-7)", outline: "1px solid var(--border)" }} />
+            <div className="size-9 rounded-lg bg-[var(--fluid-accent)]" />
+          </div>
+          <p className={tileCaption}>Colors</p>
+          <p className={tileNote}>Every surface, wash and ring. The ladder our components render on.</p>
+        </Link>
+
+        <Link href="/docs/typography" className={tile} aria-label="Typography">
+          <div className="flex h-28 flex-col items-center justify-center gap-1.5">
+            <span className="font-display text-[46px] font-medium leading-none text-neutral-900 dark:text-neutral-100">Aa</span>
+            <span className="font-sans text-[13px] text-neutral-500">Inter · size ladder · opsz axis</span>
+          </div>
+          <p className={tileCaption}>Typography</p>
+          <p className={tileNote}>Display, body, caption and micro roles. Variable weight axes, Filipino-aware leading.</p>
+        </Link>
+
+        <Link href="/docs/icons" className={tile} aria-label="Icons">
+          <IconsTile />
+          <p className={tileCaption}>Icons</p>
+          <p className={tileNote}>HugeIcons behind every role the components look up. Swap one provider to change all of them.</p>
+        </Link>
+
+        <Link href="/docs/foundations/expressions" className={tile} aria-label="Expressions">
+          <div className="flex h-28 flex-col items-center justify-center gap-2">
+            {[
+              { label: "verified", bg: "oklch(0.2 0.05 150)", tone: "oklch(0.762 0.206 147)" },
+              { label: "pending", bg: "oklch(0.2 0.05 80)", tone: "oklch(0.803 0.165 84)" },
+              { label: "official", bg: "oklch(0.2 0.05 260)", tone: "oklch(0.706 0.153 262)" },
+            ].map(({ label, bg, tone }) => (
+              <span
+                key={label}
+                className="inline-flex h-5 items-center rounded-full px-2 text-[10px] font-medium"
+                style={{ background: bg, color: tone }}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+          <p className={tileCaption}>Expressions</p>
+          <p className={tileNote}>Opt-in semantics for PH.GOV surfaces. Never the default; shape only if an audience demands it.</p>
+        </Link>
+
+        <Link href="/docs/components/button" className={tile} aria-label="Components">
+          <div className="flex h-28 flex-wrap items-center justify-center gap-2">
+            <Button variant="primary" size="compact">Publish</Button>
+            <Button variant="secondary" size="compact">Reject</Button>
+            <Button variant="ghost" size="compact">Draft</Button>
+          </div>
+          <p className={tileCaption}>Components</p>
+          <p className={tileNote}>Button, field, combobox, dialog and friends. Installed or copied, never forked as mystery cache.</p>
+        </Link>
+
+        <Link href="/docs/patterns/ph-address-input" className={tile} aria-label="Location Selector">
+          <div className="flex h-28 flex-col items-center justify-center gap-1">
+            {[
+              "Rehiyon",
+              "Lalawigan",
+              "Lungsod/Bayan",
+              "Barangay",
+            ].map((label) => (
+              <div
+                key={label}
+                className="w-36 rounded-md border border-neutral-200 px-2 py-0.5 text-[10px] text-neutral-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                {label}
+              </div>
+            ))}
+          </div>
+          <p className={tileCaption}>Location Selector</p>
+          <p className={tileNote}>PSGC cascade, consumer-injected data, Filipino-first labels by default.</p>
+        </Link>
       </div>
-      <p className="text-[12px] text-neutral-500">More components land as they pass review.</p>
+
+      <h2 id="why">Why these docs are public</h2>
+      <p>
+        Pilipinas Interface is built because Philippine public services deserve better than a decade
+        of hand-rolled forms and dropdowns. Every page on this site is written against the components
+        and tokens it ships, and every component ships source, not a package. There is no paywall
+        and there never will be. The one thing standing between this being useful or not is adoption.
+      </p>
+
+      <div className="not-prose mt-6 flex justify-end">
+        <Link
+          href="/docs/get-started"
+          className="inline-flex flex-col items-end rounded-xl bg-neutral-900 px-5 py-3 text-neutral-50 transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
+        >
+          <span className="text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">Next</span>
+          <span className="text-[13px] font-semibold">Get Started →</span>
+        </Link>
+      </div>
     </DocsArticle>
   );
 }
