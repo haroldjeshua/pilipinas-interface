@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { DocsArticle } from "@/components/docs-article";
+import { InstallCommand } from "@/components/copy-button";
+import { ApplicationDemo } from "./demo";
+
+export const metadata: Metadata = {
+  title: "Implementations",
+};
+
+export default function ImplementationPage() {
+  return (
+    <DocsArticle
+      kicker="Implementations"
+      title="Scholarship Application"
+      lede="This is what Pilipinas Interface is for. A barangay scholarship application composed entirely from the registry; every component installs into your project with one shadcn command."
+    >
+      <h2>The flow</h2>
+      <p>
+        About you → Location → Eligibility → Review and submit. Every control you touch below is a real component from <code>@pilipinas/*</code>, composing the same way it would in your codebase, not a prototype mock.
+      </p>
+      <div className="not-prose my-6">
+        <ApplicationDemo />
+      </div>
+
+      <h2>Install what this uses</h2>
+      <div className="not-prose my-4 flex flex-col gap-2">
+        <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/checkbox" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/radio-group" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/switch" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/badge" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/card" />
+      </div>
+
+      <h2>How this would ship to production</h2>
+      <ul>
+        <li>Swap the illustrative <code>DEMO_DATA</code> feed for your verified PSA PSGC export; see <Link href="/docs/patterns/ph-address-input">Location Selector</Link>.</li>
+        <li>Keep the disclosure <code>accordion</code> as the place to record where the data goes; every Philippine government service should answer that question statically.</li>
+        <li>Replace the fake submit with your own server action or endpoint; the components carry no state of their own beyond what you pass in.</li>
+        <li>The <code>Banner</code> post-submit branch is where a real reference-number and timestamp would come from your backend.</li>
+      </ul>
+      <p>
+        Every pattern here was drafted from research, not invented: the PSGC failure-mode list in <em>note 04</em>, Filipino-first labels, Listahanan certification flows. If your government program should be the next one in this gallery, tell us; the admission rule lives in <code>CONTRIBUTING.md</code>.
+      </p>
+    </DocsArticle>
+  );
+}

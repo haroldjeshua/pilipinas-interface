@@ -17,6 +17,12 @@ const catalog = [
     ],
   },
   {
+    group: "Implementations",
+    items: [
+      { label: "Scholarship Application", href: "/docs/implementation", note: "Worked flow, registry-composed, PH-service shaped", status: "Ready" as const },
+    ],
+  },
+  {
     group: "Patterns",
     items: [
       { label: "Location Selector", href: "/docs/patterns/ph-address-input", note: "PSGC address cascade, consumer-injected", status: "Ready" as const },

@@ -49,6 +49,12 @@ const groups: Group[] = [
     ],
   },
   {
+    title: "Implementations",
+    items: [
+      { label: "Scholarship Application", href: "/docs/implementation" },
+    ],
+  },
+  {
     title: "Resources",
     items: [
       { label: "Resources", href: "/docs/resources" },
