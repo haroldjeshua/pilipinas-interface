@@ -5,13 +5,6 @@ export const metadata: Metadata = {
   title: "Typography",
 };
 
-const families = [
-  { name: "Inter Variable", role: "Body sans", face: "Inter 4.1", css: "var(--font-inter)", range: "wght 100–900" },
-  { name: "Geist Serif", role: "Display", face: "Display serif", css: "var(--font-geist-serif)", range: "VF variable" },
-  { name: "Newsreader", role: "Prose serif", face: "Reading serif", css: "var(--font-newsreader)", range: "opsz axis" },
-  { name: "Geist Mono Variable", role: "Code and tokens", face: "Mono", css: "var(--font-geist-mono)", range: "wght 100–900" },
-];
-
 export default function TypographyPage() {
   return (
     <DocsArticle
@@ -20,27 +13,65 @@ export default function TypographyPage() {
       lede="Four faces on one ladder. Body reads Inter; display is Geist Serif; prose is Newsreader; code and keycaps are Geist Mono. Weight rides the opsz axis, not font files."
     >
       <h2>Font families</h2>
-      <div className="not-typeset my-4 grid gap-2 sm:grid-cols-2">
-        {families.map((f) => (
-          <figure
-            key={f.face}
-            className="flex flex-col rounded-md border border-neutral-200 p-4 dark:border-neutral-800"
-          >
-            <p
-              className="text-[28px] leading-[34px] text-neutral-900 dark:text-neutral-50"
-              style={{ fontFamily: f.css }}
-            >
-              Aa Bb 0123456789
-            </p>
-            <figcaption className="mt-3 flex flex-col gap-1">
-              <span className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100">
-                {f.name}
-              </span>
-              <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                {f.role} · {f.range}
-              </span>
-            </figcaption>
-          </figure>
+      <div className="not-typeset my-4 flex flex-col gap-6">
+        {[
+          {
+            family: "Inter Variable",
+            css: "var(--font-inter)",
+            rows: [
+              { label: "font-normal", weight: 400 },
+              { label: "font-medium", weight: 500 },
+              { label: "font-semimedium", weight: 550 },
+              { label: "font-semibold", weight: 600 },
+            ],
+          },
+          {
+            family: "Geist Serif",
+            css: "var(--font-geist-serif)",
+            rows: [
+              { label: "font-semimedium", weight: 550 },
+              { label: "font-semibold", weight: 700 },
+            ],
+          },
+          {
+            family: "Geist Mono Variable",
+            css: "var(--font-geist-mono)",
+            rows: [
+              { label: "font-normal", weight: 400, mono: true },
+              { label: "font-medium", weight: 500, mono: true },
+              { label: "font-semibold", weight: 600, mono: true },
+            ],
+          },
+          {
+            family: "Newsreader",
+            css: "var(--font-newsreader)",
+            rows: [
+              { label: "font-normal", weight: 400 },
+              { label: "font-medium", weight: 500 },
+            ],
+          },
+        ].map((group) => (
+          <section key={group.family}>
+            <h3 className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100">{group.family}</h3>
+            <ul className="mt-2 overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[var(--surface-2)]">
+              {group.rows.map((row) => (
+                <li
+                  key={row.label}
+                  className="flex items-baseline justify-between gap-6 border-b border-neutral-200 py-3 pl-5 pr-4 last:border-b-0 dark:border-neutral-800"
+                >
+                  <span
+                    className="text-[17px] leading-6 text-neutral-900 dark:text-neutral-50"
+                    style={{ fontFamily: group.css, fontWeight: row.weight }}
+                  >
+                    The quick brown fox jumps over the lazy dog
+                  </span>
+                  <span className="shrink-0 font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+                    {row.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
 
