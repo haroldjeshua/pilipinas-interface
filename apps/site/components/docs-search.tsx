@@ -20,6 +20,7 @@ const pages: readonly CommandMenuItemData[] = [
   { value: "/docs/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
   { value: "/docs/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
   { value: "/docs/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
+  { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in PH-GOV theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "ph-gov", "sector", "expression"] },
   { value: "/docs/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
   { value: "/docs/components/accordion", label: "Accordion", description: "Progressive disclosure FAQ", group: "Components", keywords: ["faq", "collapse", "question"] },
   { value: "/docs/components/badge", label: "Badge", description: "Status label with color and dot variants", group: "Components", keywords: ["status", "tag", "pill"] },

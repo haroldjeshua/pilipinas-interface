@@ -330,6 +330,17 @@
       ]
     },
     {
+      "name": "ph-gov-theme",
+      "title": "PH-GOV expression",
+      "description": "Status, trust and urgency semantics for Philippine public-service surfaces: verified, pending, unverified, official; urgent critical/high/medium/low classes for typhoon/disaster comms. Opt-in theme; contrast-calibrated with research note 02. Not a re-skin.",
+      "type": "registry:theme",
+      "dependencies": [],
+      "registryDependencies": [],
+      "categories": [
+        "themes"
+      ]
+    },
+    {
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "description": "Breadcrumb trail with overflow collapse and tooltip on truncated segments. Admin/records navigators without fixing breadcrumb art each time.",

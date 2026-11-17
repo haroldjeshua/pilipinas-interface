@@ -45,6 +45,16 @@ export default function RegistryPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
       </div>
 
+      <h2>Expressions</h2>
+      <p>
+        Opt-in theme layers for PH.GOV and sector-style audiences. The default skin is Fluid
+        Functionalism; expressions layer civic semantics through <code>:root</code> and{" "}
+        <code>.dark</code> blocks without touching surfaces, typography or motion.
+      </p>
+      <div className="not-prose my-4 flex flex-col gap-2">
+        <InstallCommand command="npx shadcn@latest add @pilipinas/ph-gov-theme" />
+      </div>
+
       <h2>The core item</h2>
       <p>
         Every component pulls in <code>@pilipinas/core</code> automatically: the shared lib and

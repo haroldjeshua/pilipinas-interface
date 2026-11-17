@@ -21,6 +21,7 @@ const groups: Group[] = [
       { label: "Colors", href: "/docs/colors" },
       { label: "Typography", href: "/docs/typography" },
       { label: "Icons", href: "/docs/icons" },
+      { label: "Expressions", href: "/docs/foundations/expressions" },
     ],
   },
   {
