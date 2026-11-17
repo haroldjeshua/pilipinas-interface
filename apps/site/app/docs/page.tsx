@@ -108,16 +108,6 @@ export default function DocsIndexPage() {
         and tokens it ships, and every component ships source, not a package. There is no paywall
         and there never will be. The one thing standing between this being useful or not is adoption.
       </p>
-
-      <div className="mt-6 flex justify-end">
-        <Link
-          href="/docs/get-started"
-          className="inline-flex flex-col items-end rounded-xl bg-neutral-900 px-5 py-3 text-neutral-50 transition-colors hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
-        >
-          <span className="text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">Next</span>
-          <span className="text-[13px] font-semibold">Get Started →</span>
-        </Link>
-      </div>
     </DocsArticle>
   );
 }
