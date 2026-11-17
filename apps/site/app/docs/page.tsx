@@ -50,7 +50,7 @@ const catalog = [
 
 export default function DocsIndexPage() {
   return (
-    <DocsArticle kicker="Documentation" title="Pilipinas Interface">
+    <DocsArticle kicker="Documentation" title="Pilipinas Interface" titleClassName="font-display">
       <div className="my-6 flex flex-col gap-8">
         {catalog.map((group) => (
           <section key={group.group} aria-labelledby={`group-${group.group.toLowerCase()}`}>
