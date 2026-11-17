@@ -19,12 +19,12 @@ export default function ImplementationPage() {
       <p>
         About you → Location → Eligibility → Review and submit. Every control you touch below is a real component from <code>@pilipinas/*</code>, composing the same way it would in your codebase, not a prototype mock.
       </p>
-      <div className="not-prose my-6">
+      <div className="not-typeset my-6">
         <ApplicationDemo />
       </div>
 
       <h2>Install what this uses</h2>
-      <div className="not-prose my-4 flex flex-col gap-2">
+      <div className="not-typeset my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/field" />

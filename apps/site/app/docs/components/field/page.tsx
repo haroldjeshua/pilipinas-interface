@@ -11,12 +11,12 @@ export default function FieldPage() {
   return (
     <DocsArticle kicker="Components" title="Text Field" lede="A field is a label, a control, and whatever the control needs to say. Labels sit flush with the control's edge; helper text and errors never share the same line.">
 
-      <div className="not-prose my-6 rounded-lg border border-neutral-200 p-5 dark:border-neutral-800">
+      <div className="not-typeset my-6 rounded-lg border border-neutral-200 p-5 dark:border-neutral-800">
         <FieldDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4 flex flex-col gap-2">
+      <div className="not-typeset my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
       </div>

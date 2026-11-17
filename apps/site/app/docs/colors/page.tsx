@@ -78,7 +78,7 @@ function Token({ token, role, light, dark, lightLabel, darkLabel }: TokenRow) {
 
 function Palette({ rows }: { rows: TokenRow[] }) {
   return (
-    <ul className="not-prose my-4">
+    <ul className="not-typeset my-4">
       {rows.map((row) => (
         <Token key={row.token} {...row} />
       ))}

@@ -14,12 +14,12 @@ export default function BreadcrumbPage() {
       title="Breadcrumb"
       lede="Locator for dense, nested admin surfaces: overflow collapses to an ellipsis with a tooltip showing hidden segments, default 28px crumbs."
     >
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <BreadcrumbDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/breadcrumb" />
       </div>
 

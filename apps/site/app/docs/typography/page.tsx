@@ -30,7 +30,7 @@ export default function TypographyPage() {
   return (
     <DocsArticle kicker="Foundation" title="Typography" lede="Four voices on one ladder. Weight shifts ride the variable opsz axis; emphasis never costs layout.">
       <h2>Families</h2>
-      <div className="not-prose my-4 grid gap-2 sm:grid-cols-2">
+      <div className="not-typeset my-4 grid gap-2 sm:grid-cols-2">
         {families.map((f) => (
           <figure
             key={f.role}
@@ -46,7 +46,7 @@ export default function TypographyPage() {
       </div>
 
       <h2>Type scale</h2>
-      <div className="not-prose my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
+      <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-left text-[12px]">
           <thead>
             <tr className="text-neutral-500">

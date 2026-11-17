@@ -5,7 +5,7 @@ import { defaultIcons, type IconName } from "@/lib/icon-context";
 export function IconGrid() {
   const entries = Object.entries(defaultIcons) as [IconName, (typeof defaultIcons)[IconName]][];
   return (
-    <div className="not-prose my-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
+    <div className="not-typeset my-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
       {entries.map(([name, Icon]) => (
         <div
           key={name}

@@ -83,7 +83,7 @@ export function ApplicationDemo() {
   }
 
   return (
-    <div className="not-prose flex max-w-lg flex-col gap-4">
+    <div className="not-typeset flex max-w-lg flex-col gap-4">
       <div aria-live="polite" className="flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-neutral-500">
         Step {step + 1} of 4 · {STEP_LABELS[step]}
         <Badge color={allReady ? "emerald" : "amber"} variant="dot">
