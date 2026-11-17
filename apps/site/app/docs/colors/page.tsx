@@ -46,7 +46,7 @@ function Token({ token, role, light, dark, lightLabel, darkLabel }: TokenRow) {
   const iconOnLight = darkLabel ?? dark;
   return (
     <li className="border-t border-neutral-200 py-3 dark:border-neutral-800 md:grid md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center md:gap-6">
-      <div className="mb-2 md:mb-0">
+      <div className="mb-3 flex flex-col justify-center md:mb-0">
         <p className="font-mono text-[12px] text-neutral-700 dark:text-neutral-200">{token}</p>
         <p className="mt-0.5 text-[11px] text-neutral-500">{role}</p>
       </div>
@@ -115,7 +115,7 @@ export default function ColorsPage() {
       <p className="max-w-md text-[13px] text-neutral-600 dark:text-neutral-400">
         Foreground, muted and border derive from the same warm OKLCH neutral ramp ({" "}
         <code>oklch(0.21 0.01 70)</code> fg · <code>oklch(0.55 0.008 70)</code> muted ·{" "}
-        <code>oklch(0.915 0.005 90)</code> border, light; inverted in dark). Accent is reserved for focus and selection; nothing else carries color.
+        <code>--border</code> oklch(0.915 0.005 90) light · oklch(0.27 0.005 90) dark. Accent is reserved for focus and selection; nothing else carries color.
       </p>
     </DocsArticle>
   );
