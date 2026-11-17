@@ -22,7 +22,7 @@ export function CheckboxDemo() {
         </label>
       ))}
       <p className="text-[12px] text-neutral-500 dark:text-neutral-400">
-        {selected} of 3 requirements met — submit is enabled at 3.
+        {selected} of 3 requirements met; submit is enabled at 3.
       </p>
     </div>
   );

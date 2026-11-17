@@ -1,10 +1,28 @@
 # Pilipinas Interface
 
-A design and frontend foundation for Filipino builders.
+An open-source design system for Filipino builders: accessible React components, shared tokens and docs, installed with the shadcn CLI and yours to own.
 
-[PROJECT.md](./PROJECT.md) — scope, ecosystem structure, build order
-[PHILOSOPHY.md](./PHILOSOPHY.md) — design values and guiding principles
-[PHASES.md](./PHASES.md) — phase plan and guardrail framework
-[docs/COMPASS.md](./docs/COMPASS.md) — steering document for staying on course
+```sh
+npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json
+npx shadcn@latest add @pilipinas/button
+```
 
-Building in public.
+That is it. The source lands in your repo and stays there.
+
+## Status
+
+Early. `@pilipinas/*` ships registry items (components + `core` runtime) including a PSGC cascading address input at `@pilipinas/location-selector`. Usage and install instructions live at [pilipinas-interface.vercel.app](https://pilipinas-interface.vercel.app).
+
+## Principles
+
+- Copy-in, never a dependency. Registry/source hybrid; no npm packages unless real use justifies one.
+- Filipino builders first; Philippine public-service context is a consumer, not the project's skin.
+- Built on [Fluid Functionalism](https://www.fluidfunctionalism.com/) (MIT, Micka Touillaud); see [ATTRIBUTION.md](./ATTRIBUTION.md).
+
+## Contributing
+
+[CONTRIBUTING.md](./CONTRIBUTING.md): the one-sentence admission rule and the smoke-install acceptance check.
+
+## License
+
+[MIT](./LICENSE) (see [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream terms).

@@ -28,7 +28,7 @@ export default function TablePage() {
         Every barangay system converges on a ledger: scholarships, disbursements, grievances,
         responses. Table ships the sort-and-scan rhythm; compose with{" "}
         <code>@pilipinas/badge</code> for status columns and <code>@pilipinas/checkbox</code> for
-        row selection. Dense by default — 13px rows survive dense viewports.
+        row selection. Dense by default; 13px rows survive dense viewports.
       </p>
     </DocsArticle>
   );

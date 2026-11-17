@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/location-selector";
 
 // Illustrative demo subset. Real consumers inject their own verified PSA
-// export — PSGC data below region level is never bundled by this component.
+// export; PSGC data below region level is never bundled by this component.
 const DEMO_DATA: readonly PsgcEntry[] = [
   { code: "DEMO-PROV-NCR-00", name: "Manila Area (illustrative)", level: "province", parentCode: "13" },
   { code: "DEMO-CITY-MANILA", name: "Manila City", level: "city", parentCode: "DEMO-PROV-NCR-00" },
@@ -38,7 +38,7 @@ export function LocationSelectorDemo() {
       <p className="text-[12px] text-neutral-500 dark:text-neutral-400" aria-live="polite">
         {selection.barangay
           ? `Complete: ${selection.region} → ${selection.province} → ${selection.city} → ${selection.barangay}`
-          : "Tab through the cascade; nothing below region is bundled — your PSA export supplies provinces and down."}
+          : "Tab through the cascade; nothing below region is bundled; your PSA export supplies provinces and down."}
       </p>
     </div>
   );

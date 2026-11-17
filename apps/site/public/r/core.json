@@ -1,7 +1,7 @@
 {
   "name": "core",
   "title": "Pilipinas Interface Core",
-  "description": "The shared lib + hook modules every Pilipinas Interface component depends on, copied from the same source. Installed offline — no registry round-trip required once it is in your project.",
+  "description": "The shared lib + hook modules every Pilipinas Interface component depends on, copied from the same source. Installed offline; no registry round-trip required once it is in your project.",
   "type": "registry:lib",
   "dependencies": [
     "motion",

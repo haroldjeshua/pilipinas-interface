@@ -1,7 +1,7 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source — not a package dependency.",
+  "description": "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source; not a package dependency.",
   "type": "registry:ui",
   "dependencies": [
     "motion",

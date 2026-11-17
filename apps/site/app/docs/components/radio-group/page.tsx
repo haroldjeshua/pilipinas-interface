@@ -25,16 +25,16 @@ export default function RadioGroupPage() {
 
       <h2>Props</h2>
       <ul>
-        <li><code>value</code> + <code>onValueChange(value: string)</code> — recommended, controlled by string value.</li>
-        <li><code>selectedIndex</code> — driven by position. Pairs with <code>RadioItem index=</code>.</li>
-        <li>Per-item <code>selected</code> + <code>onSelect</code> — uncontrolled per-item selection.</li>
-        <li><code>size</code> — <code>default</code> (36px) or <code>compact</code> (28px).</li>
+        <li><code>value</code> + <code>onValueChange(value: string)</code>; recommended, controlled by string value.</li>
+        <li><code>selectedIndex</code>; driven by position. Pairs with <code>RadioItem index=</code>.</li>
+        <li>Per-item <code>selected</code> + <code>onSelect</code>; uncontrolled per-item selection.</li>
+        <li><code>size</code>; <code>default</code> (36px) or <code>compact</code> (28px).</li>
       </ul>
 
       <h2>Why this is here</h2>
       <p>
-        Pre-notification and delivery-channel choices across Philippine e-services — SMS vs
-        email vs in-person — are mutually exclusive and rarely short. RadioGroup keeps the whole
+        Pre-notification and delivery-channel choices across Philippine e-services; SMS vs
+        email vs in-person; are mutually exclusive and rarely short. RadioGroup keeps the whole
         option set visible with thumb- and keyboard-friendly rows, so an officer can read all
         three without decoding a select popup.
       </p>

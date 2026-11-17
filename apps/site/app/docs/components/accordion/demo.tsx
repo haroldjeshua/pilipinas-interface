@@ -20,7 +20,7 @@ export function AccordionDemo() {
       <AccordionItem value="q2">
         <AccordionTrigger>Ano ang daladala ko?</AccordionTrigger>
         <AccordionContent>
-          Anumang government-issued ID — UMID, PhilHealth, driver&apos;s license, or passport — at
+          Anumang government-issued ID; UMID, PhilHealth, driver&apos;s license, or passport; at
           isang kopya ng project brief.
         </AccordionContent>
       </AccordionItem>

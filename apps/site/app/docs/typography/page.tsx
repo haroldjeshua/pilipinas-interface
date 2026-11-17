@@ -28,7 +28,7 @@ const families = [
 
 export default function TypographyPage() {
   return (
-    <DocsArticle kicker="Foundation" title="Typography" lede="Four voices on one ladder. Weight shifts ride the variable opsz axis — emphasis never costs layout.">
+    <DocsArticle kicker="Foundation" title="Typography" lede="Four voices on one ladder. Weight shifts ride the variable opsz axis; emphasis never costs layout.">
       <h2>Families</h2>
       <div className="not-prose my-4 grid gap-2 sm:grid-cols-2">
         {families.map((f) => (

@@ -25,15 +25,15 @@ export default function AccordionPage() {
 
       <h2>Props</h2>
       <ul>
-        <li><code>type=&quot;single&quot; | &quot;multiple&quot;</code> — one open item, or many.</li>
-        <li><code>collapsible</code> — with <code>type=&quot;single&quot;</code>, the open item can be closed.</li>
-        <li><code>defaultValue</code> — the open item at mount.</li>
-        <li><code>highlight=&quot;item&quot; | &quot;group&quot;</code> — whether the whole item or only the chevron column lights on hover.</li>
+        <li><code>type=&quot;single&quot; | &quot;multiple&quot;</code>; one open item, or many.</li>
+        <li><code>collapsible</code>; with <code>type=&quot;single&quot;</code>, the open item can be closed.</li>
+        <li><code>defaultValue</code>; the open item at mount.</li>
+        <li><code>highlight=&quot;item&quot; | &quot;group&quot;</code>; whether the whole item or only the chevron column lights on hover.</li>
       </ul>
 
       <h2>Why this is here</h2>
       <p>
-        Barangay and municipal service sites drown in FAQ text — every one of them is an
+        Barangay and municipal service sites drown in FAQ text; every one of them is an
         accordion you did not need to build, ship, and maintain. Citizen-facing services in
         the Philippines commonly bundle requirements, schedules and grievance steps into a
         single scrolling page; accordion keeps it scannable without a second visit.

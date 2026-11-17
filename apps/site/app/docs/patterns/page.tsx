@@ -11,7 +11,7 @@ export default function PatternsIndexPage() {
     <DocsArticle
       kicker="Patterns"
       title="Patterns"
-      lede="Solutions to problems Filipino products keep re-solving: address inputs, bilingual labels, multi-step service flows — composed from the components registry, not built from scratch each time."
+      lede="Solutions to problems Filipino products keep re-solving: address inputs, bilingual labels, multi-step service flows; composed from the components registry, not built from scratch each time."
     >
       <ul>
         <li>
@@ -22,9 +22,9 @@ export default function PatternsIndexPage() {
       </ul>
       <p>In the queue, influenced by real Philippine-service surface areas:</p>
       <ul>
-        <li>Government ID input — format validation for SSS, PhilHealth, UMID and friends.</li>
-        <li>Bilingual field labels — Tagalog/English parallels without cognitive doubling.</li>
-        <li>Multi-step service flow — application wizard for e-services with resume and draft.</li>
+        <li>Government ID input; format validation for SSS, PhilHealth, UMID and friends.</li>
+        <li>Bilingual field labels; Tagalog/English parallels without cognitive doubling.</li>
+        <li>Multi-step service flow; application wizard for e-services with resume and draft.</li>
       </ul>
       <p>
         Each pattern is drafted from a research note before it is built. When a pattern lands, it

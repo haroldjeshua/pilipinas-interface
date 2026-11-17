@@ -43,7 +43,7 @@ function Swatch({ token, role, light, dark }: { token: string; role: string; lig
 
 export default function ColorsPage() {
   return (
-    <DocsArticle kicker="Foundation" title="Colors" lede="Every surface, wash and ring the site renders — read straight from globals.css. Nothing below is aspirational.">
+    <DocsArticle kicker="Foundation" title="Colors" lede="Every surface, wash and ring the site renders; read straight from globals.css. Nothing below is aspirational.">
       <h2>Surface ladder</h2>
       <div className="not-prose my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {surfaces.map((s) => (
@@ -74,7 +74,7 @@ export default function ColorsPage() {
       <p className="max-w-md text-[13px] text-neutral-600 dark:text-neutral-400">
         Foreground, muted and border derive from the same warm OKLCH neutral ramp{" "}
         (<code>oklch(0.21 0.01 70)</code> fg · <code>oklch(0.55 0.008 70)</code> muted ·{" "}
-        <code>oklch(0.915 0.005 90)</code> border, light; inverted in dark). Accent is reserved for focus and selection — nothing else carries color.
+        <code>oklch(0.915 0.005 90)</code> border, light; inverted in dark). Accent is reserved for focus and selection; nothing else carries color.
       </p>
     </DocsArticle>
   );

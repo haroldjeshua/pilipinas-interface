@@ -9,7 +9,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json"
+    "https://pilipinas-interface.vercel.app/r/core.json",
+    "https://pilipinas-interface.vercel.app/r/scroll-area.json"
   ],
   "files": [
     {

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ComboboxPage() {
   return (
-    <DocsArticle kicker="Components" title="Combobox" lede="Type to filter, arrow to move, Enter to pick. The list lives one keyboard journey away — never a separate dialog, never a dead end with no results.">
+    <DocsArticle kicker="Components" title="Combobox" lede="Type to filter, arrow to move, Enter to pick. The list lives one keyboard journey away; never a separate dialog, never a dead end with no results.">
 
       <div className="not-prose my-5 max-w-xs">
         <ComboboxDemo />
@@ -23,15 +23,15 @@ export default function ComboboxPage() {
 
       <h2>When to use</h2>
       <p>
-        Use a combobox when the option set is large enough to warrant search — places, agencies,
-        categories — but small enough to enumerate. For a closed set of three to seven, use a
+        Use a combobox when the option set is large enough to warrant search; places, agencies,
+        categories; but small enough to enumerate. For a closed set of three to seven, use a
         select or segmented control instead.
       </p>
 
       <h2>For Philippine locations</h2>
       <p>
         Administrative region selection from the PSGC hierarchy. Provinces, cities and barangays
-        are injected by the consumer from a verified PSA export (quarterly, no official API) — they
+        are injected by the consumer from a verified PSA export (quarterly, no official API); they
         are never bundled stale.
       </p>
       <div className="not-prose my-4 w-72">

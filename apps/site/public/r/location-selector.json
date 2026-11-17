@@ -1,7 +1,7 @@
 {
   "name": "location-selector",
   "title": "Location Selector",
-  "description": "PSGC-aware cascading address input: region, province, city/municipality, barangay. Consumer-injected PSA data — nothing below region level is bundled.",
+  "description": "PSGC-aware cascading address input: region, province, city/municipality, barangay. Consumer-injected PSA data; nothing below region level is bundled.",
   "type": "registry:ui",
   "dependencies": [],
   "registryDependencies": [

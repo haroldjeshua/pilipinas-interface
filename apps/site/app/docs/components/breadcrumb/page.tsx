@@ -25,7 +25,7 @@ export default function BreadcrumbPage() {
 
       <h2>Why this is here</h2>
       <p>
-        Records and disbursement consoles go three or four levels deep — regions, districts,
+        Records and disbursement consoles go three or four levels deep; regions, districts,
         barangays, programs. A breadcrumb keeps an officer from needing to remember how they
         got here; it collapses on narrow panels rather than wrapping into noise.
       </p>

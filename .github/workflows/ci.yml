@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/site/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  registry:
+    name: registry artifacts in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: rebuild registry
+        run: node apps/site/scripts/build-registry.mjs
+      - name: committed artifacts match source
+        run: git diff --exit-code -- apps/site/public/r
+
+  site:
+    name: lint, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: cd apps/site && npx tsc --noEmit
+      - run: cd apps/site && npx eslint . --no-warn-ignored
+      - run: cd apps/site && pnpm exec vitest run
+
+  smoke:
+    name: fresh-project install smoke
+    runs-on: ubuntu-latest
+    needs: [registry, site]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: serve the registry statically
+        run: |
+          cd apps/site
+          SITE_URL=http://localhost:3100 node scripts/build-registry.mjs
+          nohup node scripts/static-registry-server.mjs > static-registry.log 2>&1 &
+          npx --yes wait-on http://localhost:3100/r/registry.json
+        shell: bash
+      - name: smoke install (location-selector)
+        run: node apps/site/scripts/smoke-install.mjs location-selector --from http://localhost:3100/r

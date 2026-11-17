@@ -11,7 +11,7 @@ export default function GetStartedPage() {
     <DocsArticle
       kicker="Foundation"
       title="Get Started"
-      lede="Foundations, components, and patterns from the Pilipinas Interface registry — installed with the shadcn CLI, owned by your project."
+      lede="Foundations, components, and patterns from the Pilipinas Interface registry; installed with the shadcn CLI, owned by your project."
     >
       <h2>Register the registry</h2>
       <div className="not-prose my-4">
@@ -26,7 +26,7 @@ export default function GetStartedPage() {
       <h2>What you get</h2>
       <ul>
         <li>Source files under <code>components/ui/button.tsx</code>, owned by your repo</li>
-        <li>The shared runtime in <code>lib/</code> and <code>hooks/</code>, via the <code>@pilipinas/core</code> item — no third-party registry fetch</li>
+        <li>The shared runtime in <code>lib/</code> and <code>hooks/</code>, via the <code>@pilipinas/core</code> item; no third-party registry fetch</li>
         <li>Only the CSS the component needs: Button injects its spinner keyframes into <code>globals.css</code></li>
         <li>An <code>npx shadcn@latest doctor</code> that comes back clean</li>
       </ul>

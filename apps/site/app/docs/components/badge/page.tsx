@@ -30,15 +30,15 @@ export default function BadgePage() {
 
       <h2>Props</h2>
       <ul>
-        <li><code>color</code> — one of <code>amber red orange yellow emerald lime teal cyan blue indigo violet purple fuchsia pink rose accent gray</code>.</li>
-        <li><code>variant</code> — <code>solid</code> fill, <code>dot</code> outlined with a leading dot, <code>ghost</code> text only.</li>
-        <li><code>size</code> — <code>default</code> (24px) or <code>compact</code> (20px).</li>
+        <li><code>color</code>; one of <code>amber red orange yellow emerald lime teal cyan blue indigo violet purple fuchsia pink rose accent gray</code>.</li>
+        <li><code>variant</code>; <code>solid</code> fill, <code>dot</code> outlined with a leading dot, <code>ghost</code> text only.</li>
+        <li><code>size</code>; <code>default</code> (24px) or <code>compact</code> (20px).</li>
       </ul>
 
       <h2>Why this is here</h2>
       <p>
-        Philippine public-service tracking — permit applications, barangay clearances, scholarship
-        pipelines — reads the page twice: first to see where each request stands, then to read
+        Philippine public-service tracking; permit applications, barangay clearances, scholarship
+        pipelines; reads the page twice: first to see where each request stands, then to read
         the detail. The dot variant is the workhorse for status columns in tables; carry it into
         your own status enum, do not hard-code label copy here.
       </p>

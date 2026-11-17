@@ -61,7 +61,7 @@ export default function RegistryPage() {
         </li>
         <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
         <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>
-        <li>Cross-component imports resolve inside your project after the first install — no registry round-trip on subsequent components</li>
+        <li>Cross-component imports resolve inside your project after the first install; no registry round-trip on subsequent components</li>
         <li>Targets the <code>@/</code> alias from your <code>components.json</code></li>
       </ul>
 
@@ -69,7 +69,7 @@ export default function RegistryPage() {
       <p>
         Foundations, tokens, and components are copied into your project on install. You own the
         source, you pick when to rebase to upstream Fluid <em>or</em> to Pilipinas Interface before
-        the next release ships — the same way you rebase shadcn primitives.
+        the next release ships; the same way you rebase shadcn primitives.
       </p>
       <p className="text-[12px] text-neutral-500">
         Registry items are generated from the source under

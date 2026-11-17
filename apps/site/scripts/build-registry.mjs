@@ -66,7 +66,7 @@ const ITEMS = [
     name: "core",
     title: "Pilipinas Interface Core",
     description:
-      "The shared lib + hook modules every Pilipinas Interface component depends on, copied from the same source. Installed offline — no registry round-trip required once it is in your project.",
+      "The shared lib + hook modules every Pilipinas Interface component depends on, copied from the same source. Installed offline; no registry round-trip required once it is in your project.",
     type: "registry:lib",
     dependencies: [
       "motion",
@@ -88,7 +88,7 @@ const ITEMS = [
     name: "button",
     title: "Button",
     description:
-      "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source — not a package dependency.",
+      "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source; not a package dependency.",
     type: "registry:ui",
     dependencies: ["motion", "@base-ui/react", "class-variance-authority"],
     registryDependencies: [self("core")],
@@ -150,7 +150,7 @@ const ITEMS = [
       "Type-to-filter field with keyboard highlight, spring open/close and fluid hover. Consumer-injected options.",
     type: "registry:ui",
     dependencies: ["motion", "@base-ui/react", "class-variance-authority"],
-    registryDependencies: [self("core")],
+    registryDependencies: [self("core"), self("scroll-area")],
     files: [
       { path: "registry/default/ui/combobox.tsx", content: src("components/ui/combobox.tsx"), type: "registry:ui", target: "components/ui/combobox.tsx" },
     ],
@@ -238,7 +238,7 @@ const ITEMS = [
     name: "location-selector",
     title: "Location Selector",
     description:
-      "PSGC-aware cascading address input: region, province, city/municipality, barangay. Consumer-injected PSA data — nothing below region level is bundled.",
+      "PSGC-aware cascading address input: region, province, city/municipality, barangay. Consumer-injected PSA data; nothing below region level is bundled.",
     type: "registry:ui",
     dependencies: [],
     registryDependencies: [self("core"), self("combobox")],
