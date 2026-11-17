@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <main className="relative flex min-h-svh flex-col bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
       {/* ── Nav: logo left, tiny centered pills, theme toggle right ────── */}
-      <header className="grid h-14 shrink-0 grid-cols-3 items-center px-4 sm:px-6">
+      <header className="relative z-10 grid h-14 shrink-0 grid-cols-3 items-center px-4 sm:px-6">
         <Link
           href="/"
           aria-label="Pilipinas Interface, home"
@@ -25,29 +25,24 @@ export default function Home() {
           <Link href="/docs" className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
             Docs
           </Link>
-          <Link href="/docs/registry" className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
-            Registry
+          <Link href="/docs/resources" className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
+            Resources
           </Link>
-          <a
-            href="https://github.com/haroldjeshua/pilipinas-interface"
-            rel="noreferrer"
-            className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
-          >
-            GitHub
-          </a>
         </nav>
         <div className="justify-self-end">
           <ThemeToggle />
         </div>
       </header>
 
-      {/* ── Artifact cluster ──────────────────────────────────────────── */}
+      {/* ── Artifact cluster: centered band, not full-width scatter ───── */}
       <section
         aria-hidden="true"
-        className="relative min-h-[240px] flex-1 select-none"
+        className="pointer-events-none relative min-h-[240px] flex-1 select-none"
       >
+        {/* band fills the section height via absolute inset-0 (not h-full, which collapsed to 0) */}
+        <div className="absolute inset-0 mx-auto w-full max-w-2xl">
         {/* Keybar: new component via the repo command */}
-        <div className="absolute left-[4%] top-[8%] flex -rotate-[5deg] items-center gap-3 rounded-xl border border-black/[0.08] bg-neutral-900 py-2 pl-4 pr-2.5 text-[13px] text-neutral-50 shadow-lg shadow-neutral-900/10 dark:border-white/[0.09] dark:bg-neutral-800 dark:shadow-black/40 sm:left-[8%]">
+        <div className="absolute left-[2%] top-[8%] flex -rotate-[5deg] items-center gap-3 rounded-xl border border-black/[0.08] bg-neutral-900 py-2 pl-4 pr-2.5 text-[13px] text-neutral-50 shadow-lg shadow-neutral-900/10 dark:border-white/[0.09] dark:bg-neutral-800 dark:shadow-black/40 ">
           <span className="text-neutral-300 dark:text-neutral-400">New component</span>
           <kbd className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[2px] bg-white/15 px-1 font-sans text-[13px] leading-none text-white/85">
             ⏎
@@ -55,23 +50,23 @@ export default function Home() {
         </div>
 
         {/* Sticker: our registry namespace */}
-        <div className="absolute right-[6%] top-[4%] rotate-[5deg] rounded-[10px] border border-black/[0.08] bg-neutral-900 px-5 py-2.5 shadow-lg shadow-neutral-900/10 dark:border-white/[0.09] dark:bg-neutral-800 dark:shadow-black/40 sm:right-[10%]">
+        <div className="absolute right-[2%] top-[6%] rotate-[5deg] rounded-[10px] border border-black/[0.08] bg-neutral-900 px-5 py-2.5 shadow-lg shadow-neutral-900/10 dark:border-white/[0.09] dark:bg-neutral-800 dark:shadow-black/40 ">
           <span className="text-[15px] font-semibold tracking-wide text-[#8FAEFF]">@pilipinas</span>
         </div>
 
         {/* Accent pill: the install command's verb */}
-        <div className="absolute left-[6%] top-[42%] -rotate-[3deg] rounded-full bg-[#6B97FF] px-5 py-2.5 text-[14px] font-semibold text-white shadow-lg shadow-[#6B97FF]/25 sm:left-[12%]">
+        <div className="absolute left-[4%] top-[44%] -rotate-[3deg] rounded-full bg-[#6B97FF] px-5 py-2.5 text-[14px] font-semibold text-white shadow-lg shadow-[#6B97FF]/25 ">
           Install
         </div>
 
         {/* Spring chip: the actual spring tier every component uses */}
-        <div className="absolute left-[26%] top-[58%] hidden -rotate-[1deg] flex-col rounded-full border border-neutral-200 bg-white px-4 py-2 font-mono text-[11px] text-neutral-700 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 md:flex">
+        <div className="absolute left-[26%] top-[56%] hidden -rotate-[1deg] flex-col rounded-full border border-neutral-200 bg-white px-4 py-2 font-mono text-[11px] text-neutral-700 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 md:flex">
           <span>spring.moderate</span>
           <span className="text-neutral-400 dark:text-neutral-500">0.16s · bounce 0</span>
         </div>
 
         {/* Specimen: the icon decision, as our select renders it */}
-        <div className="absolute right-[4%] top-[30%] w-40 rotate-[2deg] overflow-hidden rounded-xl border border-black/[0.06] bg-white text-[12px] shadow-xl shadow-neutral-900/[0.06] dark:border-white/[0.08] dark:bg-neutral-800 dark:shadow-black/40 sm:right-[8%]">
+        <div className="absolute right-[2%] top-[30%] w-40 rotate-[2deg] overflow-hidden rounded-xl border border-black/[0.06] bg-white text-[12px] shadow-xl shadow-neutral-900/[0.06] dark:border-white/[0.08] dark:bg-neutral-800 dark:shadow-black/40 ">
           <p className="border-b border-black/[0.05] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-neutral-400 dark:border-white/[0.06] dark:text-neutral-500">
             Icon library
           </p>
@@ -92,6 +87,7 @@ export default function Home() {
           <span className="font-serif text-[13px] italic text-neutral-700 dark:text-neutral-200">
             Copied, not installed.
           </span>
+        </div>
         </div>
       </section>
 
