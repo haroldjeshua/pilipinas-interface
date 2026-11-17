@@ -100,7 +100,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
 
       <DocsSearch />
 
-      <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade h-full pr-1">
+      <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-scrollbar]]:hidden" viewportClassName="scroll-fade h-full pr-1">
         <div className="flex flex-col gap-5">
         {groups.map((group) => (
           <div key={group.title}>
