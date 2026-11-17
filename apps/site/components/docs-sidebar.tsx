@@ -56,6 +56,12 @@ const groups: Group[] = [
     ],
   },
   {
+    title: "Research",
+    items: [
+      { label: "Research index", href: "/docs/research" },
+    ],
+  },
+  {
     title: "Resources",
     items: [
       { label: "Resources", href: "/docs/resources" },
@@ -74,7 +80,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
       <div className="flex items-center justify-between gap-2 px-2">
         <Link
           href="/"
-          className="flex items-center gap-2 font-display text-[14px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+          className="flex items-center gap-2 font-display text-[14px] font-medium tracking-tight text-neutral-900 dark:text-neutral-100"
         >
           <LogoMark size={24} />
           Pilipinas Interface

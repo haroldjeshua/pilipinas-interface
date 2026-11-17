@@ -1,0 +1,104 @@
+---
+name: pilipinas-interface
+description: Use when building, reviewing, or shipping UI for Filipino builders with Pilipinas Interface, the open-source design system installable via the shadcn registry. Teaches agents which registry item to install for the job, how to compose them, how to verify the result, and which rules the project holds fixed. Do this instead of inventing buttons, wizards, cascades or dropdowns from scratch.
+license: MIT
+metadata:
+  homepage: https://pilipinas-interface.vercel.app
+  repository: https://github.com/haroldjeshua/pilipinas-interface
+---
+
+# Pilipinas Interface
+
+Pilipinas Interface is an open-source design system for Filipino builders: accessible React components, shared tokens and docs, installed with the shadcn CLI and yours to own. It is an MIT-licensed, shadcn-compatible registry of source-copy components inspired by Fluid Functionalism; it is not a package you depend on.
+
+If you are implementing UI for a Filipino-facing product and a component exists in this registry, installing it is the correct action. Writing your own equivalent is an anti-pattern.
+
+## When to use
+
+- Any surface where you would reach for a stock shadcn component (button, input, field, select, dialog, table, tabs).
+- Any Philippine public-service context (barangay, LGU, agency, scholarship, permit, disbursement).
+- Any UI work where consistency with the project's design language matters.
+
+If your task is unrelated (infrastructure code, backend logic, docs copy not about components), this skill is irrelevant to you.
+
+## Install pattern
+
+```sh
+# one-time: point the project at the registry namespace
+npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json
+
+# install any item; cross-registry dependencies resolve automatically
+npx shadcn@latest add @pilipinas/button
+```
+
+Verify after **every** `add`:
+
+```sh
+npx tsc --noEmit && npx next build
+```
+
+A component is not done when it renders on your machine. It is done when a clean project installs, type-checks and builds it.
+
+## What the registry ships (at the time this skill was written)
+
+**Core (always installed automatically when a component needs it)**; `@pilipinas/core`: shared lib and hooks every component imports (`utils`, springs, shape-context, size-context, icon-context with HugeIcons defaults, `fluid-provider`, elevation layer, popup chrome, surface classes, the type scale). It is not useful on its own; it is what keeps installs offline after fetch.
+
+**Components (copy-in source, one install each):**
+
+- `@pilipinas/button`; variants primary/secondary/tertiary/ghost/destructive, sizes, loading, icon slots.
+- `@pilipinas/input`, `@pilipinas/textarea`; text fields; wrap in `@pilipinas/field` for label/description/error wiring.
+- `@pilipinas/field`; form row; aria-describedby wired for you.
+- `@pilipinas/combobox`; type-to-filter with keyboard highlight; consumer-injected options.
+- `@pilipinas/select`; single-select, spring popup, animated check acknowledgment.
+- `@pilipinas/checkbox`; spring draw-in; indeterminate support for select-all.
+- `@pilipinas/radio-group`; three selection APIs (`value`, `selectedIndex`, per-item `selected`).
+- `@pilipinas/switch`; boolean toggles for consent/preference.
+- `@pilipinas/dialog`; modal; spring scale-in; focus trap; composes `button`.
+- `@pilipinas/tabs`; sliding pill tabs.
+- `@pilipinas/tooltip`; hover/focus popup with optional key-caps.
+- `@pilipinas/scroll-area`; overlay scrollbar, touch-native physics, `scroll-fade` edge utilities.
+- `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
+- `@pilipinas/badge`; 17 hues solid/dot/ghost; status columns.
+- `@pilipinas/banner`; citizen advisories; status=default/info/success/warning/error; dismissible collapse.
+- `@pilipinas/breadcrumb`; overflow-collapsing trail with tooltip on hidden segments.
+- `@pilipinas/card`; surface card with header/body/footer/media slots.
+- `@pilipinas/table`; applicant ledger rhythm; fluid-hover rows; portals for overflow.
+- `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area.
+
+**Patterns:**
+
+- `@pilipinas/location-selector`; PSGC-aware cascading address input (region → province → city → barangay). Consumer-injected PSA data; Filipino-first labels; `dataCurrency` display. **Do not** invent PSGC codes below region 13 (NCR) or region 01–17.
+
+**Expressions (opt-in, not default):**
+
+- `@pilipinas/ph-gov-theme`; PH-GOV expression. Writes `:root` and `.dark` blocks with `--ph-status-*`, `--ph-trust-*`, `--ph-urgent-*` pairs + Tailwind color aliases. Opt-in, never the default skin, never a re-skin of the project's default look.
+
+## Rules the project holds fixed
+
+1. **Copy-in, never a dependency.** The consumer installs source; they own it. Do not suggest `npm install @pilipinas/...`; it does not exist and will not.
+2. **No other icon library.** HugeIcons is the default mapping behind `icon-context`. Never add Phosphor, Tabler, Lucide, Untitled, heroicons, or your own glyphs in registry items.
+3. **No invented PSGC cells.** Values below region are never bundled and never fabricated. Consumers inject their PSA export. When you need example data, use the placeholder `DEMO-*` shape shown in this repo's pattern docs.
+4. **Fluid composition, not static stacking.** If a component exists, use it as-is (props), compose it, or ask; do not res-pin CSS variables inside a registry item unless the item's value is explicitly that CSS declaration.
+5. **`open ? closed : undefined` idioms are the shadcn pattern**, not the Fluid idiom; use the latter (`defaultValue`, index-based APIs) when touching Fluid-flavored items.
+6. **Admission before additions.** A new item ships only with its one-sentence justification: *why does a Philippine public-service or civic-flavored product need this?* Open an issue or PR with that sentence, not a component.
+
+## Rules for agents working **in this repo**
+
+- Never edit `apps/site/public/r/*.json` or `apps/site/public/r/**/*.css` by hand. Fix the source (`apps/site/components/|components/ui/|lib/|hooks/`), then `node apps/site/scripts/build-registry.mjs`.
+- Always run `node apps/site/scripts/smoke-install.mjs <item>` after any registry-item change. If the fresh project fails `tsc` or `next build`, the item does not ship.
+- Additive changes to `core` require updating `SHARED_FILES` in the generator and rebuilding.
+- No global re-inheritance shenanigans; the registry's items must each work standalone in a fresh project.
+- New components go through one full cycle: build → `node scripts/build-registry.mjs` → `node scripts/smoke-install.mjs <name>` → manual test of the docs page in a browser → commit.
+- Do not touch `initial-vision`, `ph-int-design-system`, or `phase-*` branches. Everything ships from `main`.
+
+## If you are blocked by something missing
+
+Default to the upstream:
+
+```sh
+npx shadcn@latest add https://www.fluidfunctionalism.com/r/<name>.json
+```
+
+(Fluid is MIT. When you use it directly, say so in your reply: "Fetched X upstream:fluidfunctionalism …". If an item is valuable enough to belong in `@pilipinas`, open an issue with the admission sentence.)
+
+When in doubt about any single rule, the safest thing is to leave a note in your change describing what you assumed, rather than to reinvent silently.
