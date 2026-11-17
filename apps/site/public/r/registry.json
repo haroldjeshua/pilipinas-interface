@@ -253,6 +253,54 @@
       "categories": [
         "components"
       ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Checkbox with spring breathe/draw-in on check, hover fill, size variants, base-ui primitive. Built for government intake checklists and consent rows.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "description": "Radio with spring row highlight (fluid hover), keyboard-first, size variants. Single-select choices with long labels stay thumb-friendly.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "Toggle switch with spring overshoot on engage, hover, off/on state colors. Enrollment/feature/consent toggles, no dependency beyond base-ui.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
     }
   ]
 }

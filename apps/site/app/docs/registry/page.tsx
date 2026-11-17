@@ -30,6 +30,9 @@ export default function RegistryPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/textarea" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/combobox" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/checkbox" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/radio-group" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/switch" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/scroll-area" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/tooltip" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/tabs" />
@@ -51,7 +54,7 @@ export default function RegistryPage() {
       <h2>What the install does</h2>
       <ul>
         <li>
-          Writes <code>components/ui/{`{accordion,badge,banner,button,input,textarea,field,combobox,scroll-area,tooltip,tabs,dialog,select,code-block,location-selector}`}.tsx</code> into your project
+          Writes <code>components/ui/{`{accordion,badge,banner,button,checkbox,code-block,combobox,dialog,field,input,location-selector,radio-group,scroll-area,select,switch,tabs,textarea,tooltip}`}.tsx</code> into your project
         </li>
         <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
         <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>

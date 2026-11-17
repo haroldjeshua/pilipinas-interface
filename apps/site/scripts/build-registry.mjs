@@ -57,6 +57,7 @@ const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "code-block",
   "location-selector", "accordion", "badge", "banner",
+  "checkbox", "radio-group", "switch",
 ];
 
 const ITEMS = [
@@ -282,6 +283,45 @@ const ITEMS = [
     registryDependencies: [self("core"), self("button")],
     files: [
       { path: "registry/default/ui/banner.tsx", content: src("components/ui/banner.tsx"), type: "registry:ui", target: "components/ui/banner.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "checkbox",
+    title: "Checkbox",
+    description:
+      "Checkbox with spring breathe/draw-in on check, hover fill, size variants, base-ui primitive. Built for government intake checklists and consent rows.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/checkbox.tsx", content: src("components/ui/checkbox.tsx"), type: "registry:ui", target: "components/ui/checkbox.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "radio-group",
+    title: "Radio Group",
+    description:
+      "Radio with spring row highlight (fluid hover), keyboard-first, size variants. Single-select choices with long labels stay thumb-friendly.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/radio-group.tsx", content: src("components/ui/radio-group.tsx"), type: "registry:ui", target: "components/ui/radio-group.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "switch",
+    title: "Switch",
+    description:
+      "Toggle switch with spring overshoot on engage, hover, off/on state colors. Enrollment/feature/consent toggles, no dependency beyond base-ui.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/switch.tsx", content: src("components/ui/switch.tsx"), type: "registry:ui", target: "components/ui/switch.tsx" },
     ],
     categories: ["components"],
   },
