@@ -160,13 +160,57 @@ const ITEMS = [
     name: "scroll-area",
     title: "Scroll Area",
     description:
-      "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary.",
+      "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary. Ships the scroll-fade edge utilities and Firefox-thin scrollbar CSS.",
     type: "registry:ui",
     dependencies: ["@base-ui/react"],
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/scroll-area.tsx", content: src("components/ui/scroll-area.tsx"), type: "registry:ui", target: "components/ui/scroll-area.tsx" },
     ],
+    // The component reaches for these utilities when the viewport carries
+    // them. They must land in consumer globals.css on install or the fade
+    // and the bespoke webkit scrollbar silently degrade.
+    css: {
+      "@property --sf-start": { syntax: '"<number>"', inherits: "false", "initial-value": "1" },
+      "@property --sf-end": { syntax: '"<number>"', inherits: "false", "initial-value": "1" },
+      "@keyframes sf-reveal-start": { from: { "--sf-start": "1" }, to: { "--sf-start": "0" } },
+      "@keyframes sf-reveal-end": { from: { "--sf-end": "0" }, to: { "--sf-end": "1" } },
+      ".scroll-fade, .scroll-fade-x": { "--scroll-fade-size": "48px" },
+      "@supports (animation-timeline: scroll())": {
+        ".scroll-fade": {
+          "mask-image": "linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          "-webkit-mask-image": "linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          animation: "sf-reveal-start both linear, sf-reveal-end both linear",
+          "animation-timeline": "scroll(self), scroll(self)",
+          "animation-range-start": "0, calc(100% - var(--scroll-fade-size))",
+          "animation-range-end": "var(--scroll-fade-size), 100%",
+        },
+        ".scroll-fade-x": {
+          "mask-image": "linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          "-webkit-mask-image": "linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          animation: "sf-reveal-start both linear, sf-reveal-end both linear",
+          "animation-timeline": "scroll(self inline), scroll(self inline)",
+          "animation-range-start": "0, calc(100% - var(--scroll-fade-size))",
+          "animation-range-end": "var(--scroll-fade-size), 100%",
+        },
+      },
+      "@media (pointer: fine)": {
+        "*": {
+          "scrollbar-width": "thin",
+          "scrollbar-color": "rgb(var(--overlay) / 0.08) transparent",
+        },
+        "::-webkit-scrollbar": { width: "10px", height: "10px" },
+        "::-webkit-scrollbar-track": { background: "transparent" },
+        "::-webkit-scrollbar-thumb": {
+          "background-color": "rgb(var(--overlay) / 0.08)",
+          border: "3px solid transparent",
+          "background-clip": "content-box",
+          "border-radius": "9999px",
+        },
+        "::-webkit-scrollbar-thumb:hover": { "background-color": "rgb(var(--overlay) / 0.12)" },
+        "::-webkit-scrollbar-thumb:active": { "background-color": "rgb(var(--overlay) / 0.16)" },
+      },
+    },
     categories: ["components"],
   },
   {

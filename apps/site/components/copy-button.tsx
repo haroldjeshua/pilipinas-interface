@@ -36,7 +36,7 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
 export function InstallCommand({ command }: { command: string }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 font-mono text-[12px] text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-200">
-      <code className="overflow-x-auto whitespace-nowrap">{command}</code>
+      <code className="scroll-fade-x overflow-x-auto whitespace-nowrap">{command}</code>
       <CopyButton value={command} label="Copy install command" />
     </div>
   );

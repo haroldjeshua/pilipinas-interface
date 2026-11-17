@@ -14,7 +14,7 @@ export default function TablePage() {
       title="Table"
       lede="Applicant ledgers and batch lists: fluid-hover rows, size ladder, sortable headers, portal overflow for row actions. Designed for wide admin surfaces, not for tiny marketing grids."
     >
-      <div className="not-prose my-5 overflow-x-auto">
+      <div className="not-prose my-5 scroll-fade-x overflow-x-auto">
         <TableDemo />
       </div>
 

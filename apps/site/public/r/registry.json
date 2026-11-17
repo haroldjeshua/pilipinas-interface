@@ -97,7 +97,7 @@
     {
       "name": "scroll-area",
       "title": "Scroll Area",
-      "description": "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary.",
+      "description": "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary. Ships the scroll-fade edge utilities and Firefox-thin scrollbar CSS.",
       "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"

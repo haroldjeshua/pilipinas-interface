@@ -46,7 +46,7 @@ export default function TypographyPage() {
       </div>
 
       <h2>Type scale</h2>
-      <div className="not-prose my-4 overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
+      <div className="not-prose my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-left text-[12px]">
           <thead>
             <tr className="text-neutral-500">

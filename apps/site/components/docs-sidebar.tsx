@@ -5,6 +5,7 @@ import { LogoMark } from "@/components/site-header";
 import { DocsSearch } from "@/components/docs-search";
 import { DocsThemeSegment } from "@/components/docs-theme-segment";
 import { useIcons } from "@/lib/icon-context";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Group {
   title: string;
@@ -34,6 +35,7 @@ const groups: Group[] = [
       { label: "Checkbox", href: "/docs/components/checkbox" },
       { label: "Combobox", href: "/docs/components/combobox" },
       { label: "Radio Group", href: "/docs/components/radio-group" },
+      { label: "Scroll Area", href: "/docs/components/scroll-area" },
       { label: "Switch", href: "/docs/components/switch" },
       { label: "Table", href: "/docs/components/table" },
       { label: "Text Field", href: "/docs/components/field" },
@@ -85,7 +87,8 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
 
       <DocsSearch />
 
-      <div className="flex flex-col gap-5 overflow-y-auto pr-1">
+      <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade h-full pr-1">
+        <div className="flex flex-col gap-5">
         {groups.map((group) => (
           <div key={group.title}>
             <p className="px-2 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
@@ -105,7 +108,8 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
             </ul>
           </div>
         ))}
-      </div>
+        </div>
+      </ScrollArea>
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800">
         <DocsThemeSegment />

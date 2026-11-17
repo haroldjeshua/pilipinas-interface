@@ -25,7 +25,7 @@ export default function ButtonPage() {
       </div>
 
       <h2>Variants</h2>
-      <div className="not-prose my-4 overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
+      <div className="not-prose my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-[12px]">
           <thead>
             <tr className="text-left text-neutral-500">

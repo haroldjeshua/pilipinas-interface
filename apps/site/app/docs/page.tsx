@@ -34,6 +34,7 @@ const catalog = [
       { label: "Checkbox", href: "/docs/components/checkbox", note: "Requirement checklists, consent rows", status: "Ready" as const },
       { label: "Table", href: "/docs/components/table", note: "Applicant ledger, dense by default", status: "Ready" as const },
       { label: "Radio Group", href: "/docs/components/radio-group", note: "Single-select channel choice", status: "Ready" as const },
+      { label: "Scroll Area", href: "/docs/components/scroll-area", note: "Bespoke scrollbars; scroll-fade edges", status: "Ready" as const },
       { label: "Switch", href: "/docs/components/switch", note: "Preference toggle, mobile-holdable", status: "Ready" as const },
       { label: "Combobox", href: "/docs/components/combobox", note: "Type to filter, keyboard-first pick", status: "Draft" as const },
       { label: "Text Field", href: "/docs/components/field", note: "Label / helper / error contract, aria-wired", status: "Ready" as const },

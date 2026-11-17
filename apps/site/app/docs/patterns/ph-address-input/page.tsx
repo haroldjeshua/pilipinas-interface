@@ -47,7 +47,7 @@ export default function PhAddressInputPage() {
 
       <h2>Inject your own data</h2>
       <p>Regions are bundled (they are stable). Everything below region level is an injected <code>data</code> prop:</p>
-      <pre className="overflow-x-auto rounded-lg border border-black/[0.06] bg-neutral-50 p-4 text-[12px] leading-5 dark:border-white/[0.06] dark:bg-neutral-900"><code>{`import { LocationSelector, type PsgcEntry } from "@/components/ui/location-selector";
+      <pre className="scroll-fade-x overflow-x-auto rounded-lg border border-black/[0.06] bg-neutral-50 p-4 text-[12px] leading-5 dark:border-white/[0.06] dark:bg-neutral-900"><code>{`import { LocationSelector, type PsgcEntry } from "@/components/ui/location-selector";
 import psaExport from "./psa-psgc-2026-Q1.json"; // your verified PSA dump
 
 // Shape: { code, name, level: "province" | "city" | "barangay", parentCode }
