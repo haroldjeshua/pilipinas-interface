@@ -1,20 +1,18 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
 import { useIcons } from "@/lib/icon-context";
 
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["class", "style"],
   });
   return () => observer.disconnect();
 }
 
 export function ThemeToggle() {
-  const { setTheme } = useTheme();
   const icons = useIcons();
   const MoonIcon = icons.moon;
   const SunIcon = icons.sun;
@@ -30,14 +28,14 @@ export function ThemeToggle() {
 
   function toggle() {
     const next = isDark ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", next === "dark");
-    document.documentElement.style.setProperty("color-scheme", next);
+    const root = document.documentElement;
+    root.classList.toggle("dark", next === "dark");
+    root.style.setProperty("color-scheme", next);
     try {
       localStorage.setItem("theme", next);
     } catch {
-      // private mode — fine, next-themes will re-derive from system
+      // private mode — fine, theme falls back to the OS preference next load
     }
-    setTheme(next);
   }
 
   return (

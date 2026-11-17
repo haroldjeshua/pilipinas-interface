@@ -66,6 +66,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                try {
+                  var stored = localStorage.getItem("theme");
+                  var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                  var root = document.documentElement;
+                  if (dark) root.classList.add("dark"); else root.classList.remove("dark");
+                  root.style.setProperty("color-scheme", dark ? "dark" : "light");
+                } catch (_) {}
+              })();
+            `,
+          }}
+        />
         <Providers>{children}</Providers>
         <AgentationWrapper />
       </body>
