@@ -58,6 +58,7 @@ const UI_ITEMS = [
   "scroll-area", "tooltip", "tabs", "dialog", "select", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch",
+  "card", "table", "breadcrumb",
 ];
 
 const ITEMS = [
@@ -322,6 +323,45 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/switch.tsx", content: src("components/ui/switch.tsx"), type: "registry:ui", target: "components/ui/switch.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "card",
+    title: "Card",
+    description:
+      "Surface card with header/body/footer slots, fluid hover optional, built on the elevated surface ladder. Dashboard tiles and result panels.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/card.tsx", content: src("components/ui/card.tsx"), type: "registry:ui", target: "components/ui/card.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "table",
+    title: "Table",
+    description:
+      "Data table with fluid hover rows, sortable headers, size ladder, portal dropdowns for row actions. Tables for applicants, requests, payouts.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/table.tsx", content: src("components/ui/table.tsx"), type: "registry:ui", target: "components/ui/table.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "breadcrumb",
+    title: "Breadcrumb",
+    description:
+      "Breadcrumb trail with overflow collapse and tooltip on truncated segments. Admin/records navigators without fixing breadcrumb art each time.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    registryDependencies: [self("core"), self("tooltip")],
+    files: [
+      { path: "registry/default/ui/breadcrumb.tsx", content: src("components/ui/breadcrumb.tsx"), type: "registry:ui", target: "components/ui/breadcrumb.tsx" },
     ],
     categories: ["components"],
   },

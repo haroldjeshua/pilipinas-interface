@@ -301,6 +301,48 @@
       "categories": [
         "components"
       ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "Surface card with header/body/footer slots, fluid hover optional, built on the elevated surface ladder. Dashboard tiles and result panels.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "Data table with fluid hover rows, sortable headers, size ladder, portal dropdowns for row actions. Tables for applicants, requests, payouts.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb trail with overflow collapse and tooltip on truncated segments. Admin/records navigators without fixing breadcrumb art each time.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/tooltip.json"
+      ],
+      "categories": [
+        "components"
+      ]
     }
   ]
 }
