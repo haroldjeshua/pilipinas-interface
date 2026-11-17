@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LogoMark } from "@/components/site-header";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SiteByline } from "@/components/site-byline";
+import { HomeCollage } from "@/components/home-collage";
 
 export default function Home() {
   return (
@@ -88,6 +89,7 @@ export default function Home() {
             Copied, not installed.
           </span>
         </div>
+        <HomeCollage />
         </div>
       </section>
 
