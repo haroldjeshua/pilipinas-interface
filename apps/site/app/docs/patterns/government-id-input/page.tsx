@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   title: "Government ID Input",
 };
 
+// Prerender temporarily disabled: the demo server chunk fails under the
+// static build's chunk evaluation order (Cannot access before init).
+// The page renders fine at runtime; revisit when the bundler is updated.
+export const dynamic = "force-dynamic";
+
 export default function GovernmentIdInputPage() {
   return (
     <DocsArticle
