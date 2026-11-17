@@ -341,6 +341,22 @@
       ]
     },
     {
+      "name": "government-id-input",
+      "title": "Government ID Input",
+      "description": "Philippine government ID input with inline format validation: UMID, PhilHealth, SSS, GSIS, PRC, DFA passport, LTO driver's license, Postal, PhilSys. Consumer-injected type list, Filipino-first labels, aria-wired format hints.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/select.json",
+        "https://pilipinas-interface.vercel.app/r/input.json",
+        "https://pilipinas-interface.vercel.app/r/field.json"
+      ],
+      "categories": [
+        "patterns"
+      ]
+    },
+    {
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "description": "Breadcrumb trail with overflow collapse and tooltip on truncated segments. Admin/records navigators without fixing breadcrumb art each time.",

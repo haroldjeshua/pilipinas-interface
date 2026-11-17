@@ -45,6 +45,7 @@ const pages: readonly CommandMenuItemData[] = [
   { value: "/docs/research/05-service-flows", label: "05 · Service Flow UX", description: "Five stages, save-and-resume, no trapping wizards", group: "Research", keywords: ["patterns", "flow", "wizard", "service"] },
   { value: "/docs/implementation", label: "Scholarship Application", description: "Worked example built on the registry", group: "Implementations", keywords: ["implementation", "showcase", "scholarship", "example"] },
   { value: "/docs/patterns", label: "Patterns", description: "PSGC location selector and friends", group: "Patterns", keywords: ["patterns", "psgc", "address"] },
+  { value: "/docs/patterns/government-id-input", label: "Government ID Input", description: "PH government ID type select + inline format validation", group: "Patterns", keywords: ["id", "government", "umid", "sss", "philhealth", "validation"] },
   { value: "/docs/patterns/ph-address-input", label: "Location Selector", description: "PSGC cascading address input", group: "Patterns", keywords: ["psgc", "address", "barangay", "location", "cascade"] },
 ];
 
