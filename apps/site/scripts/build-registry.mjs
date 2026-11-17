@@ -59,6 +59,7 @@ const UI_ITEMS = [
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch",
   "card", "table", "breadcrumb",
+  "government-id-input",
   "ph-gov-theme",
 ];
 
@@ -478,6 +479,19 @@ const ITEMS = [
       },
     },
     categories: ["themes"],
+  },
+  {
+    name: "government-id-input",
+    title: "Government ID Input",
+    description:
+      "Philippine government ID input with inline format validation: UMID, PhilHealth, SSS, GSIS, PRC, DFA passport, LTO driver's license, Postal, PhilSys. Consumer-injected type list, Filipino-first labels, aria-wired format hints.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core"), self("select"), self("input"), self("field")],
+    files: [
+      { path: "registry/default/ui/government-id-input.tsx", content: src("components/ui/government-id-input.tsx"), type: "registry:ui", target: "components/ui/government-id-input.tsx" },
+    ],
+    categories: ["patterns"],
   },
   {
     name: "breadcrumb",

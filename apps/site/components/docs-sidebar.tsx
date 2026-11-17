@@ -46,6 +46,7 @@ const groups: Group[] = [
     title: "Patterns",
     items: [
       { label: "Location Selector", href: "/docs/patterns/ph-address-input" },
+      { label: "Government ID Input", href: "/docs/patterns/government-id-input" },
       { label: "All patterns", href: "/docs/patterns" },
     ],
   },

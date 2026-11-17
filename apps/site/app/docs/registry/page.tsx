@@ -42,6 +42,7 @@ export default function RegistryPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/dialog" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/select" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/government-id-input" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
       </div>
 
@@ -67,7 +68,7 @@ export default function RegistryPage() {
       <h2>What the install does</h2>
       <ul>
         <li>
-          Writes <code>components/ui/{`{accordion,badge,banner,breadcrumb,button,card,checkbox,code-block,combobox,dialog,field,input,location-selector,radio-group,scroll-area,select,switch,table,tabs,textarea,tooltip}`}.tsx</code> into your project
+          Writes <code>components/ui/{`{accordion,badge,banner,breadcrumb,button,card,checkbox,code-block,combobox,dialog,field,government-id-input,input,location-selector,radio-group,scroll-area,select,switch,table,tabs,textarea,tooltip}`}.tsx</code> into your project
         </li>
         <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
         <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>
