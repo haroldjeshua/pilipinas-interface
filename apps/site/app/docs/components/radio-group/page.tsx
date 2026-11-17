@@ -14,12 +14,12 @@ export default function RadioGroupPage() {
       title="Radio Group"
       lede="Single-select choices with long-label rows: spring row highlight with fluid hover, keyboard-first, three selection APIs (value, index, per-item selected)."
     >
-      <div className="not-prose my-5 max-w-md">
+      <div className="not-typeset my-5 max-w-md">
         <RadioGroupDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/radio-group" />
       </div>
 

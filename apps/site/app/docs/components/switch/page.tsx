@@ -14,12 +14,12 @@ export default function SwitchPage() {
       title="Switch"
       lede="Boolean consent and preference toggles: spring overshoot into place, drag the thumb to commit or abandon, hover states. No dependency beyond base-ui."
     >
-      <div className="not-prose my-5 max-w-md">
+      <div className="not-typeset my-5 max-w-md">
         <SwitchDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/switch" />
       </div>
 

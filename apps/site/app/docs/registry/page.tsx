@@ -16,12 +16,12 @@ export default function RegistryPage() {
 
       <h2>Register the namespace</h2>
       <p>Point your project at the Pilipinas Interface registry:</p>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json" />
       </div>
 
       <h2>Install components</h2>
-      <div className="not-prose my-4 flex flex-col gap-2">
+      <div className="not-typeset my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/badge" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
@@ -51,7 +51,7 @@ export default function RegistryPage() {
         Functionalism; expressions layer civic semantics through <code>:root</code> and{" "}
         <code>.dark</code> blocks without touching surfaces, typography or motion.
       </p>
-      <div className="not-prose my-4 flex flex-col gap-2">
+      <div className="not-typeset my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/ph-gov-theme" />
       </div>
 

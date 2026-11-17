@@ -36,7 +36,7 @@ export default function Research02ContrastPage() {
       </ul>
 
       <h2>Light surface hierarchy</h2>
-      <table className="not-prose my-4 w-full text-[12px]">
+      <table className="not-typeset my-4 w-full text-[12px]">
         <thead>
           <tr className="text-left text-neutral-500">
             <th className="py-2 pr-4 font-medium">Role</th>
@@ -54,7 +54,7 @@ export default function Research02ContrastPage() {
       </table>
 
       <h2>Flag-color viability</h2>
-      <table className="not-prose my-4 w-full text-[12px]">
+      <table className="not-typeset my-4 w-full text-[12px]">
         <thead>
           <tr className="text-left text-neutral-500">
             <th className="py-2 pr-4 font-medium">Color</th>

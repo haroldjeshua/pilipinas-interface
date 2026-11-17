@@ -20,10 +20,10 @@ export default function PhAddressInputPage() {
         The demo below runs on a small illustrative subset. Real data never ships bundled; inject
         your PSA export.
       </p>
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <LocationSelectorDemo />
       </div>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
       </div>
 
