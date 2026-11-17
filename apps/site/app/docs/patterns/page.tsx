@@ -19,6 +19,11 @@ export default function PatternsIndexPage() {
           cascading address input, Filipino-first, consumer-injected PSA data. Delivers{" "}
           <code>@pilipinas/location-selector</code>.
         </li>
+        <li>
+          <Link href="/docs/patterns/government-id-input">Government ID Input</Link>: nine IDs with
+          per-type inline validation and Filipino-first hints. Delivers{" "}
+          <code>@pilipinas/government-id-input</code>.
+        </li>
       </ul>
       <p>In the queue, influenced by real Philippine-service surface areas:</p>
       <ul>
