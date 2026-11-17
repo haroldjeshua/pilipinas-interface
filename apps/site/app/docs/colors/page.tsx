@@ -5,75 +5,116 @@ export const metadata: Metadata = {
   title: "Colors",
 };
 
-const surfaces = [
-  { name: "surface-1", role: "Page ground", light: "#FAFAFA", dark: "#171717" },
-  { name: "surface-2", role: "Subtle fill", light: "#FCFCFC", dark: "#1E1E1E" },
-  { name: "surface-3", role: "Elevated", light: "#FFFFFF", dark: "#252525" },
-  { name: "surface-4", role: "Card", light: "#FFFFFF", dark: "#2C2C2C" },
-  { name: "surface-5", role: "Card raised", light: "#FFFFFF", dark: "#333333" },
-  { name: "surface-6", role: "Popover", light: "#FFFFFF", dark: "#3A3A3A" },
-  { name: "surface-7", role: "Overlay", light: "#FFFFFF", dark: "#414141" },
-  { name: "surface-8", role: "Modal", light: "#FFFFFF", dark: "#484848" },
+type TokenRow = {
+  token: string;
+  role: string;
+  light: string;
+  dark: string;
+  lightLabel?: string;
+  darkLabel?: string;
+};
+
+const surfaces: TokenRow[] = [
+  { token: "--surface-1", role: "Page ground", light: "#FAFAFA", dark: "#171717" },
+  { token: "--surface-2", role: "Subtle fill", light: "#FCFCFC", dark: "#1E1E1E" },
+  { token: "--surface-3", role: "Elevated", light: "#FFFFFF", dark: "#252525" },
+  { token: "--surface-4", role: "Card", light: "#FFFFFF", dark: "#2C2C2C" },
+  { token: "--surface-5", role: "Card raised", light: "#FFFFFF", dark: "#333333" },
+  { token: "--surface-6", role: "Popover", light: "#FFFFFF", dark: "#3A3A3A" },
+  { token: "--surface-7", role: "Overlay", light: "#FFFFFF", dark: "#414141" },
+  { token: "--surface-8", role: "Modal", light: "#FFFFFF", dark: "#484848" },
 ];
 
-const interaction = [
-  { token: "--hover", role: "Hover wash", valueLight: "rgb(0 0 0 / 0.04)", valueDark: "rgb(255 255 255 / 0.06)" },
-  { token: "--active", role: "Pressed wash", valueLight: "rgb(0 0 0 / 0.07)", valueDark: "rgb(255 255 255 / 0.10)" },
-  { token: "--selected", role: "Selected fill", valueLight: "#D4D4D4", valueDark: "#525252" },
-  { token: "--fluid-accent", role: "Focus ring · accent", valueLight: "#6B97FF", valueDark: "#6B97FF" },
-  { token: "--destructive-light", role: "Destructive surface", valueLight: "#FEF2F2", valueDark: "#450A0A" },
-  { token: "--tint", role: "Secondary tint", valueLight: "rgb(0 0 0 / 0.08)", valueDark: "rgb(255 255 255 / 0.25)" },
-  { token: "--tint-hover", role: "Tint hover", valueLight: "rgb(0 0 0 / 0.065)", valueDark: "rgb(255 255 255 / 0.20)" },
+const interaction: TokenRow[] = [
+  { token: "--hover", role: "Hover wash", light: "rgb(0 0 0 / 0.04)", dark: "rgb(255 255 255 / 0.06)", lightLabel: "rgb(0 0 0 / 0.04)", darkLabel: "rgb(255 255 255 / 0.06)" },
+  { token: "--active", role: "Pressed wash", light: "rgb(0 0 0 / 0.07)", dark: "rgb(255 255 255 / 0.10)", lightLabel: "rgb(0 0 0 / 0.07)", darkLabel: "rgb(255 255 255 / 0.10)" },
+  { token: "--selected", role: "Selected fill", light: "#D4D4D4", dark: "#525252" },
+  { token: "--fluid-accent", role: "Focus ring · accent", light: "#6B97FF", dark: "#6B97FF" },
+  { token: "--destructive", role: "Destructive ink", light: "oklch(0.577 0.215 27.3)", dark: "oklch(0.704 0.191 22.2)", lightLabel: "oklch(0.577 0.215 27.3)", darkLabel: "oklch(0.704 0.191 22.2)" },
+  { token: "--tint", role: "Secondary tint", light: "rgb(0 0 0 / 0.08)", dark: "rgb(255 255 255 / 0.25)", lightLabel: "rgb(0 0 0 / 0.08)", darkLabel: "rgb(255 255 255 / 0.25)" },
+  { token: "--tint-hover", role: "Tint hover", light: "rgb(0 0 0 / 0.065)", dark: "rgb(255 255 255 / 0.20)", lightLabel: "rgb(0 0 0 / 0.065)", darkLabel: "rgb(255 255 255 / 0.20)" },
 ];
 
-function Swatch({ token, role, light, dark }: { token: string; role: string; light: string; dark: string }) {
+const status: TokenRow[] = [
+  { token: "--info", role: "Information", light: "#3B82F6", dark: "#93C5FD" },
+  { token: "--success", role: "Success", light: "#22C55E", dark: "#86EFAC" },
+  { token: "--warning", role: "Warning", light: "#F59E0B", dark: "#FCD34D" },
+];
+
+function Token({ token, role, light, dark, lightLabel, darkLabel }: TokenRow) {
+  const iconOnDark = lightLabel ?? light;
+  const iconOnLight = darkLabel ?? dark;
   return (
-    <figure className="flex flex-col overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800">
-      <div className="flex flex-1">
-        <div className="h-14 flex-1" style={{ background: light }} />
-        <div className="h-14 flex-1" style={{ background: dark }} />
+    <li className="border-t border-neutral-200 py-3 dark:border-neutral-800 md:grid md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center md:gap-6">
+      <div className="mb-2 md:mb-0">
+        <p className="font-mono text-[12px] text-neutral-700 dark:text-neutral-200">{token}</p>
+        <p className="mt-0.5 text-[11px] text-neutral-500">{role}</p>
       </div>
-      <figcaption className="border-t border-neutral-200 bg-surface-2 p-2 text-[10px] leading-tight dark:border-neutral-800">
-        <p className="font-mono text-neutral-500">{token}</p>
-        <p className="text-neutral-600 dark:text-neutral-400">{role}</p>
-      </figcaption>
-    </figure>
+      <div className="flex items-center gap-2">
+        <div
+          className="size-9 rounded-md border border-neutral-300 dark:border-neutral-700"
+          style={{ background: light }}
+          aria-hidden
+        />
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.08em] text-neutral-400">Light</p>
+          <p className="font-mono text-[10px] text-neutral-600 dark:text-neutral-300">{iconOnDark}</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <div
+          className="size-9 rounded-md border border-neutral-300 dark:border-neutral-700"
+          style={{ background: dark }}
+          aria-hidden
+        />
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.08em] text-neutral-400">Dark</p>
+          <p className="font-mono text-[10px] text-neutral-600 dark:text-neutral-300">{iconOnLight}</p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function Palette({ rows }: { rows: TokenRow[] }) {
+  return (
+    <ul className="not-prose my-4">
+      {rows.map((row) => (
+        <Token key={row.token} {...row} />
+      ))}
+    </ul>
   );
 }
 
 export default function ColorsPage() {
   return (
-    <DocsArticle kicker="Foundation" title="Colors" lede="Every surface, wash and ring the site renders; read straight from globals.css. Nothing below is aspirational.">
+    <DocsArticle
+      kicker="Foundation"
+      title="Colors"
+      lede="Semantic color tokens for backgrounds, fills, text and borders. Each token has a light and a dark value, and the values here are read straight from globals.css, so they stay current."
+    >
       <h2>Surface ladder</h2>
-      <div className="not-prose my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {surfaces.map((s) => (
-          <Swatch key={s.name} token={s.name} role={s.role} light={s.light} dark={s.dark} />
-        ))}
-      </div>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Eight substrates, page ground to modal. Each is a full fill, not a translucency; shadow-only elevation is the pattern for the mid rungs, and nothing else carries color.
+      </p>
+      <Palette rows={surfaces} />
 
       <h2>Interaction</h2>
-      <div className="not-prose my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {interaction.map((i) => (
-          <figure
-            key={i.token}
-            className="flex flex-col overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800"
-          >
-            <div className="flex flex-1">
-              <div className="h-14 flex-1" style={{ background: i.valueLight }} aria-hidden />
-              <div className="h-14 flex-1" style={{ background: i.valueDark }} aria-hidden />
-            </div>
-            <figcaption className="border-t border-neutral-200 bg-surface-2 p-2 text-[10px] leading-tight dark:border-neutral-800">
-              <p className="font-mono text-neutral-500">{i.token}</p>
-              <p className="text-neutral-600 dark:text-neutral-400">{i.role}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Wash tokens layer over whatever substrate the component sits on: hover and pressed washes as percent overlays, a solid selected fill, and the accent ring reserved for focus.
+      </p>
+      <Palette rows={interaction} />
+
+      <h2>Status</h2>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Informational only. The banner uses the info and warning hues today; success is wired and ready for future surfaces that need it.
+      </p>
+      <Palette rows={status} />
 
       <h2>Ink</h2>
       <p className="max-w-md text-[13px] text-neutral-600 dark:text-neutral-400">
-        Foreground, muted and border derive from the same warm OKLCH neutral ramp{" "}
-        (<code>oklch(0.21 0.01 70)</code> fg · <code>oklch(0.55 0.008 70)</code> muted ·{" "}
+        Foreground, muted and border derive from the same warm OKLCH neutral ramp ({" "}
+        <code>oklch(0.21 0.01 70)</code> fg · <code>oklch(0.55 0.008 70)</code> muted ·{" "}
         <code>oklch(0.915 0.005 90)</code> border, light; inverted in dark). Accent is reserved for focus and selection; nothing else carries color.
       </p>
     </DocsArticle>
