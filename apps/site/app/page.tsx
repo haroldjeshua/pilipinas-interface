@@ -20,7 +20,7 @@ export default function Home() {
             aria-current="page"
             className="rounded-full bg-neutral-200/70 px-3 py-1 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
           >
-            Overview
+            Home
           </span>
           <Link href="/docs" className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
             Docs

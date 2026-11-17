@@ -15,7 +15,7 @@ import { useIcons } from "@/lib/icon-context";
 import { KeyCaps } from "@/lib/key-cap";
 
 const pages: readonly CommandMenuItemData[] = [
-  { value: "/", label: "Home", description: "Overview and highlights", group: "Pages", keywords: ["overview", "landing"] },
+  { value: "/", label: "Home", description: "Overview and highlights", group: "Pages", keywords: ["home", "overview", "landing"] },
   { value: "/docs", label: "Overview", description: "Documentation catalog", group: "Pages", keywords: ["index", "catalog"] },
   { value: "/docs/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
   { value: "/docs/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
