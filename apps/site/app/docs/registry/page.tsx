@@ -22,6 +22,9 @@ export default function RegistryPage() {
 
       <h2>Install components</h2>
       <div className="not-prose my-4 flex flex-col gap-2">
+        <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/badge" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/textarea" />
@@ -33,6 +36,7 @@ export default function RegistryPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/dialog" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/select" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
       </div>
 
       <h2>The core item</h2>
@@ -47,11 +51,11 @@ export default function RegistryPage() {
       <h2>What the install does</h2>
       <ul>
         <li>
-          Writes <code>components/ui/{`{button,input,textarea,field,combobox,scroll-area,tooltip,tabs,dialog,select,code-block}`}.tsx</code> into your project
+          Writes <code>components/ui/{`{accordion,badge,banner,button,input,textarea,field,combobox,scroll-area,tooltip,tabs,dialog,select,code-block,location-selector}`}.tsx</code> into your project
         </li>
         <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
         <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>
-        <li>Cross-component imports (<code>dialog</code> → <code>button</code>, <code>code-block</code> → <code>button</code>, <code>tooltip</code>, <code>scroll-area</code>, <code>select</code> → <code>scroll-area</code>) resolve inside your project — no registry round-trip after the first install</li>
+        <li>Cross-component imports resolve inside your project after the first install — no registry round-trip on subsequent components</li>
         <li>Targets the <code>@/</code> alias from your <code>components.json</code></li>
       </ul>
 

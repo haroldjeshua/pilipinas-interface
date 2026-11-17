@@ -17,8 +17,8 @@ export default function FieldPage() {
 
       <h2>Install</h2>
       <div className="not-prose my-4 flex flex-col gap-2">
-        <InstallCommand command="npx shadcn@latest add https://www.fluidfunctionalism.com/r/field.json" />
-        <InstallCommand command="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input.json" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
       </div>
 
       <h2>Contract</h2>

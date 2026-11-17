@@ -21,7 +21,7 @@ export default function ButtonPage() {
 
       <h2>Install</h2>
       <div className="not-prose my-4">
-        <InstallCommand command="npx shadcn@latest add https://www.fluidfunctionalism.com/r/button.json" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
       </div>
 
       <h2>Variants</h2>

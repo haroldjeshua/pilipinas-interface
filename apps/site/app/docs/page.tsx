@@ -25,6 +25,9 @@ const catalog = [
   {
     group: "Components",
     items: [
+      { label: "Accordion", href: "/docs/components/accordion", note: "FAQ-style progressive disclosure, spring chevron", status: "Ready" as const },
+      { label: "Badge", href: "/docs/components/badge", note: "Status label for tables and lists", status: "Ready" as const },
+      { label: "Banner", href: "/docs/components/banner", note: "Citizen advisories, dismiss collapses cleanly", status: "Ready" as const },
       { label: "Button", href: "/docs/components/button", note: "Primary action; press-flatten, no layout shift", status: "Ready" as const },
       { label: "Combobox", href: "/docs/components/combobox", note: "Type to filter, keyboard-first pick", status: "Draft" as const },
       { label: "Text Field", href: "/docs/components/field", note: "Label / helper / error contract, aria-wired", status: "Ready" as const },

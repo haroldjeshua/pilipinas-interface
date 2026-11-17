@@ -56,7 +56,7 @@ const SHARED_FILES = [
 const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "code-block",
-  "location-selector",
+  "location-selector", "accordion", "badge", "banner",
 ];
 
 const ITEMS = [
@@ -245,6 +245,45 @@ const ITEMS = [
       { path: "registry/default/lib/psgc-regions.ts", content: src("lib/psgc-regions.ts"), type: "registry:lib", target: "lib/psgc-regions.ts" },
     ],
     categories: ["patterns"],
+  },
+  {
+    name: "accordion",
+    title: "Accordion",
+    description:
+      "Collapsible accordion with animated height transitions, spring-animated chevron, fluid hover in grouped mode. FAQ-grade behavior for public-service pages.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/accordion.tsx", content: src("components/ui/accordion.tsx"), type: "registry:ui", target: "components/ui/accordion.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "badge",
+    title: "Badge",
+    description:
+      "Compact status label with variants for info/success/warning/destructive neutrals, and queued/in-progress/resolved status pairs for public-service trackers.",
+    type: "registry:ui",
+    dependencies: ["class-variance-authority"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/badge.tsx", content: src("components/ui/badge.tsx"), type: "registry:ui", target: "components/ui/badge.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "banner",
+    title: "Banner",
+    description:
+      "Full-width citizen notice bar: info/warning/success variants with an action slot (renders a link or button). Critical-tuned by research 02 for Philippine outdoor contrast.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    registryDependencies: [self("core"), self("button")],
+    files: [
+      { path: "registry/default/ui/banner.tsx", content: src("components/ui/banner.tsx"), type: "registry:ui", target: "components/ui/banner.tsx" },
+    ],
+    categories: ["components"],
   },
 ];
 

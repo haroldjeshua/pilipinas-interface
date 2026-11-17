@@ -25,6 +25,9 @@ const groups: Group[] = [
   {
     title: "Components",
     items: [
+      { label: "Accordion", href: "/docs/components/accordion" },
+      { label: "Badge", href: "/docs/components/badge" },
+      { label: "Banner", href: "/docs/components/banner" },
       { label: "Button", href: "/docs/components/button" },
       { label: "Combobox", href: "/docs/components/combobox" },
       { label: "Text Field", href: "/docs/components/field" },
