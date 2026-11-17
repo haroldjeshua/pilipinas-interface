@@ -5,71 +5,164 @@ export const metadata: Metadata = {
   title: "Typography",
 };
 
-const roles = [
-  { role: "display", token: "--fs-display / --lh-display", size: 28, lh: 34, sample: "Display" },
-  { role: "display (compact)", token: "--fs-display-compact / --lh-display-compact", size: 24, lh: 30, sample: "Display" },
-  { role: "title", token: "--fs-title / --lh-title", size: 16, lh: 22, sample: "Title" },
-  { role: "title (compact)", token: "--fs-title-compact / --lh-title-compact", size: 15, lh: 20, sample: "Title" },
-  { role: "subtitle", token: "--fs-subtitle / --lh-subtitle", size: 14, lh: 20, sample: "Subtitle" },
-  { role: "body", token: "--fs-body / --lh-body", size: 13, lh: 20, sample: "Body" },
-  { role: "body (compact)", token: "--fs-body-compact / --lh-body-compact", size: 12, lh: 18, sample: "Body" },
-  { role: "caption", token: "--fs-caption / --lh-caption", size: 12, lh: 16, sample: "Caption" },
-  { role: "caption (compact)", token: "--fs-caption-compact / --lh-caption-compact", size: 11, lh: 14, sample: "Caption" },
-  { role: "micro", token: "--fs-micro / --lh-micro", size: 11, lh: 14, sample: "Micro" },
-  { role: "micro (compact)", token: "--fs-micro-compact / --lh-micro-compact", size: 10, lh: 12, sample: "Micro" },
-];
-
 const families = [
-  { name: "Geist Serif", role: "display", use: "Headlines, hero emphasis", css: "--font-geist-serif" },
-  { name: "Newsreader", role: "serif text", use: "Long-form prose", css: "--font-newsreader" },
-  { name: "Inter 4.1", role: "sans (body)", use: "Interface voice, UI text", css: "--font-inter" },
-  { name: "Geist Mono", role: "mono", use: "Code, shortcuts, tokens", css: "--font-geist-mono" },
+  { name: "Inter Variable", role: "Body sans", face: "Inter 4.1", css: "var(--font-inter)", range: "wght 100–900" },
+  { name: "Geist Serif", role: "Display", face: "Display serif", css: "var(--font-geist-serif)", range: "VF variable" },
+  { name: "Newsreader", role: "Prose serif", face: "Reading serif", css: "var(--font-newsreader)", range: "opsz axis" },
+  { name: "Geist Mono Variable", role: "Code and tokens", face: "Mono", css: "var(--font-geist-mono)", range: "wght 100–900" },
 ];
 
 export default function TypographyPage() {
   return (
-    <DocsArticle kicker="Foundation" title="Typography" lede="Four voices on one ladder. Weight shifts ride the variable opsz axis; emphasis never costs layout.">
-      <h2>Families</h2>
+    <DocsArticle
+      kicker="Foundation"
+      title="Typography"
+      lede="Four faces on one ladder. Body reads Inter; display is Geist Serif; prose is Newsreader; code and keycaps are Geist Mono. Weight rides the opsz axis, not font files."
+    >
+      <h2>Font families</h2>
       <div className="not-typeset my-4 grid gap-2 sm:grid-cols-2">
         {families.map((f) => (
           <figure
-            key={f.role}
-            className="flex flex-col gap-1 rounded-md border border-neutral-200 p-3 dark:border-neutral-800"
+            key={f.face}
+            className="flex flex-col rounded-md border border-neutral-200 p-4 dark:border-neutral-800"
           >
-            <p className="text-[15px]" style={{ fontFamily: `var(${f.css})` }}>
-              {f.name}
+            <p
+              className="text-[28px] leading-[34px] text-neutral-900 dark:text-neutral-50"
+              style={{ fontFamily: f.css }}
+            >
+              Aa Bb 0123456789
             </p>
-            <p className="text-[12px] text-neutral-500">{f.use}</p>
-            <p className="font-mono text-[10px] text-neutral-400">{f.role}</p>
+            <figcaption className="mt-3 flex flex-col gap-1">
+              <span className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100">
+                {f.name}
+              </span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                {f.role} · {f.range}
+              </span>
+            </figcaption>
           </figure>
         ))}
       </div>
 
       <h2>Type scale</h2>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Default step to Compact. Compact is what dense panels and toolbars wear; roles down-shift one rung on the ladder when the app asks for breathing room.
+      </p>
       <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-left text-[12px]">
           <thead>
             <tr className="text-neutral-500">
               <th className="px-3 py-2 font-medium">Role</th>
-              <th className="px-3 py-2 font-medium">Token pair</th>
-              <th className="px-3 py-2 font-medium tabular-nums">px</th>
-              <th className="px-3 py-2 font-medium tabular-nums">leading</th>
+              <th className="px-3 py-2 font-medium">Token</th>
+              <th className="px-3 py-2 font-medium tabular-nums">Size / leading</th>
             </tr>
           </thead>
           <tbody className="align-top">
-            {roles.map((r) => (
-              <tr key={r.role} className="border-t border-neutral-200 dark:border-neutral-800">
-                <td className="px-3 py-2 capitalize">{r.role}</td>
-                <td className="px-3 py-2 font-mono text-[11px] text-neutral-500">{r.token}</td>
-                <td className="px-3 py-2 tabular-nums">{r.size}</td>
-                <td className="px-3 py-2 tabular-nums">{r.lh}</td>
+            {[
+              ["Display", "--fs-display / --lh-display", "28px / 34px"],
+              ["Title", "--fs-title / --lh-title", "16px / 22px"],
+              ["Subtitle", "--fs-subtitle / --lh-subtitle", "14px / 20px"],
+              ["Body", "--fs-body / --lh-body", "13px / 20px"],
+              ["Caption", "--fs-caption / --lh-caption", "12px / 16px"],
+              ["Micro", "--fs-micro / --lh-micro", "11px / 14px"],
+            ].map(([role, token, size]) => (
+              <tr key={role} className="border-t border-neutral-200 dark:border-neutral-800">
+                <td className="px-3 py-2 font-medium text-neutral-900 dark:text-neutral-100">{role}</td>
+                <td className="px-3 py-2 font-mono text-[10px] text-neutral-500">{token}</td>
+                <td className="px-3 py-2 tabular-nums text-neutral-700 dark:text-neutral-300">{size}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-[13px] text-neutral-500">
-        The scale is a strict ladder: display 28/24 · title 16/15 · subtitle 14/13 · body 13/12 · caption 12/11 · micro 11/10, paired default→compact.
+
+      <h2>Headings</h2>
+      <div className="not-typeset my-5 flex flex-col gap-3">
+        <h1 className="!m-0" style={{ fontFamily: "var(--font-geist-serif)", fontWeight: 700, fontSize: "28px", lineHeight: "34px" }}>
+          Heading 1 made of big pixels
+        </h1>
+        <p className="text-[10px] uppercase tracking-[0.08em] text-neutral-400">h1 · Geist Serif · wght 700 · 28px / 34px · opsz 25</p>
+        <h2 className="!m-0" style={{ fontVariationSettings: "'wght' 550, 'opsz' 18", fontSize: "16px", lineHeight: 1.375 }}>
+          Heading 2 — a title at default weight
+        </h2>
+        <p className="text-[10px] uppercase tracking-[0.08em] text-neutral-400">h2 · Inter · wght 550 · 16px / 22px</p>
+        <h3 className="!m-0" style={{ fontVariationSettings: "'wght' 550, 'opsz' 18", fontSize: "14px", lineHeight: "20px" }}>
+          Heading 3 — a subtitle for sections
+        </h3>
+        <p className="text-[10px] uppercase tracking-[0.08em] text-neutral-400">h3 · Inter · wght 550 · 14px / 20px</p>
+      </div>
+
+      <h2>Text</h2>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Body copy defaults to <code>--muted-foreground</code> like the prose on this page. Headings and links carry <code>--foreground</code>. Bold and strong lift to semimedium rather than leaning on color.
+      </p>
+      <div className="not-typeset my-4 flex max-w-lg flex-col gap-3 text-[13px] text-neutral-700 dark:text-neutral-200">
+        <p className="m-0">Regular body — the page reading voice. Long-form paragraphs read best around 65 to 70 characters per line.</p>
+        <p className="m-0" style={{ fontVariationSettings: "'wght' 500" }}>Medium body — labels, controls and the working state you actually click, hover, tap.</p>
+        <p className="m-0" style={{ fontVariationSettings: "'wght' 550" }}>Semibold body — buttons, standalone labels, selected rows, things you should not miss.</p>
+      </div>
+      <p className="max-w-lg text-[13px] text-neutral-500"><strong>Weight is not emphasis</strong>. Add color to this one or trust the size step.</p>
+
+      <h2>Caption, code and labels</h2>
+      <ul className="flex flex-col gap-3 [&>li]:list-none [&>li]:border-t [&>li]:border-neutral-200 [&>li]:pt-3 dark:[&>li]:border-neutral-800">
+        <li>
+          <p className="m-0 text-[12px] leading-4 text-neutral-500">Caption — 12px / 16px, muted foreground. Metadata, timestamps, helper text, and fingers crossed this keeps the reader oriented.</p>
+          <p className="m-0 mt-1 text-[10px] uppercase tracking-[0.08em] text-neutral-400">--fs-caption / --lh-caption</p>
+        </li>
+        <li>
+          <p className="m-0 font-mono text-[12px] leading-4 text-neutral-700 dark:text-neutral-300"><code>code · tokens --fs-micro</code></p>
+          <p className="m-0 mt-1 text-[10px] uppercase tracking-[0.08em] text-neutral-400">--font-geist-mono / --fs-micro</p>
+        </li>
+        <li>
+          <p className="m-0 text-[11px] leading-4 text-neutral-500" style={{ fontVariationSettings: "'wght' 500" }}>Labels in forms wear Inter at 500: compact enough to read beside a control, loose enough to parse under a keyboard.</p>
+          <p className="m-0 mt-1 text-[10px] uppercase tracking-[0.08em] text-neutral-400">--fs-caption / --lh-caption · Inter 500</p>
+        </li>
+      </ul>
+
+      <h2>Source of truth</h2>
+      <p className="max-w-lg text-[13px] text-neutral-500">
+        Fluid Functionalism is the upstream typography this page inherits; our layout lines up with
+        its reference specs at{" "}
+        <a href="https://www.fluidfunctionalism.com/docs/typography" rel="noreferrer" target="_blank">
+          fluidfunctionalism.com
+        </a>
+        . The full default ladder, verbatim, for anyone diffing upstream:
+      </p>
+      <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
+        <table className="w-full text-left text-[12px]">
+          <thead>
+            <tr className="text-neutral-500">
+              <th className="px-3 py-2 font-medium">Step</th>
+              <th className="px-3 py-2 font-medium">Role</th>
+              <th className="px-3 py-2 font-medium">Compact</th>
+              <th className="px-3 py-2 font-medium tabular-nums">px</th>
+              <th className="px-3 py-2 font-medium tabular-nums">leading</th>
+            </tr>
+          </thead>
+          <tbody className="align-top">
+            {[
+              ["display", "--fs-display / --lh-display", "--fs-display-compact / --lh-display-compact", 28, 34],
+              ["title", "--fs-title / --lh-title", "--fs-title-compact / --lh-title-compact", 16, 22],
+              ["subtitle", "--fs-subtitle / --lh-subtitle", "--fs-subtitle-compact / --lh-subtitle-compact", 14, 20],
+              ["body", "--fs-body / --lh-body", "--fs-body-compact / --lh-body-compact", 13, 20],
+              ["caption", "--fs-caption / --lh-caption", "--fs-caption-compact / --lh-caption-compact", 12, 16],
+              ["micro", "--fs-micro / --lh-micro", "--fs-micro-compact / --lh-micro-compact", 11, 14],
+            ].map(([step, token, compact, size, leading]) => (
+              <tr key={step as string} className="border-t border-neutral-200 dark:border-neutral-800">
+                <td className="px-3 py-2 font-mono">{step}</td>
+                <td className="px-3 py-2 font-mono text-[10px] text-neutral-500">{token}</td>
+                <td className="px-3 py-2 font-mono text-[10px] text-neutral-500">{compact}</td>
+                <td className="px-3 py-2 tabular-nums">{size as number}</td>
+                <td className="px-3 py-2 tabular-nums">{leading as number}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="max-w-lg text-[13px] text-neutral-500">
+        Paragraph descriptions in the upstream spec are wrapped by this project in the prose
+        container <code>.typeset</code>; the tokens above are the same values this site ships and
+        the registry&apos;s installs register in your <code>globals.css</code>.
       </p>
     </DocsArticle>
   );
