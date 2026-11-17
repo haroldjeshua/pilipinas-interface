@@ -55,12 +55,12 @@ export function DocPager() {
       {prev ? (
         <Link
           href={prev.href}
-          className="flex-1 rounded-xl border border-neutral-200 p-4 text-left transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
+          className="group flex-1 rounded-xl border border-neutral-200 p-4 text-left transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
         >
-          <span className="block text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
-            &larr; Previous
+          <span className="block text-[10px] uppercase tracking-[0.12em] text-neutral-400 transition-transform duration-200 ease-out group-hover:-translate-x-1 dark:text-neutral-500">
+            <span aria-hidden>&larr;</span> Previous
           </span>
-          <span className="mt-1 block text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+          <span className="mt-1 block text-[13px] font-semibold text-neutral-900 transition-transform duration-200 ease-out group-hover:-translate-x-1 dark:text-neutral-100">
             {prev.title}
           </span>
         </Link>
@@ -68,12 +68,12 @@ export function DocPager() {
       {next ? (
         <Link
           href={next.href}
-          className="flex-1 rounded-xl border border-neutral-200 p-4 text-right transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
+          className="group flex-1 rounded-xl border border-neutral-200 p-4 text-right transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
         >
-          <span className="block text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
-            Next &rarr;
+          <span className="block text-[10px] uppercase tracking-[0.12em] text-neutral-400 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-500">
+            Next <span aria-hidden>&rarr;</span>
           </span>
-          <span className="mt-1 block text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+          <span className="mt-1 block text-[13px] font-semibold text-neutral-900 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-100">
             {next.title}
           </span>
         </Link>
