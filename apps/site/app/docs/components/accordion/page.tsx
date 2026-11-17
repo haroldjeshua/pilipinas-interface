@@ -14,12 +14,12 @@ export default function AccordionPage() {
       title="Accordion"
       lede="Progressive disclosure for questions, steps and policy text. FAQ-grade for public-service pages: spring-animated chevron, animated height, fluid hover in grouped mode."
     >
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <AccordionDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
       </div>
 

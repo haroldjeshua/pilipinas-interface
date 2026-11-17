@@ -11,7 +11,7 @@ export default function ButtonPage() {
   return (
     <DocsArticle kicker="Components" title="Button" lede="A press requires instant, quiet acknowledgment. Pilipinas Interface buttons compress by 1px, never shift layout, and only read as active when a popup is being held open.">
 
-      <div className="not-prose my-5 flex flex-wrap items-center gap-3">
+      <div className="not-typeset my-5 flex flex-wrap items-center gap-3">
         <Button variant="primary">Save changes</Button>
         <Button variant="secondary">Cancel</Button>
         <Button variant="tertiary">Tertiary</Button>
@@ -20,12 +20,12 @@ export default function ButtonPage() {
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
       </div>
 
       <h2>Variants</h2>
-      <div className="not-prose my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
+      <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-[12px]">
           <thead>
             <tr className="text-left text-neutral-500">

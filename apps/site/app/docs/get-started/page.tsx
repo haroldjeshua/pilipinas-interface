@@ -28,7 +28,7 @@ export default function GetStartedPage() {
       </p>
 
       <h2>Register the registry</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json" />
       </div>
       <p>
@@ -38,12 +38,12 @@ export default function GetStartedPage() {
       </p>
 
       <h2>Install your first component</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
       </div>
 
       <p>Use it in any component:</p>
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <CodeBlock
           language="tsx"
           code={`import { Button } from "@/components/ui/button";
@@ -83,7 +83,7 @@ export function SubmitApplication() {
       </ul>
 
       <h2>Ready to go deeper</h2>
-      <div className="not-prose my-5 flex flex-col gap-2">
+      <div className="not-typeset my-5 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/button @pilipinas/input @pilipinas/field" />
       </div>
       <p>

@@ -14,12 +14,12 @@ export default function ScrollAreaPage() {
       title="Scroll Area"
       lede="Bespoke shape-system scrollbars that stay out of the way but never disappear; touch devices keep native overflow physics. Installs with the scroll-fade edge utilities bundled."
     >
-      <div className="not-prose my-5">
+      <div className="not-typeset my-5">
         <ScrollAreaDemo />
       </div>
 
       <h2>Install</h2>
-      <div className="not-prose my-4">
+      <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/scroll-area" />
       </div>
       <p>
