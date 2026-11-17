@@ -1,0 +1,11 @@
+# Text files: always LF in repo and on checkout, so LF-only artifacts stay in sync across OSes and CI.
+* text=auto eol=lf
+# Exclude known binary/non-text formats we keep in the tree.
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary

@@ -23,7 +23,7 @@ mkdirSync(PUBLIC, { recursive: true });
 const SITE_URL = (process.env.SITE_URL ?? "https://pilipinas-interface.vercel.app").replace(/\/$/, "");
 const self = (name) => `${SITE_URL}/r/${name}.json`;
 
-function src(rel) { return readFileSync(resolve(ROOT, rel), "utf-8"); }
+function src(rel) { return readFileSync(resolve(ROOT, rel), "utf-8").replace(/\r\n?/g, "\n"); }
 
 // Shared runtime bundled by the "core" item. These are verbatim repo copies —
 // never edit them just to fix the registry; fix the source and regenerate.
