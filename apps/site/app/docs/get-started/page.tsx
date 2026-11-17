@@ -23,10 +23,8 @@ export default function GetStartedPage() {
 
       <h2>Where this comes from</h2>
       <p>
-        Fluid Functionalism underneath, HugeIcons everywhere, a PSGC-aware address input on top.
-        Every component is written by contributors and reviewed in this repo before it is published
-        to the registry. No vendor lock-in, no second opinion about button press behavior, no
-        mystery migration when the maintainer moves on.
+        Fluid Functionalism underneath, HugeIcons icons, one registry. You install source that
+        stays in your repo; read it in full before you ship.
       </p>
 
       <h2>Register the registry</h2>
