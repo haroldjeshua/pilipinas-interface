@@ -51,7 +51,7 @@ export function DocPager() {
   const next = index < ORDER.length - 1 ? ORDER[index + 1] : null;
 
   return (
-    <nav aria-label="Pagination" className="not-prose mt-10 flex items-stretch gap-3 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+    <nav aria-label="Pagination" className="not-typeset mt-10 flex items-stretch gap-3 border-t border-neutral-200 pt-6 dark:border-neutral-800">
       {prev ? (
         <Link
           href={prev.href}
