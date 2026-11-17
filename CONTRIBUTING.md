@@ -8,7 +8,7 @@ Before any component, pattern, or expression is proposed, its author writes this
 
 > Why would a Philippine public-service or civic-flavored Filipino product need this in the next release of their app?
 
-If you cannot say it plainly — with a concrete use case, not a vibe — the change does not merge. "Fluid has it" is not a sentence. "Barangay transaction apps need an urgency badge" is.
+If you cannot say it plainly; with a concrete use case, not a vibe; the change does not merge. "Fluid has it" is not a sentence. "Barangay transaction apps need an urgency badge" is.
 
 ## What we accept
 
