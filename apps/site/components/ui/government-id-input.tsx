@@ -99,13 +99,12 @@ export function GovernmentIdInput({
   );
   const [touched, setTouched] = useState(false);
 
+  const selection = value ?? internal;
+  const { type: selected, number } = selection;
   const current = list.find((t) => t.id === selected);
 
   const id = useId();
   const numberId = useId();
-
-  const selection = value ?? internal;
-  const { type: selected, number } = selection;
 
   function commit(next: GovernmentIdSelection) {
     if (value === undefined) setInternal(next);
