@@ -17,6 +17,12 @@ const catalog = [
     ],
   },
   {
+    group: "Patterns",
+    items: [
+      { label: "Location Selector", href: "/docs/patterns/ph-address-input", note: "PSGC address cascade, consumer-injected", status: "Ready" as const },
+    ],
+  },
+  {
     group: "Components",
     items: [
       { label: "Button", href: "/docs/components/button", note: "Primary action; press-flatten, no layout shift", status: "Ready" as const },

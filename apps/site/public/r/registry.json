@@ -192,6 +192,20 @@
       "categories": [
         "components"
       ]
+    },
+    {
+      "name": "location-selector",
+      "title": "Location Selector",
+      "description": "PSGC-aware cascading address input: region, province, city/municipality, barangay. Consumer-injected PSA data — nothing below region level is bundled.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/combobox.json"
+      ],
+      "categories": [
+        "patterns"
+      ]
     }
   ]
 }

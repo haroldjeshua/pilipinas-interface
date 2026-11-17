@@ -26,6 +26,8 @@ const pages: readonly CommandMenuItemData[] = [
   { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
   { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"] },
   { value: "/docs/resources", label: "Resources", description: "Distribution, upstream, where the project is headed", group: "Resources", keywords: ["resources", "upstream", "roadmap", "contributing"] },
+  { value: "/docs/patterns", label: "Patterns", description: "PSGC location selector and friends", group: "Patterns", keywords: ["patterns", "psgc", "address"] },
+  { value: "/docs/patterns/ph-address-input", label: "Location Selector", description: "PSGC cascading address input", group: "Patterns", keywords: ["psgc", "address", "barangay", "location", "cascade"] },
 ];
 
 export function DocsSearch() {

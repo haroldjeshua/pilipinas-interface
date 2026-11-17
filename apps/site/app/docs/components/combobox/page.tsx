@@ -18,7 +18,7 @@ export default function ComboboxPage() {
 
       <h2>Install</h2>
       <div className="not-prose my-4">
-        <InstallCommand command="npx shadcn@latest add https://www.fluidfunctionalism.com/r/combobox.json" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/combobox" />
       </div>
 
       <h2>When to use</h2>

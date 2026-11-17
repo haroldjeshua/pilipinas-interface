@@ -56,6 +56,7 @@ const SHARED_FILES = [
 const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "code-block",
+  "location-selector",
 ];
 
 const ITEMS = [
@@ -230,6 +231,20 @@ const ITEMS = [
       { path: "registry/default/ui/code-block.tsx", content: src("components/ui/code-block.tsx"), type: "registry:ui", target: "components/ui/code-block.tsx" },
     ],
     categories: ["components"],
+  },
+  {
+    name: "location-selector",
+    title: "Location Selector",
+    description:
+      "PSGC-aware cascading address input: region, province, city/municipality, barangay. Consumer-injected PSA data — nothing below region level is bundled.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core"), self("combobox")],
+    files: [
+      { path: "registry/default/ui/location-selector.tsx", content: src("components/ui/location-selector.tsx"), type: "registry:ui", target: "components/ui/location-selector.tsx" },
+      { path: "registry/default/lib/psgc-regions.ts", content: src("lib/psgc-regions.ts"), type: "registry:lib", target: "lib/psgc-regions.ts" },
+    ],
+    categories: ["patterns"],
   },
 ];
 

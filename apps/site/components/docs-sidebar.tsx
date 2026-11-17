@@ -31,6 +31,13 @@ const groups: Group[] = [
     ],
   },
   {
+    title: "Patterns",
+    items: [
+      { label: "Location Selector", href: "/docs/patterns/ph-address-input" },
+      { label: "All patterns", href: "/docs/patterns" },
+    ],
+  },
+  {
     title: "Resources",
     items: [
       { label: "Resources", href: "/docs/resources" },

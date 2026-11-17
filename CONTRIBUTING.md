@@ -1,0 +1,36 @@
+# Contributing
+
+Pilipinas Interface welcomes contributions, but this project grows by admission, not by catalog completeness. This page is the law of admission, in writing, so nobody has to guess.
+
+## The one-sentence rule
+
+Before any component, pattern, or expression is proposed, its author writes this sentence:
+
+> Why would a Philippine public-service or civic-flavored Filipino product need this in the next release of their app?
+
+If you cannot say it plainly — with a concrete use case, not a vibe — the change does not merge. "Fluid has it" is not a sentence. "Barangay transaction apps need an urgency badge" is.
+
+## What we accept
+
+- A pattern grounded in a Philippine-service reality (PSGC, bilingual labels, government IDs, public-sector flow) with a matching research note.
+- A component the current catalog is missing, with the sentence above and a live doc demo.
+- Bug fixes and typography/copy corrections anywhere.
+- Documentation that shortens the path from install to working component.
+
+## What we do not accept
+
+- Bulk re-publishes of upstream Fluid Functionalism items without a Philippine-context justification (see the one-sentence rule).
+- Breaking the registry contract (`public/r/*.json` shape, `@pilipinas/*` names) without a migration plan.
+- Claims in component docs that outrun reality (measured numbers you did not measure, benchmarks you did not run).
+
+## The acceptance check
+
+Every component PR must pass a clean install into a fresh project:
+
+```sh
+npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json   # or a local registry URL
+npx shadcn@latest add @pilipinas/<item>
+npx tsc --noEmit && npx next build
+```
+
+Source for `@pilipinas/*` is generated, not edited: `apps/site/scripts/build-registry.mjs`. Fix the source under `apps/site/components|lib|hooks`, then run `node scripts/build-registry.mjs`.
