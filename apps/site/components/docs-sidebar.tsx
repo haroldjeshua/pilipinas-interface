@@ -56,6 +56,17 @@ const groups: Group[] = [
     ],
   },
   {
+    title: "Research",
+    items: [
+      { label: "Research index", href: "/docs/research" },
+      { label: "01 · Filipino Digital Context", href: "/docs/research/01-context" },
+      { label: "02 · Color & Contrast", href: "/docs/research/02-contrast" },
+      { label: "03 · Typography", href: "/docs/research/03-typography" },
+      { label: "04 · PSGC Structure", href: "/docs/research/04-psgc" },
+      { label: "05 · Service Flow UX", href: "/docs/research/05-service-flows" },
+    ],
+  },
+  {
     title: "Resources",
     items: [
       { label: "Resources", href: "/docs/resources" },
