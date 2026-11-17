@@ -14,6 +14,7 @@ const catalog = [
       { label: "Colors", href: "/docs/colors", note: "Surface ladder, accent, destructive", status: "Ready" as const },
       { label: "Typography", href: "/docs/typography", note: "Display, text and mono roles", status: "Ready" as const },
       { label: "Icons", href: "/docs/icons", note: "HugeIcons slot map", status: "Ready" as const },
+      { label: "Expressions", href: "/docs/foundations/expressions", note: "Opt-in PH-GOV theme layer; never the default", status: "Ready" as const },
     ],
   },
   {
