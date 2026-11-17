@@ -1,0 +1,83 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+interface PageEntry {
+  href: string;
+  title: string;
+}
+
+// Reading order, group by group. When a caption is not set, the title from
+// the docs tree is used.
+const ORDER: PageEntry[] = [
+  { href: "/docs", title: "Overview" },
+  { href: "/docs/get-started", title: "Get Started" },
+  { href: "/docs/colors", title: "Colors" },
+  { href: "/docs/typography", title: "Typography" },
+  { href: "/docs/icons", title: "Icons" },
+  { href: "/docs/foundations/expressions", title: "Expressions" },
+  { href: "/docs/components/accordion", title: "Accordion" },
+  { href: "/docs/components/badge", title: "Badge" },
+  { href: "/docs/components/banner", title: "Banner" },
+  { href: "/docs/components/breadcrumb", title: "Breadcrumb" },
+  { href: "/docs/components/button", title: "Button" },
+  { href: "/docs/components/card", title: "Card" },
+  { href: "/docs/components/checkbox", title: "Checkbox" },
+  { href: "/docs/components/combobox", title: "Combobox" },
+  { href: "/docs/components/radio-group", title: "Radio Group" },
+  { href: "/docs/components/scroll-area", title: "Scroll Area" },
+  { href: "/docs/components/switch", title: "Switch" },
+  { href: "/docs/components/table", title: "Table" },
+  { href: "/docs/components/field", title: "Text Field" },
+  { href: "/docs/patterns", title: "Patterns" },
+  { href: "/docs/patterns/ph-address-input", title: "Location Selector" },
+  { href: "/docs/implementation", title: "Scholarship Application" },
+  { href: "/docs/resources", title: "Resources" },
+  { href: "/docs/registry", title: "Registry" },
+];
+
+/**
+ * Flat sequence for docs pages. Two cards, per the Palermo reference:
+ * previous on the left with a leftward arrow, next on the right with a
+ * rightward arrow. Each side is omitted when there is nowhere to go.
+ */
+export function DocPager() {
+  const pathname = usePathname();
+  const index = ORDER.findIndex((page) => page.href === pathname);
+  if (index === -1) return null;
+
+  const prev = index > 0 ? ORDER[index - 1] : null;
+  const next = index < ORDER.length - 1 ? ORDER[index + 1] : null;
+
+  return (
+    <nav aria-label="Pagination" className="not-prose mt-10 flex items-stretch gap-3 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+      {prev ? (
+        <Link
+          href={prev.href}
+          className="flex-1 rounded-xl border border-neutral-200 p-4 text-left transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
+        >
+          <span className="block text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
+            &larr; Previous
+          </span>
+          <span className="mt-1 block text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+            {prev.title}
+          </span>
+        </Link>
+      ) : null}
+      {next ? (
+        <Link
+          href={next.href}
+          className="flex-1 rounded-xl border border-neutral-200 p-4 text-right transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
+        >
+          <span className="block text-[10px] uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
+            Next &rarr;
+          </span>
+          <span className="mt-1 block text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+            {next.title}
+          </span>
+        </Link>
+      ) : null}
+    </nav>
+  );
+}

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { DocPager } from "@/components/doc-pager";
+
 
 export function DocsArticle({
   kicker,
@@ -20,6 +22,7 @@ export function DocsArticle({
       <h1 className={titleClassName}>{title}</h1>
       {lede ? <p>{lede}</p> : null}
       {children}
+      <DocPager />
     </article>
   );
 }
