@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
 import { DocsSearch } from "@/components/docs-search";
 import { DocsThemeSegment } from "@/components/docs-theme-segment";
 import { useIcons } from "@/lib/icon-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { spring } from "@/lib/springs";
 
 interface Group {
   title: string;
@@ -75,6 +78,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
   const icons = useIcons();
   const GithubIcon = icons.github;
   const PanelLeftIcon = icons["panel-left"];
+  const pathname = usePathname();
 
   return (
     <nav aria-label="Documentation" className="flex h-full flex-col gap-5 py-4">
@@ -109,16 +113,27 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
               {group.title}
             </p>
             <ul className="mt-1.5 flex flex-col gap-0.5">
-              {group.items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="block rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {group.items.map((item) => {
+                const active = item.href === pathname;
+                return (
+                  <li key={item.href} className="relative">
+                    {active && (
+                      <motion.span
+                        layoutId="docs-sidebar-active"
+                        className="absolute inset-0 rounded-md bg-[var(--hover)] dark:bg-neutral-800/60"
+                        transition={{ ...spring.fast }}
+                      />
+                    )}
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className="relative block rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 aria-[current=page]:text-neutral-900 dark:aria-[current=page]:text-neutral-50"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
