@@ -6,7 +6,7 @@ import { SectorPanel } from "@/components/systems/sector-panels";
 export const metadata: Metadata = {
   title: "Systems",
   description:
-    "Design directions for the front desk of the Republic: six sector systems proposed on the open registry, and pilipinas.gov, the first implementation, in design in Figma.",
+    "Design directions for the front desk of the Republic: six sector systems proposed on the open registry, and pilipinas.gov, the first implementation, in design.",
 };
 
 interface Entry {
@@ -17,18 +17,27 @@ interface Entry {
   status: "under-construction" | "proposed";
 }
 
+const DESCRIPTORS: Record<string, string> = {
+  philsys: "PSA · RA 11055",
+  philhealth: "Universal Health Care · RA 11223",
+  pagibig: "Home Development Mutual Fund · RA 9679",
+  lto: "Land Transportation Office · RA 4136",
+  dfa: "Department of Foreign Affairs · RA 8239",
+  dswd: "Department of Social Welfare and Development",
+};
+
 const entries: Entry[] = [
   {
     slug: PILIPINAS_GOV.slug,
     name: PILIPINAS_GOV.name,
     descriptor: "First implementation",
-    secondary: "The portal, built from this registry. In design in Figma.",
+    secondary: "The portal, built from this registry. In design.",
     status: "under-construction",
   },
   ...SYSTEM_ORDER.map((system) => ({
     slug: system.slug,
     name: system.name,
-    descriptor: system.agency.split("·")[0].trim(),
+    descriptor: DESCRIPTORS[system.slug] ?? system.agency,
     secondary: system.tagline,
     status: "proposed" as const,
   })),
