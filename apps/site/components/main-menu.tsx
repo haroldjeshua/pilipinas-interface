@@ -25,7 +25,14 @@ const SECTIONS = [
  * display links, theme segment, search and close. Escape closes, focus
  * returns to the trigger, route change closes.
  */
-export function MainMenu() {
+export function MainMenu({
+  floating = true,
+  buttonClassName,
+}: {
+  /** true: fixed to the viewport corner (docs shell). false: flows inline, e.g. the mobile top-nav slot. */
+  floating?: boolean;
+  buttonClassName?: string;
+}) {
   const pathname = usePathname();
   const icons = useIcons();
   const MenuIcon = icons["menu-09"];
@@ -71,7 +78,11 @@ export function MainMenu() {
         aria-expanded={open}
         aria-controls="pilipinas-main-menu"
         onClick={() => setOpen(true)}
-        className="fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-[var(--radius)] bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
+        className={
+          floating
+            ? `fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-[var(--radius)] bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white ${buttonClassName ?? ""}`.trim()
+            : `flex h-10 items-center gap-2 rounded-[var(--radius)] bg-neutral-900 px-3 text-[13px] font-medium text-neutral-50 transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white ${buttonClassName ?? ""}`.trim()
+        }
       >
         <MenuIcon size={16} strokeWidth={2} aria-hidden />
         Menu
