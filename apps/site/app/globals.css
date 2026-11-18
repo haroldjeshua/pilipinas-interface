@@ -587,7 +587,7 @@
   :where(.typeset p, .typeset li, .typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
     text-wrap-style: auto;
   }
-  :where(.typeset * + :is(p, ul, ol, pre, blockquote, figure, table, .typeset-scroll, .tableWrapper, img, video, .not-typeset)):not(:where(.typeset .not-typeset *)) {
+  :where(.typeset * + :is(p, ul, ol, pre, blockquote, figure, table, .typeset-scroll, .tableWrapper, img, video, .not-typeset)):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
     margin-top: var(--typeset-space-block);
   }
   :where(.typeset * + :is(h1, h2)):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
@@ -596,7 +596,7 @@
   :where(.typeset * + :is(h3, h4, h5, h6)):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
     margin-top: var(--typeset-space-subsection);
   }
-  :where(.typeset :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, pre, blockquote, figure, table, .typeset-scroll, .tableWrapper, img, video, .not-typeset, h1, h2, h3, h4, h5, h6, hr, div, section, aside, dl, details, nav, header, footer, form)):not(:where(.typeset .not-typeset *)) {
+  :where(.typeset :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, pre, blockquote, figure, table, .typeset-scroll, .tableWrapper, img, video, .not-typeset, h1, h2, h3, h4, h5, h6, hr, div, section, aside, dl, details, nav, header, footer, form)):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
     margin-top: var(--typeset-space-heading);
   }
   :where(.typeset hr):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {

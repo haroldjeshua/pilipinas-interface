@@ -12,9 +12,8 @@ const tileClass =
 export default function PatternsIndexPage() {
   return (
     <DocsArticle
-      kicker="Patterns"
       title="Patterns"
-      lede="Solutions to problems Filipino products keep re-solving. Each pattern is a documented, installable block: research first, then a registry item, then the changelog."
+      lede="Components for problems Filipino interfaces keep re-solving. Research first, then a registry item, then these docs."
     >
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2">
         <Link href="/patterns/ph-address-input" className={tileClass} aria-label="Location Selector">
@@ -64,13 +63,13 @@ export default function PatternsIndexPage() {
         </Link>
       </div>
 
-      <h2>Targets in the queue</h2>
+      <h2>Next up</h2>
       <div className="not-typeset my-4 grid gap-2 sm:grid-cols-2">
         {[
-          { title: "Multilingual Tagalog / English field labels", note: "Parallel labels without doubling cognitive load." },
-          { title: "Multi-step service flow", note: "Application wizard with resume, draft, and a review gate." },
-          { title: "Government ID validation", note: "SSS, UMID, Postal and PhilSys at the moment of input." },
-          { title: "Address blocks with street and Barangay", note: "Free-form street address composed after PSGC cascade." },
+          { title: "Multilingual Tagalog / English labels", note: "Parallel labels without doubling cognitive load." },
+          { title: "Multi-step service flow", note: "Application wizard with resume, draft and a review gate." },
+          { title: "Street address after PSGC", note: "Free-form street line composed after the cascade resolves barangay." },
+          { title: "Receipt with reference number", note: "A confirmation number sized for reading aloud at a counter." },
         ].map(({ title, note }) => (
           <div key={title} className="rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900/30">
             <p className="text-[12px] font-semibold text-neutral-700 dark:text-neutral-200">{title}</p>
@@ -80,9 +79,9 @@ export default function PatternsIndexPage() {
       </div>
 
       <p>
-        Patterns are admitted in this order: research note → admissions sentence → component
-        → documented registry block. Anything genuinely novel to the Philippines ships here
-        if a barangay, LGU, or agency can use it without modification.
+        Patterns ship in this order: research note, admission sentence, component, registry item,
+        docs. Anything genuinely new to the Philippines ships here when a barangay, LGU or agency
+        can use it without modification.
       </p>
     </DocsArticle>
   );

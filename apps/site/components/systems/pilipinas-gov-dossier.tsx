@@ -26,9 +26,6 @@ export function PilipinasGovDossier() {
     >
       <SystemsSidebar />
       <article className="typeset min-w-0 w-full max-w-[880px]">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
-          System · pilipinas.gov — First implementation
-        </p>
         <h1 className="font-display">pilipinas.gov</h1>
         <p className="!mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-neutral-400 dark:text-neutral-500">
           {PILIPINAS_GOV.agency}
@@ -38,7 +35,7 @@ export function PilipinasGovDossier() {
         <div className="not-typeset my-6 flex items-start gap-3 rounded-2xl border border-dashed border-amber-400/60 bg-amber-50 p-4 dark:border-amber-400/30 dark:bg-amber-400/5">
           <span
             aria-hidden
-            className="mt-0.5 inline-flex shrink-0 items-center rounded-full border border-amber-500/50 bg-amber-100 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300"
+            className="mt-0.5 inline-flex shrink-0 items-center rounded-full border border-amber-500/50 bg-amber-100 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300"
           >
             Under construction
           </span>
@@ -96,8 +93,8 @@ export function PilipinasGovDossier() {
 
         {/* Illustrative panels — explicitly not the brand */}
         <div className="not-typeset my-6">
-          <p className="mb-2 text-[9px] font-medium uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
-            Illustrative only — not the portal&apos;s final tokens
+          <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
+            Illustrative only. Not the portal&apos;s final tokens.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="overflow-hidden rounded-xl border border-neutral-800 bg-[#101114]">
@@ -106,7 +103,7 @@ export function PilipinasGovDossier() {
                 <span className="font-mono text-[10px] text-neutral-400">pilipinas.gov</span>
               </div>
               <div className="p-4">
-                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#C6A13B]">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C6A13B]">
                   Advisory · illustrative
                 </p>
                 <p className="mt-2 font-display text-[16px] leading-snug text-[#F4F1EA]">
@@ -123,7 +120,7 @@ export function PilipinasGovDossier() {
                 <span className="font-mono text-[10px] text-neutral-400">pilipinas.gov</span>
               </div>
               <div className="p-4">
-                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#C6A13B]">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C6A13B]">
                   Reference · illustrative
                 </p>
                 <p className="mt-2 font-mono text-[13px] tabular-nums tracking-[0.08em] text-[#F4F1EA]">

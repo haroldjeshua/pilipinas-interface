@@ -32,9 +32,6 @@ export function SystemDossier({ profile }: { profile: SystemProfile }) {
     >
       <SystemsSidebar />
       <article className="typeset min-w-0 w-full max-w-[880px]">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
-          System · {profile.name}
-        </p>
         <h1 className="font-display">{profile.name}</h1>
         <p className="!mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-neutral-400 dark:text-neutral-500">
           {profile.agency}

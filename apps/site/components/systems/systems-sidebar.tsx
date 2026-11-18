@@ -50,7 +50,7 @@ export function SystemsSidebar() {
                   className="size-2.5 shrink-0 rounded-full border border-dashed border-neutral-400 dark:border-neutral-500"
                 />
                 {PILIPINAS_GOV.name}
-                <span className="ml-auto rounded-full border border-dashed border-neutral-300 px-1.5 py-px text-[8px] font-semibold uppercase tracking-[0.08em] text-neutral-400 dark:border-neutral-700 dark:text-neutral-500">
+                <span className="ml-auto rounded-full border border-dashed border-neutral-300 px-1.5 py-px text-[8px] font-semibold uppercase tracking-[0.1em] text-neutral-400 dark:border-neutral-700 dark:text-neutral-500">
                   Soon
                 </span>
               </Link>
