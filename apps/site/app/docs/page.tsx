@@ -80,7 +80,7 @@ export default function DocsIndexPage() {
           <p className={tileNote}>Button, field, combobox, dialog and friends. Installed or copied, never forked as mystery cache.</p>
         </Link>
 
-        <Link href="/docs/patterns/ph-address-input" className={tile} aria-label="Location Selector">
+        <Link href="/patterns/ph-address-input" className={tile} aria-label="Location Selector">
           <div className="flex h-28 flex-col items-center justify-center gap-1">
             {[
               "Rehiyon",

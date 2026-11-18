@@ -47,9 +47,9 @@ export default function Research05ServiceFlowUXPage() {
 
       <h2>Cited by</h2>
       <ul>
-        <li><Link href="/docs/implementation">Scholarship Application</Link>; the demo path of record behind every rule on this page.</li>
-        <li><Link href="/docs/patterns">Patterns</Link>; multi-step flow queued on this note.</li>
-        <li><Link href="/docs/research/01-context">01; Filipino Digital Context</Link>; the session-interruption reality behind every flow rule.</li>
+        <li><Link href="/implementation">Scholarship Application</Link>; the demo path of record behind every rule on this page.</li>
+        <li><Link href="/patterns">Patterns</Link>; multi-step flow queued on this note.</li>
+        <li><Link href="/research/01-context">01; Filipino Digital Context</Link>; the session-interruption reality behind every flow rule.</li>
       </ul>
       <p className="text-[12px] text-neutral-500">Source: initial-vision, content/research/05-service-flow-ux.mdx (2026-06-16, status draft).</p>
     </DocsArticle>
