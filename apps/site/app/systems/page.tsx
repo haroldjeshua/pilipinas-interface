@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SYSTEM_ORDER, PILIPINAS_GOV } from "@/lib/systems";
-import { SectorPanel } from "@/components/systems/sector-panels";
+import { FauxWindow } from "@/components/systems/faux-windows";
 
 export const metadata: Metadata = {
   title: "Systems",
@@ -87,8 +87,8 @@ export default function SystemsIndexPage() {
               aria-label={`${entry.name} — open dossier`}
               className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
             >
-              <div className="h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-52">
-                <SectorPanel slug={entry.slug} />
+              <div className="h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-56">
+                <FauxWindow slug={entry.slug} />
               </div>
               <div className="flex items-baseline justify-between gap-4 px-5 py-4">
                 <p className="max-w-[56ch] text-[13px] leading-5 text-neutral-600 dark:text-neutral-300">
