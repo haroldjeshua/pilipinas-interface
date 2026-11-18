@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { DocPager } from "@/components/doc-pager";
+import { OnThisPage } from "@/components/on-this-page";
 
 
 export function DocsArticle({
@@ -17,12 +18,18 @@ export function DocsArticle({
   children: ReactNode;
 }) {
   return (
-    <article className="typeset mx-auto w-full max-w-[1080px] min-w-0 px-6 py-8 md:px-10 lg:px-14">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
-      <h1 className={titleClassName}>{title}</h1>
-      {lede ? <p>{lede}</p> : null}
-      {children}
-      <DocPager />
-    </article>
+    <div
+      data-toc-scope
+      className="mx-auto flex w-full max-w-[1232px] items-start justify-center gap-10 px-6 py-8 md:px-10 lg:px-14"
+    >
+      <article className="typeset min-w-0 w-full max-w-[880px]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
+        <h1 className={titleClassName}>{title}</h1>
+        {lede ? <p>{lede}</p> : null}
+        {children}
+        <DocPager />
+      </article>
+      <OnThisPage />
+    </div>
   );
 }
