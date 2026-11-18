@@ -4,7 +4,7 @@ export const dswd: SystemProfile = {
   slug: "dswd",
   name: "DSWD",
   agency: "DSWD · Department of Social Welfare and Development · RA 11310",
-  tagline: "Benefits, not charity — dignity is the feature.",
+  tagline: "Benefits, not charity. Dignity is the feature.",
   lede: "A proposed direction for DSWD's citizen-facing programs — 4Ps, Listahanan, and crisis assistance — designed for the Filipinos who need them most.",
   intro: {
     paragraphs: [
