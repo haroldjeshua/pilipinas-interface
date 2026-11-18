@@ -75,7 +75,7 @@ const data: PsgcEntry[] = psaExport;
         Province (Lalawigan) → City/Municipality (Lungsod/Bayan) → Barangay.
       </p>
       <p>
-        Other patterns: <Link href="/docs/patterns">Patterns index</Link>. If a pattern you need is
+        Other patterns: <Link href="/patterns">Patterns index</Link>. If a pattern you need is
         missing, that is a gap in this project; open an issue.
       </p>
     </DocsArticle>

@@ -30,9 +30,9 @@ const ORDER: PageEntry[] = [
   { href: "/docs/components/switch", title: "Switch" },
   { href: "/docs/components/table", title: "Table" },
   { href: "/docs/components/field", title: "Text Field" },
-  { href: "/docs/patterns", title: "Patterns" },
-  { href: "/docs/patterns/ph-address-input", title: "Location Selector" },
-  { href: "/docs/implementation", title: "Scholarship Application" },
+  { href: "/patterns", title: "Patterns" },
+  { href: "/patterns/ph-address-input", title: "Location Selector" },
+  { href: "/implementation", title: "Scholarship Application" },
   { href: "/docs/resources", title: "Resources" },
   { href: "/docs/registry", title: "Registry" },
 ];

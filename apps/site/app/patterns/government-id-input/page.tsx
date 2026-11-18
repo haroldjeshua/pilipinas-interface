@@ -55,7 +55,7 @@ export default function GovernmentIdInputPage() {
         display has to tell a farmer which ID number is required.
       </p>
       <p>
-        Other patterns: <Link href="/docs/patterns">Patterns index</Link>. If you are building a service and need a new ID type, open an issue with the admission sentence: which services, which issuer, which format.
+        Other patterns: <Link href="/patterns">Patterns index</Link>. If you are building a service and need a new ID type, open an issue with the admission sentence: which services, which issuer, which format.
       </p>
     </DocsArticle>
   );

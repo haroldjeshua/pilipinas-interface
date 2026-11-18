@@ -39,7 +39,7 @@ export function HomeCollage() {
         <Switch checked onToggle={() => undefined} label="DSWD cross-check" size="compact" />
       </div>
 
-      {/* Receipt: closes the cycle the /docs/implementation flow opens */}
+      {/* Receipt: closes the cycle the /implementation flow opens */}
       <div
         aria-hidden="true"
         className="absolute right-[-2%] top-[52%] w-52 rotate-[2deg] rounded-sm border border-neutral-200 bg-neutral-50 text-[10px] shadow-lg dark:border-neutral-700 dark:bg-neutral-800"
