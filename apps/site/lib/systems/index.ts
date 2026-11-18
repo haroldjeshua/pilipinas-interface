@@ -6,6 +6,8 @@ import { lto } from "./lto";
 import { dfa } from "./dfa";
 import { dswd } from "./dswd";
 
+export { PILIPINAS_GOV } from "./pilipinas-gov";
+
 /** Reading order across systems — also the dossier footer's prev/next sequence. */
 export const SYSTEM_ORDER: SystemProfile[] = [philsys, philhealth, pagibig, lto, dfa, dswd];
 
