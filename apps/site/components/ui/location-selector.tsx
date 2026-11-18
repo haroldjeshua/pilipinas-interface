@@ -8,7 +8,7 @@
  * barangays are injected by the consumer from a verified PSA export — that
  * data is never bundled here. A stale cascade is worse than none.
  *
- * Reference: docs/patterns/ph-address-input, research/04-ph-address-structure.
+ * Reference: patterns/ph-address-input, research/04-psgc.
  */
 
 import { useMemo, useState, type ReactNode } from "react";
