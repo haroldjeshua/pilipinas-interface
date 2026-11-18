@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Documentation",
 };
 
-const tileClass = "group block h-full";
+const tileClass = "not-typeset group block h-full";
 
 /** Showcase tile: one neutral surface, artwork on it, caption beneath inside the tile. */
 function Tile({
