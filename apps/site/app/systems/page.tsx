@@ -31,7 +31,7 @@ const entries: Entry[] = [
     foreground: PILIPINAS_GOV.foreground,
     accent: PILIPINAS_GOV.accent,
     paletteStrip: [PILIPINAS_GOV.accent, "#F4F1EA", "#1E1F24"],
-    secondary: "The national portal, built from this registry. In design in Figma — tokens land with the implementation, not before.",
+    secondary: "The portal, built from this registry. In design in Figma. Tokens land when the implementation does.",
     status: "under-construction",
   },
   ...SYSTEM_ORDER.map((system, i) => ({
@@ -58,17 +58,14 @@ export default function SystemsIndexPage() {
   return (
     <div className="mx-auto w-full max-w-[1080px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16">
       {/* ── Masthead ─────────────────────────────────────────── */}
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
+      <h1 className="text-balance font-display text-[48px] font-medium leading-[1.02] tracking-[-0.02em] text-neutral-900 dark:text-neutral-50 sm:text-[60px]">
         Systems
-      </p>
-      <h1 className="mt-3 max-w-[16ch] text-balance font-display text-[40px] font-medium leading-[1.04] tracking-[-0.02em] text-neutral-900 dark:text-neutral-50 sm:text-[56px]">
-        Design directions for the front desk of the Republic
       </h1>
-      <p className="mt-5 max-w-[62ch] text-[15px] leading-7 text-neutral-600 dark:text-neutral-400">
-        One set of base components ships from this registry — unstyled, installed with the shadcn
-        CLI. Systems are what happens when those components meet a specific doorway: PhilSys&rsquo;s
-        enrollment desk, Pag-IBIG&rsquo;s loan window, the 4Ps release line. Six sector directions
-        are proposed below, and pilipinas.gov is in design as the first implementation.{" "}
+      <p className="mt-5 max-w-[68ch] text-[15px] leading-7 text-neutral-600 dark:text-neutral-400">
+        Pilipinas Interface ships one set of base components. Systems are the same components
+        meeting a specific doorway: PhilSys&rsquo;s enrollment desk, Pag-IBIG&rsquo;s loan
+        window, the 4Ps release line. Six sector directions are proposed. pilipinas.gov, the
+        first implementation, is in design.{" "}
         <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
           None of this is an official government brand.
         </strong>
@@ -101,7 +98,7 @@ export default function SystemsIndexPage() {
               <Link
                 href={`/systems/${entry.slug}`}
                 aria-label={`${entry.name} — open dossier`}
-                className="group block overflow-hidden rounded-3xl outline-none ring-offset-2 transition-[transform,box-shadow] duration-200 ease-out shadow-[0_1px_2px_oklch(0_0_0/0.06),0_8px_24px_oklch(0_0_0/0.07)] hover:-translate-y-1 hover:shadow-[0_24px_60px_oklch(0_0_0/0.22)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                className="group block overflow-hidden rounded-3xl outline-none ring-offset-2 transition-[box-shadow] duration-200 ease-out shadow-[0_1px_2px_oklch(0_0_0/0.06),0_8px_24px_oklch(0_0_0/0.07)] hover:shadow-[0_28px_64px_oklch(0_0_0/0.22)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
                 {/* Poster band */}
                 <div
@@ -158,11 +155,11 @@ export default function SystemsIndexPage() {
       </ol>
 
       {/* ── Colophon ─────────────────────────────────────────── */}
-      <p className="mt-4 max-w-[68ch] border-t border-neutral-200 pt-6 text-[12px] leading-5 text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
-        The sector directions are research and design proposals by Pilipinas Interface. They are not
-        affiliated with, endorsed by, or branded as any government agency. pilipinas.gov is a
-        placeholder for the first planned implementation and carries no commitment of availability.
-        The base components everything here dresses ship today from the registry.
+      <p className="mx-auto mt-2 max-w-[62ch] text-center text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
+        The sector directions are proposals by Pilipinas Interface. No agency affiliation,
+        endorsement, or branding is implied. pilipinas.gov is a placeholder and carries no
+        commitment of availability. Everything here dresses components that ship today from the
+        registry.
       </p>
     </div>
   );
