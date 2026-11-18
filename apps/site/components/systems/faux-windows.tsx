@@ -159,7 +159,7 @@ const WINDOWS: Record<string, ReactNode> = {
  */
 export function FauxWindow({ slug }: { slug: string }) {
   return (
-    <div className="relative flex h-full items-end justify-center overflow-hidden pt-3">
+    <div className="relative flex h-full items-center justify-center overflow-hidden pb-6 pt-3">
       {WINDOWS[slug] ?? WINDOWS["pilipinas-gov"]}
     </div>
   );
