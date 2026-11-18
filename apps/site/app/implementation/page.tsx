@@ -40,7 +40,7 @@ export default function ImplementationPage() {
 
       <h2>How this would ship to production</h2>
       <ul>
-        <li>Swap the illustrative <code>DEMO_DATA</code> feed for your verified PSA PSGC export; see <Link href="/docs/patterns/ph-address-input">Location Selector</Link>.</li>
+        <li>Swap the illustrative <code>DEMO_DATA</code> feed for your verified PSA PSGC export; see <Link href="/patterns/ph-address-input">Location Selector</Link>.</li>
         <li>Keep the disclosure <code>accordion</code> as the place to record where the data goes; every Philippine government service should answer that question statically.</li>
         <li>Replace the fake submit with your own server action or endpoint; the components carry no state of their own beyond what you pass in.</li>
         <li>The <code>Banner</code> post-submit branch is where a real reference-number and timestamp would come from your backend.</li>

@@ -17,7 +17,7 @@ export default function PatternsIndexPage() {
       lede="Solutions to problems Filipino products keep re-solving. Each pattern is a documented, installable block: research first, then a registry item, then the changelog."
     >
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2">
-        <Link href="/docs/patterns/ph-address-input" className={tileClass} aria-label="Location Selector">
+        <Link href="/patterns/ph-address-input" className={tileClass} aria-label="Location Selector">
           <div className="flex h-28 flex-col items-center justify-center gap-1">
             {["Rehiyon", "Lalawigan", "Lungsod/Bayan", "Barangay"].map((label) => (
               <div
@@ -39,7 +39,7 @@ export default function PatternsIndexPage() {
           </p>
         </Link>
 
-        <Link href="/docs/patterns/government-id-input" className={tileClass} aria-label="Government ID Input">
+        <Link href="/patterns/government-id-input" className={tileClass} aria-label="Government ID Input">
           <div className="flex h-28 flex-col items-center justify-center gap-2 px-4">
             {[
               { t: "SSS ID", d: "●●-●●●●●●●-●" },
