@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useIcons } from "@/lib/icon-context";
+import { KeyCaps } from "@/lib/key-cap";
+import { openCommandMenu } from "@/lib/search-pages";
 import { spring } from "@/lib/springs";
 
 const ITEMS = [
@@ -23,6 +26,8 @@ const ITEMS = [
  */
 export function SiteNav() {
   const pathname = usePathname();
+  const icons = useIcons();
+  const SearchIcon = icons.search;
 
   return (
     <header className="relative z-10 grid h-14 shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-neutral-200/70 px-4 sm:px-6 dark:border-neutral-800/70">
@@ -59,7 +64,16 @@ export function SiteNav() {
           );
         })}
       </nav>
-      <div className="justify-self-end">
+      <div className="justify-self-end flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={openCommandMenu}
+          aria-label="Search the site"
+          className="hidden h-9 items-center gap-2 rounded-md border border-neutral-200 px-2 text-[12px] text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex dark:border-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+        >
+          <SearchIcon size={14} strokeWidth={1.5} aria-hidden />
+          <KeyCaps keys="⌘+K" />
+        </button>
         <ThemeToggle />
       </div>
     </header>

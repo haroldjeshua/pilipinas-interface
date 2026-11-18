@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
-import { DocsSearch } from "@/components/docs-search";
+import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { DocsThemeSegment } from "@/components/docs-theme-segment";
 import { useIcons } from "@/lib/icon-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -47,10 +47,7 @@ const groups: Group[] = [
   },
   {
     title: "Resources",
-    items: [
-      { label: "Resources", href: "/docs/resources" },
-      { label: "Registry", href: "/docs/registry" },
-    ],
+    items: [{ label: "Registry", href: "/docs/registry" }],
   },
 ];
 
@@ -83,7 +80,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
         ) : null}
       </div>
 
-      <DocsSearch />
+      <CommandMenuTrigger />
 
       <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-scrollbar]]:hidden" viewportClassName="scroll-fade h-full pr-1">
         <div className="flex flex-col gap-5">

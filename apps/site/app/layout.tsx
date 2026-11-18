@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Newsreader } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
+import { GlobalCommandMenu } from "@/components/global-command-menu";
 
 const inter = localFont({
   src: [
@@ -81,7 +82,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             `,
           }}
         />
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <GlobalCommandMenu />
+        </Providers>
         <AgentationWrapper />
       </body>
     </html>
