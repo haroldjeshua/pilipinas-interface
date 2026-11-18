@@ -21,14 +21,14 @@ export async function generateMetadata({
   const { slug } = await params;
   if (slug === PILIPINAS_GOV.slug) {
     return {
-      title: "pilipinas.gov · First implementation",
+      title: PILIPINAS_GOV.name,
       description: PILIPINAS_GOV.tagline,
     };
   }
   const profile = getSystem(slug);
   if (!profile) return {};
   return {
-    title: `${profile.name} · Pilipinas Systems`,
+    title: profile.name,
     description: profile.tagline,
   };
 }
