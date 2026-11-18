@@ -38,6 +38,7 @@ const pages: readonly CommandMenuItemData[] = [
   { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"] },
   { value: "/docs/resources", label: "Resources", description: "Distribution, upstream, where the project is headed", group: "Resources", keywords: ["resources", "upstream", "roadmap", "contributing"] },
   { value: "/systems", label: "Systems", description: "Proposed design directions for citizen-facing Philippine systems", group: "Pages", keywords: ["systems", "themes", "sector", "philsys", "philhealth", "pagibig", "lto", "dfa", "dswd"] },
+  { value: "/systems/pilipinas-gov", label: "pilipinas.gov", description: "The national portal — first implementation, under construction", group: "Systems", keywords: ["pilipinas.gov", "national portal", "ph-gov", "implementation", "first"] },
   { value: "/systems/philsys", label: "PhilSys", description: "National ID dossier — card stock, seal ink, bayad gold", group: "Systems", keywords: ["national id", "ephilid", "psa", "ra 11055"] },
   { value: "/systems/philhealth", label: "PhilHealth", description: "Clinical calm for contributions and claims", group: "Systems", keywords: ["health", "claims", "coverage", "ra 11223"] },
   { value: "/systems/pagibig", label: "Pag-IBIG Fund", description: "Aspirational homeward-bound savings and housing", group: "Systems", keywords: ["hdMF", "housing", "loan", "ra 9679"] },
