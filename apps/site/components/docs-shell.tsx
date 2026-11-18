@@ -4,6 +4,7 @@ import { createContext, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { DocsSidebar } from "@/components/docs-sidebar";
+import { MainMenu } from "@/components/main-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { LogoMark } from "@/components/site-header";
 import { spring } from "@/lib/springs";
@@ -58,6 +59,8 @@ export function DocsShell({ children }: { children: ReactNode }) {
             </ScrollArea>
           </div>
         </main>
+
+        <MainMenu />
 
         <AnimatePresence initial={false}>
           {hidden && (
