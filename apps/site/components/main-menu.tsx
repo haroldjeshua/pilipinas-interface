@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
 import { DocsThemeSegment } from "@/components/docs-theme-segment";
-import { DocsSearch } from "@/components/docs-search";
+import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { useIcons } from "@/lib/icon-context";
 import { spring } from "@/lib/springs";
 
@@ -124,7 +124,7 @@ export function MainMenu() {
               </div>
 
               <div className="mt-4">
-                <DocsSearch />
+                <CommandMenuTrigger />
               </div>
 
               <nav aria-label="Sections" className="mt-5 min-h-0 flex-1 overflow-y-auto">

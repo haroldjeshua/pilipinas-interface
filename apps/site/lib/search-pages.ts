@@ -1,0 +1,73 @@
+import type { CommandMenuItemData } from "@/components/ui/command-menu";
+
+/** Custom event the triggers dispatch to open the global palette. */
+export const OPEN_COMMAND_MENU_EVENT = "pilipinas:open-command-menu";
+
+export function openCommandMenu() {
+  window.dispatchEvent(new Event(OPEN_COMMAND_MENU_EVENT));
+}
+
+/**
+ * The one page index for the command palette. Groups render in the order
+ * their first item appears; "Navigate" leads with the main nav, in pill-nav
+ * order. `iconKey` resolves through the shared icon map at render time, so
+ * this module stays data, not components.
+ */
+export type SearchPage = CommandMenuItemData & { iconKey?: string };
+
+export const pages: readonly SearchPage[] = [
+  // — Navigate: the main nav, in order —
+  { value: "/", label: "Home", description: "Overview and highlights", group: "Navigate", keywords: ["home", "landing"], iconKey: "home" },
+  { value: "/docs", label: "Docs", description: "Documentation catalog", group: "Navigate", keywords: ["docs", "documentation"], iconKey: "file" },
+  { value: "/systems", label: "Systems", description: "Sector directions and implementations", group: "Navigate", keywords: ["systems", "themes", "sector"], iconKey: "globe" },
+  { value: "/patterns", label: "Patterns", description: "Reusable, documented patterns", group: "Navigate", keywords: ["patterns"], iconKey: "square-library" },
+  { value: "/implementation", label: "Implementation", description: "Worked examples built on the registry", group: "Navigate", keywords: ["implementation", "example"], iconKey: "rocket" },
+  { value: "/research", label: "Research", description: "Notes on the Filipino context", group: "Navigate", keywords: ["research", "evidence"], iconKey: "lightbulb" },
+  { value: "/docs/resources", label: "Resources", description: "Distribution, upstream, where the project is headed", group: "Resources", keywords: ["resources", "upstream", "roadmap"], iconKey: "folder" },
+  { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"], iconKey: "file" },
+
+  // — Foundation —
+  { value: "/docs/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
+  { value: "/docs/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
+  { value: "/docs/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
+  { value: "/docs/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
+  { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in PH-GOV theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "ph-gov", "sector", "expression"] },
+
+  // — Components —
+  { value: "/docs/components/accordion", label: "Accordion", description: "Progressive disclosure FAQ", group: "Components", keywords: ["faq", "collapse", "question"] },
+  { value: "/docs/components/badge", label: "Badge", description: "Status label with color and dot variants", group: "Components", keywords: ["status", "tag", "pill"] },
+  { value: "/docs/components/banner", label: "Banner", description: "Citizen advisory bar with action slot", group: "Components", keywords: ["advisory", "alert", "notice"] },
+  { value: "/docs/components/breadcrumb", label: "Breadcrumb", description: "Overflow-collapsing trail, tooltip on hidden segments", group: "Components", keywords: ["trail", "path", "navigation"] },
+  { value: "/docs/components/button", label: "Button", description: "Variants, sizes, press behavior", group: "Components", keywords: ["cta", "action"] },
+  { value: "/docs/components/card", label: "Card", description: "One shape for dashboard tiles and records", group: "Components", keywords: ["tile", "surface", "record"] },
+  { value: "/docs/components/checkbox", label: "Checkbox", description: "Requirements checklists and consent rows", group: "Components", keywords: ["consent", "check", "checklist"] },
+  { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
+  { value: "/docs/components/field", label: "Text Field", description: "Label, helper, error contract", group: "Components", keywords: ["input", "form", "label"] },
+  { value: "/docs/components/radio-group", label: "Radio Group", description: "Single-select long-label rows", group: "Components", keywords: ["radio", "choice", "select-one"] },
+  { value: "/docs/components/scroll-area", label: "Scroll Area", description: "Bespoke shape-system scrollbar; scroll-fade edges", group: "Components", keywords: ["scroll", "scrollbar", "overflow", "fade"] },
+  { value: "/docs/components/switch", label: "Switch", description: "Boolean consent and preference toggles", group: "Components", keywords: ["toggle", "consent", "preference"] },
+  { value: "/docs/components/table", label: "Table", description: "Applicant ledger, dense by default", group: "Components", keywords: ["ledger", "rows", "sort"] },
+
+  // — Systems —
+  { value: "/systems/pilipinas-gov", label: "pilipinas.gov", description: "The national portal — first implementation, under construction", group: "Systems", keywords: ["pilipinas.gov", "national portal", "ph-gov", "implementation"] },
+  { value: "/systems/philsys", label: "PhilSys", description: "National ID dossier — card stock, seal ink, bayad gold", group: "Systems", keywords: ["national id", "ephilid", "psa", "ra 11055"] },
+  { value: "/systems/philhealth", label: "PhilHealth", description: "Clinical calm for contributions and claims", group: "Systems", keywords: ["health", "claims", "coverage", "ra 11223"] },
+  { value: "/systems/pagibig", label: "Pag-IBIG Fund", description: "Aspirational homeward-bound savings and housing", group: "Systems", keywords: ["hdmf", "housing", "loan", "ra 9679"] },
+  { value: "/systems/lto", label: "LTO", description: "Glanceable, colorblind-safe driver bureaucracy", group: "Systems", keywords: ["driver", "vehicle", "registration", "ra 4136"] },
+  { value: "/systems/dfa", label: "DFA", description: "Passport appointments handled like hospitality", group: "Systems", keywords: ["passport", "appointment", "ra 8239"] },
+  { value: "/systems/dswd", label: "DSWD", description: "Benefits, not charity — plain words, high contrast", group: "Systems", keywords: ["4ps", "listahanan", "ra 11310", "social"] },
+
+  // — Patterns —
+  { value: "/patterns/government-id-input", label: "Government ID Input", description: "PH government ID type select + inline format validation", group: "Patterns", keywords: ["id", "government", "umid", "sss", "philhealth", "validation"] },
+  { value: "/patterns/ph-address-input", label: "Location Selector", description: "PSGC cascading address input", group: "Patterns", keywords: ["psgc", "address", "barangay", "location", "cascade"] },
+
+  // — Implementations —
+  { value: "/implementation/scholarship-application", label: "Scholarship Application", description: "Barangay scholarship flow, composed from the registry", group: "Implementations", keywords: ["scholarship", "form", "application", "example"] },
+
+  // — Research —
+  { value: "/research/01-context", label: "01 · Filipino Digital Context", description: "Budget Android, variable LTE, data costs", group: "Research", keywords: ["devices", "network", "data"] },
+  { value: "/research/02-contrast", label: "02 · Color & Contrast", description: "Outdoor contrast floors beyond WCAG minimums", group: "Research", keywords: ["contrast", "outdoor", "legibility"] },
+  { value: "/research/03-typography", label: "03 · Multilingual Typography", description: "Filipino word length drives measure and leading", group: "Research", keywords: ["typography", "type", "measure"] },
+  { value: "/research/04-psgc", label: "04 · PSGC", description: "PSGC mechanics and their common failure modes", group: "Research", keywords: ["psgc", "address", "geographic", "barangay"] },
+  { value: "/research/05-service-flows", label: "05 · Service Flow UX", description: "Five stages, save-and-resume, no trapping wizards", group: "Research", keywords: ["patterns", "flow", "wizard", "service"] },
+];
