@@ -44,7 +44,7 @@ export default function Research04PsgcPage() {
       <h2>Cited by</h2>
       <ul>
         <li><Link href="/patterns/ph-address-input">Location Selector</Link>; the design rules here are its acceptance contract.</li>
-        <li><Link href="/implementation">Scholarship Application</Link>; demonstrates the cascade in a service flow.</li>
+        <li><Link href="/implementation/scholarship-application">Scholarship Application</Link>; demonstrates the cascade in a service flow.</li>
         <li><Link href="/research/05-service-flows">05; Service Flow UX</Link>; the flow-level context these inputs must live in.</li>
       </ul>
       <p className="text-[12px] text-neutral-500">Source: initial-vision, content/research/04-ph-address-structure.mdx (2026-06-16, status draft).</p>

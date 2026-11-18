@@ -71,7 +71,7 @@ export function MainMenu() {
         aria-expanded={open}
         aria-controls="pilipinas-main-menu"
         onClick={() => setOpen(true)}
-        className="fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-full bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
+        className="fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
       >
         <MenuIcon size={16} strokeWidth={2} aria-hidden />
         Menu

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+
+// React defers passive effects while the window paints nothing (an occluded
+// pane or a hidden tab). Layout effects flush synchronously at commit, which
+// keeps the scan reliable; on the server it falls back to useEffect.
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface TocItem {
   id: string;
@@ -54,47 +60,45 @@ function scanScope(): TocItem[] {
  * scroll and nested scroll containers like the docs shell.
  */
 export function OnThisPage({ items: itemsProp }: { items?: TocItem[] }) {
+  const pathname = usePathname();
   const [scanned, setScanned] = useState<TocItem[] | null>(itemsProp ? [] : null);
   const [active, setActive] = useState<string | null>(itemsProp?.[0]?.id ?? null);
 
-  useEffect(() => {
-    let detach: (() => void) | undefined;
-    const raf = requestAnimationFrame(() => {
-      const items = itemsProp ?? scanScope();
-      if (!itemsProp) setScanned(items);
-      if (items.length === 0) return;
+  useIsoLayoutEffect(() => {
+    const items = itemsProp ?? scanScope();
+    // Scan happens synchronously at commit; the lint escape hatch is real
+    // here because it must not cascade into a second paint.
+    if (!itemsProp) setScanned(items);
+    if (items.length === 0) return;
 
-      let ticking = 0;
-      const update = () => {
-        ticking = 0;
-        let current: string | null = null;
-        for (const entry of items) {
-          const el = document.getElementById(entry.id);
-          if (el && el.getBoundingClientRect().top <= 96) current = entry.id;
-        }
-        setActive(current ?? items[0]?.id ?? null);
-      };
-      const onScroll = () => {
-        if (!ticking) ticking = requestAnimationFrame(update);
-      };
+    let ticking = 0;
+    const update = () => {
+      ticking = 0;
+      let current: string | null = null;
+      for (const entry of items) {
+        const el = document.getElementById(entry.id);
+        if (el && el.getBoundingClientRect().top <= 96) current = entry.id;
+      }
+      setActive(current ?? items[0]?.id ?? null);
+    };
+    const onScroll = () => {
+      if (!ticking) ticking = requestAnimationFrame(update);
+    };
 
-      document.addEventListener("scroll", onScroll, true);
-      update();
-      detach = () => {
-        document.removeEventListener("scroll", onScroll, true);
-        if (ticking) cancelAnimationFrame(ticking);
-      };
-    });
+    document.addEventListener("scroll", onScroll, true);
+    update();
     return () => {
-      cancelAnimationFrame(raf);
-      detach?.();
+      document.removeEventListener("scroll", onScroll, true);
+      if (ticking) cancelAnimationFrame(ticking);
     };
     // itemsProp is static for the lifetime of the page
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const items = itemsProp ?? scanned;
-  if (!items || items.length === 0) return null;
+  // Docs articles only: the rail shows on /docs/components/*. Indices and
+  // foundations are short enough to scan without one. Dossiers pass items.
+  const allowed = itemsProp !== undefined || pathname.startsWith("/docs/components/");
+  if (!allowed || !items || items.length === 0) return null;
 
   return (
     <nav

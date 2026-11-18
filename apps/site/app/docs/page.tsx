@@ -16,7 +16,7 @@ const tileNote = "mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutra
 
 export default function DocsIndexPage() {
   return (
-    <DocsArticle kicker="Pilipinas Interface" title="Pilipinas Interface" titleClassName="font-display">
+    <DocsArticle title="Pilipinas Interface" titleClassName="font-display">
       <p>
         The components, tokens, icons and guidelines every project on this registry ships from.
         Open-source, copy-in source, installable with one shadcn command.
