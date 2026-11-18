@@ -19,16 +19,50 @@ export default function SystemsIndexPage() {
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
         Pilipinas Interface ships one set of base components — unstyled, honest, installed with the
-        shadcn CLI. Systems are what happen when those components meet a specific counter:
-        PhilSys&apos;s enrollment desk, Pag-IBIG&apos;s loan window, the 4Ps release line. Each dossier
-        is a proposed direction — palette, type, motion, and the copy contract —{" "}
+        shadcn CLI. Systems are what happen when those components meet a specific doorway:
+        PhilSys&apos;s enrollment desk, Pag-IBIG&apos;s loan window, the 4Ps release line. One
+        implementation is in design; six sector directions are proposed.{" "}
         <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
-          not an official government brand
+          None of this is an official government brand.
         </strong>
-        .
       </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {/* Flagship: first implementation — honestly under construction */}
+      <p className="mt-12 text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
+        First implementation
+      </p>
+      <Link
+        href="/systems/pilipinas-gov"
+        className="group mt-3 flex flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-[#101114] transition-all hover:border-neutral-700"
+      >
+        <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-amber-400/60 px-3 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-amber-300">
+              Under construction
+            </span>
+            <p className="mt-4 font-display text-[44px] font-medium leading-none tracking-[-0.02em] text-[#F4F1EA] sm:text-[56px]">
+              pilipinas.gov
+            </p>
+            <p className="mt-3 max-w-md text-[13px] leading-6 text-neutral-400">
+              The national portal — the first implementation of this registry. In design in Figma;
+              tokens land with the implementation, not before.
+            </p>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 transition-colors group-hover:text-[#C6A13B]">
+            In design →
+          </p>
+        </div>
+        <div className="flex h-2 border-t border-white/10">
+          <span className="h-full flex-[3] bg-[#101114]" />
+          <span className="h-full flex-[2] bg-[#C6A13B]" />
+          <span className="h-full flex-[5] bg-[#1E1F24]" />
+        </div>
+      </Link>
+
+      <p className="mt-10 text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
+        Sector directions — proposed
+      </p>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {SYSTEM_ORDER.map((system) => (
           <Link
             key={system.slug}
@@ -76,10 +110,10 @@ export default function SystemsIndexPage() {
       </div>
 
       <p className="mt-10 max-w-2xl text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-        These dossiers are research and design proposals by Pilipinas Interface. They are not
-        affiliated with, endorsed by, or branded as any government agency. The base components they
-        dress ship today from the registry; per-system theme packages are intentionally unshipped
-        until each direction is adopted.
+        The sector directions are research and design proposals by Pilipinas Interface; they are not
+        affiliated with, endorsed by, or branded as any government agency. pilipinas.gov is a
+        placeholder for the first planned implementation and carries no commitment of availability.
+        The base components everything here dresses ship today from the registry.
       </p>
     </div>
   );
