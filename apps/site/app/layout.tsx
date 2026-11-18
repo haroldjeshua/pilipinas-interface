@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
 import { GlobalCommandMenu } from "@/components/global-command-menu";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <GlobalCommandMenu />
         </Providers>
         <AgentationWrapper />
+        <Analytics />
       </body>
     </html>
   );
