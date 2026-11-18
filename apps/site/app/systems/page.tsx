@@ -18,10 +18,10 @@ export default function SystemsIndexPage() {
         Design directions for the front desk of the Republic.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
-        Pilipinas Interface ships one set of base components — unstyled, honest, installed with the
-        shadcn CLI. Systems are what happen when those components meet a specific doorway:
-        PhilSys&apos;s enrollment desk, Pag-IBIG&apos;s loan window, the 4Ps release line. One
-        implementation is in design; six sector directions are proposed.{" "}
+        Pilipinas Interface ships one set of base components, unstyled and installed with the shadcn
+        CLI. Systems are those components meeting a specific doorway: PhilSys&apos;s enrollment desk,
+        Pag-IBIG&apos;s loan window, the 4Ps release line. One implementation is in design. Six sector
+        directions are proposed.{" "}
         <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
           None of this is an official government brand.
         </strong>
@@ -37,7 +37,7 @@ export default function SystemsIndexPage() {
       >
         <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-amber-400/60 px-3 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-amber-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-amber-400/60 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-amber-300">
               Under construction
             </span>
             <p className="mt-4 font-display text-[44px] font-medium leading-none tracking-[-0.02em] text-[#F4F1EA] sm:text-[56px]">
@@ -48,7 +48,7 @@ export default function SystemsIndexPage() {
               tokens land with the implementation, not before.
             </p>
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 transition-colors group-hover:text-[#C6A13B]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500 transition-colors group-hover:text-[#C6A13B]">
             In design →
           </p>
         </div>

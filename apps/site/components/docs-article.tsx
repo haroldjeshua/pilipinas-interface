@@ -10,7 +10,8 @@ export function DocsArticle({
   titleClassName,
   children,
 }: {
-  kicker: string;
+  /** Optional eyebrow. Omit on indices where it restates the title. */
+  kicker?: string;
   title: string;
   lede?: string;
   /** Opt-in typography override for the h1, e.g. "font-display" for the /docs index. */
@@ -23,7 +24,9 @@ export function DocsArticle({
       className="mx-auto flex w-full max-w-[1232px] items-start justify-center gap-10 px-6 py-8 md:px-10 lg:px-14"
     >
       <article className="typeset min-w-0 w-full max-w-[880px]">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
+        {kicker ? (
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
+        ) : null}
         <h1 className={titleClassName}>{title}</h1>
         {lede ? <p>{lede}</p> : null}
         {children}

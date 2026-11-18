@@ -8,8 +8,9 @@ interface PageEntry {
   title: string;
 }
 
-// Reading order, group by group. When a caption is not set, the title from
-// the docs tree is used.
+// Reading order for /docs pages only. Top-level routes (patterns,
+// implementation, research, systems) are peer destinations, not a
+// sequence, so no pager there.
 const ORDER: PageEntry[] = [
   { href: "/docs", title: "Overview" },
   { href: "/docs/get-started", title: "Get Started" },
@@ -30,9 +31,6 @@ const ORDER: PageEntry[] = [
   { href: "/docs/components/switch", title: "Switch" },
   { href: "/docs/components/table", title: "Table" },
   { href: "/docs/components/field", title: "Text Field" },
-  { href: "/patterns", title: "Patterns" },
-  { href: "/patterns/ph-address-input", title: "Location Selector" },
-  { href: "/implementation", title: "Scholarship Application" },
   { href: "/docs/resources", title: "Resources" },
   { href: "/docs/registry", title: "Registry" },
 ];
@@ -44,6 +42,9 @@ const ORDER: PageEntry[] = [
  */
 export function DocPager() {
   const pathname = usePathname();
+  // Docs-only linear pager. Top-level pages are peers in the main nav,
+  // not steps in a sequence.
+  if (!pathname.startsWith("/docs/") && pathname !== "/docs") return null;
   const index = ORDER.findIndex((page) => page.href === pathname);
   if (index === -1) return null;
 
