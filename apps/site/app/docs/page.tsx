@@ -24,8 +24,8 @@ function Tile({
 }) {
   return (
     <Link href={href} className={tileClass} aria-label={label}>
-      <div className="flex h-36 items-center justify-center rounded-2xl bg-neutral-100 transition-colors group-hover:bg-neutral-200/70 dark:bg-neutral-800/40 dark:group-hover:bg-neutral-800">
-        <div className="flex h-24 w-28 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm dark:bg-neutral-900">
+      <div className="flex h-44 items-center justify-center rounded-2xl bg-neutral-100 transition-colors group-hover:bg-neutral-200/70 dark:bg-neutral-800/40 dark:group-hover:bg-neutral-800">
+        <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm dark:bg-neutral-900">
           {children}
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function DocsIndexPage() {
         Open-source, copy-in source, installable with one shadcn command.
       </p>
 
-      <div className="my-6 grid gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="my-8 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
         <Tile href="/docs/colors" label="Colors" note="Surface ladder, washes and rings.">
           <div className="flex items-center gap-1">
             {["var(--surface-1)", "var(--surface-3)", "var(--surface-5)", "var(--surface-7)"].map((bg) => (
