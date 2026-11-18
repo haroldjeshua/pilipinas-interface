@@ -607,7 +607,24 @@
   :where(.typeset hr + :is(p, ul, ol, pre, blockquote, figure, table, .typeset-scroll, .tableWrapper, img, video, .not-typeset, h1, h2, h3, h4, h5, h6, hr, div, section, aside, dl, details, nav, header, footer, form)):not(:where(.typeset .not-typeset *)) {
     margin-top: var(--typeset-space-rule);
   }
-  :where(.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
+  @keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  will-change: transform;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+:where(.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
     color: var(--foreground, currentColor);
     font-variation-settings: 'wght' 550, 'opsz' 18;
   }
