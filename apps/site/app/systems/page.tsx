@@ -83,7 +83,7 @@ export default function SystemsIndexPage() {
             <Link
               href={`/systems/${entry.slug}`}
               aria-label={`${entry.name} — open dossier`}
-              className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none ring-offset-2 transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+              className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
             >
               <div className="h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-52">
                 <SectorPanel slug={entry.slug} />
