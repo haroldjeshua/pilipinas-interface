@@ -121,7 +121,7 @@ export default function ExpressionsPage() {
       <p>
         See <Link href="/docs/components/banner">Banner</Link> for where
         <code>--ph-urgent-*</code> classes most naturally live, and{" "}
-        <Link href="/docs/patterns/ph-address-input">Location Selector</Link> for the civic data
+        <Link href="/patterns/ph-address-input">Location Selector</Link> for the civic data
         the expression was designed for.
       </p>
     </DocsArticle>

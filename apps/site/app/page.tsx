@@ -1,39 +1,12 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/site-header";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteNav } from "@/components/site-nav";
 import { SiteByline } from "@/components/site-byline";
 import { HomeCollage } from "@/components/home-collage";
 
 export default function Home() {
   return (
     <main className="relative flex min-h-svh flex-col bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
-      {/* ── Nav: logo left, tiny centered pills, theme toggle right ────── */}
-      <header className="relative z-10 grid h-14 shrink-0 grid-cols-3 items-center px-4 sm:px-6">
-        <Link
-          href="/"
-          aria-label="Pilipinas Interface, home"
-          className="flex w-fit items-center justify-self-start rounded-md"
-        >
-          <LogoMark size={22} />
-        </Link>
-        <nav aria-label="Site sections" className="flex items-center justify-self-center gap-1 rounded-full bg-transparent text-[13px] text-neutral-600 dark:text-neutral-400">
-          <span
-            aria-current="page"
-            className="rounded-full bg-neutral-200/70 px-3 py-1 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-          >
-            Home
-          </span>
-          <Link href="/docs" className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
-            Docs
-          </Link>
-          <Link href="/docs/resources" className="rounded-full px-3 py-1 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
-            Resources
-          </Link>
-        </nav>
-        <div className="justify-self-end">
-          <ThemeToggle />
-        </div>
-      </header>
+      <SiteNav />
 
       {/* ── Artifact cluster: centered band, not full-width scatter ───── */}
       <section
