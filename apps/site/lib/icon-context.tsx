@@ -25,7 +25,7 @@ export type IconComponent = ComponentType<IconComponentProps>;
 // something else still fills the same slot (`more-horizontal` is Ellipsis in
 // some libraries, MoreHorizontalIcon in HugeIcons).
 export type IconName =
-  | "chevron-right" | "chevron-down" | "x" | "copy" | "menu" | "dot"
+  | "chevron-right" | "chevron-down" | "x" | "copy" | "menu" | "menu-09" | "dot"
   | "monitor" | "sun" | "moon" | "rectangle-horizontal" | "circle" | "square"
   | "square-library" | "clock" | "star" | "settings"
   | "plus" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-down"

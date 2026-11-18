@@ -28,7 +28,7 @@ const SECTIONS = [
 export function MainMenu() {
   const pathname = usePathname();
   const icons = useIcons();
-  const MenuIcon = icons.menu;
+  const MenuIcon = icons["menu-09"];
   const XIcon = icons.x;
   const ArrowRightIcon = icons["arrow-right"];
   const GithubIcon = icons.github;
@@ -71,7 +71,7 @@ export function MainMenu() {
         aria-expanded={open}
         aria-controls="pilipinas-main-menu"
         onClick={() => setOpen(true)}
-        className="fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
+        className="fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-[var(--radius)] bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
       >
         <MenuIcon size={16} strokeWidth={2} aria-hidden />
         Menu
@@ -100,7 +100,7 @@ export function MainMenu() {
               animate={{ opacity: 1, x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 64 }}
               transition={spring.fast}
-              className="fixed bottom-3 right-3 top-3 z-50 flex w-[min(92vw,400px)] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white p-5 shadow-[var(--shadow-6)] sm:bottom-4 sm:right-4 sm:top-4 dark:border-neutral-800 dark:bg-[var(--surface-1)]"
+              className="fixed bottom-3 right-3 top-3 z-50 flex w-[min(92vw,400px)] flex-col overflow-hidden rounded-[var(--radius)] border border-neutral-200 bg-white p-5 shadow-[var(--shadow-6)] sm:bottom-4 sm:right-4 sm:top-4 dark:border-neutral-800 dark:bg-[var(--surface-1)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <Link href="/" className="flex w-fit items-center gap-2 rounded-md">
