@@ -55,6 +55,8 @@ export function DocsShell({ children }: { children: ReactNode }) {
         <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 outline-none h-full p-2 sm:p-2">
           <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white shadow-[var(--shadow-6)] dark:border-white/10 dark:bg-[var(--surface-1)]">
             <ScrollArea className="h-full min-h-0 flex-1" viewportClassName="scroll-fade h-full">
+              {/* Permanent top clearance so the floating breadcrumb / Menu never cover content */}
+              <div aria-hidden className="h-12 shrink-0" />
               {children}
             </ScrollArea>
           </div>
@@ -73,10 +75,10 @@ export function DocsShell({ children }: { children: ReactNode }) {
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={spring.fast}
               onClick={() => setHidden(false)}
-              className="fixed top-4 left-4 z-50 flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white py-1.5 pl-1.5 pr-3.5 shadow-[var(--shadow-3)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+              className="fixed left-4 top-4 z-50 flex h-10 items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white px-3 shadow-[var(--shadow-3)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
             >
-              <LogoMark size={18} />
-              <span className="text-[12px] font-medium text-neutral-700 dark:text-neutral-200">Pilipinas Interface</span>
+              <LogoMark size={16} />
+              <span className="text-[12px] font-semibold text-neutral-800 dark:text-neutral-100">Docs</span>
               <span aria-hidden className="text-neutral-300 dark:text-neutral-600">/</span>
               <span className="text-[12px] text-neutral-500 dark:text-neutral-400">{currentTitle(pathname)}</span>
             </motion.button>
