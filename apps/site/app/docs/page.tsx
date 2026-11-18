@@ -7,10 +7,9 @@ export const metadata: Metadata = {
   title: "Documentation",
 };
 
-const tileClass =
-  "group flex flex-col gap-3";
+const tileClass = "group block h-full";
 
-/** Showcase tile: neutral outer square, white inner vignette, caption below. */
+/** Showcase tile: one neutral surface, artwork on it, caption beneath inside the tile. */
 function Tile({
   href,
   label,
@@ -24,14 +23,12 @@ function Tile({
 }) {
   return (
     <Link href={href} className={tileClass} aria-label={label}>
-      <div className="flex h-44 items-center justify-center rounded-2xl bg-neutral-100 transition-colors group-hover:bg-neutral-200/70 dark:bg-neutral-800/40 dark:group-hover:bg-neutral-800">
-        <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm dark:bg-neutral-900">
-          {children}
+      <div className="flex h-full flex-col rounded-2xl bg-neutral-100 p-4 transition-colors group-hover:bg-neutral-200/70 dark:bg-neutral-800/40 dark:group-hover:bg-neutral-800">
+        <div className="flex flex-1 items-center justify-center py-6">{children}</div>
+        <div>
+          <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{label}</p>
+          <p className="mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">{note}</p>
         </div>
-      </div>
-      <div>
-        <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{label}</p>
-        <p className="mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">{note}</p>
       </div>
     </Link>
   );
