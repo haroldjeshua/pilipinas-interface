@@ -14,6 +14,7 @@ import HiDropper from "@hugeicons/core-free-icons/DropperIcon";
 import HiX from "@hugeicons/core-free-icons/Cancel01Icon";
 import HiCopy from "@hugeicons/core-free-icons/Copy01Icon";
 import HiMenu from "@hugeicons/core-free-icons/Menu01Icon";
+import HiMenu09 from "@hugeicons/core-free-icons/Menu09Icon";
 import HiDot from "@hugeicons/core-free-icons/CircleIcon";
 import HiMonitor from "@hugeicons/core-free-icons/MonitorIcon";
 import HiSun from "@hugeicons/core-free-icons/Sun01Icon";
@@ -103,6 +104,7 @@ export const hugeiconsIcons: Record<IconName, IconComponent> = {
   "x": hugeicons(HiX),
   "copy": hugeicons(HiCopy),
   "menu": hugeicons(HiMenu),
+  "menu-09": hugeicons(HiMenu09),
   "dot": hugeicons(HiDot),
   "monitor": hugeicons(HiMonitor),
   "sun": hugeicons(HiSun),
