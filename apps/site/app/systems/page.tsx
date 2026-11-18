@@ -31,7 +31,7 @@ const entries: Entry[] = [
     slug: PILIPINAS_GOV.slug,
     name: PILIPINAS_GOV.name,
     descriptor: "First implementation",
-    secondary: "The portal, built from this registry. In design.",
+    secondary: "The national portal, built from this registry.",
     status: "under-construction",
   },
   ...SYSTEM_ORDER.map((system) => ({
@@ -71,18 +71,11 @@ export default function SystemsIndexPage() {
             key={entry.slug}
             className="grid grid-cols-1 gap-5 md:grid-cols-[160px_1fr] md:gap-12"
           >
-            {/* Meta column: name + descriptor (+ under-construction chip for the flagship) */}
+            {/* Meta column: name + descriptor */}
             <div className="flex items-baseline gap-3 md:flex-col md:items-start md:gap-1 md:pt-2">
-              <div className="flex items-baseline gap-2">
-                <p className="text-[15px] font-semibold leading-6 text-neutral-900 dark:text-neutral-100">
-                  {entry.name}
-                </p>
-                {entry.status === "under-construction" ? (
-                  <span className="inline-flex w-fit items-center rounded-full border border-dashed border-amber-500/60 px-1.5 py-px font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-amber-700 dark:border-amber-400/40 dark:text-amber-300">
-                    Under construction
-                  </span>
-                ) : null}
-              </div>
+              <p className="text-[15px] font-semibold leading-6 text-neutral-900 dark:text-neutral-100">
+                {entry.name}
+              </p>
               <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
                 {entry.descriptor}
               </p>
@@ -101,12 +94,18 @@ export default function SystemsIndexPage() {
                 <p className="max-w-[56ch] text-[13px] leading-5 text-neutral-600 dark:text-neutral-300">
                   {entry.secondary}
                 </p>
-                <span
-                  aria-hidden
-                  className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-500"
-                >
-                  {entry.status === "under-construction" ? "In design →" : "Dossier →"}
-                </span>
+                {entry.status === "under-construction" ? (
+                  <span className="mt-0.5 inline-flex shrink-0 items-center rounded-full border border-dashed border-amber-500/60 px-1.5 py-px font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-amber-700 dark:border-amber-400/40 dark:text-amber-300">
+                    Under construction
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden
+                    className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-500"
+                  >
+                    Dossier →
+                  </span>
+                )}
               </div>
             </Link>
           </li>
