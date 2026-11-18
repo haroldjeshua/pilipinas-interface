@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -42,8 +43,13 @@ export function MainMenu({
   const reduceMotion = useReducedMotion() ?? false;
 
   const [open, setOpen] = useState(false);
+  // Portalled to <body> so a transformed ancestor (the auto-hiding sticky nav)
+  // can never capture the panel or backdrop as their containing block.
+  // No effect: the portal path renders on the client from the first render.
+  const [mounted] = useState(() => typeof document !== "undefined");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -88,8 +94,10 @@ export function MainMenu({
         Menu
       </button>
 
-      <AnimatePresence>
-        {open && (
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {open && (
           <>
             <motion.div
               key="backdrop"
@@ -202,8 +210,11 @@ export function MainMenu({
               </div>
             </motion.div>
           </>
-        )}
-      </AnimatePresence>
+              )}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
