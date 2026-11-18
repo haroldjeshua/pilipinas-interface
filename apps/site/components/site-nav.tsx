@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
@@ -19,20 +20,46 @@ const ITEMS = [
   { label: "Research", href: "/research" },
 ] as const;
 
+/** Distance scrolled before the auto-hide engages. */
+const HIDE_AFTER = 96;
+
 /**
- * The site-wide pill navigation. Three-column grid so the center column
- * sits at the optical center whatever the logo or the controls weigh.
- * Every control shares our button shape (rounded-lg, 8px). Below md the
- * pill nav hides and the floating Menu button takes over (same component
- * as the docs shell).
+ * The site-wide pill navigation. Sticky, and it gets out of the way: hides on
+ * scroll down, slides back in on scroll up. Three-column grid so the center
+ * column sits at the optical center whatever the logo or the controls weigh.
+ * Below md the pill nav hides and the inline Menu button takes over.
  */
 export function SiteNav() {
   const pathname = usePathname();
   const icons = useIcons();
   const SearchIcon = icons.search;
+  const lastY = useRef(0);
+  const [navHidden, setNavHidden] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const prev = lastY.current;
+      lastY.current = y;
+      if (y < HIDE_AFTER) {
+        setNavHidden(false);
+        return;
+      }
+      // Hide descending, reveal on the way back up.
+      setNavHidden(y > prev);
+    };
+    lastY.current = window.scrollY;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="relative z-10 grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
+    <motion.header
+      initial={false}
+      animate={{ y: navHidden ? "-110%" : 0 }}
+      transition={{ ...spring.fast }}
+      className="sticky top-0 z-40 grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center bg-[var(--surface-1)]/85 px-4 backdrop-blur-md sm:px-6"
+    >
       <Link
         href="/"
         aria-label="Pilipinas Interface, home"
@@ -81,6 +108,6 @@ export function SiteNav() {
         <ThemeToggle />
         <MainMenu floating={false} buttonClassName="md:hidden" />
       </div>
-    </header>
+    </motion.header>
   );
 }
