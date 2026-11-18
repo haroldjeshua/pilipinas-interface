@@ -40,9 +40,9 @@ export function PilipinasGovDossier() {
             Under construction
           </span>
           <p className="text-[13px] leading-6 text-amber-950 dark:text-amber-100/90">
-            The pilipinas.gov experience is in design in Figma. Scope, tone, and tokens are not
-            ratified, and nothing on this page should be read as an official specification. This
-            dossier is the placeholder it grows into.
+            pilipinas.gov is in design. Scope, tone, and tokens are unratified, and nothing on
+            this page should be read as an official specification. This dossier is the placeholder
+            it grows into.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export function PilipinasGovDossier() {
         <h2 id="what-this-will-be" className="scroll-mt-16">What this will be</h2>
         <p>
           The shape below is a design proposal, not a specification. Final scope comes from the
-          in-progress Figma; treat everything here as intent:
+          work in progress; treat everything here as intent:
         </p>
         <ul>
           <li>
