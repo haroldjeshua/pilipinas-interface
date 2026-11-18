@@ -67,7 +67,7 @@ export function DocsSearch() {
           <SearchIcon size={13} strokeWidth={1.5} aria-hidden />
           Search
         </span>
-        <KeyCaps keys="mod+k" />
+        <KeyCaps keys="⌘+K" />
       </button>
       <CommandMenuDialog
         open={open}

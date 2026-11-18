@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const tile =
-  "group flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-700";
+  "not-typeset group flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-700";
 
 const tileCaption = "mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100";
 const tileNote = "mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400";
