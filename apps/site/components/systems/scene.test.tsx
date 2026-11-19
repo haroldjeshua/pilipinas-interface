@@ -24,7 +24,7 @@ describe("Scene chrome", () => {
       </Scene>
     );
 
-    expect(screen.getByRole("region", { name: /Pickup/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Pickup/i })).toBeInTheDocument();
     expect(screen.getByTestId("card-content")).toBeInTheDocument();
     expect(screen.getByText("Reference 2026-0271-8891")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Get directions" })).toBeInTheDocument();

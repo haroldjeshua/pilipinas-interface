@@ -38,14 +38,14 @@ export function Scene({
   rule?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-label`} className="not-typeset">
+    <section aria-labelledby={`${id}-label`} className="not-typeset">
       <header className="flex flex-col items-start gap-1 border-t border-neutral-200 pt-5 dark:border-neutral-800">
-        <p
-          id={`${id}-label`}
-          className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500"
+        <h2
+          id={id}
+          className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500"
         >
           {label}
-        </p>
+        </h2>
         {caption ? (
           <p className="-mt-0.5 max-w-[56ch] text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">{caption}</p>
         ) : null}
