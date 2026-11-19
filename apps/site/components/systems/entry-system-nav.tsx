@@ -22,10 +22,6 @@ const GROUPS: { title: string; items: { label: string; href: string }[] }[] = [
       { label: "Iconography", href: "/foundations/iconography" },
     ],
   },
-  {
-    title: "Rules",
-    items: [{ label: "Anti-slop", href: "/anti-slop" }],
-  },
 ];
 
 /**
