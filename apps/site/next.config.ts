@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/docs/foundation", destination: "/docs/get-started", permanent: true },
+      { source: "/systems/pilipinas-gov", destination: "/implementation/pilipinas-gov", permanent: true },
     ];
   },
 };

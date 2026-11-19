@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SYSTEM_ORDER, getSystem, PILIPINAS_GOV } from "@/lib/systems";
+import { SYSTEM_ORDER, getSystem } from "@/lib/systems";
 import { SystemDossier } from "@/components/systems/system-dossier";
-import { PilipinasGovDossier } from "@/components/systems/pilipinas-gov-dossier";
+import { EntrySystemShell } from "@/components/systems/entry-system-shell";
+import { Scene } from "@/components/systems/scene";
+import { philsys } from "@/lib/systems/philsys";
+import { Input } from "@/components/ui/input";
+import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
+import { Badge } from "@/components/ui/badge";
 
-// Note: no `dynamicParams = false` — unknown slugs already 404 via the
-// getSystem() fallback, and dev mode caches static params before new ones exist.
 export function generateStaticParams() {
   return [
-    { slug: PILIPINAS_GOV.slug },
-    ...SYSTEM_ORDER.map((system) => ({ slug: system.slug })),
+    { slug: "philsys" },
+    ...SYSTEM_ORDER.filter((system) => system.slug !== "philsys").map((system) => ({ slug: system.slug })),
   ];
 }
 
@@ -19,18 +22,127 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === PILIPINAS_GOV.slug) {
-    return {
-      title: PILIPINAS_GOV.name,
-      description: PILIPINAS_GOV.tagline,
-    };
-  }
   const profile = getSystem(slug);
   if (!profile) return {};
-  return {
-    title: profile.name,
-    description: profile.tagline,
-  };
+  if (slug === "philsys") {
+    return { title: "PhilSys", description: philsys.tagline };
+  }
+  return { title: profile.name, description: profile.tagline };
+}
+
+async function PhilSysEntry() {
+  return (
+    <EntrySystemShell slug="philsys" agentPrompt={philsys.agentPrompt}>
+      <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
+        PSA · RA 11055 · Proposed
+      </p>
+      <h1 className="font-display">PhilSys</h1>
+      <p className="lede">Ceremonial and certain, for identity.</p>
+      <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
+        The national ID, treated as an artifact — never a database row.
+      </p>
+
+      <Scene
+        id="pickup"
+        label="Pickup"
+        caption="What a cardholder sees the day the ePhilID is ready."
+        footer={{
+          meta: "Reference 2026-0271-8891",
+          actions: [{ label: "Get directions", emphasis: "signature" }],
+        }}
+        rule="One primary action per screen. One gold accent, only when the card is worth celebrating."
+      >
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <p className="font-semibold text-neutral-900 dark:text-neutral-100">Your ePhilID is ready</p>
+            <p className="mt-0.5 text-[13px] text-neutral-600 dark:text-neutral-400">Robinsons Place Manila · 3F capture site</p>
+            <p className="text-[13px] text-neutral-600 dark:text-neutral-400">Bring one valid ID and this reference.</p>
+          </div>
+          <span className="self-start font-mono text-[11px] tabular-nums text-[#1b3a5f] dark:text-[#c9a227]">2026-0271-8891</span>
+        </div>
+      </Scene>
+
+      <Scene
+        id="status"
+        label="Status in a sentence"
+        caption="We never say ENROLLED_PENDING_OCR out loud."
+        footer={{ meta: "Updated 2 hours ago" }}
+        rule="No raw enum statuses. A sentence you can act on instead."
+      >
+        <div className="space-y-3 text-[13px] leading-relaxed text-neutral-800 dark:text-neutral-200">
+          <p>We&rsquo;re reading your documents. This usually takes a few days.</p>
+          <p>Your card is being printed. We will notify you when it is ready.</p>
+        </div>
+      </Scene>
+
+      <Scene
+        id="psn"
+        label="Your number"
+        footer={{
+          meta: "Checked just now",
+          actions: [{ label: "Copy number", emphasis: "default" }],
+        }}
+        rule="PSN in tabular mono, grouped in fours, never truncated."
+      >
+        <div className="flex flex-col gap-1">
+          <span className="text-[10px] uppercase tracking-[0.12em] text-neutral-500">PSN</span>
+          <div className="flex items-center justify-between rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
+            <span className="font-mono text-[15px] tabular-nums tracking-[0.05em] text-neutral-900 dark:text-neutral-100">4821 0093 7716 2210</span>
+            <Badge size="compact" color="emerald" variant="solid">Verified</Badge>
+          </div>
+        </div>
+      </Scene>
+
+      <Scene
+        id="give-name"
+        label="Given name"
+        rule="Labels may use caps. Sentences never do."
+      >
+        <Field>
+          <FieldLabel htmlFor="f-name">Given name</FieldLabel>
+          <Input id="f-name" placeholder="JUAN MIGUEL" />
+          <FieldDescription>Exactly as printed on your PSA birth certificate — accents and all.</FieldDescription>
+        </Field>
+      </Scene>
+
+      <Scene
+        id="why-asked"
+        label="Why are we asking?"
+        caption="One question per screen. No mystery re-prompts."
+        footer={{ meta: "Step 2 of 5", actions: [{ label: "Continue", emphasis: "signature" }] }}
+      >
+        <p className="text-[14px] leading-6 text-neutral-800 dark:text-neutral-200">
+          We already know your maternal surname. We are confirming it on behalf of the issuing
+          office because your PhilSys card establishes PSA-verified identity.
+        </p>
+      </Scene>
+
+      <Scene
+        id="receipt"
+        label="Receipt at the terminal"
+        rule="Receipts survive tricycle-terminal photography; nothing shrinks below legibility."
+      >
+        <div className="space-y-1 font-mono text-[12px] text-neutral-800 dark:text-neutral-200">
+          <p>PHILIPPINE IDENTIFICATION SYSTEM</p>
+          <p className="tabular-nums">2026-0271-8891</p>
+          <p>Status: SA REVIEW</p>
+          <p>Date: 19 Nov 2026</p>
+        </div>
+      </Scene>
+
+      <section className="mt-10 border-t border-neutral-200 pt-8 dark:border-neutral-800">
+        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
+          Direction
+        </p>
+        <p className="mt-2 max-w-[62ch] text-[15px] leading-7 text-neutral-700 dark:text-neutral-300">
+          PhilSys is for every Filipino who will carry the card. The system refuses spectacle, drops nothing for tradition, and never treats identity as urgency. What is intentionally absent matters: no gamification, no countdowns, no ceremony that belongs to a wedding, not an ID.
+        </p>
+        <a href="/research" className="mt-4 inline-block text-[13px] underline underline-offset-2">
+          Read the research
+        </a>
+      </section>
+    </EntrySystemShell>
+  );
 }
 
 export default async function SystemDossierPage({
@@ -39,7 +151,7 @@ export default async function SystemDossierPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (slug === PILIPINAS_GOV.slug) return <PilipinasGovDossier />;
+  if (slug === "philsys") return <PhilSysEntry />;
   const profile = getSystem(slug);
   if (!profile) notFound();
   return <SystemDossier profile={profile} />;

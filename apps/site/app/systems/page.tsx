@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SYSTEM_ORDER, PILIPINAS_GOV } from "@/lib/systems";
+import { SYSTEM_ORDER } from "@/lib/systems";
 import { FauxWindow } from "@/components/systems/faux-windows";
 
 export const metadata: Metadata = {
   title: "Systems",
   description:
-    "Design directions for the front desk of the Republic: six sector systems proposed on the open registry, and pilipinas.gov, the first implementation, in design.",
+    "Design directions for the front desk of the Republic: six sector systems proposed on the open registry.",
 };
 
 interface Entry {
@@ -14,7 +14,6 @@ interface Entry {
   name: string;
   descriptor: string;
   secondary: string;
-  status: "under-construction" | "proposed";
 }
 
 const DESCRIPTORS: Record<string, string> = {
@@ -26,66 +25,60 @@ const DESCRIPTORS: Record<string, string> = {
   dswd: "Department of Social Welfare and Development",
 };
 
-const entries: Entry[] = [
-  {
-    slug: PILIPINAS_GOV.slug,
-    name: PILIPINAS_GOV.name,
-    descriptor: "First implementation",
-    secondary: "The national portal, built from this registry.",
-    status: "under-construction",
-  },
-  ...SYSTEM_ORDER.map((system) => ({
-    slug: system.slug,
-    name: system.name,
-    descriptor: DESCRIPTORS[system.slug] ?? system.agency,
-    secondary: system.tagline,
-    status: "proposed" as const,
-  })),
-];
+const entries: Entry[] = SYSTEM_ORDER.map((system) => ({
+  slug: system.slug,
+  name: system.name,
+  descriptor: DESCRIPTORS[system.slug] ?? system.agency,
+  secondary: system.tagline,
+}));
 
 /**
- * Systems gallery, editorial index — one entry per line of the registry:
- * meta on the left (name, agency), faux product shot on the right.
+ * Systems gallery, editorial index — one entry per sector direction.
+ * Meta on the left (name, agency), faux product shot on the right.
  */
 export default function SystemsIndexPage() {
   return (
     <div className="mx-auto w-full max-w-[1080px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16">
-      {/* ── Masthead ─────────────────────────────────────────── */}
-      <h1 className="text-balance font-display text-[48px] font-medium leading-[1.02] tracking-[-0.02em] text-neutral-900 dark:text-neutral-50 sm:text-[60px]">
+      <h1 className="font-display text-[48px] font-medium leading-[1.02] tracking-[-0.02em] text-neutral-900 dark:text-neutral-50 sm:text-[60px]">
         Systems
       </h1>
       <p className="mt-5 max-w-[68ch] text-[15px] leading-7 text-neutral-600 dark:text-neutral-400">
-        Pilipinas Interface ships one set of base components. Systems are the same components
-        meeting a specific doorway: PhilSys&rsquo;s enrollment desk, Pag-IBIG&rsquo;s loan
-        window, the 4Ps release line. Six sector directions are proposed. pilipinas.gov, the
-        first implementation, is in design.{" "}
+        Systems are expressions of the base components, not a second component library.
+        Six sector directions are proposed below.{" "}
         <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
           None of this is an official government brand.
         </strong>
       </p>
+      <p className="mt-2 max-w-[68ch] text-[13px] text-neutral-500 dark:text-neutral-400">
+        Looking for a real implementation?{" "}
+        <Link href="/implementation" className="underline underline-offset-2">
+          See what&rsquo;s being built with PH-INT
+        </Link>
+        .
+      </p>
 
-      {/* ── Entries ──────────────────────────────────────────── */}
       <ol className="my-32 flex flex-col gap-12">
         {entries.map((entry) => (
           <li
             key={entry.slug}
             className="grid grid-cols-1 gap-5 md:grid-cols-[160px_1fr] md:gap-12"
           >
-            {/* Meta column: name + descriptor */}
             <div className="flex items-baseline gap-3 md:flex-col md:items-start md:gap-1 md:pt-2">
-              <p className="text-[15px] font-semibold leading-6 text-neutral-900 dark:text-neutral-100">
+              <Link
+                href={`/systems/${entry.slug}`}
+                className="text-[15px] font-semibold leading-6 text-neutral-900 dark:text-neutral-100 hover:underline"
+              >
                 {entry.name}
-              </p>
+              </Link>
               <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
                 {entry.descriptor}
               </p>
             </div>
 
-            {/* Card: faux product shot + caption */}
             <Link
               href={`/systems/${entry.slug}`}
               aria-label={`${entry.name} — open dossier`}
-              className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+              className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none ring-offset-2 transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
             >
               <div className="h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-56">
                 <FauxWindow slug={entry.slug} />
@@ -94,29 +87,22 @@ export default function SystemsIndexPage() {
                 <p className="max-w-[56ch] text-[13px] leading-5 text-neutral-600 dark:text-neutral-300">
                   {entry.secondary}
                 </p>
-                {entry.status === "under-construction" ? (
-                  <span className="mt-0.5 inline-flex shrink-0 items-center rounded-full border border-dashed border-amber-500/60 px-1.5 py-px font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-amber-700 dark:border-amber-400/40 dark:text-amber-300">
-                    Under construction
-                  </span>
-                ) : (
-                  <span
-                    aria-hidden
-                    className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-500"
-                  >
-                    Dossier →
-                  </span>
-                )}
+                <span
+                  aria-hidden
+                  className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-500"
+                >
+                  Open →
+                </span>
               </div>
             </Link>
           </li>
         ))}
       </ol>
 
-      {/* ── Colophon ─────────────────────────────────────────── */}
       <p className="mx-auto max-w-[62ch] text-center text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
         The sector directions are proposals by Pilipinas Interface. No agency affiliation,
-        endorsement, or branding is implied. pilipinas.gov is a placeholder and carries no
-        commitment of availability. Every component shown here ships today from the registry.
+        endorsement, or branding is implied. Every component shown here ships today from the
+        registry.
       </p>
     </div>
   );

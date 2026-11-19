@@ -29,7 +29,7 @@ export function SystemsSidebar() {
       </p>
       <ul className="mt-1 flex flex-col gap-0.5">
         {(() => {
-          const href = `/systems/${PILIPINAS_GOV.slug}`;
+          const href = "/implementation/pilipinas-gov";
           const active = pathname === href;
           return (
             <li className="relative">
