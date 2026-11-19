@@ -54,6 +54,28 @@ export default function ImplementationsIndexPage() {
           </p>
         </Link>
 
+        <Link href="/implementation/pilipinas-gov" className={tileClass} aria-label="pilipinas.gov, in design">
+          <div className="flex h-28 items-center gap-3 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
+            <span className="inline-flex size-12 items-center justify-center rounded-xl bg-neutral-900 text-[18px] font-semibold text-neutral-100 dark:bg-neutral-100 dark:text-neutral-900">
+              PI
+            </span>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
+                Under construction
+              </p>
+              <p className="text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
+                The national portal. Built entirely from this registry.
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
+            pilipinas.gov
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+            In design · built from the registry
+          </p>
+        </Link>
+
         <div className={dashedTileClass} aria-label="Document request flow, coming soon">
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
             Coming soon
