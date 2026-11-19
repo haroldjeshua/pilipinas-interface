@@ -32,7 +32,20 @@ export async function generateMetadata({
 
 async function PhilSysEntry() {
   return (
-    <EntrySystemShell slug="philsys" agentPrompt={philsys.agentPrompt}>
+    <EntrySystemShell
+      slug="philsys"
+      agentPrompt={philsys.agentPrompt}
+      tocItems={[
+        { id: "pickup", text: "Pickup", level: 2 },
+        { id: "status", text: "Status in a sentence", level: 2 },
+        { id: "psn", text: "Your number", level: 2 },
+        { id: "give-name", text: "Given name", level: 2 },
+        { id: "why-asked", text: "Why are we asking?", level: 2 },
+        { id: "receipt", text: "Receipt at the terminal", level: 2 },
+        { id: "direction", text: "Direction", level: 2 },
+        { id: "read-research", text: "Read the research", level: 2 },
+      ]}
+    >
       <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
         PSA · RA 11055 · Proposed
       </p>
@@ -131,14 +144,20 @@ async function PhilSysEntry() {
       </Scene>
 
       <section className="mt-10 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
+        <h2 id="direction" className="scroll-mt-16 text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
           Direction
-        </p>
+        </h2>
         <p className="mt-2 max-w-[62ch] text-[15px] leading-7 text-neutral-700 dark:text-neutral-300">
           PhilSys is for every Filipino who will carry the card. The system refuses spectacle, drops nothing for tradition, and never treats identity as urgency. What is intentionally absent matters: no gamification, no countdowns, no ceremony that belongs to a wedding, not an ID.
         </p>
-        <a href="/research" className="mt-4 inline-block text-[13px] underline underline-offset-2">
+        <h2 id="read-research" className="scroll-mt-16 mt-6 text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
           Read the research
+        </h2>
+        <p className="mt-1 text-[14px] leading-6 text-neutral-600 dark:text-neutral-400">
+          The evidence behind the design lives in research.
+        </p>
+        <a href="/research" className="mt-2 inline-block text-[13px] underline underline-offset-2">
+          Go to research
         </a>
       </section>
     </EntrySystemShell>
