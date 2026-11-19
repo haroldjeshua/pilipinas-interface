@@ -624,6 +624,34 @@
   }
 }
 
+/* ── System theme scopes ───────────────────────────────────────────
+   Scoped to `.system-theme-<slug>` only — PH-INT base tokens (`--surface-*`,
+   `--focus-ring`, etc.) remain untouched so /docs and every other route are
+   unaffected. Systems layer their delta on top, with their own accent
+   for primary actions and status ink. */
+
+.system-theme {
+  --system-accent: var(--fluid-accent);
+  --system-accent-ink: var(--foreground);
+  --system-surface: var(--surface-1);
+  --system-card: var(--card);
+}
+
+.system-theme-philsys {
+  --system-accent: #c9a227;
+  --system-accent-ink: #1b3a5f;
+  --system-surface: #f7f6f2;
+  --system-card: #fbfaf6;
+}
+@media (prefers-color-scheme: dark) {
+  .system-theme-philsys {
+    --system-surface: #161c26;
+    --system-card: #1c2330;
+  }
+}
+
+/* ── End system theme scopes ─────────────────────────────────────── */
+
 :where(.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
     color: var(--foreground, currentColor);
     font-variation-settings: 'wght' 550, 'opsz' 18;
