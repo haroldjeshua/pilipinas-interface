@@ -34,15 +34,18 @@ import type {
 
 interface PreferencesUIValue {
   open: boolean;
+  /** True when opened from inside the mobile menu: the menu stays mounted
+   *  behind this surface, like a nested drawer. */
+  nested: boolean;
   style: CSSProperties;
   anchor: HTMLElement | null;
-  openPreferences: (anchor: HTMLElement | null) => void;
+  openPreferences: (anchor: HTMLElement | null, nested?: boolean) => void;
   closePreferences: () => void;
 }
 
 const PreferencesUIContext = createContext<PreferencesUIValue | null>(null);
 
-function usePreferencesUI(): PreferencesUIValue {
+export function usePreferencesUI(): PreferencesUIValue {
   const ctx = useContext(PreferencesUIContext);
   if (!ctx) throw new Error("Preferences control must be used within PreferencesUIProvider");
   return ctx;
@@ -146,7 +149,7 @@ function PreferencesPanel() {
   const XIcon = icons.x;
   const RotateIcon = icons["rotate-ccw"];
   const { preferences, setPreference, reset } = usePreferences();
-  const { open, style, anchor, closePreferences } = usePreferencesUI();
+  const { open, nested, style, anchor, closePreferences } = usePreferencesUI();
   const reduceMotion = useReducedMotion() ?? false;
 
   const panelRef = useRef<HTMLDivElement>(null);
@@ -202,8 +205,21 @@ function PreferencesPanel() {
 
   return (
     <AnimatePresence initial={false}>
+      {open && nested ? (
+        <motion.div
+          key="nested-backdrop"
+          aria-hidden
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+          onClick={closePreferences}
+          className="fixed inset-0 z-[65] bg-black/30"
+        />
+      ) : null}
       {open && (
         <motion.div
+          key="preferences-panel"
           ref={panelRef}
           id="pilipinas-preferences"
           role="dialog"
@@ -357,6 +373,7 @@ function PreferencesPanel() {
 
 export function PreferencesUIProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [nested, setNested] = useState(false);
   const [style, setStyle] = useState<CSSProperties>({});
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -369,36 +386,33 @@ export function PreferencesUIProvider({ children }: { children: ReactNode }) {
     if (trigger?.isConnected) trigger.focus();
   }, []);
 
-  const openPreferences = useCallback((anchor: HTMLElement | null) => {
-    if (!anchor) return;
-    const rect = anchor.getBoundingClientRect();
+  const openPreferences = useCallback((element: HTMLElement | null, isNested = false) => {
+    if (!element) return;
+    const rect = element.getBoundingClientRect();
     const width = Math.min(372, window.innerWidth - 24);
-    const estimatedHeight = 520;
     const alignLeft = rect.left < window.innerWidth / 2;
-
     let left = alignLeft ? rect.left : rect.right - width;
     left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
 
-    let top = rect.bottom + 8;
-    let vertical = "top";
-    if (top + estimatedHeight > window.innerHeight - 12 && rect.top - 8 - estimatedHeight > 12) {
-      top = Math.max(12, rect.top - 8 - estimatedHeight);
-      vertical = "bottom";
-    }
-    const maxHeight =
-      vertical === "top"
-        ? Math.max(240, window.innerHeight - top - 12)
-        : Math.max(240, rect.top - 20);
+    // Prefer above the trigger. Anchoring the bottom edge means the panel can
+    // be any height without ever overlapping the trigger or overflowing it.
+    const spaceAbove = rect.top - 12;
+    const spaceBelow = window.innerHeight - rect.bottom - 12;
+    const above = spaceAbove >= 320 || spaceAbove >= spaceBelow;
 
-    setStyle({
+    const next: CSSProperties = {
       left,
-      top,
       width,
-      maxHeight,
-      transformOrigin: `${vertical} ${alignLeft ? "left" : "right"}`,
-    });
-    returnFocusRef.current = anchor;
-    setAnchor(anchor);
+      transformOrigin: `${above ? "bottom" : "top"} ${alignLeft ? "left" : "right"}`,
+      ...(above
+        ? { bottom: window.innerHeight - rect.top + 8, maxHeight: Math.max(240, spaceAbove - 8) }
+        : { top: rect.bottom + 8, maxHeight: Math.max(240, spaceBelow - 8) }),
+    };
+
+    setStyle(next);
+    returnFocusRef.current = element;
+    setAnchor(element);
+    setNested(isNested);
     setOpen(true);
   }, []);
 
@@ -410,8 +424,8 @@ export function PreferencesUIProvider({ children }: { children: ReactNode }) {
   }
 
   const value = useMemo(
-    () => ({ open, style, anchor, openPreferences, closePreferences }),
-    [open, style, anchor, openPreferences, closePreferences]
+    () => ({ open, nested, style, anchor, openPreferences, closePreferences }),
+    [open, nested, style, anchor, openPreferences, closePreferences]
   );
 
   return (
@@ -422,8 +436,15 @@ export function PreferencesUIProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Icon trigger for the site nav. */
-export function PreferencesIconTrigger() {
+/** Icon-only trigger. Used in the nav, the docs sidebar and the mobile menu. */
+export function PreferencesIconButton({
+  className,
+  nested = false,
+}: {
+  className?: string;
+  /** True inside the mobile menu: the menu stays mounted behind the panel. */
+  nested?: boolean;
+}) {
   const { open, openPreferences, closePreferences } = usePreferencesUI();
   const icons = useIcons();
   const SlidersIcon = icons["sliders-horizontal"];
@@ -433,12 +454,17 @@ export function PreferencesIconTrigger() {
     <button
       ref={ref}
       type="button"
-      onClick={() => (open ? closePreferences() : openPreferences(ref.current))}
+      onClick={() =>
+        open ? closePreferences() : openPreferences(ref.current, nested)
+      }
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-label="Appearance and interface preferences"
       title="Appearance and interface preferences"
-      className="relative flex size-8 items-center justify-center rounded-md text-neutral-600 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
+      className={cn(
+        "relative flex size-8 items-center justify-center rounded-md text-neutral-600 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100",
+        className
+      )}
     >
       <SlidersIcon size={16} strokeWidth={1.5} aria-hidden />
       <span
@@ -450,44 +476,3 @@ export function PreferencesIconTrigger() {
   );
 }
 
-/** Command-menu-like row for the docs sidebar and the mobile menu. */
-export function PreferencesRowTrigger({
-  onBeforeOpen,
-  className,
-}: {
-  onBeforeOpen?: () => void;
-  className?: string;
-}) {
-  const { open, openPreferences, closePreferences } = usePreferencesUI();
-  const icons = useIcons();
-  const SlidersIcon = icons["sliders-horizontal"];
-  const ChevronIcon = icons["chevron-right"];
-  const ref = useRef<HTMLButtonElement>(null);
-
-  return (
-    <button
-      ref={ref}
-      type="button"
-      onClick={() => {
-        if (open) {
-          closePreferences();
-          return;
-        }
-        onBeforeOpen?.();
-        openPreferences(ref.current);
-      }}
-      aria-haspopup="dialog"
-      aria-expanded={open}
-      className={cn(
-        "flex h-8 min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-2 text-[12px] text-neutral-500 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-400 dark:hover:bg-neutral-800",
-        className
-      )}
-    >
-      <span className="flex min-w-0 items-center gap-2">
-        <SlidersIcon size={14} strokeWidth={1.5} aria-hidden className="shrink-0" />
-        <span className="truncate">Interface preferences</span>
-      </span>
-      <ChevronIcon size={13} strokeWidth={1.5} aria-hidden className="shrink-0 opacity-50" />
-    </button>
-  );
-}
