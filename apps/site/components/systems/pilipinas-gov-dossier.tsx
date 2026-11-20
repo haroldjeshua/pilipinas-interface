@@ -164,7 +164,7 @@ export function PilipinasGovDossier() {
         <p>Everything the portal will be built from exists today, openly:</p>
         <ul>
           <li>
-            <Link href="/docs/get-started">Get started</Link> — install the CLI and your first
+            <Link href="/docs/foundations/get-started">Get started</Link> — install the CLI and your first
             component in five minutes.
           </li>
           <li>

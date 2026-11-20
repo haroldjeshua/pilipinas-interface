@@ -31,7 +31,7 @@ export default function LayoutPage() {
         Controls follow one size ladder from the shared size context: <code>default</code> is 36px
         tall, <code>compact</code> is 28px. Default icons are 16px and compact icons 14px. Type
         roles are 13/20px body and 12/18px compact, with the full ladder in{" "}
-        <a href="/docs/typography">Typography</a>.
+        <a href="/docs/foundations/typography">Typography</a>.
       </p>
       <p>
         Compact is for dense panels and toolbars, not for touch-first screens. WCAG 2.2 sets a
@@ -99,8 +99,8 @@ export default function LayoutPage() {
         <code>default</code> 1, <code>spacious</code> 1.125. It scales <code>--spacing</code> and,
         at Compact, switches controls to the 28px step. The text-size preference scales the same
         base by 1.15 or 1.3. Browser zoom and responsive layout remain independent. Values and
-        behavior are in <a href="/docs/colors">Colors</a> and{" "}
-        <a href="/docs/typography">Typography</a>.
+        behavior are in <a href="/docs/foundations/colors">Colors</a> and{" "}
+        <a href="/docs/foundations/typography">Typography</a>.
       </p>
 
       <h2 id="try-it">Try it</h2>

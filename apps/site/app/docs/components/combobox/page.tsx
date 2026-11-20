@@ -57,7 +57,7 @@ export default function ComboboxPage() {
       <h2>Related</h2>
       <p>
         Shares field wiring with <a href="/docs/components/field">Text Field</a> and the same size
-        ladder as the other controls. List rows use the <a href="/docs/colors">Colors</a> hover and
+        ladder as the other controls. List rows use the <a href="/docs/foundations/colors">Colors</a> hover and
         selected fills.
       </p>
     </DocsArticle>

@@ -27,10 +27,10 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"], iconKey: "file" },
 
   // — Foundation —
-  { value: "/docs/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
-  { value: "/docs/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
-  { value: "/docs/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
-  { value: "/docs/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
+  { value: "/docs/foundations/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
+  { value: "/docs/foundations/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
+  { value: "/docs/foundations/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
+  { value: "/docs/foundations/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
   { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in PH-GOV theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "ph-gov", "sector", "expression"] },
 
   // — Components —

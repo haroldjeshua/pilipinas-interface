@@ -43,7 +43,7 @@ export default function DocsIndexPage() {
       </p>
 
       <div className="my-8 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
-        <Tile href="/docs/colors" label="Colors" note="Surface ladder, washes and rings.">
+        <Tile href="/docs/foundations/colors" label="Colors" note="Surface ladder, washes and rings.">
           <div className="flex items-center gap-1">
             {["var(--surface-1)", "var(--surface-3)", "var(--surface-5)", "var(--surface-7)"].map((bg) => (
               <div key={bg} className="size-6 rounded-md" style={{ background: bg, outline: "1px solid var(--border)" }} />
@@ -52,11 +52,11 @@ export default function DocsIndexPage() {
           </div>
         </Tile>
 
-        <Tile href="/docs/typography" label="Typography" note="Display, text and mono. Filipino-aware leading.">
+        <Tile href="/docs/foundations/typography" label="Typography" note="Display, text and mono. Filipino-aware leading.">
           <span className="font-display text-[38px] font-medium leading-none text-neutral-900 dark:text-neutral-100">Aa</span>
         </Tile>
 
-        <Tile href="/docs/icons" label="Icons" note="HugeIcons behind every role the components look up.">
+        <Tile href="/docs/foundations/icons" label="Icons" note="HugeIcons behind every role the components look up.">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neutral-800 dark:text-neutral-100" aria-hidden="true">
             <path d="M17 17L21 21" />
             <circle cx="11" cy="11" r="8" />

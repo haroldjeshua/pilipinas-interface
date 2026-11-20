@@ -56,7 +56,7 @@ export default function Research03TypographyPage() {
 
       <h2>Cited by</h2>
       <ul>
-        <li><Link href="/docs/typography">Typography</Link>; the scale on this site inherits these numbers.</li>
+        <li><Link href="/docs/foundations/typography">Typography</Link>; the scale on this site inherits these numbers.</li>
         <li><Link href="/patterns/ph-address-input">Location Selector</Link>; bilingual field labels carry the helper-text rule.</li>
         <li><Link href="/research/01-context">01; Filipino Digital Context</Link>; device nth-tier reality behind the measure and line-height choices.</li>
       </ul>

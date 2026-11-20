@@ -16,7 +16,7 @@ export default function ResourcesPage() {
       <h2>For installs</h2>
       <ul>
         <li><Link href="/docs/registry">Registry</Link>: the install contract. What installing <code>@pilipinas/*</code> does to your project, plus the upstream fallback when something we ship is missing.</li>
-        <li><Link href="/docs/get-started">Get started</Link>: register the namespace, install your first component.</li>
+        <li><Link href="/docs/foundations/get-started">Get started</Link>: register the namespace, install your first component.</li>
       </ul>
 
       <h2>Project</h2>
@@ -45,8 +45,8 @@ export default function ResourcesPage() {
       <h2>Foundations</h2>
       <p>
         The token and type decisions behind every component live in{" "}
-        <Link href="/docs/colors">Colors</Link>, <Link href="/docs/typography">Typography</Link> and{" "}
-        <Link href="/docs/icons">Icons</Link>. The shared runtime those pages describe is installed
+        <Link href="/docs/foundations/colors">Colors</Link>, <Link href="/docs/foundations/typography">Typography</Link> and{" "}
+        <Link href="/docs/foundations/icons">Icons</Link>. The shared runtime those pages describe is installed
         by the <code>@pilipinas/core</code> item; see the <Link href="/docs/registry">Registry</Link>{" "}
         for the full install contract.
       </p>

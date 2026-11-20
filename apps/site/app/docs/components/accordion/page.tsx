@@ -53,8 +53,8 @@ export default function AccordionPage() {
       <h2>Related</h2>
       <p>
         <code>Banner</code> for advisories that must be read without interaction. Type labels follow
-        the <a href="/docs/typography">Typography</a> scale; hover and selected fills use the{" "}
-        <a href="/docs/colors">Colors</a> interaction tokens.
+        the <a href="/docs/foundations/typography">Typography</a> scale; hover and selected fills use the{" "}
+        <a href="/docs/foundations/colors">Colors</a> interaction tokens.
       </p>
     </DocsArticle>
   );

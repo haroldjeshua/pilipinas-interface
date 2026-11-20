@@ -69,7 +69,7 @@ export default function ColorsPage() {
         foreground, <code>oklch(0.55 0.008 70)</code> muted, and <code>--border</code>{" "}
         <code>oklch(0.915 0.005 90)</code> in light and <code>oklch(0.27 0.005 90)</code> in dark.
         The text-size preference scales the type ladder and its spacing together; see{" "}
-        <a href="/docs/typography">Typography</a>. Density scales <code>--spacing</code> and, at
+        <a href="/docs/foundations/typography">Typography</a>. Density scales <code>--spacing</code> and, at
         Compact, control height.
       </p>
     </DocsArticle>

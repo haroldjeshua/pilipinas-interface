@@ -41,7 +41,7 @@ export default function CheckboxPage() {
       <h2>Related</h2>
       <p>
         <code>Table</code> for selectable applicant rows, <code>Field</code> for label and error
-        wiring. Focus and selected fills follow the <a href="/docs/colors">Colors</a> tokens.
+        wiring. Focus and selected fills follow the <a href="/docs/foundations/colors">Colors</a> tokens.
       </p>
     </DocsArticle>
   );

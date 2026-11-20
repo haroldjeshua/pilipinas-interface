@@ -212,7 +212,7 @@ export function MainMenu({
                 </div>
                 <p className="mt-3 px-1 text-[11px] leading-4 text-neutral-400 dark:text-neutral-500">
                   An open design system for Filipino builders.{" "}
-                  <Link href="/docs/get-started" className="underline underline-offset-2 hover:text-neutral-700 dark:hover:text-neutral-300">
+                  <Link href="/docs/foundations/get-started" className="underline underline-offset-2 hover:text-neutral-700 dark:hover:text-neutral-300">
                     Get started
                   </Link>{" "}
                   ·{" "}

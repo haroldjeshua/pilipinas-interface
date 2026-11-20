@@ -36,7 +36,7 @@ export default function Research01FilipinoDigitalContextPage() {
 
       <h2>Cited by</h2>
       <ul>
-        <li><Link href="/docs/typography">Typography</Link>; measure and line-height reflect these devices, not English-first defaults.</li>
+        <li><Link href="/docs/foundations/typography">Typography</Link>; measure and line-height reflect these devices, not English-first defaults.</li>
         <li><Link href="/research/02-contrast">02; Color &amp; Contrast</Link>; readability outside is calibrated against 400-nit budget displays.</li>
         <li><Link href="/research/05-service-flows">05; Service Flow UX</Link>; save-and-resume expectations come from these connectivity constraints.</li>
       </ul>

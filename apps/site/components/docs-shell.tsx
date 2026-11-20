@@ -17,10 +17,14 @@ const DocsSidebarContext = createContext<SidebarCtx>({ hidden: false, toggle: ()
 
 const PAGE_TITLES: Record<string, string> = {
   "/docs": "Overview",
-  "/docs/get-started": "Get Started",
-  "/docs/colors": "Colors",
-  "/docs/typography": "Typography",
-  "/docs/icons": "Icons",
+  "/docs/foundations/get-started": "Get Started",
+  "/docs/foundations/colors": "Colors",
+  "/docs/foundations/typography": "Typography",
+  "/docs/foundations/icons": "Icons",
+  "/docs/foundations/layout": "Layout & Spacing",
+  "/docs/foundations/states": "States & Feedback",
+  "/docs/foundations/motion": "Motion & Transitions",
+  "/docs/foundations/expressions": "Expressions",
   "/docs/components/button": "Button",
   "/docs/components/combobox": "Combobox",
   "/docs/components/field": "Text Field",

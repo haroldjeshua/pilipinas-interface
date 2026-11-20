@@ -49,7 +49,7 @@ export default function BannerPage() {
 
       <h2>Related</h2>
       <p>
-        Status colors map to <a href="/docs/colors">Colors</a>. Urgency semantics belong to the
+        Status colors map to <a href="/docs/foundations/colors">Colors</a>. Urgency semantics belong to the
         optional PH-GOV expression, described in <a href="/docs/foundations/expressions">Expressions</a>.
       </p>
     </DocsArticle>

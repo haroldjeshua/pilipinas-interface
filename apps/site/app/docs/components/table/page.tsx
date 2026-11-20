@@ -52,7 +52,7 @@ export default function TablePage() {
       <h2>Related</h2>
       <p>
         Pair with <a href="/docs/components/scroll-area">Scroll Area</a> for long vertical lists.
-        Row fills and dividers use the <a href="/docs/colors">Colors</a> interaction tokens.
+        Row fills and dividers use the <a href="/docs/foundations/colors">Colors</a> interaction tokens.
       </p>
     </DocsArticle>
   );
