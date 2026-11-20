@@ -8,17 +8,39 @@ export const metadata: Metadata = {
 
 export default function IconsPage() {
   return (
-    <DocsArticle kicker="Foundation" title="Icons" lede="HugeIcons, behind the slot map. Names describe the role, never the glyph.">
+    <DocsArticle
+      kicker="Foundation"
+      title="Icons"
+      lede="One icon set behind a role-based slot map. Components ask for a role, never a glyph, and the provider at the root decides what paints it."
+    >
+      <h2 id="how-it-works">How it works</h2>
       <p>
-        Components never import an icon directly. They look one up by its slot name —{" "}
-        <code>useIcons()[&quot;sun&quot;]</code>; and the active provider decides which library paints it. Today the
-        default is HugeIcons; everything below is the slot map you can override from a single{" "}
-        <code>IconProvider</code>.
+        A component reads <code>useIcons()</code> and looks up a slot such as{" "}
+        <code>icons[&quot;arrow-right&quot;]</code>. Slot names describe the role the icon plays,
+        not the shape of the drawing. Replacing the map on <code>IconProvider</code> at the root
+        changes every component at once; no component source is edited.
+      </p>
+      <p>
+        The default set draws on a 24px grid with a 1.5px stroke. Components scale the glyph with
+        their own size step: 16px at default, 14px at compact. The gallery below renders every slot
+        at 16, 24 or 32px: 16 matches controls and dense rows, 24 is the baseline, and 32 suits a
+        standalone icon. A 44px minimum belongs to the touch target of the control, not the glyph.
+        Decorative icons are hidden from assistive technology; an icon-only control still needs an
+        accessible name from its label.
+      </p>
+
+      <h2 id="slot-map">Slot map</h2>
+      <p>
+        Search by slot name, then click a tile to copy the expression a component would use. The
+        gallery reads the active provider, so it always shows the icons this site renders.
       </p>
       <IconGrid />
-      <p className="text-[13px] text-neutral-500">
-        Map them wholesale by replacing the provider at the root, e.g. Tabler or Phosphor; no component
-        source changes required.
+
+      <h2 id="related">Related</h2>
+      <p>
+        Icon slots are consumed by controls such as <code>Button</code>, <code>Badge</code> and{" "}
+        <code>Banner</code>. Their sizes follow the shared size context; see{" "}
+        <a href="/docs/typography">Typography</a> for the type roles those controls pair with.
       </p>
     </DocsArticle>
   );
