@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { EntrySystemShell } from "@/components/systems/entry-system-shell";
+import { FoundationLab } from "@/components/systems/foundation-lab";
+import { SystemTheme } from "@/components/systems/system-theme";
 import { PHILSYS_FOUNDATIONS, PHILSYS_FOUNDATION_KEYS } from "@/lib/systems/philsys-foundations";
 import { philsys } from "@/lib/systems/philsys";
 
@@ -28,13 +30,34 @@ export default async function FoundationDeltaPage({ params }: Params) {
   if (!page) notFound();
 
   return (
-    <EntrySystemShell slug="philsys" agentPrompt={philsys.agentPrompt}>
+    <EntrySystemShell
+      slug="philsys"
+      agentPrompt={philsys.agentPrompt}
+      tocItems={[
+        { id: "specimen", text: "Specimen", level: 2 },
+        { id: "tokens", text: "Tokens", level: 2 },
+        { id: "notes", text: "Notes", level: 2 },
+      ]}
+    >
       <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
         PhilSys · Foundations
       </p>
       <h1 className="font-display">{page.title}</h1>
       <p className="lede">{page.lead}</p>
-      <ul className="mt-6 space-y-3">
+
+      <h2 id="specimen" className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+        Specimen
+      </h2>
+      <SystemTheme slug="philsys">
+        <div className="not-typeset mt-4">
+          <FoundationLab foundation={key} />
+        </div>
+      </SystemTheme>
+
+      <h2 id="tokens" className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+        Tokens
+      </h2>
+      <ul className="not-typeset mt-4 space-y-3">
         {page.rows.map((row) => (
           <li key={row.name} className="flex flex-col gap-0.5 border-t border-neutral-200 pt-3 dark:border-neutral-800">
             <span className="text-[13px] font-semibold text-neutral-800 dark:text-neutral-100">{row.name}</span>
@@ -43,7 +66,11 @@ export default async function FoundationDeltaPage({ params }: Params) {
           </li>
         ))}
       </ul>
-      <div className="mt-6 space-y-3">
+
+      <h2 id="notes" className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+        Notes
+      </h2>
+      <div className="mt-4 space-y-3">
         {page.prose.map((p, i) => (
           <p key={i} className="text-[14px] leading-6 text-neutral-700 dark:text-neutral-300">{p}</p>
         ))}
