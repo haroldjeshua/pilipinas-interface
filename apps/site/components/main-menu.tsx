@@ -6,7 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
-import { PreferencesRowTrigger } from "@/components/preferences-menu";
+import {
+  PreferencesIconButton,
+  usePreferencesUI,
+} from "@/components/preferences-menu";
 import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { useIcons } from "@/lib/icon-context";
 import { spring } from "@/lib/springs";
@@ -41,6 +44,14 @@ export function MainMenu({
   const ArrowRightIcon = icons["arrow-right"];
   const GithubIcon = icons.github;
   const reduceMotion = useReducedMotion() ?? false;
+  const { open: preferencesOpen } = usePreferencesUI();
+  // Read the nested state without re-running the focus effect: returning focus
+  // to the menu's close button after preferences close would steal it back
+  // from the trigger that opened the nested panel.
+  const preferencesOpenRef = useRef(preferencesOpen);
+  useEffect(() => {
+    preferencesOpenRef.current = preferencesOpen;
+  }, [preferencesOpen]);
 
   const [open, setOpen] = useState(false);
   // Portalled to <body> so a transformed ancestor (the auto-hiding sticky nav)
@@ -66,6 +77,8 @@ export function MainMenu({
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        // A nested preferences panel owns Escape while it is open.
+        if (preferencesOpenRef.current) return;
         event.stopPropagation();
         setOpen(false);
         triggerRef.current?.focus();
@@ -113,12 +126,13 @@ export function MainMenu({
               key="panel"
               id="pilipinas-main-menu"
               role="dialog"
-              aria-modal="true"
+              aria-modal={preferencesOpen ? false : true}
               aria-label="Main menu"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 64 }}
-              animate={{ opacity: 1, x: 0 }}
+              animate={{ opacity: 1, x: 0, scale: preferencesOpen ? 0.97 : 1 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 64 }}
               transition={spring.fast}
+              style={{ pointerEvents: preferencesOpen ? "none" : undefined }}
               className="fixed bottom-3 right-3 top-3 z-50 flex w-[min(92vw,400px)] flex-col overflow-hidden rounded-[var(--radius)] border border-neutral-200 bg-white p-5 shadow-[var(--shadow-6)] sm:bottom-4 sm:right-4 sm:top-4 dark:border-neutral-800 dark:bg-[var(--surface-1)]"
             >
               <div className="flex items-center justify-between gap-2">
@@ -185,8 +199,8 @@ export function MainMenu({
               </nav>
 
               <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
-                <div className="flex items-center justify-between gap-3">
-                  <PreferencesRowTrigger onBeforeOpen={close} />
+                <div className="flex items-center gap-2">
+                  <PreferencesIconButton nested />
                   <a
                     href="https://github.com/haroldjeshua/pilipinas-interface"
                     rel="noreferrer"
