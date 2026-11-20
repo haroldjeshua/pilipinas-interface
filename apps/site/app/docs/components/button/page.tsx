@@ -50,7 +50,16 @@ export default function ButtonPage() {
         aliases still resolve. Omit <code>size</code> to follow the surrounding size context.
       </p>
 
-      <h2>Other props</h2>
+      <h2>States</h2>
+      <p>
+        A press compresses the surface by 1px without moving surrounding layout. <code>loading</code>{" "}
+        shows the spinner and blocks repeat activation; <code>active</code> holds the pressed look
+        only while a popup is open. Disabled buttons explain why in nearby text rather than relying
+        on the dimmed fill. See <a href="/docs/foundations/states">States &amp; Feedback</a> for the
+        shared vocabulary.
+      </p>
+
+      <h2>Props</h2>
       <ul>
         <li><code>loading</code>; shows the spinner and blocks interaction while work is in flight.</li>
         <li><code>leadingIcon</code> / <code>trailingIcon</code>; icon components from the slot map, not raw SVG children.</li>

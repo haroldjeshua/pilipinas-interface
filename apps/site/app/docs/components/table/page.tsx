@@ -42,6 +42,15 @@ export default function TablePage() {
         it does not provide an <code>onSort</code> handler or <code>aria-sort</code> state.
       </p>
 
+      <h2>Behavior and states</h2>
+      <p>
+        Rows light under the pointer and under keyboard focus through the same hover layer.
+        Selection is expressed as a merged fill across consecutive <code>selectedIndices</code>, so
+        it reads as one block rather than a row-per-row tint. An empty result uses{" "}
+        <code>TableEmpty</code> with a title, an explanation and one next action. See{" "}
+        <a href="/docs/foundations/states">States &amp; Feedback</a> for the shared vocabulary.
+      </p>
+
       <h2>Use and avoid</h2>
       <ul>
         <li>Use for ledgers that need scannable columns and row-level actions.</li>

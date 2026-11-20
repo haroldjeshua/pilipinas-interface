@@ -27,7 +27,11 @@ const PAGE_TITLES: Record<string, string> = {
   "/docs/foundations/expressions": "Expressions",
   "/docs/components/button": "Button",
   "/docs/components/combobox": "Combobox",
+  "/docs/components/dialog": "Dialog",
   "/docs/components/field": "Text Field",
+  "/docs/components/select": "Select",
+  "/docs/components/tabs": "Tabs",
+  "/docs/components/tooltip": "Tooltip",
 };
 
 function currentTitle(pathname: string): string {
