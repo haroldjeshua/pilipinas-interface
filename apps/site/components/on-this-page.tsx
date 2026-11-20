@@ -33,6 +33,9 @@ function scanScope(): TocItem[] {
   const counter = new Map<string, number>();
   const entries: TocItem[] = [];
   for (const el of Array.from(scope.querySelectorAll<HTMLElement>("h2, h3"))) {
+    // Specimen headings inside a documentation demo are examples, not page
+    // navigation. Let authors opt them out of the rail.
+    if (el.hasAttribute("data-toc-ignore") || el.closest("[data-toc-ignore]")) continue;
     const text = (el.textContent ?? "").trim();
     if (!text) continue;
     let id = el.id;

@@ -52,7 +52,7 @@ export function TypeLab() {
   const [familyIndex, setFamilyIndex] = useState(0);
   const [sizeIndex, setSizeIndex] = useState(3);
   const [weightIndex, setWeightIndex] = useState(1);
-  const [text, setText] = useState("Ang ePhilID ni Juan delos Santos ay handa na.");
+  const [text, setText] = useState("Ang ePhilID ay handa nang kunin.");
 
   const family = FAMILIES[familyIndex];
   const size = SIZES[sizeIndex];
