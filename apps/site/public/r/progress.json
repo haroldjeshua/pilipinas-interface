@@ -1,0 +1,21 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "Determinate and indeterminate task progress with an accessible progressbar role, shared accent fill and reduced-motion support.",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://pilipinas-interface.vercel.app/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/progress.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useShape } from \"@/lib/shape-context\";\n\ninterface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, \"children\"> {\n  /** Accessible name for the progress bar. Required. */\n  label: string;\n  /** Current value. Omit for an indeterminate task. */\n  value?: number;\n  /** Upper bound. Defaults to 100. */\n  max?: number;\n  /** Show the numeric value next to the label. */\n  showValue?: boolean;\n}\n\n/** Determinate and indeterminate progress. The primitive exposes the\n *  progressbar role; the visual uses the shared selected fill and accent. */\nconst Progress = forwardRef<HTMLDivElement, ProgressProps>(\n  ({ label, value, max = 100, showValue = false, className, ...props }, ref) => {\n    const shape = useShape();\n    const indeterminate = value === undefined;\n    const bounded = Math.min(max, Math.max(0, value ?? 0));\n    const percent = max > 0 ? (bounded / max) * 100 : 0;\n\n    return (\n      <div className=\"flex flex-col gap-1.5\">\n        <div className=\"flex items-baseline justify-between gap-3\">\n          <span className=\"text-[12px] font-medium text-neutral-700 dark:text-neutral-200\">\n            {label}\n          </span>\n          {showValue && !indeterminate ? (\n            <span className=\"font-mono text-[11px] tabular-nums text-neutral-500\">\n              {bounded} / {max}\n            </span>\n          ) : null}\n        </div>\n        <div\n          ref={ref}\n          role=\"progressbar\"\n          aria-label={label}\n          aria-valuemin={indeterminate ? undefined : 0}\n          aria-valuemax={indeterminate ? undefined : max}\n          aria-valuenow={indeterminate ? undefined : bounded}\n          aria-busy={indeterminate || undefined}\n          className={cn(\n            \"relative h-2 w-full overflow-hidden bg-[var(--selected)]\",\n            shape.item,\n            className\n          )}\n          {...props}\n        >\n          <div\n            className={cn(\n              \"h-full rounded-[inherit] bg-[var(--fluid-accent)] transition-[width] duration-300 ease-out motion-reduce:transition-none\",\n              indeterminate && \"w-2/5 animate-pulse motion-reduce:animate-none\"\n            )}\n            style={indeterminate ? undefined : { width: `${percent}%` }}\n          />\n        </div>\n      </div>\n    );\n  }\n);\nProgress.displayName = \"Progress\";\n\nexport { Progress };\nexport type { ProgressProps };\n",
+      "type": "registry:ui",
+      "target": "components/ui/progress.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ]
+}

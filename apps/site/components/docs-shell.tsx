@@ -30,6 +30,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/docs/components/code-block": "Code Block",
   "/docs/components/dialog": "Dialog",
   "/docs/components/popover": "Popover",
+  "/docs/components/progress": "Progress",
+  "/docs/components/skeleton": "Skeleton",
   "/docs/components/command-menu": "Command Menu",
   "/docs/components/field": "Text Field",
   "/docs/components/select": "Select",
