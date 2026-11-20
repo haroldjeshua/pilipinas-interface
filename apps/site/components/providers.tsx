@@ -23,12 +23,15 @@
 import type { ReactNode } from "react";
 import { FluidProvider } from "@/lib/fluid-provider";
 import { PreferencesProvider } from "@/lib/preferences-context";
+import { PreferencesUIProvider } from "@/components/preferences-menu";
 import { hugeiconsIcons } from "@/lib/icons-hugeicons";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <FluidProvider icons={hugeiconsIcons}>
-      <PreferencesProvider>{children}</PreferencesProvider>
+      <PreferencesProvider>
+        <PreferencesUIProvider>{children}</PreferencesUIProvider>
+      </PreferencesProvider>
     </FluidProvider>
   );
 }
