@@ -16,7 +16,7 @@ export default function PatternsIndexPage() {
       lede="Components for problems Filipino interfaces keep re-solving. Research first, then a registry item, then these docs."
     >
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2">
-        <Link href="/patterns/ph-address-input" className={tileClass} aria-label="Location Selector">
+        <Link href="/patterns/ph-address-input" className={tileClass} aria-label="Address and Location">
           <div className="flex h-28 flex-col items-center justify-center gap-1">
             {["Rehiyon", "Lalawigan", "Lungsod/Bayan", "Barangay"].map((label) => (
               <div
@@ -28,10 +28,10 @@ export default function PatternsIndexPage() {
             ))}
           </div>
           <p className="mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
-            Location Selector
+            Address &amp; Location
           </p>
           <p className="mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-            PSGC-aware cascading address input. Filipino-first labels, consumer-injected PSA data.
+            PSGC cascade, optional local detail, and a clear split between stored codes and read labels.
           </p>
           <p className="mt-3 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
             @pilipinas/location-selector
@@ -68,7 +68,7 @@ export default function PatternsIndexPage() {
         {[
           { title: "Multilingual Tagalog / English labels", note: "Parallel labels without doubling cognitive load." },
           { title: "Multi-step service flow", note: "Application wizard with resume, draft and a review gate." },
-          { title: "Street address after PSGC", note: "Free-form street line composed after the cascade resolves barangay." },
+          { title: "Offline capture and resume", note: "Saving a resolved cascade on low-bandwidth or shared devices." },
           { title: "Receipt with reference number", note: "A confirmation number sized for reading aloud at a counter." },
         ].map(({ title, note }) => (
           <div key={title} className="rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900/30">

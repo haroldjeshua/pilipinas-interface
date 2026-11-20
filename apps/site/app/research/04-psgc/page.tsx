@@ -38,12 +38,12 @@ export default function Research04PsgcPage() {
 
       <h2>What shipped from this note</h2>
       <ul>
-        <li><Link href="/patterns/ph-address-input">Location Selector</Link>; the cascade, Filipino-first, regions bundled, data consumer-injected, <code>dataCurrency</code> label and live-region stage announcements.</li>
+        <li><Link href="/patterns/ph-address-input">Address &amp; Location</Link>; the cascade, Filipino-first, regions bundled, data consumer-injected, <code>dataCurrency</code> label and live-region stage announcements.</li>
       </ul>
 
       <h2>Cited by</h2>
       <ul>
-        <li><Link href="/patterns/ph-address-input">Location Selector</Link>; the design rules here are its acceptance contract.</li>
+        <li><Link href="/patterns/ph-address-input">Address &amp; Location</Link>; the design rules here are its acceptance contract.</li>
         <li><Link href="/implementation/scholarship-application">Scholarship Application</Link>; demonstrates the cascade in a service flow.</li>
         <li><Link href="/research/05-service-flows">05; Service Flow UX</Link>; the flow-level context these inputs must live in.</li>
       </ul>

@@ -10,7 +10,7 @@ import {
 
 // Illustrative demo subset. Real consumers inject their own verified PSA
 // export; PSGC data below region level is never bundled by this component.
-const DEMO_DATA: readonly PsgcEntry[] = [
+export const DEMO_DATA: readonly PsgcEntry[] = [
   { code: "DEMO-PROV-NCR-00", name: "Manila Area (illustrative)", level: "province", parentCode: "13" },
   { code: "DEMO-CITY-MANILA", name: "Manila City", level: "city", parentCode: "DEMO-PROV-NCR-00" },
   { code: "DEMO-CITY-CALOOCAN", name: "Caloocan City", level: "city", parentCode: "DEMO-PROV-NCR-00" },
