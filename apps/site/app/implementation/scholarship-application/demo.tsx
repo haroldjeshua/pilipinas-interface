@@ -17,14 +17,15 @@ import {
   EMPTY_SELECTION,
   type PsgcEntry,
 } from "@/components/ui/location-selector";
+import { PSGC_STABLE_RELEASE } from "@/lib/psgc-regions";
 
 // Illustrative subset; production front-ends consume a verified PSA export.
 const DEMO_DATA: readonly PsgcEntry[] = [
-  { code: "DEMO-PROV-NCR", name: "Manila Area (illustrative)", level: "province", parentCode: "13" },
+  { code: "DEMO-PROV-NCR", name: "Manila Area (illustrative)", level: "province", parentCode: "1300000000" },
   { code: "DEMO-CITY-MANILA", name: "Manila City", level: "city", parentCode: "DEMO-PROV-NCR" },
   { code: "DEMO-BRGY-MANILA-1", name: "Barangay 1 (illustrative)", level: "barangay", parentCode: "DEMO-CITY-MANILA" },
   { code: "DEMO-BRGY-MANILA-2", name: "Barangay 2 (illustrative)", level: "barangay", parentCode: "DEMO-CITY-MANILA" },
-  { code: "DEMO-PROV-DAVAO", name: "Davao del Sur (illustrative)", level: "province", parentCode: "11" },
+  { code: "DEMO-PROV-DAVAO", name: "Davao del Sur (illustrative)", level: "province", parentCode: "1100000000" },
   { code: "DEMO-CITY-DAVAO", name: "Davao City", level: "city", parentCode: "DEMO-PROV-DAVAO" },
   { code: "DEMO-BRGY-DAVAO-BUNAWAN", name: "Bunawan (illustrative)", level: "barangay", parentCode: "DEMO-CITY-DAVAO" },
   { code: "DEMO-BRGY-DAVAO-BUHANGIN", name: "Buhangin (illustrative)", level: "barangay", parentCode: "DEMO-CITY-DAVAO" },
@@ -121,7 +122,7 @@ export function ApplicationDemo() {
             value={location}
             onChange={setLocation}
             legend="Permanent address"
-            dataCurrency="2026-Q1 (demonstration data)"
+            dataCurrency={`${PSGC_STABLE_RELEASE} (demonstration data)`}
           />
           <div className="flex justify-between">
             <Button variant="secondary" onClick={() => setStep(0)}>
