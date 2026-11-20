@@ -73,11 +73,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               (function () {
                 try {
-                  var stored = localStorage.getItem("theme");
-                  var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
                   var root = document.documentElement;
-                  if (dark) root.classList.add("dark"); else root.classList.remove("dark");
+                  var p = null;
+                  try { p = JSON.parse(localStorage.getItem("ph-int-preferences") || "null"); } catch (_) {}
+                  if (!p || typeof p !== "object") p = {};
+                  var appearance = p.appearance || localStorage.getItem("theme") || "system";
+                  if (appearance !== "light" && appearance !== "dark" && appearance !== "system") appearance = "system";
+                  var dark = appearance === "dark" || (appearance === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+                  root.classList.toggle("dark", dark);
                   root.style.setProperty("color-scheme", dark ? "dark" : "light");
+                  var attr = function (key, value, allowed) {
+                    root.setAttribute("data-" + key, allowed.indexOf(value) > -1 ? value : allowed[0]);
+                  };
+                  attr("appearance", appearance, ["light", "dark", "system"]);
+                  attr("density", p.density, ["default", "compact", "spacious"]);
+                  attr("shape", p.shape, ["rounded", "sharp", "pill"]);
+                  attr("accent", p.accent, ["neutral", "pilipinas"]);
+                  attr("text-size", p.textSize, ["default", "larger", "largest"]);
+                  attr("direction", p.direction, ["default", "civic"]);
                 } catch (_) {}
               })();
             `,

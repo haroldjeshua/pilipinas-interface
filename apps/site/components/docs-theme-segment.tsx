@@ -1,49 +1,23 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { useIcons } from "@/lib/icon-context";
+import { usePreferences } from "@/lib/preferences-context";
+import type { Appearance } from "@/lib/preferences";
 
-type ThemePref = "light" | "dark" | "system";
-
-const options: { value: ThemePref; icon: "sun" | "moon" | "monitor"; label: string }[] = [
+const options: { value: Appearance; icon: "sun" | "moon" | "monitor"; label: string }[] = [
   { value: "light", icon: "sun", label: "Light theme" },
   { value: "dark", icon: "moon", label: "Dark theme" },
   { value: "system", icon: "monitor", label: "System theme" },
 ];
 
-function systemIsDark() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function subscribe(callback: () => void) {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class", "style"],
-  });
-  return () => observer.disconnect();
-}
-
+/**
+ * Appearance-only control for the docs sidebar and mobile menu. It reads and
+ * writes the same persisted preference as the full preferences menu, so the
+ * two controls can never disagree.
+ */
 export function DocsThemeSegment() {
   const icons = useIcons();
-
-  const stored = useSyncExternalStore(
-    subscribe,
-    () => (localStorage.getItem("theme") as ThemePref | null) ?? "system",
-    () => "system",
-  );
-
-  function apply(pref: ThemePref) {
-    const isDark = pref === "dark" || (pref === "system" && systemIsDark());
-    const root = document.documentElement;
-    root.classList.toggle("dark", isDark);
-    root.style.setProperty("color-scheme", isDark ? "dark" : "light");
-    try {
-      localStorage.setItem("theme", pref);
-    } catch {
-      // private mode — the in-memory class still works
-    }
-  }
+  const { preferences, setPreference } = usePreferences();
 
   return (
     <div
@@ -53,7 +27,7 @@ export function DocsThemeSegment() {
     >
       {options.map((option) => {
         const Icon = icons[option.icon];
-        const active = stored === option.value;
+        const active = preferences.appearance === option.value;
         return (
           <button
             key={option.value}
@@ -62,7 +36,7 @@ export function DocsThemeSegment() {
             aria-checked={active}
             aria-label={option.label}
             title={option.label}
-            onClick={() => apply(option.value)}
+            onClick={() => setPreference("appearance", option.value)}
             className={
               active
                 ? "flex size-7 items-center justify-center rounded-sm bg-neutral-900 text-neutral-50 transition-colors dark:bg-neutral-100 dark:text-neutral-900"

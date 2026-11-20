@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { PreferencesMenu } from "@/components/preferences-menu";
 import { MainMenu } from "@/components/main-menu";
 import { useIcons } from "@/lib/icon-context";
 import { openCommandMenu } from "@/lib/search-pages";
@@ -58,6 +58,7 @@ export function SiteNav() {
       initial={false}
       animate={{ y: navHidden ? "-110%" : 0 }}
       transition={{ ...spring.fast }}
+      data-site-nav
       className="sticky top-0 z-40 grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center bg-[var(--surface-1)]/85 px-4 backdrop-blur-md sm:px-6"
     >
       <Link
@@ -105,7 +106,7 @@ export function SiteNav() {
         >
           <SearchIcon size={16} strokeWidth={1.5} aria-hidden />
         </button>
-        <ThemeToggle />
+        <PreferencesMenu />
         <MainMenu floating={false} buttonClassName="md:hidden" />
       </div>
     </motion.header>
