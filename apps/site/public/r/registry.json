@@ -192,6 +192,32 @@
       ]
     },
     {
+      "name": "progress",
+      "title": "Progress",
+      "description": "Determinate and indeterminate task progress with an accessible progressbar role, shared accent fill and reduced-motion support.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Non-announced loading placeholders for known layouts, including a text-line composition. Uses the shared surface and shape tokens.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "code-block",
       "title": "Code Block",
       "description": "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",

@@ -55,7 +55,7 @@ const SHARED_FILES = [
 // imports keep resolving for the consumer.
 const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
-  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "code-block",
+  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch",
   "card", "table", "breadcrumb",
@@ -277,6 +277,32 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/popover.tsx", content: src("components/ui/popover.tsx"), type: "registry:ui", target: "components/ui/popover.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "progress",
+    title: "Progress",
+    description:
+      "Determinate and indeterminate task progress with an accessible progressbar role, shared accent fill and reduced-motion support.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/progress.tsx", content: src("components/ui/progress.tsx"), type: "registry:ui", target: "components/ui/progress.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "skeleton",
+    title: "Skeleton",
+    description:
+      "Non-announced loading placeholders for known layouts, including a text-line composition. Uses the shared surface and shape tokens.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
     ],
     categories: ["components"],
   },

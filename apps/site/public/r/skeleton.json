@@ -1,0 +1,21 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Non-announced loading placeholders for known layouts, including a text-line composition. Uses the shared surface and shape tokens.",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://pilipinas-interface.vercel.app/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/skeleton.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useShape } from \"@/lib/shape-context\";\n\ntype SkeletonProps = HTMLAttributes<HTMLSpanElement>;\n\n/** A non-announced placeholder. Use it only while real content is loading. */\nconst Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(\n  ({ className, ...props }, ref) => {\n    const shape = useShape();\n    return (\n      <span\n        ref={ref}\n        aria-hidden\n        className={cn(\n          \"block animate-pulse bg-[var(--selected)] motion-reduce:animate-none\",\n          shape.item,\n          className\n        )}\n        {...props}\n      />\n    );\n  }\n);\nSkeleton.displayName = \"Skeleton\";\n\n/** A short block of placeholder lines. The last line is shorter so the\n *  group reads as text rather than a stack of identical bars. */\nfunction SkeletonText({\n  lines = 3,\n  className,\n}: {\n  lines?: number;\n  className?: string;\n}) {\n  return (\n    <span className={cn(\"flex flex-col gap-2\", className)}>\n      {Array.from({ length: lines }, (_, index) => (\n        <Skeleton\n          key={index}\n          className={cn(\"h-3\", index === lines - 1 ? \"w-2/3\" : \"w-full\")}\n        />\n      ))}\n    </span>\n  );\n}\n\nexport { Skeleton, SkeletonText };\nexport type { SkeletonProps };\n",
+      "type": "registry:ui",
+      "target": "components/ui/skeleton.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ]
+}

@@ -42,6 +42,8 @@ export default function RegistryPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/dialog" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/popover" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/select" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/progress" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/skeleton" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/government-id-input" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
