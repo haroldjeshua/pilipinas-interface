@@ -177,6 +177,21 @@
       ]
     },
     {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Anchored surface for secondary content and actions. Base UI positioning, shared surface ladder, radius hierarchy and popup enter/exit choreography.",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "code-block",
       "title": "Code Block",
       "description": "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",

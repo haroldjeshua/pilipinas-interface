@@ -55,7 +55,7 @@ const SHARED_FILES = [
 // imports keep resolving for the consumer.
 const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
-  "scroll-area", "tooltip", "tabs", "dialog", "select", "code-block",
+  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch",
   "card", "table", "breadcrumb",
@@ -264,6 +264,19 @@ const ITEMS = [
     registryDependencies: [self("core"), self("scroll-area")],
     files: [
       { path: "registry/default/ui/select.tsx", content: src("components/ui/select.tsx"), type: "registry:ui", target: "components/ui/select.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "popover",
+    title: "Popover",
+    description:
+      "Anchored surface for secondary content and actions. Base UI positioning, shared surface ladder, radius hierarchy and popup enter/exit choreography.",
+    type: "registry:ui",
+    dependencies: ["@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/popover.tsx", content: src("components/ui/popover.tsx"), type: "registry:ui", target: "components/ui/popover.tsx" },
     ],
     categories: ["components"],
   },
