@@ -38,7 +38,7 @@ export default function StatesPage() {
         <li>A state that takes effect later should say when and where to check back.</li>
       </ul>
       <p>
-        Status hues and their semantic meaning live in <a href="/docs/colors">Colors</a>. The
+        Status hues and their semantic meaning live in <a href="/docs/foundations/colors">Colors</a>. The
         optional urgency classes for public advisories are described in{" "}
         <a href="/docs/foundations/expressions">Expressions</a>.
       </p>

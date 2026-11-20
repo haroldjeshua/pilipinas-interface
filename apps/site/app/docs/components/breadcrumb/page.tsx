@@ -47,8 +47,8 @@ export default function BreadcrumbPage() {
 
       <h2>Related</h2>
       <p>
-        Built on the neutral ink and hover washes in <a href="/docs/colors">Colors</a>; labels use
-        the <a href="/docs/typography">Typography</a> caption and body roles.
+        Built on the neutral ink and hover washes in <a href="/docs/foundations/colors">Colors</a>; labels use
+        the <a href="/docs/foundations/typography">Typography</a> caption and body roles.
       </p>
     </DocsArticle>
   );

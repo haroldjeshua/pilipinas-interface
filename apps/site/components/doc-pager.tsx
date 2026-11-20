@@ -13,10 +13,10 @@ interface PageEntry {
 // sequence, so no pager there.
 const ORDER: PageEntry[] = [
   { href: "/docs", title: "Overview" },
-  { href: "/docs/get-started", title: "Get Started" },
-  { href: "/docs/colors", title: "Colors" },
-  { href: "/docs/typography", title: "Typography" },
-  { href: "/docs/icons", title: "Icons" },
+  { href: "/docs/foundations/get-started", title: "Get Started" },
+  { href: "/docs/foundations/colors", title: "Colors" },
+  { href: "/docs/foundations/typography", title: "Typography" },
+  { href: "/docs/foundations/icons", title: "Icons" },
   { href: "/docs/foundations/layout", title: "Layout & Spacing" },
   { href: "/docs/foundations/states", title: "States & Feedback" },
   { href: "/docs/foundations/motion", title: "Motion & Transitions" },

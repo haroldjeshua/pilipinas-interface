@@ -56,7 +56,7 @@ export default function CardPage() {
       <h2>Related</h2>
       <p>
         Composes with <code>Badge</code> for status and <code>Table</code> for dense lists. Surface
-        and border values come from <a href="/docs/colors">Colors</a>.
+        and border values come from <a href="/docs/foundations/colors">Colors</a>.
       </p>
     </DocsArticle>
   );

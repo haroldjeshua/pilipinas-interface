@@ -52,7 +52,7 @@ export default function ScrollAreaPage() {
       <h2>Related</h2>
       <p>
         Pair with <a href="/docs/components/table">Table</a> for long vertical lists. The thumb color
-        is part of the <a href="/docs/colors">Colors</a> token set.
+        is part of the <a href="/docs/foundations/colors">Colors</a> token set.
       </p>
     </DocsArticle>
   );

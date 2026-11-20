@@ -40,7 +40,7 @@ export default function IconsPage() {
       <p>
         Icon slots are consumed by controls such as <code>Button</code>, <code>Badge</code> and{" "}
         <code>Banner</code>. Their sizes follow the shared size context; see{" "}
-        <a href="/docs/typography">Typography</a> for the type roles those controls pair with.
+        <a href="/docs/foundations/typography">Typography</a> for the type roles those controls pair with.
       </p>
     </DocsArticle>
   );

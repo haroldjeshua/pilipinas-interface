@@ -39,7 +39,7 @@ export default function SwitchPage() {
 
       <h2>Related</h2>
       <p>
-        The on state uses the active <a href="/docs/colors">accent token</a>, so it follows the
+        The on state uses the active <a href="/docs/foundations/colors">accent token</a>, so it follows the
         site-wide accent preference without a component change.
       </p>
     </DocsArticle>

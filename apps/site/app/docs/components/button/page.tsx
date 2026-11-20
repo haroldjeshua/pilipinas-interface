@@ -68,8 +68,8 @@ export default function ButtonPage() {
 
       <h2>Related</h2>
       <p>
-        Fills and text colors come from the <a href="/docs/colors">Colors</a> interaction tokens;
-        labels use the <a href="/docs/typography">Typography</a> body role.
+        Fills and text colors come from the <a href="/docs/foundations/colors">Colors</a> interaction tokens;
+        labels use the <a href="/docs/foundations/typography">Typography</a> body role.
       </p>
     </DocsArticle>
   );

@@ -49,7 +49,7 @@ export default function RadioGroupPage() {
       <p>
         Shares row sizing with <a href="/docs/components/checkbox">Checkbox</a> and field wiring
         with <a href="/docs/components/field">Text Field</a>. Highlight and focus colors come from{" "}
-        <a href="/docs/colors">Colors</a>.
+        <a href="/docs/foundations/colors">Colors</a>.
       </p>
     </DocsArticle>
   );

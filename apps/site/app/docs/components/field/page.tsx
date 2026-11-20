@@ -49,8 +49,8 @@ export default function FieldPage() {
 
       <h2>Related</h2>
       <p>
-        Labels and helper text use the <a href="/docs/typography">Typography</a> caption role;
-        invalid states use the semantic ink in <a href="/docs/colors">Colors</a>.
+        Labels and helper text use the <a href="/docs/foundations/typography">Typography</a> caption role;
+        invalid states use the semantic ink in <a href="/docs/foundations/colors">Colors</a>.
       </p>
     </DocsArticle>
   );

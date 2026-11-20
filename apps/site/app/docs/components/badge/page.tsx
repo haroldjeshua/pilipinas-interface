@@ -32,7 +32,7 @@ export default function BadgePage() {
       <ul>
         <li>
           <code>color</code>; <code>accent gray red orange amber yellow lime green emerald teal cyan blue indigo violet purple fuchsia pink rose</code>.
-          The <code>accent</code> value follows the active <a href="/docs/colors">accent token</a>.
+          The <code>accent</code> value follows the active <a href="/docs/foundations/colors">accent token</a>.
         </li>
         <li><code>variant="solid" | "dot" | "ghost"</code>; filled tint, outlined with a leading dot, or text only.</li>
         <li><code>size="default" | "compact"</code>; 24px or 20px tall. Omit to follow the surrounding size context.</li>
@@ -48,7 +48,7 @@ export default function BadgePage() {
       <h2>Related</h2>
       <p>
         Composes with <code>Table</code> for status columns and <code>Card</code> for record tiles.
-        Status colors are semantic; see <a href="/docs/colors">Colors</a> before adding a new hue.
+        Status colors are semantic; see <a href="/docs/foundations/colors">Colors</a> before adding a new hue.
       </p>
     </DocsArticle>
   );
