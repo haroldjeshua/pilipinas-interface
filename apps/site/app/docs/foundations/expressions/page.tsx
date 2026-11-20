@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 export default function ExpressionsPage() {
   return (
     <DocsArticle
-      kicker="Foundations"
+      kicker="Foundation"
       title="Expressions"
-      lede="Opt-in theme layers for PH.GOV and sector-adjacent surfaces. Never the default skin. The default is Fluid Functionalism; an expression layers civic semantics on top, it does not re-skin."
+      lede="Opt-in theme layers for PH.GOV and sector-adjacent surfaces. Never the default skin. The default is the neutral PH-INT baseline; an expression layers civic semantics on top, it does not re-skin."
     >
       <h2>The default stays neutral</h2>
       <p>
-        Your default Pilipinas Interface install renders the Fluid Functionalism surface ladder
-        and Inter on Geist Serif — the same look you see on this site. That is deliberate: one
+        Your default Pilipinas Interface install renders the neutral surface ladder and Inter on
+        Geist Serif — the same look you see on this site. That is deliberate: one
         interaction grammar, no flags, no borrowed identity. Philippine public-service context
         rides on top as an <strong>opt-in</strong>, both for internal tool UIs that need civic
         semantics and for external channels where one government organization is the customer.

@@ -12,7 +12,7 @@ export default function ScrollAreaPage() {
     <DocsArticle
       kicker="Components"
       title="Scroll Area"
-      lede="Bespoke shape-system scrollbars that stay out of the way but never disappear; touch devices keep native overflow physics. Installs with the scroll-fade edge utilities bundled."
+      lede="A thin overlay scrollbar and an edge fade that hints at more content. Touch devices keep native momentum and rubber-banding."
     >
       <div className="not-typeset my-5">
         <ScrollAreaDemo />
@@ -25,32 +25,35 @@ export default function ScrollAreaPage() {
       <p>
         The install writes the component and appends the <code>.scroll-fade</code> and{" "}
         <code>.scroll-fade-x</code> mask utilities, the <code>@property --sf-start/--sf-end</code>{" "}
-        registrations, named keyframes and a thin Firefox/WebKit scrollbar rule to your{" "}
-        <code>globals.css</code>. If your install succeeds, the demo above should render exactly.
-      </p>
-
-      <h2>Why this is here</h2>
-      <p>
-        Government offices keep records that genuinely run long — applicant ledgers, ordinances,
-        disbursement logs. The old pattern is a nested <code>overflow: scroll</code> div with a
-        default chrome scrollbar fighting the page&apos;s own. ScrollArea gives the same the
-        audience expects in a premium app: a thin overlay thumb that widens on reach, an edge
-        fade that whispers &quot;more below&quot;, and physics that respect the device.
+        registrations, named keyframes and a thin scrollbar rule to your <code>globals.css</code>.
       </p>
 
       <h2>Props</h2>
       <ul>
-        <li><code>orientation</code> — <code>&quot;vertical&quot;</code> (default), <code>&quot;horizontal&quot;</code>, <code>&quot;both&quot;</code>.</li>
-        <li><code>viewportClassName</code> — lands on the inner scrolling viewport; this is where <code>scroll-fade</code> / <code>scroll-fade-x</code> go.</li>
-        <li><code>className</code> — outer box; constrain height/width here.</li>
+        <li><code>orientation="vertical" | "horizontal" | "both"</code>; vertical by default.</li>
+        <li><code>viewportClassName</code>; lands on the inner scrolling viewport. Put <code>scroll-fade</code> or <code>scroll-fade-x</code> here.</li>
+        <li><code>className</code>; the outer box. Constrain height or width here.</li>
+        <li><code>ScrollBar</code> is exported for custom scrollbar placement.</li>
       </ul>
 
       <h2>How it works</h2>
       <ul>
-        <li>Desktop: built on Base UI <code>ScrollArea</code>. Scrollbars stay mounted while scrollable; opacity only changes with hover/scroll attributes, so no presence-fade churn.</li>
-        <li>Touch devices: the Base UI machinery is skipped entirely; you get native <code>overflow</code> physics (momentum, rubber-banding).</li>
-        <li>The bespoke scrollbar rides the <code>--overlay</code> RGB triplet, so it stays correct on both theme builds without new tokens.</li>
+        <li>Desktop uses the Base UI scroll area; scrollbars stay mounted while scrollable and change opacity with hover or scroll.</li>
+        <li>On touch devices the primitive is skipped, so native overflow physics remain.</li>
+        <li>The thumb reads the <code>--overlay</code> RGB triplet, so it adapts to both appearance modes without new tokens.</li>
       </ul>
+
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for long ledgers, ordinances and logs that must scroll inside a panel.</li>
+        <li>Avoid wrapping short content; a nested scroll region is harder to use than a longer page.</li>
+      </ul>
+
+      <h2>Related</h2>
+      <p>
+        Pair with <a href="/docs/components/table">Table</a> for long vertical lists. The thumb color
+        is part of the <a href="/docs/colors">Colors</a> token set.
+      </p>
     </DocsArticle>
   );
 }

@@ -12,7 +12,7 @@ export default function BannerPage() {
     <DocsArticle
       kicker="Components"
       title="Banner"
-      lede="Citizen-facing advisories: release schedules, payment deadlines, maintenance windows. Collapses on dismiss so content below slides up; never a dead overlay that eats the fold."
+      lede="Citizen-facing advisories: release schedules, payment deadlines, maintenance windows. Dismissing collapses the height so content below slides up; it is never a dead overlay."
     >
       <div className="not-typeset my-5">
         <BannerDemo />
@@ -23,21 +23,34 @@ export default function BannerPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
       </div>
 
+      <h2>Composition</h2>
+      <p>
+        <code>BannerTitle</code> carries the one-line headline, <code>BannerDescription</code> the
+        detail, and <code>BannerActions</code> holds up to two <code>BannerAction</code> buttons.
+        One primary action at most.
+      </p>
+
       <h2>Props</h2>
       <ul>
-        <li><code>status</code>; <code>{"\"default\" | \"info\" | \"success\" | \"warning\" | \"error\""}</code>.</li>
-        <li><code>contrast</code>; <code>low</code> (neutral fill, colored icon) or <code>high</code> (light wash of the status color). High contrast only when a banner is the point, not the garnish; research 02 calibrated outdoor readability for Philippine contexts.</li>
-        <li><code>variant</code>; <code>inline</code> in page flow, or <code>fixed</code> full-bleed above the scroll container.</li>
-        <li><code>dismissible</code>, <code>open</code>, <code>onDismiss</code>; dismissal collapses the banner height; it never unmounts abruptly.</li>
+        <li><code>status="default" | "info" | "success" | "warning" | "error"</code>.</li>
+        <li><code>contrast="low" | "high"</code>; low is a neutral fill with a colored icon, high is a status wash. Use high only when the notice is the point of the page.</li>
+        <li><code>variant="inline" | "fixed"</code>; in page flow, or full-bleed above the scroll container.</li>
+        <li><code>dismissible</code>, <code>open</code>, <code>onDismiss</code>, <code>dismissLabel</code>; dismissal collapses the banner instead of unmounting it abruptly.</li>
+        <li><code>icon</code>; override the status glyph from the icon slot map.</li>
+        <li><code>size="default" | "compact"</code>; <code>motion</code>; overrides the enter and dismiss timing.</li>
       </ul>
 
-      <h2>Why this is here</h2>
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for time-bound information that affects everyone on the page.</li>
+        <li>Avoid for form validation; put errors in <code>FieldError</code> beside the control.</li>
+        <li>Avoid stacking more than one banner; merge advisories into a single notice.</li>
+      </ul>
+
+      <h2>Related</h2>
       <p>
-        Public-service sites push advisory text at the top of every page: releases, deadlines,
-        advisory lapses, rain-check class suspensions. Editors reach for a hand-built colored div
-        every time. Banner gives that notice the one consistent, accessible body the site
-        already knows; status semantics, dismiss behavior, collapse animation, one place to
-        improve contrast and wording later.
+        Status colors map to <a href="/docs/colors">Colors</a>. Urgency semantics belong to the
+        optional PH-GOV expression, described in <a href="/docs/foundations/expressions">Expressions</a>.
       </p>
     </DocsArticle>
   );

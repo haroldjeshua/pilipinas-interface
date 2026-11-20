@@ -19,35 +19,34 @@ export default function TypographyPage() {
             family: "Inter Variable",
             css: "var(--font-inter)",
             rows: [
-              { label: "font-normal", weight: 400 },
-              { label: "font-medium", weight: 500 },
-              { label: "font-semimedium", weight: 550 },
-              { label: "font-semibold", weight: 600 },
+              { label: "normal · wght 400 · opsz 14", weight: 400 },
+              { label: "semibold · wght 550 · opsz 18", weight: 550 },
+              { label: "bold · wght 700 · opsz 25", weight: 700 },
             ],
           },
           {
             family: "Geist Serif",
             css: "var(--font-geist-serif)",
             rows: [
-              { label: "font-semimedium", weight: 550 },
-              { label: "font-semibold", weight: 700 },
+              { label: "semibold · wght 550 · opsz 18", weight: 550 },
+              { label: "bold · wght 700 · opsz 25", weight: 700 },
             ],
           },
           {
             family: "Geist Mono Variable",
             css: "var(--font-geist-mono)",
             rows: [
-              { label: "font-normal", weight: 400, mono: true },
-              { label: "font-medium", weight: 500, mono: true },
-              { label: "font-semibold", weight: 600, mono: true },
+              { label: "normal · wght 400", weight: 400, mono: true },
+              { label: "medium · wght 500", weight: 500, mono: true },
+              { label: "semibold · wght 600", weight: 600, mono: true },
             ],
           },
           {
             family: "Newsreader",
             css: "var(--font-newsreader)",
             rows: [
-              { label: "font-normal", weight: 400 },
-              { label: "font-medium", weight: 500 },
+              { label: "normal · wght 400", weight: 400 },
+              { label: "medium · wght 500", weight: 500 },
             ],
           },
         ].map((group) => (
@@ -77,7 +76,7 @@ export default function TypographyPage() {
 
       <h2>Type scale</h2>
       <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
-        Default step to Compact. Compact is what dense panels and toolbars wear; roles down-shift one rung on the ladder when the app asks for breathing room.
+        Default step to Compact. Compact is what dense panels and toolbars wear; roles down-shift one rung on the ladder when the app asks for breathing room. The header preference panel scales these values for Larger and Largest text.
       </p>
       <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-left text-[12px]">
@@ -150,14 +149,11 @@ export default function TypographyPage() {
         </li>
       </ul>
 
-      <h2>Source of truth</h2>
+      <h2>Full ladder</h2>
       <p className="max-w-lg text-[13px] text-neutral-500">
-        Fluid Functionalism is the upstream typography this page inherits; our layout lines up with
-        its reference specs at{" "}
-        <a href="https://www.fluidfunctionalism.com/docs/typography" rel="noreferrer" target="_blank">
-          fluidfunctionalism.com
-        </a>
-        . The full default ladder, verbatim, for anyone diffing upstream:
+        Every role has a default and a compact pair of tokens. Components read them through the
+        shared type-scale helpers, and the values below are the defaults before any text-size
+        preference is applied:
       </p>
       <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
         <table className="w-full text-left text-[12px]">
@@ -191,9 +187,10 @@ export default function TypographyPage() {
         </table>
       </div>
       <p className="max-w-lg text-[13px] text-neutral-500">
-        Paragraph descriptions in the upstream spec are wrapped by this project in the prose
-        container <code>.typeset</code>; the tokens above are the same values this site ships and
-        the registry&apos;s installs register in your <code>globals.css</code>.
+        The text-size preference scales this ladder and its spacing together: <code>Larger</code>{" "}
+        multiplies it by 1.15 and <code>Largest</code> by 1.3. Prose descriptions use the{" "}
+        <code>.typeset</code> container. Browser zoom and responsive layout remain independent of
+        this preference.
       </p>
     </DocsArticle>
   );

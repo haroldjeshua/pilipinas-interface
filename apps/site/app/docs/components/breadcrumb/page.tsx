@@ -12,7 +12,7 @@ export default function BreadcrumbPage() {
     <DocsArticle
       kicker="Components"
       title="Breadcrumb"
-      lede="Locator for dense, nested admin surfaces: overflow collapses to an ellipsis with a tooltip showing hidden segments, default 28px crumbs."
+      lede="Locator for nested admin surfaces. Hidden crumbs collapse into an ellipsis with the full path available on reveal, and rows stay on one line."
     >
       <div className="not-typeset my-5">
         <BreadcrumbDemo />
@@ -23,11 +23,32 @@ export default function BreadcrumbPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/breadcrumb" />
       </div>
 
-      <h2>Why this is here</h2>
+      <h2>Composition</h2>
       <p>
-        Records and disbursement consoles go three or four levels deep; regions, districts,
-        barangays, programs. A breadcrumb keeps an officer from needing to remember how they
-        got here; it collapses on narrow panels rather than wrapping into noise.
+        <code>Breadcrumb</code> contains a <code>BreadcrumbList</code> of <code>BreadcrumbItem</code>s.
+        Use <code>BreadcrumbLink</code> for navigable ancestors, <code>BreadcrumbButton</code> for
+        in-app actions, <code>BreadcrumbPage</code> for the current page and{" "}
+        <code>BreadcrumbEllipsis</code> for the collapsed segment. Separators are rendered for you.
+      </p>
+
+      <h2>Props</h2>
+      <ul>
+        <li><code>size="default" | "compact"</code>; pins crumbs to 36px or 28px rows. Omit to follow the surrounding size context.</li>
+        <li><code>separator</code>; replaces the default divider node.</li>
+        <li>Links accept <code>render</code> or <code>asChild</code> so the crumb can be a router link.</li>
+      </ul>
+
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use when depth is real and the ancestor levels are useful for navigation.</li>
+        <li>Avoid duplicating the primary navigation, and avoid more than four visible levels; let the ellipsis collapse the middle.</li>
+        <li>The current page is text, not a link.</li>
+      </ul>
+
+      <h2>Related</h2>
+      <p>
+        Built on the neutral ink and hover washes in <a href="/docs/colors">Colors</a>; labels use
+        the <a href="/docs/typography">Typography</a> caption and body roles.
       </p>
     </DocsArticle>
   );

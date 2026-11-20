@@ -12,7 +12,7 @@ export default function AccordionPage() {
     <DocsArticle
       kicker="Components"
       title="Accordion"
-      lede="Progressive disclosure for questions, steps and policy text. FAQ-grade for public-service pages: spring-animated chevron, animated height, fluid hover in grouped mode."
+      lede="Progressive disclosure for requirements, schedules and FAQ text. One open item or many, with an animated height and a fluid hover fill on the open trigger."
     >
       <div className="not-typeset my-5">
         <AccordionDemo />
@@ -23,20 +23,38 @@ export default function AccordionPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
       </div>
 
+      <h2>Composition</h2>
+      <p>
+        <code>Accordion</code> wraps <code>AccordionItem</code> rows. Each row owns an{" "}
+        <code>AccordionTrigger</code> and an <code>AccordionContent</code>. All four are exported
+        from the same item.
+      </p>
+
       <h2>Props</h2>
       <ul>
-        <li><code>type=&quot;single&quot; | &quot;multiple&quot;</code>; one open item, or many.</li>
-        <li><code>collapsible</code>; with <code>type=&quot;single&quot;</code>, the open item can be closed.</li>
-        <li><code>defaultValue</code>; the open item at mount.</li>
-        <li><code>highlight=&quot;item&quot; | &quot;group&quot;</code>; whether the whole item or only the chevron column lights on hover.</li>
+        <li><code>type="single" | "multiple"</code>; one open item or many.</li>
+        <li><code>collapsible</code>; with <code>single</code>, allows closing the open item.</li>
+        <li><code>value</code> / <code>defaultValue</code> / <code>onValueChange</code>; controlled by string (single) or string[] (multiple).</li>
+        <li><code>size="default" | "compact"</code>; pins rows to 36px or 28px. Omit to follow the surrounding size context.</li>
+      </ul>
+      <p>
+        <code>AccordionGroup</code> is the lower-level primitive for custom headers. It accepts{" "}
+        <code>highlight="trigger" | "item"</code> to choose whether the whole row or only the
+        chevron column lights on hover.
+      </p>
+
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for long service pages where most readers need only one section.</li>
+        <li>Avoid for short content that fits on screen, or for primary form steps; use a form or a stepper instead.</li>
+        <li>Keep trigger text as a question or a plain noun phrase. Do not bury a download link inside a row.</li>
       </ul>
 
-      <h2>Why this is here</h2>
+      <h2>Related</h2>
       <p>
-        Barangay and municipal service sites drown in FAQ text; every one of them is an
-        accordion you did not need to build, ship, and maintain. Citizen-facing services in
-        the Philippines commonly bundle requirements, schedules and grievance steps into a
-        single scrolling page; accordion keeps it scannable without a second visit.
+        <code>Banner</code> for advisories that must be read without interaction. Type labels follow
+        the <a href="/docs/typography">Typography</a> scale; hover and selected fills use the{" "}
+        <a href="/docs/colors">Colors</a> interaction tokens.
       </p>
     </DocsArticle>
   );

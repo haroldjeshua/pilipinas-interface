@@ -12,7 +12,7 @@ export default function BadgePage() {
     <DocsArticle
       kicker="Components"
       title="Badge"
-      lede="State you scan before you read: status of an application, a subscription flag, a notice. Shrinks to its box and trims its label with an ellipsis."
+      lede="A short status label scanned before it is read: application state, a flag, an archived record. It trims a long label with an ellipsis instead of wrapping."
     >
       <div className="not-typeset my-5 flex flex-wrap items-center gap-2">
         <Badge color="amber">For review</Badge>
@@ -30,17 +30,25 @@ export default function BadgePage() {
 
       <h2>Props</h2>
       <ul>
-        <li><code>color</code>; one of <code>amber red orange yellow emerald lime teal cyan blue indigo violet purple fuchsia pink rose accent gray</code>.</li>
-        <li><code>variant</code>; <code>solid</code> fill, <code>dot</code> outlined with a leading dot, <code>ghost</code> text only.</li>
-        <li><code>size</code>; <code>default</code> (24px) or <code>compact</code> (20px).</li>
+        <li>
+          <code>color</code>; <code>accent gray red orange amber yellow lime green emerald teal cyan blue indigo violet purple fuchsia pink rose</code>.
+          The <code>accent</code> value follows the active <a href="/docs/colors">accent token</a>.
+        </li>
+        <li><code>variant="solid" | "dot" | "ghost"</code>; filled tint, outlined with a leading dot, or text only.</li>
+        <li><code>size="default" | "compact"</code>; 24px or 20px tall. Omit to follow the surrounding size context.</li>
       </ul>
 
-      <h2>Why this is here</h2>
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use <code>dot</code> for status columns in tables; map your own status enum to a color, do not hard-code label copy here.</li>
+        <li>Use <code>ghost</code> inside rows where the label must align with the column text.</li>
+        <li>Avoid using color alone to carry meaning. Keep the text label, especially in status and verification states.</li>
+      </ul>
+
+      <h2>Related</h2>
       <p>
-        Philippine public-service tracking; permit applications, barangay clearances, scholarship
-        pipelines; reads the page twice: first to see where each request stands, then to read
-        the detail. The dot variant is the workhorse for status columns in tables; carry it into
-        your own status enum, do not hard-code label copy here.
+        Composes with <code>Table</code> for status columns and <code>Card</code> for record tiles.
+        Status colors are semantic; see <a href="/docs/colors">Colors</a> before adding a new hue.
       </p>
     </DocsArticle>
   );

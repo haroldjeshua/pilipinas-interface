@@ -12,7 +12,7 @@ export default function CheckboxPage() {
     <DocsArticle
       kicker="Components"
       title="Checkbox"
-      lede="Spring breathe-and-draw check, partial-selection indeterminate, size variants. Intended for requirements checklists and consent rows, not for grouping radio-like choices."
+      lede="Requirements checklists and consent rows. The check draws on spring; indeterminate shows a partial select-all without inventing a third state."
     >
       <div className="not-typeset my-5 max-w-md">
         <CheckboxDemo />
@@ -26,16 +26,22 @@ export default function CheckboxPage() {
       <h2>Props</h2>
       <ul>
         <li><code>checked</code> / <code>defaultChecked</code> / <code>onCheckedChange(next: boolean)</code></li>
-        <li><code>indeterminate</code>; dash instead of check; reports <code>true</code> on click. For select-all over a partial selection.</li>
-        <li><code>size</code>; <code>default</code> (36px row) or <code>compact</code> (28px).</li>
+        <li><code>indeterminate</code>; shows a dash and reports <code>true</code> on click. Use for a partial select-all.</li>
+        <li><code>size="default" | "compact"</code>; 16px or 14px box. Omit to follow the surrounding size context; row height comes from that context, not from this prop.</li>
       </ul>
 
-      <h2>Why this is here</h2>
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for independent, non-exclusive items. Each box must be describable on its own.</li>
+        <li>Avoid for mutually exclusive choices; use <code>Radio Group</code>.</li>
+        <li>Avoid for settings that take effect immediately; use <code>Switch</code>.</li>
+        <li>Pair with <code>FieldLabel</code> and <code>FieldDescription</code> so the row is announced with its control.</li>
+      </ul>
+
+      <h2>Related</h2>
       <p>
-        Government intake forms front-load requirements: IDs, certifications, passport photos,
-        proof of residency. People tick them off one at a time and watch a counter grow. Checkbox
-        is the atom of that pattern; indeterminate state handles partial select-alls on table
-        views of applicants without building a bespoke tri-state component each time.
+        <code>Table</code> for selectable applicant rows, <code>Field</code> for label and error
+        wiring. Focus and selected fills follow the <a href="/docs/colors">Colors</a> tokens.
       </p>
     </DocsArticle>
   );
