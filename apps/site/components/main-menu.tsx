@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
-import { DocsThemeSegment } from "@/components/docs-theme-segment";
+import { PreferencesRowTrigger } from "@/components/preferences-menu";
 import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { useIcons } from "@/lib/icon-context";
 import { spring } from "@/lib/springs";
@@ -23,7 +23,7 @@ const SECTIONS = [
 /**
  * Floating main-menu for routes that don't carry the pill nav (i.e. /docs).
  * America.gov pattern: pill trigger top-right → floating card with big
- * display links, theme segment, search and close. Escape closes, focus
+ * display links, preferences, search and close. Escape closes, focus
  * returns to the trigger, route change closes.
  */
 export function MainMenu({
@@ -186,7 +186,7 @@ export function MainMenu({
 
               <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
                 <div className="flex items-center justify-between gap-3">
-                  <DocsThemeSegment />
+                  <PreferencesRowTrigger onBeforeOpen={close} />
                   <a
                     href="https://github.com/haroldjeshua/pilipinas-interface"
                     rel="noreferrer"

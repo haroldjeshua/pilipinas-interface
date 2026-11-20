@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
 import { CommandMenuTrigger } from "@/components/command-menu-trigger";
-import { DocsThemeSegment } from "@/components/docs-theme-segment";
+import { PreferencesRowTrigger } from "@/components/preferences-menu";
 import { useIcons } from "@/lib/icon-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { spring } from "@/lib/springs";
@@ -118,7 +118,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
       </ScrollArea>
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-        <DocsThemeSegment />
+        <PreferencesRowTrigger />
         <a
           href="https://github.com/haroldjeshua/pilipinas-interface"
           rel="noreferrer"

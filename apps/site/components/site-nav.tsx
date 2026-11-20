@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
-import { PreferencesMenu } from "@/components/preferences-menu";
+import { PreferencesIconTrigger } from "@/components/preferences-menu";
 import { MainMenu } from "@/components/main-menu";
 import { useIcons } from "@/lib/icon-context";
 import { openCommandMenu } from "@/lib/search-pages";
@@ -106,7 +106,7 @@ export function SiteNav() {
         >
           <SearchIcon size={16} strokeWidth={1.5} aria-hidden />
         </button>
-        <PreferencesMenu />
+        <PreferencesIconTrigger />
         <MainMenu floating={false} buttonClassName="md:hidden" />
       </div>
     </motion.header>
