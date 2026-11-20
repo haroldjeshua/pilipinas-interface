@@ -22,10 +22,13 @@ export default function CommandMenuPage() {
 
       <h2>Availability</h2>
       <p>
-        This component powers the site&apos;s global palette but is not yet emitted as a registry
-        item. Copy its source from the repository if you need it; the underlying{" "}
-        <a href="/docs/components/dialog">Dialog</a>, <a href="/docs/components/tabs">Tabs</a> and{" "}
-        <a href="/docs/components/scroll-area">Scroll Area</a> items are installable today.
+        This component powers the site&apos;s global palette and stays site-only on purpose. It is
+        an app-level composition of <a href="/docs/components/dialog">Dialog</a>,{" "}
+        <a href="/docs/components/tabs">Tabs</a> and{" "}
+        <a href="/docs/components/scroll-area">Scroll Area</a>, plus a global keyboard binding and a
+        page index. Emitting it as a generic registry item would blur the line between a reusable
+        component and an application pattern. Copy its source if you need a palette; the underlying
+        primitives install today.
       </p>
 
       <h2>Composition</h2>

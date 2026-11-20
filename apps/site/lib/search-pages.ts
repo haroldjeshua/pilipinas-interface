@@ -66,7 +66,7 @@ export const pages: readonly SearchPage[] = [
 
   // — Patterns —
   { value: "/patterns/government-id-input", label: "Government ID Input", description: "PH government ID type select + inline format validation", group: "Patterns", keywords: ["id", "government", "umid", "sss", "philhealth", "validation"] },
-  { value: "/patterns/ph-address-input", label: "Location Selector", description: "PSGC cascading address input", group: "Patterns", keywords: ["psgc", "address", "barangay", "location", "cascade"] },
+  { value: "/patterns/ph-address-input", label: "Address & Location", description: "PSGC cascade and local address detail", group: "Patterns", keywords: ["psgc", "address", "barangay", "location", "cascade"] },
 
   // — Implementations —
   { value: "/implementation/scholarship-application", label: "Scholarship Application", description: "Barangay scholarship flow, composed from the registry", group: "Implementations", keywords: ["scholarship", "form", "application", "example"] },
