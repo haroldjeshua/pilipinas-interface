@@ -12,7 +12,7 @@ export default function CardPage() {
     <DocsArticle
       kicker="Components"
       title="Card"
-      lede="A surface, not a frame: header/title/description, optional media and actions, fluid slot separation. Tiles for dashboards, applicant summaries and records."
+      lede="A surface, not a frame. Header, title, description, optional media and actions separate with rhythm rather than nested borders. No state of its own."
     >
       <div className="not-typeset my-5">
         <CardDemo />
@@ -23,12 +23,40 @@ export default function CardPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/card" />
       </div>
 
-      <h2>Why this is here</h2>
+      <h2>Composition</h2>
       <p>
-        Barangay management surfaces show the same three things everywhere: who, how far along,
-        and what&apos;s next. Card exists because every municipal admin panel rebuilds the same
-        tile. It composes with <code>@pilipinas/badge</code> for status and <code>@pilipinas/table</code>
-        {" "}for dense lists; it carries no state of its own.
+        <code>CardHeader</code>, <code>CardTitle</code>, <code>CardDescription</code>,{" "}
+        <code>CardContent</code>, <code>CardFooter</code>, <code>CardAction</code>,{" "}
+        <code>CardEyebrow</code>, <code>CardMedia</code>, <code>CardImage</code> and{" "}
+        <code>CardButton</code> fill the slots. <code>CardGroup</code> arranges several cards into a
+        grid with shared borders.
+      </p>
+
+      <h2>Props</h2>
+      <ul>
+        <li>
+          <code>Card</code>: <code>href</code>, <code>onClick</code>, <code>external</code>,{" "}
+          <code>label</code>, <code>selected</code>, <code>disabled</code>,{" "}
+          <code>dismissible</code>, <code>dismissOnHover</code>, <code>onDismiss</code>.
+        </li>
+        <li>
+          <code>CardGroup</code>: <code>orientation</code>, <code>columns</code>,{" "}
+          <code>border</code>, <code>separated</code>, <code>fluidHover</code>.
+        </li>
+        <li><code>size="default" | "compact"</code> on either component pins the density step.</li>
+      </ul>
+
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for a record a reader scans in isolation: who, how far along, what is next.</li>
+        <li>Avoid nesting one card inside another; use <code>CardGroup</code> for collections.</li>
+        <li>Avoid putting a full data table inside a card; place the table directly on the page.</li>
+      </ul>
+
+      <h2>Related</h2>
+      <p>
+        Composes with <code>Badge</code> for status and <code>Table</code> for dense lists. Surface
+        and border values come from <a href="/docs/colors">Colors</a>.
       </p>
     </DocsArticle>
   );

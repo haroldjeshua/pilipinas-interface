@@ -29,7 +29,7 @@ const interaction: TokenRow[] = [
   { token: "--hover", role: "Hover wash", light: "rgb(0 0 0 / 0.04)", dark: "rgb(255 255 255 / 0.06)", lightLabel: "rgb(0 0 0 / 0.04)", darkLabel: "rgb(255 255 255 / 0.06)" },
   { token: "--active", role: "Pressed wash", light: "rgb(0 0 0 / 0.07)", dark: "rgb(255 255 255 / 0.10)", lightLabel: "rgb(0 0 0 / 0.07)", darkLabel: "rgb(255 255 255 / 0.10)" },
   { token: "--selected", role: "Selected fill", light: "#D4D4D4", dark: "#525252" },
-  { token: "--fluid-accent", role: "Focus ring · accent", light: "#6B97FF", dark: "#6B97FF" },
+  { token: "--fluid-accent", role: "Focus ring · accent (Neutral)", light: "#6B97FF", dark: "#8FAEFF" },
   { token: "--destructive", role: "Destructive ink", light: "oklch(0.577 0.215 27.3)", dark: "oklch(0.704 0.191 22.2)", lightLabel: "oklch(0.577 0.215 27.3)", darkLabel: "oklch(0.704 0.191 22.2)" },
   { token: "--tint", role: "Secondary tint", light: "rgb(0 0 0 / 0.08)", dark: "rgb(255 255 255 / 0.25)", lightLabel: "rgb(0 0 0 / 0.08)", darkLabel: "rgb(255 255 255 / 0.25)" },
   { token: "--tint-hover", role: "Tint hover", light: "rgb(0 0 0 / 0.065)", dark: "rgb(255 255 255 / 0.20)", lightLabel: "rgb(0 0 0 / 0.065)", darkLabel: "rgb(255 255 255 / 0.20)" },
@@ -91,11 +91,11 @@ export default function ColorsPage() {
     <DocsArticle
       kicker="Foundation"
       title="Colors"
-      lede="Semantic color tokens for backgrounds, fills, text and borders. Each token has a light and a dark value, and the values here are read straight from globals.css, so they stay current."
+      lede="Semantic color tokens for backgrounds, fills, text and borders. The values below are the defaults; the header preference panel can change accent, appearance and density at runtime."
     >
       <h2>Surface ladder</h2>
       <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
-        Eight substrates, page ground to modal. Each is a full fill, not a translucency; shadow-only elevation is the pattern for the mid rungs, and nothing else carries color.
+        Eight substrates, page ground to modal. Each is a full fill, not a translucency; shadow-only elevation marks the mid rungs, and nothing else carries color.
       </p>
       <Palette rows={surfaces} />
 
@@ -107,15 +107,24 @@ export default function ColorsPage() {
 
       <h2>Status</h2>
       <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
-        Informational only. The banner uses the info and warning hues today; success is wired and ready for future surfaces that need it.
+        Informational only. Banner uses the info and warning hues today; success is wired for future surfaces. An accent choice never redefines these tokens.
       </p>
       <Palette rows={status} />
 
-      <h2>Ink</h2>
-      <p className="max-w-md text-[13px] text-neutral-600 dark:text-neutral-400">
-        Foreground, muted and border derive from the same warm OKLCH neutral ramp ({" "}
-        <code>oklch(0.21 0.01 70)</code> fg · <code>oklch(0.55 0.008 70)</code> muted ·{" "}
-        <code>--border</code> oklch(0.915 0.005 90) light · oklch(0.27 0.005 90) dark. Accent is reserved for focus and selection; nothing else carries color.
+      <h2>Accent choices</h2>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Two curated values for <code>--fluid-accent</code>. Neutral is the default. Pilipinas is a
+        clay tone informed by Philippine materials, not a recoloring of the flag. Both have a light
+        and a dark value so the focus ring keeps its contrast in either appearance.
+      </p>
+      <Palette rows={[
+        { token: "Neutral", role: "Default accent", light: "#6B97FF", dark: "#8FAEFF" },
+        { token: "Pilipinas", role: "Curated accent", light: "#B15B3A", dark: "#E08A6B" },
+      ]} />
+
+      <h2>Ink and scale</h2>
+      <p className="max-w-lg text-[13px] text-neutral-600 dark:text-neutral-400">
+        Foreground, muted and border derive from one warm neutral ramp (<code>oklch(0.21 0.01 70)</code> foreground, <code>oklch(0.55 0.008 70)</code> muted). The text-size preference scales the type ladder and spacing together; see <a href="/docs/typography">Typography</a>. Density scales <code>--spacing</code> and, at Compact, control height.
       </p>
     </DocsArticle>
   );

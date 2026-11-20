@@ -12,7 +12,7 @@ export default function RadioGroupPage() {
     <DocsArticle
       kicker="Components"
       title="Radio Group"
-      lede="Single-select choices with long-label rows: spring row highlight with fluid hover, keyboard-first, three selection APIs (value, index, per-item selected)."
+      lede="Single-select choices with long-label rows. The highlight follows the pointer and the keyboard, and all options stay visible without opening a popup."
     >
       <div className="not-typeset my-5 max-w-md">
         <RadioGroupDemo />
@@ -23,20 +23,33 @@ export default function RadioGroupPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/radio-group" />
       </div>
 
+      <h2>Composition</h2>
+      <p>
+        Each option is a <code>RadioItem</code> with a required <code>label</code> and{" "}
+        <code>index</code>. Use <code>FieldSet</code> and <code>FieldLegend</code> when the group
+        needs a visible question.
+      </p>
+
       <h2>Props</h2>
       <ul>
         <li><code>value</code> + <code>onValueChange(value: string)</code>; recommended, controlled by string value.</li>
-        <li><code>selectedIndex</code>; driven by position. Pairs with <code>RadioItem index=</code>.</li>
+        <li><code>selectedIndex</code>; position-based control, paired with <code>RadioItem index=</code>.</li>
         <li>Per-item <code>selected</code> + <code>onSelect</code>; uncontrolled per-item selection.</li>
-        <li><code>size</code>; <code>default</code> (36px) or <code>compact</code> (28px).</li>
+        <li><code>size="default" | "compact"</code>; 36px or 28px rows. Omit to follow the surrounding size context.</li>
       </ul>
 
-      <h2>Why this is here</h2>
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for mutually exclusive choices whose labels need more than a few words: SMS, email or in-person.</li>
+        <li>Avoid for more than about seven options; use <code>Combobox</code> when search is warranted.</li>
+        <li>Avoid for independent checks; use <code>Checkbox</code>.</li>
+      </ul>
+
+      <h2>Related</h2>
       <p>
-        Pre-notification and delivery-channel choices across Philippine e-services; SMS vs
-        email vs in-person; are mutually exclusive and rarely short. RadioGroup keeps the whole
-        option set visible with thumb- and keyboard-friendly rows, so an officer can read all
-        three without decoding a select popup.
+        Shares row sizing with <a href="/docs/components/checkbox">Checkbox</a> and field wiring
+        with <a href="/docs/components/field">Text Field</a>. Highlight and focus colors come from{" "}
+        <a href="/docs/colors">Colors</a>.
       </p>
     </DocsArticle>
   );

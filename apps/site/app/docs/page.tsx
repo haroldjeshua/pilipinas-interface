@@ -77,7 +77,7 @@ export default function DocsIndexPage() {
           </div>
         </Tile>
 
-        <Tile href="/systems" label="Systems" note="Six sector directions, plus pilipinas.gov in design.">
+        <Tile href="/systems" label="Systems" note="Six proposed sector directions. Expressions of the base components.">
           <div className="grid grid-cols-3 gap-1.5">
             {["#1B3A5F", "#0E5A72", "#173F5F", "#141A1F", "#123F3C", "#C2410C"].map((c) => (
               <span key={c} className="size-4 rounded" style={{ background: c }} aria-hidden="true" />

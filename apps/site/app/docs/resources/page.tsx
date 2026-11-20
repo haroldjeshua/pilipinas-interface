@@ -42,15 +42,13 @@ export default function ResourcesPage() {
         </li>
       </ul>
 
-      <h2>Upstream</h2>
+      <h2>Foundations</h2>
       <p>
-        Pilipinas Interface builds on{" "}
-        <a href="https://www.fluidfunctionalism.com/" rel="noreferrer" target="_blank">
-          Fluid Functionalism
-        </a>
-        , which ships an MIT-licensed shadcn-compatible registry of its own. Components we do not
-        ship can still be installed by you using the commands on the Registry page. License and
-        attribution for the borrowed source live in the repository.
+        The token and type decisions behind every component live in{" "}
+        <Link href="/docs/colors">Colors</Link>, <Link href="/docs/typography">Typography</Link> and{" "}
+        <Link href="/docs/icons">Icons</Link>. The shared runtime those pages describe is installed
+        by the <code>@pilipinas/core</code> item; see the <Link href="/docs/registry">Registry</Link>{" "}
+        for the full install contract.
       </p>
     </DocsArticle>
   );

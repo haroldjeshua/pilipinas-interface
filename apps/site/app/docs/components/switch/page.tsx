@@ -12,7 +12,7 @@ export default function SwitchPage() {
     <DocsArticle
       kicker="Components"
       title="Switch"
-      lede="Boolean consent and preference toggles: spring overshoot into place, drag the thumb to commit or abandon, hover states. No dependency beyond base-ui."
+      lede="Boolean preferences that take effect immediately. The thumb settles on a spring and can be dragged past its midpoint to commit or abandon."
     >
       <div className="not-typeset my-5 max-w-md">
         <SwitchDemo />
@@ -25,16 +25,22 @@ export default function SwitchPage() {
 
       <h2>Props</h2>
       <ul>
-        <li><code>checked</code> + <code>onToggle()</code>; controlled; the caller flips state.</li>
-        <li><code>label</code>; required string; rendered next to the switch and announced with it.</li>
-        <li><code>disabled</code>, <code>thumbTransition</code>, <code>size</code>; see TSDoc.</li>
+        <li><code>checked</code> + <code>onToggle()</code>; controlled, the caller flips state.</li>
+        <li><code>label</code>; required string, rendered beside the switch and announced with it.</li>
+        <li><code>disabled</code>, <code>thumbTransition</code>, <code>size="default" | "compact"</code>.</li>
       </ul>
 
-      <h2>Why this is here</h2>
+      <h2>Use and avoid</h2>
+      <ul>
+        <li>Use for settings and consent rows whose effect is immediate.</li>
+        <li>Avoid for a tick in a form before submission; use <code>Checkbox</code>.</li>
+        <li>Never change the label when the state changes; the label names the setting, not the action.</li>
+      </ul>
+
+      <h2>Related</h2>
       <p>
-        Enrollment toggles, consent rows, accessibility-statement acknowledgements; each one is a
-        single boolean whose state the user can see at a glance. Checkbox asks for a tick in a
-        form; switch announces a preference that takes effect immediately.
+        The on state uses the active <a href="/docs/colors">accent token</a>, so it follows the
+        site-wide accent preference without a component change.
       </p>
     </DocsArticle>
   );

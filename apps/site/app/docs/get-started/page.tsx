@@ -23,8 +23,8 @@ export default function GetStartedPage() {
 
       <h2>Where this comes from</h2>
       <p>
-        Fluid Functionalism underneath, HugeIcons icons, one registry. You install source that
-        stays in your repo; read it in full before you ship.
+        Base UI primitives, HugeIcons icons, one registry. You install source that stays in your
+        repo; read it in full before you ship.
       </p>
 
       <h2>Register the registry</h2>
@@ -79,7 +79,7 @@ export function SubmitApplication() {
         <li>React 19 and Next.js 16.</li>
         <li>Tailwind CSS v4.</li>
         <li>The <code>@/</code> path alias (shadcn default).</li>
-        <li>Inter variable font with its <code>opsz</code> axis.</li>
+        <li>Variable fonts: Inter for UI, Geist Serif for display and Geist Mono for code.</li>
       </ul>
 
       <h2>Ready to go deeper</h2>
