@@ -27,7 +27,7 @@ export function DocsArticle({
         {kicker ? (
           <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
         ) : null}
-        <h1 className={titleClassName}>{title}</h1>
+        <h1 className={`font-display ${titleClassName ?? ""}`.trim()}>{title}</h1>
         {lede ? <p>{lede}</p> : null}
         {children}
         <DocPager />

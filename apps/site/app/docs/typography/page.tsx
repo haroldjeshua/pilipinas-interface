@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { DocsArticle } from "@/components/docs-article";
 import { TypeLab } from "./type-lab";
 
@@ -12,14 +13,14 @@ const FAMILIES = [
     name: "Geist Serif",
     css: "var(--font-geist-serif)",
     classification: "Display serif",
-    role: "Ceremonial moments: page titles and system names.",
+    role: "Page titles and system names.",
   },
   {
     label: "Interface",
     name: "Inter Variable",
     css: "var(--font-inter)",
     classification: "Neo-grotesque sans",
-    role: "Every control, label and line of body copy.",
+    role: "Controls, labels and body copy.",
   },
   {
     label: "Prose",
@@ -47,7 +48,7 @@ const HIERARCHY = [
     token: "--fs-display / --lh-display",
     compact: "--fs-display-compact / --lh-display-compact",
     px: "28 / 34 · compact 24 / 30",
-    sample: "Say the big thing",
+    sample: "Malinaw na serbisyo, para sa lahat",
   },
   {
     role: "Title",
@@ -58,7 +59,7 @@ const HIERARCHY = [
     token: "--fs-title / --lh-title",
     compact: "--fs-title-compact / --lh-title-compact",
     px: "16 / 22 · compact 15 / 20",
-    sample: "A headline that leads the page",
+    sample: "Where to begin",
   },
   {
     role: "Subtitle",
@@ -69,7 +70,7 @@ const HIERARCHY = [
     token: "--fs-subtitle / --lh-subtitle",
     compact: "--fs-subtitle-compact / --lh-subtitle-compact",
     px: "14 / 20 · compact 13 / 18",
-    sample: "A subheading sets up what follows",
+    sample: "Choose a region to continue",
   },
   {
     role: "Body",
@@ -80,7 +81,7 @@ const HIERARCHY = [
     token: "--fs-body / --lh-body",
     compact: "--fs-body-compact / --lh-body-compact",
     px: "13 / 20 · compact 12 / 18",
-    sample: "Body text for reading. Keep it comfortable and let the heading above do the shouting.",
+    sample: "Your reference number is valid for thirty days. Bring one valid ID when you claim it.",
   },
   {
     role: "Caption",
@@ -91,7 +92,7 @@ const HIERARCHY = [
     token: "--fs-caption / --lh-caption",
     compact: "--fs-caption-compact / --lh-caption-compact",
     px: "12 / 16 · compact 11 / 14",
-    sample: "Captions, labels and small meta",
+    sample: "Updated 19 Nov 2026 · PSA",
   },
   {
     role: "Micro",
@@ -151,6 +152,32 @@ function FamilySpecimen({
   );
 }
 
+/** The specimen uses the element each role is for: document title, section
+ *  heading, subsection, paragraph, caption and reference code. */
+function Sample({ row }: { row: (typeof HIERARCHY)[number] }) {
+  const style: CSSProperties = {
+    fontFamily: row.css,
+    fontSize: `var(${row.token.split(" / ")[0]})`,
+    lineHeight: `var(${row.token.split(" / ")[1]})`,
+    fontVariationSettings: `'wght' ${row.weight}, 'opsz' ${row.opsz}`,
+  };
+  const className = "m-0 min-w-0 break-words text-neutral-900 dark:text-neutral-50";
+  switch (row.role) {
+    case "Display":
+      return <h1 className={className} style={style}>{row.sample}</h1>;
+    case "Title":
+      return <h2 className={className} style={style}>{row.sample}</h2>;
+    case "Subtitle":
+      return <h3 className={className} style={style}>{row.sample}</h3>;
+    case "Caption":
+      return <small className={className} style={style}>{row.sample}</small>;
+    case "Micro":
+      return <code className={className} style={style}>{row.sample}</code>;
+    default:
+      return <p className={className} style={style}>{row.sample}</p>;
+  }
+}
+
 export default function TypographyPage() {
   return (
     <DocsArticle
@@ -178,10 +205,15 @@ export default function TypographyPage() {
 
       <h2 id="hierarchy">Hierarchy</h2>
       <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-        Six roles cover every surface. The sample on the right is set in its real size and face;
-        the left column names the token pair, the compact pair and the default values.
+        Six roles cover the interface scale. The heading you read at the top of this page is
+        Display: 28px on desktop, in Geist Serif. Hero headlines on the index pages are larger
+        (48px, rising to 60px) and use the <code>font-display</code> utility directly; they are a
+        deliberate step outside this ladder, not a seventh token.
       </p>
-      <div className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
+      <div
+        data-toc-ignore
+        className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800"
+      >
         {HIERARCHY.map((row) => (
           <div
             key={row.role}
@@ -194,18 +226,7 @@ export default function TypographyPage() {
               <p className="mt-1 break-all font-mono text-[10px] leading-4 text-neutral-400">{row.token}</p>
               <p className="break-all font-mono text-[10px] leading-4 text-neutral-400">{row.compact}</p>
             </div>
-            <p
-              lang="fil"
-              className="m-0 min-w-0 break-words text-neutral-900 dark:text-neutral-50"
-              style={{
-                fontFamily: row.css,
-                fontSize: `var(${row.token.split(" / ")[0]})`,
-                lineHeight: `var(${row.token.split(" / ")[1]})`,
-                fontVariationSettings: `'wght' ${row.weight}, 'opsz' ${row.opsz}`,
-              }}
-            >
-              {row.sample}
-            </p>
+            <Sample row={row} />
           </div>
         ))}
       </div>

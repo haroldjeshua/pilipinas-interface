@@ -36,7 +36,7 @@ function Tile({
 
 export default function DocsIndexPage() {
   return (
-    <DocsArticle title="Pilipinas Interface" titleClassName="font-display">
+    <DocsArticle title="Pilipinas Interface">
       <p>
         The components, tokens, icons and guidelines every project on this registry ships from.
         Open-source, copy-in source, installable with one shadcn command.
