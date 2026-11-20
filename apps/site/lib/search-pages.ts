@@ -42,11 +42,15 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/card", label: "Card", description: "One shape for dashboard tiles and records", group: "Components", keywords: ["tile", "surface", "record"] },
   { value: "/docs/components/checkbox", label: "Checkbox", description: "Requirements checklists and consent rows", group: "Components", keywords: ["consent", "check", "checklist"] },
   { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
+  { value: "/docs/components/dialog", label: "Dialog", description: "Focused interruption for a decision", group: "Components", keywords: ["modal", "confirm", "overlay"] },
   { value: "/docs/components/field", label: "Text Field", description: "Label, helper, error contract", group: "Components", keywords: ["input", "form", "label"] },
   { value: "/docs/components/radio-group", label: "Radio Group", description: "Single-select long-label rows", group: "Components", keywords: ["radio", "choice", "select-one"] },
   { value: "/docs/components/scroll-area", label: "Scroll Area", description: "Bespoke shape-system scrollbar; scroll-fade edges", group: "Components", keywords: ["scroll", "scrollbar", "overflow", "fade"] },
+  { value: "/docs/components/select", label: "Select", description: "Closed set of choices with typeahead", group: "Components", keywords: ["dropdown", "choice", "option"] },
   { value: "/docs/components/switch", label: "Switch", description: "Boolean consent and preference toggles", group: "Components", keywords: ["toggle", "consent", "preference"] },
   { value: "/docs/components/table", label: "Table", description: "Applicant ledger, dense by default", group: "Components", keywords: ["ledger", "rows", "sort"] },
+  { value: "/docs/components/tabs", label: "Tabs", description: "Section navigation for peer views", group: "Components", keywords: ["tab", "sections", "panels"] },
+  { value: "/docs/components/tooltip", label: "Tooltip", description: "Short hint on hover or focus", group: "Components", keywords: ["hint", "hover", "shortcut"] },
 
   // — Systems —
   { value: "/systems/pilipinas-gov", label: "pilipinas.gov", description: "The national portal — first implementation, under construction", group: "Systems", keywords: ["pilipinas.gov", "national portal", "ph-gov", "implementation"] },

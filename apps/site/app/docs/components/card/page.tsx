@@ -46,6 +46,15 @@ export default function CardPage() {
         <li><code>size="default" | "compact"</code> on either component pins the density step.</li>
       </ul>
 
+      <h2>Behavior and states</h2>
+      <p>
+        A card is inert unless it is given <code>href</code> or <code>onClick</code>; only then does
+        it take a pointer cursor and a focusable role. <code>selected</code> and{" "}
+        <code>disabled</code> read as conditions of the record, not as hover effects. A dismissible
+        card collapses on dismiss rather than vanishing without warning. Use one card per record;
+        a collection belongs in <code>CardGroup</code>.
+      </p>
+
       <h2>Use and avoid</h2>
       <ul>
         <li>Use for a record a reader scans in isolation: who, how far along, what is next.</li>
