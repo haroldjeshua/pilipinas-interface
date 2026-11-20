@@ -77,7 +77,7 @@ function ColorLab() {
   const [index, setIndex] = useState(0);
   const selected = rows[index];
   const hex = rowHex(selected.value);
-  const onPaper = contrastRatio(hex, "#F7F6F2");
+  const onPaper = contrastRatio(hex, "#DCE6F2");
   const onInk = contrastRatio(hex, "#1B3A5F");
 
   return (
