@@ -16,14 +16,15 @@ export default function Research04PsgcPage() {
       <h2>The four levels</h2>
       <p>
         Region (Rehiyon) → Province (Lalawigan) → Municipality/City (Bayan/Lungsod) → Barangay.
-        ~42,000 barangays; ~1,488 municipalities and 149 cities (as of 2026 PSA data); 82 provinces;
-        17 regions.
+        In the stable 3Q 2026 release (data as of 30 September 2026): 18 regions, 82 provinces,
+        149 cities (33 highly urbanized and 116 other), 1,493 municipalities and 42,010 barangays.
       </p>
       <p>
-        PSGC codes are <strong>9-digit numeric</strong>. Region occupies 2 digits, province the next
-        2 (0100–9900 style within the region), municipality the next 3, barangay the last 2. The
-        hierarchy travels inside the code, which is what makes it sortable and verifiable in one
-        integer.
+        Current PSGC codes are <strong>10-digit numeric</strong>: a 2-digit region, 3-digit
+        province, 3-digit city/municipality and 2-digit barangay. Older 9-digit correspondence
+        codes still appear in legacy exports, which is why a cascade should store codes as strings
+        and compare them exactly rather than trimming digits. The hierarchy travels inside the code,
+        which makes it sortable and verifiable in one value.
       </p>
 
       <h2>Failure modes worth never re-shipping</h2>
@@ -47,7 +48,10 @@ export default function Research04PsgcPage() {
         <li><Link href="/implementation/scholarship-application">Scholarship Application</Link>; demonstrates the cascade in a service flow.</li>
         <li><Link href="/research/05-service-flows">05; Service Flow UX</Link>; the flow-level context these inputs must live in.</li>
       </ul>
-      <p className="text-[12px] text-neutral-500">Source: initial-vision, content/research/04-ph-address-structure.mdx (2026-06-16, status draft).</p>
+      <p className="text-[12px] text-neutral-500">
+        Sources: initial-vision, content/research/04-ph-address-structure.mdx (2026-06-16, status
+        draft); PSA PSGC 3Q 2026 release, published 12 October 2026.
+      </p>
     </DocsArticle>
   );
 }

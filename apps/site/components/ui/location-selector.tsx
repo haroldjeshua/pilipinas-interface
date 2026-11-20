@@ -197,11 +197,11 @@ export function LocationSelector({
           empty="Walang barangay / No barangays found."
         />
       ) : null}
-      {dataCurrency ? (
-        <p className="text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
-          PSGC data as of {dataCurrency}
-        </p>
-      ) : null}
+      <p className="text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
+        {dataCurrency
+          ? `PSGC data as of ${dataCurrency}`
+          : "PSGC data currency not declared — supply your PSA export date."}
+      </p>
       <span aria-live="polite" className="sr-only">
         {announce}
       </span>

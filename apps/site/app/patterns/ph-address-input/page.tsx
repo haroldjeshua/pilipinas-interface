@@ -92,7 +92,7 @@ export default function PhAddressInputPage() {
       <h2>Research basis</h2>
       <p>
         Built from <Link href="/research/04-psgc">04; Philippine Address Structure</Link>, which
-        records the four levels, 9-digit PSGC codes, stale-data and duplicate-name failure modes,
+        records the four levels, 10-digit PSGC codes, stale-data and duplicate-name failure modes,
         and the NCR ordering rule. The flow-level context is in{" "}
         <Link href="/research/05-service-flows">05; Service Flow UX</Link>, and the cascade appears
         in a real flow at{" "}

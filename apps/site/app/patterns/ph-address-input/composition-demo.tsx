@@ -9,11 +9,12 @@ import {
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { PSGC_STABLE_RELEASE } from "@/lib/psgc-regions";
 import { DEMO_DATA } from "./demo";
 
 const REGION_LABELS: Record<string, string> = {
-  "13": "National Capital Region",
-  "11": "Davao Region",
+  "1300000000": "National Capital Region",
+  "1100000000": "Davao Region",
 };
 
 /** A contextual address: the PSGC cascade plus the fields that are genuinely
@@ -41,7 +42,7 @@ export function AddressCompositionDemo() {
         <p className="m-0 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
           Composing a full address
         </p>
-        <Badge color="gray" variant="dot">PSGC 2026-Q1</Badge>
+        <Badge color="gray" variant="dot">PSGC {PSGC_STABLE_RELEASE} · demo</Badge>
       </div>
 
       <div className="grid gap-6 p-5 md:grid-cols-2">
@@ -51,7 +52,7 @@ export function AddressCompositionDemo() {
             value={selection}
             onChange={setSelection}
             legend="Address location"
-            dataCurrency="2026-Q1"
+            dataCurrency={`${PSGC_STABLE_RELEASE} (demonstration data)`}
           />
           <Field>
             <FieldLabel htmlFor="pattern-street">Street / subdivision / sitio</FieldLabel>
