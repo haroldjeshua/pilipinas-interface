@@ -3,7 +3,6 @@ import type { SystemProfile } from "@/lib/systems/types";
 import { SYSTEM_ORDER } from "@/lib/systems";
 import { SystemPreviews } from "@/components/systems/system-previews";
 import { SystemsSidebar } from "@/components/systems/systems-sidebar";
-import { OnThisPage } from "@/components/on-this-page";
 import { CopyBlock } from "@/components/copy-button";
 
 /**
@@ -11,15 +10,6 @@ import { CopyBlock } from "@/components/copy-button";
  * Introduction → Foundations → Components in this dress → Anti-slop →
  * Install for your agent. Long-form, real civic content, no filler.
  */
-/** Static right-rail for the dossier; heading ids below must match. */
-const TOC_ITEMS = [
-  { id: "introduction", text: "Introduction", level: 2 as const },
-  { id: "foundations", text: "Foundations", level: 2 as const },
-  { id: "components", text: "Components in this dress", level: 2 as const },
-  { id: "anti-slop", text: "Anti-slop", level: 2 as const },
-  { id: "install-for-your-agent", text: "Install for your coding agent", level: 2 as const },
-];
-
 export function SystemDossier({ profile }: { profile: SystemProfile }) {
   const index = SYSTEM_ORDER.findIndex((p) => p.slug === profile.slug);
   const prev = index > 0 ? SYSTEM_ORDER[index - 1] : null;
@@ -189,11 +179,6 @@ export function SystemDossier({ profile }: { profile: SystemProfile }) {
           ) : null}
         </nav>
       </article>
-      <aside className="hidden w-56 shrink-0 self-start xl:block">
-        <div className="sticky top-8">
-          <OnThisPage items={TOC_ITEMS} />
-        </div>
-      </aside>
     </div>
   );
 }

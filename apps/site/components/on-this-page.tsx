@@ -100,7 +100,7 @@ export function OnThisPage({ items: itemsProp }: { items?: TocItem[] }) {
   const items = itemsProp ?? scanned;
   // Docs articles only: the rail shows on /docs/components/*. Indices and
   // foundations are short enough to scan without one. Dossiers pass items.
-  const allowed = itemsProp !== undefined || pathname.startsWith("/docs/components/") || pathname.startsWith("/systems/");
+  const allowed = itemsProp !== undefined || pathname.startsWith("/docs/components/");
   if (!allowed || !items || items.length === 0) return null;
 
   return (

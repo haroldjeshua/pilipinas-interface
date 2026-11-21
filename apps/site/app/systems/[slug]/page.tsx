@@ -32,20 +32,7 @@ export async function generateMetadata({
 
 async function PhilSysEntry() {
   return (
-    <EntrySystemShell
-      slug="philsys"
-      agentPrompt={philsys.agentPrompt}
-      tocItems={[
-        { id: "pickup", text: "Pickup", level: 2 },
-        { id: "status", text: "Status in a sentence", level: 2 },
-        { id: "psn", text: "Your number", level: 2 },
-        { id: "give-name", text: "Given name", level: 2 },
-        { id: "why-asked", text: "Why are we asking?", level: 2 },
-        { id: "receipt", text: "Receipt at the terminal", level: 2 },
-        { id: "direction", text: "Direction", level: 2 },
-        { id: "read-research", text: "Read the research", level: 2 },
-      ]}
-    >
+    <EntrySystemShell slug="philsys">
       <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
         PSA · RA 11055 · Proposed
       </p>
