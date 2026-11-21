@@ -58,7 +58,7 @@ const UI_ITEMS = [
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch",
-  "card", "table", "breadcrumb",
+  "card", "table", "breadcrumb", "alert", "avatar",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -332,6 +332,32 @@ const ITEMS = [
       { path: "registry/default/lib/psgc-regions.ts", content: src("lib/psgc-regions.ts"), type: "registry:lib", target: "lib/psgc-regions.ts" },
     ],
     categories: ["patterns"],
+  },
+  {
+    name: "alert",
+    title: "Alert",
+    description:
+      "Inline callout with variant-driven roles: warning and destructive announce as alert, default and success as status. Composes with an icon, title and description.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/alert.tsx", content: src("components/ui/alert.tsx"), type: "registry:ui", target: "components/ui/alert.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "avatar",
+    title: "Avatar",
+    description:
+      "Identity mark with image, initials or icon fallback, plus a stacked group with +N overflow. Sizes and shape follow shared tokens.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/avatar.tsx", content: src("components/ui/avatar.tsx"), type: "registry:ui", target: "components/ui/avatar.tsx" },
+    ],
+    categories: ["components"],
   },
   {
     name: "accordion",

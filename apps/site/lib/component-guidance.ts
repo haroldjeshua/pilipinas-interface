@@ -8,6 +8,16 @@ export interface ComponentGuidance {
 }
 
 export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
+  alert: {
+    usage: "A short inline callout that reports a condition inside a page or card.",
+    do: "Keep one clear sentence under the title and let the variant carry tone.",
+    dont: "Use it as a page-wide advisory with dismissal; use Banner for that.",
+  },
+  avatar: {
+    usage: "An identity mark in a row, list or group of people.",
+    do: "Give a meaningful avatar a name and provide initials or an icon fallback.",
+    dont: "Use it for a logo or decorative art; keep those as images.",
+  },
   accordion: {
     usage: "Long, scannable policy text where most readers need one section.",
     do: "Keep triggers as short questions or noun phrases.",

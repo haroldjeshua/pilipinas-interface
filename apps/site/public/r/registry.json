@@ -250,6 +250,32 @@
       ]
     },
     {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Inline callout with variant-driven roles: warning and destructive announce as alert, default and success as status. Composes with an icon, title and description.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "Identity mark with image, initials or icon fallback, plus a stacked group with +N overflow. Sizes and shape follow shared tokens.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "accordion",
       "title": "Accordion",
       "description": "Collapsible accordion with animated height transitions, spring-animated chevron, fluid hover in grouped mode. FAQ-grade behavior for public-service pages.",

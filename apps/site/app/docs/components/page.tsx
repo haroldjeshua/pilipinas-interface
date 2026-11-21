@@ -8,6 +8,8 @@ const GROUPS: { title: string; items: { slug: string; label: string; note: strin
   {
     title: "Actions and feedback",
     items: [
+      { slug: "alert", label: "Alert", note: "Inline callout for information, warnings, success and errors." },
+      { slug: "avatar", label: "Avatar", note: "Identity mark with image, initials or icon fallback." },
       { slug: "button", label: "Button", note: "One affirmative action, with press and loading states." },
       { slug: "badge", label: "Badge", note: "Short status labels with solid, dot and ghost forms." },
       { slug: "banner", label: "Banner", note: "Advisories that collapse on dismiss." },

@@ -13,6 +13,32 @@ const brief = (slug: string) =>
   `Read components/ui/${slug}.tsx and explain its props, states, composition, accessibility, and the Foundations it depends on. Do not invent variants.`;
 
 export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
+  alert: {
+    title: "Alert",
+    install: install("alert"),
+    code: `<Alert variant="warning">
+  <AlertIcon />
+  <AlertContent>
+    <AlertTitle>Payment window closes Friday</AlertTitle>
+    <AlertDescription>Settle before the 21st to guarantee release.</AlertDescription>
+  </AlertContent>
+</Alert>`,
+    brief: brief("alert"),
+  },
+  avatar: {
+    title: "Avatar",
+    install: install("avatar"),
+    code: `<Avatar name="Juan dela Cruz">
+  <AvatarImage src="/juan.jpg" alt="Juan dela Cruz" />
+  <AvatarFallback>JC</AvatarFallback>
+</Avatar>
+
+<AvatarGroup max={4}>
+  <Avatar name="Ana"><AvatarFallback>AR</AvatarFallback></Avatar>
+  <Avatar name="Liza"><AvatarFallback>LT</AvatarFallback></Avatar>
+</AvatarGroup>`,
+    brief: brief("avatar"),
+  },
   accordion: {
     title: "Accordion",
     install: install("accordion"),
