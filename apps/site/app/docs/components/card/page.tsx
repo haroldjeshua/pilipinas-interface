@@ -40,11 +40,11 @@ export default function CardPage() {
 
       <h2>Behavior and states</h2>
       <p>
-        A card is inert unless it is given <code>href</code> or <code>onClick</code>; only then does
-        it take a pointer cursor and a focusable role. <code>selected</code> and{" "}
-        <code>disabled</code> read as conditions of the record, not as hover effects. A dismissible
-        card collapses on dismiss rather than vanishing without warning. Use one card per record;
-        a collection belongs in <code>CardGroup</code>.
+        A standalone card is its own surface, one step above the page with a hairline border.
+        Inside <code>CardGroup</code> it follows the group&apos;s border and divider rules instead.
+        A card stays inert until it gets <code>href</code> or <code>onClick</code>.{" "}
+        <code>selected</code> and <code>disabled</code> describe the record, not hover. Use one card
+        per record; a collection belongs in <code>CardGroup</code>.
       </p>
 
       <h2>Related</h2>
