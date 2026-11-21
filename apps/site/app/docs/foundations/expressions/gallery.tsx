@@ -12,6 +12,8 @@ const CULTURAL = [
     name: "Amihan",
     descriptor: "Northeast monsoon",
     note: "Cool, crisp, high contrast.",
+    textContrast: 13.47,
+    accentContrast: 8.37,
     colors: [
       "oklch(0.90 0.02 240)",
       "oklch(0.75 0.05 245)",
@@ -24,6 +26,8 @@ const CULTURAL = [
     name: "Dagat",
     descriptor: "Sea",
     note: "Deep blues, teals, coastal light.",
+    textContrast: 14.14,
+    accentContrast: 7.77,
     colors: [
       "oklch(0.92 0.03 200)",
       "oklch(0.78 0.06 210)",
@@ -36,12 +40,14 @@ const CULTURAL = [
     name: "Narra",
     descriptor: "National tree",
     note: "Rich hardwood browns, warm gold.",
+    textContrast: 4.77,
+    accentContrast: 7.24,
     colors: [
       "oklch(0.85 0.06 65)",
       "oklch(0.68 0.08 60)",
       "oklch(0.50 0.10 55)",
       "oklch(0.35 0.08 50)",
-      "oklch(0.78 0.10 75)",
+      "oklch(0.45 0.10 70)",
     ],
   },
 ] as const;
@@ -50,6 +56,8 @@ const SECTORS = [
   {
     name: "Healthcare",
     brand: "oklch(0.600 0.104 185)",
+    ink: "oklch(0.50 0.12 200)",
+    inkContrast: 4.79,
     fill: "oklch(0.953 0.050 181)",
     roles: ["Info status", "Official trust", "Focus ring"],
     note: "Clinical calm, high legibility.",
@@ -57,6 +65,8 @@ const SECTORS = [
   {
     name: "Agriculture",
     brand: "oklch(0.723 0.192 150)",
+    ink: "oklch(0.45 0.12 150)",
+    inkContrast: 6.71,
     fill: "oklch(0.982 0.018 156)",
     roles: ["Success status", "Gold ramp"],
     note: "Warm earth, harvest green.",
@@ -64,6 +74,8 @@ const SECTORS = [
   {
     name: "Education",
     brand: "oklch(0.666 0.157 58)",
+    ink: "oklch(0.50 0.14 70)",
+    inkContrast: 5.94,
     fill: "oklch(0.987 0.021 95)",
     roles: ["Info status", "Official trust", "Focus ring"],
     note: "Warm amber, energetic but readable.",
@@ -153,9 +165,14 @@ export function ExpressionGallery() {
               <Badge color="gray" variant="ghost">draft</Badge>
             </div>
             <p className="mt-6 max-w-[46ch] text-[14px] leading-6">
-              A palette study is a direction, not a release. Values become real only after the
-              admission checks pass.
+              Text on ground {theme.textContrast}:1. Accent on ground {theme.accentContrast}:1.
+              Both clear 4.5:1.
             </p>
+            {theme.name === "Narra" ? (
+              <p className="mt-1 max-w-[46ch] text-[11px] leading-4 opacity-70">
+                The original gold measured 1.27:1. The fifth swatch is darkened for text.
+              </p>
+            ) : null}
             <div className="mt-5 flex flex-wrap gap-1.5">
               {theme.colors.map((color) => (
                 <button
@@ -209,15 +226,17 @@ export function ExpressionGallery() {
               <Badge color="amber" variant="dot">planned</Badge>
             </div>
             <div className="mt-5 rounded-lg border p-4" style={{ borderColor: area.brand, background: area.fill }}>
-              <p className="m-0 text-[13px] font-medium" style={{ color: area.brand }}>Brand ink</p>
+              <p className="m-0 text-[13px] font-medium" style={{ color: area.ink }}>Readable ink</p>
               <button
                 type="button"
-                onClick={() => { copy(area.brand); setCopied(area.brand); }}
+                onClick={() => { copy(area.ink); setCopied(area.ink); }}
                 className="mt-1 font-mono text-[11px] underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                style={{ color: area.brand }}
+                style={{ color: area.ink }}
               >
-                {area.brand}
+                {area.ink}
               </button>
+              <p className="m-0 mt-2 text-[10px] text-neutral-500">{area.inkContrast}:1 on the study fill</p>
+              <p className="m-0 mt-1 font-mono text-[10px] text-neutral-500">brand swatch {area.brand}</p>
             </div>
             <p className="mt-4 m-0 text-[11px] font-medium uppercase tracking-[0.1em] text-neutral-400">Re-filed roles</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
