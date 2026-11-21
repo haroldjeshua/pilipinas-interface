@@ -419,6 +419,17 @@
 }
 
 :root {
+  /* Code token colors, mapped to Foundation roles. */
+  --code-keyword: oklch(0.5 0.19 25);
+  --code-identifier: var(--foreground);
+  --code-class: oklch(0.4 0.12 260);
+  --code-string: oklch(0.45 0.12 150);
+  --code-comment: var(--muted-foreground);
+  --code-sign: var(--muted-foreground);
+  --code-property: oklch(0.45 0.13 250);
+  --code-entity: oklch(0.45 0.13 300);
+  --code-jsx: oklch(0.5 0.14 320);
+
   --surface-1: #FAFAFA;
   --surface-2: #FCFCFC;
   --surface-3: #FFFFFF;
@@ -477,6 +488,13 @@
 }
 
 .dark {
+  --code-keyword: oklch(0.72 0.15 20);
+  --code-class: oklch(0.75 0.11 250);
+  --code-string: oklch(0.78 0.12 155);
+  --code-property: oklch(0.78 0.12 250);
+  --code-entity: oklch(0.78 0.12 300);
+  --code-jsx: oklch(0.78 0.13 320);
+
   --surface-1: #171717;
   --surface-2: #1E1E1E;
   --surface-3: #252525;

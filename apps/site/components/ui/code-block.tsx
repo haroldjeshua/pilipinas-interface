@@ -11,6 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import { motion } from "motion/react";
+import { highlight, type LanguageName } from "sugar-high";
+import { lang as resolveLang } from "sugar-high/lang";
 import { cn } from "@/lib/utils";
 import { spring } from "@/lib/springs";
 import { useIcons } from "@/lib/icon-context";
@@ -25,8 +27,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 // title) and a copy button, over a body that scrolls. It is made of the
 // library's own parts: the ghost icon Button with its Tooltip, the ScrollArea
 // scrollbar with scroll-fade edges, and the icon swap every copy control
-// uses. It ships no highlighter. Pass highlighted markup as children (Shiki,
-// a markdown renderer's code output) and `code` stays the plain string the
+// uses. Plain code is highlighted with a small token parser; pass your own
+// markup as children to override it. `code` stays the plain string the
 // button copies.
 // ---------------------------------------------------------------------------
 
@@ -40,7 +42,7 @@ interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title?: ReactNode;
   /** Highlighted markup to render in place of the plain code. */
   children?: ReactNode;
-  /** Number the lines. Plain code only: highlighted children own their lines. */
+  /** Number the lines. Plain code only; custom children own their lines. */
   lineNumbers?: boolean;
   /** Wrap long lines instead of scrolling sideways. */
   wrap?: boolean;
@@ -223,8 +225,15 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
   ) => {
     const shape = useShape();
     const compact = useSize(size).variant === "compact";
-    const lines = code.replace(/\n$/, "").split("\n");
+    const plain = code.replace(/\n$/, "");
+    const lines = plain.split("\n");
     const heading = title ?? language;
+    const languageName: LanguageName | undefined = language
+      ? resolveLang(language)
+      : undefined;
+    const highlighted = languageName
+      ? highlight(plain, { lang: languageName })
+      : null;
 
     return (
       <div
@@ -297,19 +306,21 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
               "[&_pre]:m-0 [&_pre]:bg-transparent! [&_pre]:p-0 [&_pre]:[font:inherit]",
               wrap
                 ? "[&_pre]:whitespace-pre-wrap [&_pre]:break-words"
-                : "[&_pre]:whitespace-pre"
+                : "[&_pre]:whitespace-pre",
+              // Token colors. Scoped to the block so page text is untouched,
+              // and remapped to PH-INT roles where one already exists.
+              "sh-theme [--sh-keyword:var(--code-keyword)] [--sh-identifier:var(--code-identifier)] [--sh-class:var(--code-class)] [--sh-string:var(--code-string)] [--sh-comment:var(--code-comment)] [--sh-sign:var(--code-sign)] [--sh-property:var(--code-property)] [--sh-entity:var(--code-entity)] [--sh-jsxliterals:var(--code-jsx)] [--sh-space:currentColor]"
             )}
           >
             {children ?? (
               <pre>
                 <code>
-                  {lineNumbers
-                    ? lines.map((line, i) => (
+                  {lineNumbers ? (
+                    <span className="sh-numbered flex flex-col">
+                      {lines.map((line, i) => (
                         <span key={i} className="flex">
                           <span
                             aria-hidden="true"
-                            // As wide as the last line's number, so 3 and 4
-                            // digit numbers stay in their column.
                             style={{ width: `${String(lines.length).length}ch` }}
                             className="mr-4 shrink-0 select-none text-right tabular-nums text-muted-foreground"
                           >
@@ -317,8 +328,13 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
                           </span>
                           <span className="min-w-0 flex-1">{line || "\n"}</span>
                         </span>
-                      ))
-                    : code}
+                      ))}
+                    </span>
+                  ) : highlighted ? (
+                    <span dangerouslySetInnerHTML={{ __html: highlighted }} />
+                  ) : (
+                    code
+                  )}
                 </code>
               </pre>
             )}
