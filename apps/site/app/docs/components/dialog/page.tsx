@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { DialogDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Dialog" };
 
 export default function DialogPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Dialog"
+    <ComponentArticle slug="dialog" title="Dialog"
       lede="A focused interruption for a decision that needs the whole page to stop. Open, close and focus return are owned by the primitive."
     >
       <div className="not-typeset my-5">
         <DialogDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/dialog" />
       </div>
 
       <h2>Composition</h2>
@@ -53,13 +45,6 @@ export default function DialogPage() {
         label and a route back. Do not nest a second modal without an explicit reason.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for confirmations and short tasks that genuinely need isolation.</li>
-        <li>Use <a href="/docs/components/banner">Banner</a> for advisories that must be read without interaction.</li>
-        <li>Avoid using a dialog for validation; put errors in <a href="/docs/components/field">FieldError</a> beside the control.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         <code>sm</code> is 400px, <code>lg</code> 540px and <code>xl</code> 880px, each one step
@@ -73,6 +58,6 @@ export default function DialogPage() {
         interrupt, and <a href="/docs/foundations/motion">Motion &amp; Transitions</a> explains the
         open and close timing.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

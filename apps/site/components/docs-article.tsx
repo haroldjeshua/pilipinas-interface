@@ -8,6 +8,7 @@ export function DocsArticle({
   title,
   lede,
   titleClassName,
+  aside,
   children,
 }: {
   /** Optional eyebrow. Omit on indices where it restates the title. */
@@ -16,6 +17,8 @@ export function DocsArticle({
   lede?: string;
   /** Opt-in typography override for the h1, e.g. "font-display" for the /docs index. */
   titleClassName?: string;
+  /** Extra content under On this page, used by component pages for install and copy. */
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -32,7 +35,12 @@ export function DocsArticle({
         {children}
         <DocPager />
       </article>
-      <OnThisPage />
+      <aside className="hidden w-56 shrink-0 self-start xl:block">
+        <div className="sticky top-8 flex flex-col gap-6">
+          <OnThisPage />
+          {aside}
+        </div>
+      </aside>
     </div>
   );
 }

@@ -34,6 +34,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in PH-GOV theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "ph-gov", "sector", "expression"] },
 
   // — Components —
+  { value: "/docs/components", label: "Components Overview", description: "Browse the reusable building blocks", group: "Components", keywords: ["catalog", "components", "index"] },
   { value: "/docs/components/accordion", label: "Accordion", description: "Progressive disclosure FAQ", group: "Components", keywords: ["faq", "collapse", "question"] },
   { value: "/docs/components/badge", label: "Badge", description: "Status label with color and dot variants", group: "Components", keywords: ["status", "tag", "pill"] },
   { value: "/docs/components/banner", label: "Banner", description: "Citizen advisory bar with action slot", group: "Components", keywords: ["advisory", "alert", "notice"] },

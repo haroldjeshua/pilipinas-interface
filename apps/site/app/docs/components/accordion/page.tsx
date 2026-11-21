@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { AccordionDemo } from "./demo";
 
 export const metadata: Metadata = {
@@ -9,18 +8,11 @@ export const metadata: Metadata = {
 
 export default function AccordionPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Accordion"
+    <ComponentArticle slug="accordion" title="Accordion"
       lede="Progressive disclosure for requirements, schedules and FAQ text. One open item or many, with an animated height and a fluid hover fill on the open trigger."
     >
       <div className="not-typeset my-5">
         <AccordionDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
       </div>
 
       <h2>Composition</h2>
@@ -43,19 +35,12 @@ export default function AccordionPage() {
         chevron column lights on hover.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for long service pages where most readers need only one section.</li>
-        <li>Avoid for short content that fits on screen, or for primary form steps; use a form or a stepper instead.</li>
-        <li>Keep trigger text as a question or a plain noun phrase. Do not bury a download link inside a row.</li>
-      </ul>
-
       <h2>Related</h2>
       <p>
         <code>Banner</code> for advisories that must be read without interaction. Type labels follow
         the <a href="/docs/foundations/typography">Typography</a> scale; hover and selected fills use the{" "}
         <a href="/docs/foundations/colors">Colors</a> interaction tokens.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

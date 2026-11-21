@@ -106,7 +106,7 @@ export function OnThisPage({ items: itemsProp }: { items?: TocItem[] }) {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-8 hidden w-52 shrink-0 self-start xl:block"
+      className="block w-full"
     >
       <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-400 dark:text-neutral-500">
         On this page

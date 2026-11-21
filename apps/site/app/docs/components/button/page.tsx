@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
+import { ComponentArticle } from "@/components/component-article";
 import { Button } from "@/components/ui/button";
-import { InstallCommand } from "@/components/copy-button";
 
 export const metadata: Metadata = {
   title: "Button",
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function ButtonPage() {
   return (
-    <DocsArticle kicker="Components" title="Button" lede="A press gets one quiet acknowledgment: the surface compresses by 1px without shifting layout. The active state is reserved for a popup the button is holding open.">
+    <ComponentArticle slug="button" title="Button" lede="A press gets one quiet acknowledgment: the surface compresses by 1px without shifting layout. The active state is reserved for a popup the button is holding open.">
 
       <div className="not-typeset my-5 flex flex-wrap items-center gap-3">
         <Button variant="primary">Save changes</Button>
@@ -17,11 +16,6 @@ export default function ButtonPage() {
         <Button variant="tertiary">Tertiary</Button>
         <Button variant="ghost">Ghost</Button>
         <Button variant="destructive">Delete</Button>
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
       </div>
 
       <h2>Variants</h2>
@@ -80,6 +74,6 @@ export default function ButtonPage() {
         Fills and text colors come from the <a href="/docs/foundations/colors">Colors</a> interaction tokens;
         labels use the <a href="/docs/foundations/typography">Typography</a> body role.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

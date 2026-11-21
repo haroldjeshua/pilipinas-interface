@@ -33,6 +33,7 @@ const groups: Group[] = [
   {
     title: "Components",
     items: [
+      { label: "Overview", href: "/docs/components" },
       { label: "Accordion", href: "/docs/components/accordion" },
       { label: "Badge", href: "/docs/components/badge" },
       { label: "Banner", href: "/docs/components/banner" },

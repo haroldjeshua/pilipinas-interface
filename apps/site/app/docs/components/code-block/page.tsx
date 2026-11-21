@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { CodeBlockDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Code Block" };
 
 export default function CodeBlockPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Code Block"
+    <ComponentArticle slug="code-block" title="Code Block"
       lede="Code with a copy affordance and an optional header. Used in these docs for install commands and source examples; it is not a syntax highlighter."
     >
       <div className="not-typeset my-5">
         <CodeBlockDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
       </div>
 
       <h2>Composition</h2>
@@ -49,13 +41,6 @@ export default function CodeBlockPage() {
         renders preformatted text; it does not announce or describe the code to a screen reader.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for short, copyable snippets where the exact string matters.</li>
-        <li>Use plain prose or a Callout-style note for explanations; a code block is not a design device.</li>
-        <li>Avoid very long transcripts; cap the height or link to the full source.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         The block scrolls horizontally on narrow screens. Prefer short lines in examples so a phone
@@ -68,6 +53,6 @@ export default function CodeBlockPage() {
         <a href="/docs/components/scroll-area">Scroll Area</a> documents the overflow pattern, and{" "}
         <a href="/docs/foundations/motion">Motion &amp; Transitions</a> covers the short state change.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

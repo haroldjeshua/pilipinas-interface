@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { TableDemo } from "./demo";
 
 export const metadata: Metadata = {
@@ -9,18 +8,11 @@ export const metadata: Metadata = {
 
 export default function TablePage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Table"
+    <ComponentArticle slug="table" title="Table"
       lede="Applicant ledgers and batch lists. Fluid-hover rows, a size ladder and merged selection fills that reposition with the data. Built for wide admin surfaces."
     >
       <div className="not-typeset my-5 scroll-fade-x overflow-x-auto">
         <TableDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/table" />
       </div>
 
       <h2>Composition</h2>
@@ -51,18 +43,11 @@ export default function TablePage() {
         <a href="/docs/foundations/states">States &amp; Feedback</a> for the shared vocabulary.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for ledgers that need scannable columns and row-level actions.</li>
-        <li>Avoid for tiny two-column layouts; a list reads better on narrow screens.</li>
-        <li>Compose with <code>Badge</code> for status and <code>Checkbox</code> for selection.</li>
-      </ul>
-
       <h2>Related</h2>
       <p>
         Pair with <a href="/docs/components/scroll-area">Scroll Area</a> for long vertical lists.
         Row fills and dividers use the <a href="/docs/foundations/colors">Colors</a> interaction tokens.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

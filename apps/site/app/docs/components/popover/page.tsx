@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { PopoverDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Popover" };
 
 export default function PopoverPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Popover"
+    <ComponentArticle slug="popover" title="Popover"
       lede="A small anchored surface for secondary content and actions. It stays attached to its trigger and does not take over the page."
     >
       <div className="not-typeset my-5">
         <PopoverDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/popover" />
       </div>
 
       <h2>Composition</h2>
@@ -53,14 +45,6 @@ export default function PopoverPage() {
         <a href="/docs/components/field">FieldError</a>.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for compact, contextual content: a small form, a filter, a short explanation.</li>
-        <li>Use <a href="/docs/components/tooltip">Tooltip</a> for a label-sized hint and{" "}
-          <a href="/docs/components/dialog">Dialog</a> for a decision that needs isolation.</li>
-        <li>Avoid nesting deep popovers; if the task grows, move it to a dialog or a page.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         The panel is 288px wide by default and follows the shared size step through its contents.
@@ -75,6 +59,6 @@ export default function PopoverPage() {
         <a href="/docs/components/select">Select</a> is the dedicated control when the panel only
         lists choices.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

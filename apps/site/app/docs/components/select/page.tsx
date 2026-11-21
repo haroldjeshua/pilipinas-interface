@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { SelectDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Select" };
 
 export default function SelectPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Select"
+    <ComponentArticle slug="select" title="Select"
       lede="A closed set of choices with one visible value. The trigger stays compact; the list opens in place with typeahead and keyboard navigation."
     >
       <div className="not-typeset my-5">
         <SelectDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/select" />
       </div>
 
       <h2>Composition</h2>
@@ -52,13 +44,6 @@ export default function SelectPage() {
         native button, so Enter and Space open it and focus returns after a pick.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for a closed set where the current value should stay visible and search is unnecessary.</li>
-        <li>Use <a href="/docs/components/combobox">Combobox</a> when the set is large enough to filter.</li>
-        <li>Avoid a Select for three or fewer mutually exclusive options with short labels; use Radio Group.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         The popup tracks the trigger and flips when space is tight. Set <code>size</code> on the root
@@ -72,6 +57,6 @@ export default function SelectPage() {
         <a href="/docs/components/radio-group">Radio Group</a> keeps all options visible, and{" "}
         <a href="/docs/components/combobox">Combobox</a> adds search.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

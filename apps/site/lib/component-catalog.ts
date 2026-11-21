@@ -1,0 +1,235 @@
+// Copyable examples and install commands for the component docs. Kept beside
+// the docs shell so every page shares one snippet source and one right rail.
+
+export interface ComponentDocEntry {
+  title: string;
+  install: string;
+  code: string;
+  brief: string;
+}
+
+const install = (name: string) => `npx shadcn@latest add @pilipinas/${name}`;
+const brief = (slug: string) =>
+  `Read components/ui/${slug}.tsx and explain its props, states, composition, accessibility, and the Foundations it depends on. Do not invent variants.`;
+
+export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
+  accordion: {
+    title: "Accordion",
+    install: install("accordion"),
+    code: `<Accordion type="single" collapsible defaultValue="q1">
+  <AccordionItem value="q1">
+    <AccordionTrigger>When is my barangay on the caravan?</AccordionTrigger>
+    <AccordionContent>Schedules are posted at the barangay hall.</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    brief: brief("accordion"),
+  },
+  badge: {
+    title: "Badge",
+    install: install("badge"),
+    code: `<Badge color="amber" variant="dot">For review</Badge>
+<Badge color="emerald" variant="solid">Published</Badge>
+<Badge color="gray" variant="ghost">Archived</Badge>`,
+    brief: brief("badge"),
+  },
+  banner: {
+    title: "Banner",
+    install: install("banner"),
+    code: `<Banner status="warning" variant="inline">
+  <BannerTitle>Payment window closes Friday</BannerTitle>
+  <BannerDescription>Settle before the 21st to guarantee release.</BannerDescription>
+</Banner>`,
+    brief: brief("banner"),
+  },
+  breadcrumb: {
+    title: "Breadcrumb",
+    install: install("breadcrumb"),
+    code: `<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/docs">Docs</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbItem><BreadcrumbPage>Button</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+    brief: brief("breadcrumb"),
+  },
+  button: {
+    title: "Button",
+    install: install("button"),
+    code: `<Button variant="primary">Submit application</Button>
+<Button variant="secondary" size="compact">Cancel</Button>
+<Button variant="destructive" loading>Delete</Button>`,
+    brief: brief("button"),
+  },
+  card: {
+    title: "Card",
+    install: install("card"),
+    code: `<Card>
+  <CardHeader>
+    <CardTitle>Application</CardTitle>
+    <CardDescription>Reference 2026-0271-8891</CardDescription>
+  </CardHeader>
+  <CardContent>For review</CardContent>
+</Card>`,
+    brief: brief("card"),
+  },
+  checkbox: {
+    title: "Checkbox",
+    install: install("checkbox"),
+    code: `<Field>
+  <FieldLabel htmlFor="valid-id">Valid ID submitted</FieldLabel>
+  <Checkbox id="valid-id" checked={checked} onCheckedChange={setChecked} />
+</Field>`,
+    brief: brief("checkbox"),
+  },
+  "code-block": {
+    title: "Code Block",
+    install: install("code-block"),
+    code: `<CodeBlock
+  language="tsx"
+  lineNumbers
+  code={'<Button variant="primary">Save</Button>'}
+/>`,
+    brief: brief("code-block"),
+  },
+  combobox: {
+    title: "Combobox",
+    install: install("combobox"),
+    code: `<Combobox items={regions} value={value} onValueChange={setValue}>
+  <ComboboxInput placeholder="Choose a region" />
+  <ComboboxContent>
+    <ComboboxEmpty>No region found.</ComboboxEmpty>
+    <ComboboxList />
+  </ComboboxContent>
+</Combobox>`,
+    brief: brief("combobox"),
+  },
+  "command-menu": {
+    title: "Command Menu",
+    install: install("command-menu"),
+    code: `<CommandMenuDialog open={open} onOpenChange={setOpen} shortcut="mod+k">
+  <CommandMenu items={items} onSelect={(item) => router.push(item.value)}>
+    <CommandMenuInput />
+    <CommandMenuList />
+    <CommandMenuEmpty>No match.</CommandMenuEmpty>
+    <CommandMenuFooter />
+  </CommandMenu>
+</CommandMenuDialog>`,
+    brief: brief("command-menu"),
+  },
+  dialog: {
+    title: "Dialog",
+    install: install("dialog"),
+    code: `<Dialog>
+  <DialogTrigger render={<Button>Request a document</Button>} />
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Request a document</DialogTitle>
+      <DialogDescription>Review the details before submitting.</DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>`,
+    brief: brief("dialog"),
+  },
+  field: {
+    title: "Text Field",
+    install: install("field"),
+    code: `<Field>
+  <FieldLabel htmlFor="reference">Reference number</FieldLabel>
+  <Input id="reference" />
+  <FieldDescription>Printed on your receipt.</FieldDescription>
+  <FieldError>Enter 12 digits.</FieldError>
+</Field>`,
+    brief: brief("field"),
+  },
+  popover: {
+    title: "Popover",
+    install: install("popover"),
+    code: `<Popover>
+  <PopoverTrigger render={<Button variant="tertiary">Find a reference</Button>} />
+  <PopoverContent side="bottom" align="start">
+    <PopoverTitle>Find a reference</PopoverTitle>
+    <PopoverDescription>Enter the number on your receipt.</PopoverDescription>
+  </PopoverContent>
+</Popover>`,
+    brief: brief("popover"),
+  },
+  progress: {
+    title: "Progress",
+    install: install("progress"),
+    code: `<Progress label="Documents reviewed" value={40} max={100} showValue />
+<Progress label="Checking your reference" />`,
+    brief: brief("progress"),
+  },
+  "radio-group": {
+    title: "Radio Group",
+    install: install("radio-group"),
+    code: `<RadioGroup value={value} onValueChange={setValue}>
+  <RadioItem index={0} value="sms" label="SMS" />
+  <RadioItem index={1} value="email" label="Email" />
+</RadioGroup>`,
+    brief: brief("radio-group"),
+  },
+  "scroll-area": {
+    title: "Scroll Area",
+    install: install("scroll-area"),
+    code: `<ScrollArea className="h-64" viewportClassName="scroll-fade">
+  <div>Long content goes here.</div>
+</ScrollArea>`,
+    brief: brief("scroll-area"),
+  },
+  select: {
+    title: "Select",
+    install: install("select"),
+    code: `<Select value={value} onValueChange={setValue}>
+  <SelectTrigger placeholder="Choose a region" />
+  <SelectContent>
+    <SelectItem index={0} value="ncr">National Capital Region</SelectItem>
+  </SelectContent>
+</Select>`,
+    brief: brief("select"),
+  },
+  skeleton: {
+    title: "Skeleton",
+    install: install("skeleton"),
+    code: `<Skeleton className="h-4 w-40" />
+<SkeletonText lines={3} />`,
+    brief: brief("skeleton"),
+  },
+  switch: {
+    title: "Switch",
+    install: install("switch"),
+    code: `<Switch
+  label="Email updates"
+  checked={enabled}
+  onToggle={() => setEnabled(!enabled)}
+/>`,
+    brief: brief("switch"),
+  },
+  table: {
+    title: "Table",
+    install: install("table"),
+    code: `<Table size="compact" selectedIndices={selected}>
+  <TableHeader><TableRow><TableHead>Applicant</TableHead></TableRow></TableHeader>
+  <TableBody><TableRow index={0}><TableCell>Juan Dela Cruz</TableCell></TableRow></TableBody>
+</Table>`,
+    brief: brief("table"),
+  },
+  tabs: {
+    title: "Tabs",
+    install: install("tabs"),
+    code: `<Tabs selectedIndex={index} onSelect={setIndex} idPrefix="details">
+  <TabsItem index={0} label="Details" />
+  <TabsItem index={1} label="Requirements" />
+</Tabs>
+<TabsPanel index={0} selectedIndex={index} idPrefix="details">Details here.</TabsPanel>`,
+    brief: brief("tabs"),
+  },
+  tooltip: {
+    title: "Tooltip",
+    install: install("tooltip"),
+    code: `<Tooltip content="Copy reference" shortcut="⌘C">
+  <Button variant="ghost" size="compact">Copy</Button>
+</Tooltip>`,
+    brief: brief("tooltip"),
+  },
+};

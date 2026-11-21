@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { TooltipDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Tooltip" };
 
 export default function TooltipPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Tooltip"
+    <ComponentArticle slug="tooltip" title="Tooltip"
       lede="A short hint on hover or focus. It explains an icon or adds a shortcut; it never carries the only description of a control."
     >
       <div className="not-typeset my-5">
         <TooltipDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/tooltip" />
       </div>
 
       <h2>Composition</h2>
@@ -53,13 +45,6 @@ export default function TooltipPage() {
         so the real key handling belongs to the control.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use to name an icon-only action or to show a keyboard shortcut.</li>
-        <li>Avoid repeating the visible label, and avoid long explanations or validation text.</li>
-        <li>Avoid on content whose meaning is already obvious; the delay becomes friction.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         The bubble flips between <code>top</code>, <code>right</code>, <code>bottom</code> and{" "}
@@ -74,6 +59,6 @@ export default function TooltipPage() {
         <a href="/docs/foundations/motion">Motion &amp; Transitions</a> explains the short delay and
         restrained entrance.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }
