@@ -35,12 +35,14 @@ export function DocsArticle({
         {children}
         <DocPager />
       </article>
-      <aside className="hidden w-56 shrink-0 self-start xl:block">
-        <div className="sticky top-8 flex flex-col gap-6">
-          <OnThisPage />
-          {aside}
-        </div>
-      </aside>
+      {aside ? (
+        <aside className="hidden w-56 shrink-0 self-start xl:block">
+          <div className="sticky top-8 flex flex-col gap-6">
+            <OnThisPage />
+            {aside}
+          </div>
+        </aside>
+      ) : null}
     </div>
   );
 }
