@@ -19,16 +19,17 @@ import { fontWeights } from "@/lib/font-weight";
 import { useShape } from "@/lib/shape-context";
 import { SizeProvider, useSize, typeClass, type SizeVariant } from "@/lib/size-context";
 import { useIcons, type IconComponent } from "@/lib/icon-context";
+import { SurfaceProvider, useSurface } from "@/lib/surface-context";
+import { surfaceClasses } from "@/lib/surface-classes";
 import { useFluidHover, useRegisterFluidHoverItem } from "@/hooks/use-fluid-hover";
 import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
 
 // ---------------------------------------------------------------------------
 // Card is shadcn/ui's compositional card — the same parts and `data-slot`
 // contract (Card, CardHeader, CardTitle, CardDescription, CardAction,
-// CardContent, CardFooter) — with the Fluid Functionalism layer on top:
-// design tokens, a weight-animated title, and a sibling CardGroup that owns
-// layout (stacked list, inline rows, or grid) plus the magnetic fluid hover
-// highlight that previews where a click will land.
+// CardContent, CardFooter) — with PH-INT tokens on top: a surface one step
+// above its substrate, a weight-animated title, and a sibling CardGroup that
+// owns layout plus the fluid hover highlight that previews where a click lands.
 //
 // Unlike stock shadcn, the surface is transparent and borderless by default:
 // cards inherit whatever substrate their parent provides (see the Surfaces
@@ -238,9 +239,8 @@ interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "onClick"> {
    *  Pass false for an always-visible control. @default true */
   dismissOnHover?: boolean;
   onDismiss?: () => void;
-  /** Pins the card to one step of the size ladder (see /docs/sizes) — compact
-   *  tightens type and padding. Omitted, it follows the surrounding
-   *  SizeProvider. */
+  /** Pins the card to one step of the size ladder. Compact tightens type and
+   *  padding. Omitted, it follows the surrounding SizeProvider. */
   size?: SizeVariant;
   /** Injected by CardGroup — do not set by hand. */
   index?: number;
@@ -273,6 +273,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     const sizeClasses = useSize(size);
     const compact = sizeClasses.variant === "compact";
     const group = useContext(CardGroupContext);
+    const substrate = useSurface();
+    const surface = Math.min(substrate + 1, 8);
     const icons = useIcons();
     const XIcon = icons.x;
 
@@ -334,7 +336,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     // hug, so it stays unclipped and its media reads as a plain square, and a
     // card in a continuous block leans on the shared group frame for both.
     const tileShape = !group
-      ? cn(shape.container, "overflow-hidden")
+      ? cn(shape.container, "overflow-hidden border border-border/60", surfaceClasses(surface))
       : separated && outlined
         ? cn(shape.container, "overflow-hidden border border-border/60")
         : "";
@@ -508,8 +510,12 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     );
 
     // A size prop pins the card (and everything ladder-aware inside it) to one
-    // ladder step; the parts read the context.
-    return size ? <SizeProvider size={size}>{card}</SizeProvider> : card;
+    // ladder step. SurfaceProvider publishes the card's own level so anything
+    // raised inside it steps up from the card, not from the page.
+    const withSurface = (
+      <SurfaceProvider value={group ? substrate : surface}>{card}</SurfaceProvider>
+    );
+    return size ? <SizeProvider size={size}>{withSurface}</SizeProvider> : withSurface;
   }
 );
 
