@@ -33,7 +33,9 @@ const buttonVariants = cva(
       variant: {
         primary: "text-background",
         secondary: "text-foreground",
+        outline: "text-foreground",
         tertiary: "text-foreground",
+        link: "text-foreground underline underline-offset-4 hover:underline",
         ghost: "text-muted-foreground hover:text-foreground",
         // Tailwind reds, with their values as fallbacks for projects that
         // haven't emitted them. A red-500 wash in both themes under a
@@ -132,6 +134,10 @@ const bgVariants: Record<string, string> = {
   // (exactly the surface box), so it needs no spread of its own.
   tertiary:
     "bg-transparent shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-hover:bg-hover group-active:bg-active group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
+  outline:
+    "bg-transparent shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-hover:bg-hover group-active:bg-active group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
+  // A link keeps its text decoration and never paints a surface or ring.
+  link: "bg-transparent shadow-[0_0_0_1px_transparent] group-hover:bg-transparent group-active:bg-transparent",
   // Translucent fill + same-color spread never double up: outer shadows
   // render only outside the surface box.
   ghost:
@@ -165,6 +171,9 @@ const activeBgVariants: Record<string, string> = {
     "[--btn-bg:var(--tint)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   tertiary:
     "bg-active shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
+  outline:
+    "bg-active shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
+  link: "bg-transparent shadow-[0_0_0_1px_transparent]",
   ghost:
     "bg-active shadow-[0_0_0_1px_var(--active)] group-active:shadow-[0_0_0_0px_var(--active)]",
   destructive:

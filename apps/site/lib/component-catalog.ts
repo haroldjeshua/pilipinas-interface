@@ -56,7 +56,9 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Button",
     install: install("button"),
     code: `<Button variant="primary">Submit application</Button>
-<Button variant="secondary" size="compact">Cancel</Button>
+<Button variant="outline">Cancel</Button>
+<Button variant="secondary" size="compact">Save draft</Button>
+<Button variant="link">Learn more</Button>
 <Button variant="destructive" loading>Delete</Button>`,
     brief: brief("button"),
   },
