@@ -23,6 +23,8 @@ const ORDER: PageEntry[] = [
   { href: "/docs/foundations/expressions", title: "Expressions" },
   { href: "/docs/components", title: "Components Overview" },
   { href: "/docs/components/accordion", title: "Accordion" },
+  { href: "/docs/components/alert", title: "Alert" },
+  { href: "/docs/components/avatar", title: "Avatar" },
   { href: "/docs/components/badge", title: "Badge" },
   { href: "/docs/components/banner", title: "Banner" },
   { href: "/docs/components/breadcrumb", title: "Breadcrumb" },

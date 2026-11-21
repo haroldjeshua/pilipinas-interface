@@ -36,6 +36,8 @@ export const pages: readonly SearchPage[] = [
   // — Components —
   { value: "/docs/components", label: "Components Overview", description: "Browse the reusable building blocks", group: "Components", keywords: ["catalog", "components", "index"] },
   { value: "/docs/components/accordion", label: "Accordion", description: "Progressive disclosure FAQ", group: "Components", keywords: ["faq", "collapse", "question"] },
+  { value: "/docs/components/alert", label: "Alert", description: "Inline status callout", group: "Components", keywords: ["callout", "notice", "warning"] },
+  { value: "/docs/components/avatar", label: "Avatar", description: "Identity mark and group", group: "Components", keywords: ["profile", "initials", "person"] },
   { value: "/docs/components/badge", label: "Badge", description: "Status label with color and dot variants", group: "Components", keywords: ["status", "tag", "pill"] },
   { value: "/docs/components/banner", label: "Banner", description: "Citizen advisory bar with action slot", group: "Components", keywords: ["advisory", "alert", "notice"] },
   { value: "/docs/components/breadcrumb", label: "Breadcrumb", description: "Overflow-collapsing trail, tooltip on hidden segments", group: "Components", keywords: ["trail", "path", "navigation"] },

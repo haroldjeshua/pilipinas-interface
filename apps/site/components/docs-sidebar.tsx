@@ -35,6 +35,8 @@ const groups: Group[] = [
     items: [
       { label: "Overview", href: "/docs/components" },
       { label: "Accordion", href: "/docs/components/accordion" },
+      { label: "Alert", href: "/docs/components/alert" },
+      { label: "Avatar", href: "/docs/components/avatar" },
       { label: "Badge", href: "/docs/components/badge" },
       { label: "Banner", href: "/docs/components/banner" },
       { label: "Breadcrumb", href: "/docs/components/breadcrumb" },

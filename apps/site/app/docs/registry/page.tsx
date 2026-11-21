@@ -23,6 +23,8 @@ export default function RegistryPage() {
       <h2>Install components</h2>
       <div className="not-typeset my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/alert" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/avatar" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/badge" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/button" />

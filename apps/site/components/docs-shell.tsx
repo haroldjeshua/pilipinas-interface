@@ -25,6 +25,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/docs/foundations/states": "States & Feedback",
   "/docs/foundations/motion": "Motion & Transitions",
   "/docs/foundations/expressions": "Expressions",
+  "/docs/components/alert": "Alert",
+  "/docs/components/avatar": "Avatar",
   "/docs/components/button": "Button",
   "/docs/components/combobox": "Combobox",
   "/docs/components/code-block": "Code Block",
