@@ -4,7 +4,6 @@ import { EntrySystemShell } from "@/components/systems/entry-system-shell";
 import { FoundationLab } from "@/components/systems/foundation-lab";
 import { SystemTheme } from "@/components/systems/system-theme";
 import { PHILSYS_FOUNDATIONS, PHILSYS_FOUNDATION_KEYS } from "@/lib/systems/philsys-foundations";
-import { philsys } from "@/lib/systems/philsys";
 
 interface Params {
   params: Promise<{ slug: string; name: string }>;
@@ -30,15 +29,7 @@ export default async function FoundationDeltaPage({ params }: Params) {
   if (!page) notFound();
 
   return (
-    <EntrySystemShell
-      slug="philsys"
-      agentPrompt={philsys.agentPrompt}
-      tocItems={[
-        { id: "specimen", text: "Specimen", level: 2 },
-        { id: "tokens", text: "Tokens", level: 2 },
-        { id: "notes", text: "Notes", level: 2 },
-      ]}
-    >
+    <EntrySystemShell slug="philsys">
       <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
         PhilSys · Foundations
       </p>

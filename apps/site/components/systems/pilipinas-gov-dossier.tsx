@@ -2,14 +2,6 @@ import Link from "next/link";
 import { PILIPINAS_GOV } from "@/lib/systems/pilipinas-gov";
 import { SYSTEM_ORDER } from "@/lib/systems";
 import { SystemsSidebar } from "@/components/systems/systems-sidebar";
-import { OnThisPage } from "@/components/on-this-page";
-
-const TOC_ITEMS = [
-  { id: "introduction", text: "Introduction", level: 2 as const },
-  { id: "what-this-will-be", text: "What this will be", level: 2 as const },
-  { id: "status", text: "Status", level: 2 as const },
-  { id: "until-then", text: "Until then", level: 2 as const },
-];
 
 /**
  * pilipinas.gov — the flagship placeholder. Honest by construction:
@@ -213,11 +205,6 @@ export function PilipinasGovDossier() {
           </Link>
         </nav>
       </article>
-      <aside className="hidden w-56 shrink-0 self-start xl:block">
-        <div className="sticky top-8">
-          <OnThisPage items={TOC_ITEMS} />
-        </div>
-      </aside>
     </div>
   );
 }
