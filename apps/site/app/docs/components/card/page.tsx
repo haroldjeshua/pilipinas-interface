@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { CardDemo } from "./demo";
 
 export const metadata: Metadata = {
@@ -9,18 +8,11 @@ export const metadata: Metadata = {
 
 export default function CardPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Card"
+    <ComponentArticle slug="card" title="Card"
       lede="A surface, not a frame. Header, title, description, optional media and actions separate with rhythm rather than nested borders. No state of its own."
     >
       <div className="not-typeset my-5">
         <CardDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/card" />
       </div>
 
       <h2>Composition</h2>
@@ -55,18 +47,11 @@ export default function CardPage() {
         a collection belongs in <code>CardGroup</code>.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for a record a reader scans in isolation: who, how far along, what is next.</li>
-        <li>Avoid nesting one card inside another; use <code>CardGroup</code> for collections.</li>
-        <li>Avoid putting a full data table inside a card; place the table directly on the page.</li>
-      </ul>
-
       <h2>Related</h2>
       <p>
         Composes with <code>Badge</code> for status and <code>Table</code> for dense lists. Surface
         and border values come from <a href="/docs/foundations/colors">Colors</a>.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

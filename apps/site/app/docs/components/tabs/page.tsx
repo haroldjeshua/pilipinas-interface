@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { TabsDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Tabs" };
 
 export default function TabsPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Tabs"
+    <ComponentArticle slug="tabs" title="Tabs"
       lede="Section navigation for peer views of one object. A shared pill slides between items; the selected panel follows immediately."
     >
       <div className="not-typeset my-5">
         <TabsDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/tabs" />
       </div>
 
       <h2>Composition</h2>
@@ -50,13 +42,6 @@ export default function TabsPage() {
         control.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for two to five peer views of the same record: details, requirements, status.</li>
-        <li>Avoid for steps in a transaction; use a stepper or the flow guidance in Research 05.</li>
-        <li>Avoid for page-level navigation; the main nav and sidebar own that job.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         <code>activeLabel</code> is the compact form for narrow panels. The list follows the shared
@@ -70,6 +55,6 @@ export default function TabsPage() {
         <a href="/docs/foundations/layout">Layout &amp; Spacing</a> covers the size ladder these tabs
         inherit.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

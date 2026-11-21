@@ -1,0 +1,121 @@
+// Short usage rules for the component pages. One line of use, then two
+// concrete do / don't calls. Kept here so the pages do not drift apart.
+
+export interface ComponentGuidance {
+  usage: string;
+  do: string;
+  dont: string;
+}
+
+export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
+  accordion: {
+    usage: "Long, scannable policy text where most readers need one section.",
+    do: "Keep triggers as short questions or noun phrases.",
+    dont: "Hide a required step or a download behind an accordion.",
+  },
+  badge: {
+    usage: "A status label scanned before the row is read.",
+    do: "Keep the text label and map your own status enum to a color.",
+    dont: "Use color alone, or put long sentences in a badge.",
+  },
+  banner: {
+    usage: "One advisory that affects everyone on the page.",
+    do: "Keep one primary action and let dismissal collapse the height.",
+    dont: "Stack banners or use one for field validation.",
+  },
+  breadcrumb: {
+    usage: "A locator in nested admin surfaces with real ancestor links.",
+    do: "Let the middle collapse on narrow panels.",
+    dont: "Repeat the main navigation or show the current page as a link.",
+  },
+  button: {
+    usage: "The one clear action in a region.",
+    do: "Use a specific label and the loading state for in-flight work.",
+    dont: "Put two primary buttons in one section or use active for selection.",
+  },
+  card: {
+    usage: "One record, tile or summary with a clear next step.",
+    do: "Use CardGroup for collections and make the card actionable only when needed.",
+    dont: "Nest cards or drop a full ledger inside one.",
+  },
+  checkbox: {
+    usage: "Independent items in a requirements list or consent row.",
+    do: "Pair it with FieldLabel and use indeterminate for partial select-all.",
+    dont: "Use it for mutually exclusive choices or immediate settings.",
+  },
+  "code-block": {
+    usage: "Short source or command snippets where the exact string matters.",
+    do: "Set a language label and keep lines short enough to read on a phone.",
+    dont: "Use it for prose or paste long transcripts into it.",
+  },
+  combobox: {
+    usage: "A large option set that needs search or a create row.",
+    do: "Inject verified data and keep the items array stable.",
+    dont: "Use it for three short options; use Select or Radio Group.",
+  },
+  "command-menu": {
+    usage: "One app-wide palette for navigation and actions.",
+    do: "Mount one instance at the root and bind mod+k there.",
+    dont: "Use it as a form control or mount two competing palettes.",
+  },
+  dialog: {
+    usage: "A short decision that needs the rest of the page to stop.",
+    do: "Give it a title and keep one primary action in the footer.",
+    dont: "Use it for validation or nest a second modal without a reason.",
+  },
+  field: {
+    usage: "Every text control that needs a label, help and an error.",
+    do: "Link the label and error to the control with htmlFor and aria-describedby.",
+    dont: "Use the placeholder as a label or show help and error together.",
+  },
+  popover: {
+    usage: "Compact contextual content anchored to one control.",
+    do: "Give it a title and keep the content short.",
+    dont: "Nest popovers or use one for validation text that must stay visible.",
+  },
+  progress: {
+    usage: "A task whose completion can be measured, or whose duration is unknown.",
+    do: "Name the bar and say what is being processed nearby.",
+    dont: "Move it backwards for effect or use it for a single button action.",
+  },
+  "radio-group": {
+    usage: "Mutually exclusive choices with labels that need more than a few words.",
+    do: "Keep every option visible and use value plus onValueChange.",
+    dont: "Use it for independent checks or more than seven options.",
+  },
+  "scroll-area": {
+    usage: "Nested overflow that needs a thin thumb and an edge hint.",
+    do: "Constrain the outer box and put scroll-fade on the viewport.",
+    dont: "Wrap short content or hide scrollable content without an affordance.",
+  },
+  select: {
+    usage: "A closed set where one value stays visible on the trigger.",
+    do: "Label it with FieldLabel and keep option values stable.",
+    dont: "Use it when the set is large enough to need search.",
+  },
+  skeleton: {
+    usage: "A loading placeholder where the layout is already known.",
+    do: "Keep a heading or status line so the region still makes sense.",
+    dont: "Show it for instant responses or leave it in place permanently.",
+  },
+  switch: {
+    usage: "A boolean preference that takes effect as soon as it changes.",
+    do: "Keep the label steady and name the setting, not the action.",
+    dont: "Use it for a form tick that only matters on submit.",
+  },
+  table: {
+    usage: "Wide ledgers that need scanning, selection and row actions.",
+    do: "Give each row an index and use Badge for status columns.",
+    dont: "Use it for tiny two-column layouts or expect a built-in sort API.",
+  },
+  tabs: {
+    usage: "Two to five peer views of the same record.",
+    do: "Share one idPrefix between the list and its panels.",
+    dont: "Use them for steps in a transaction or page-level navigation.",
+  },
+  tooltip: {
+    usage: "A short hint that names an icon or shows a shortcut.",
+    do: "Keep the control's accessible name even when a tooltip is present.",
+    dont: "Put links or validation text inside the bubble.",
+  },
+};

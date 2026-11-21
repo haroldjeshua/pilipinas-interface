@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { ScrollAreaDemo } from "./demo";
 
 export const metadata: Metadata = {
@@ -9,19 +8,13 @@ export const metadata: Metadata = {
 
 export default function ScrollAreaPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Scroll Area"
+    <ComponentArticle slug="scroll-area" title="Scroll Area"
       lede="A thin overlay scrollbar and an edge fade that hints at more content. Touch devices keep native momentum and rubber-banding."
     >
       <div className="not-typeset my-5">
         <ScrollAreaDemo />
       </div>
 
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/scroll-area" />
-      </div>
       <p>
         The install writes the component and appends the <code>.scroll-fade</code> and{" "}
         <code>.scroll-fade-x</code> mask utilities, the <code>@property --sf-start/--sf-end</code>{" "}
@@ -43,17 +36,11 @@ export default function ScrollAreaPage() {
         <li>The thumb reads the <code>--overlay</code> RGB triplet, so it adapts to both appearance modes without new tokens.</li>
       </ul>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for long ledgers, ordinances and logs that must scroll inside a panel.</li>
-        <li>Avoid wrapping short content; a nested scroll region is harder to use than a longer page.</li>
-      </ul>
-
       <h2>Related</h2>
       <p>
         Pair with <a href="/docs/components/table">Table</a> for long vertical lists. The thumb color
         is part of the <a href="/docs/foundations/colors">Colors</a> token set.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

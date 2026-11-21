@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { SkeletonDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Skeleton" };
 
 export default function SkeletonPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Skeleton"
+    <ComponentArticle slug="skeleton" title="Skeleton"
       lede="A quiet placeholder that holds the shape of content while it loads. It says where content will appear without inventing information."
     >
       <div className="not-typeset my-5">
         <SkeletonDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/skeleton" />
       </div>
 
       <h2>Composition</h2>
@@ -49,14 +41,6 @@ export default function SkeletonPage() {
         it as permanent decoration.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use when the layout is known and the wait is long enough to show a shape.</li>
-        <li>Use <a href="/docs/components/progress">Progress</a> when the amount completed is measurable.</li>
-        <li>Avoid for fast responses; a placeholder that flashes is more distracting than a wait.</li>
-        <li>Avoid inventing fake data in skeleton form that could be mistaken for real content.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         Set widths with relative classes so the placeholder follows the container. The default
@@ -69,6 +53,6 @@ export default function SkeletonPage() {
         <a href="/docs/components/progress">Progress</a> reports measurable work, and{" "}
         <a href="/docs/foundations/motion">Motion &amp; Transitions</a> covers reduced motion.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

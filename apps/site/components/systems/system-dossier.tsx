@@ -189,7 +189,11 @@ export function SystemDossier({ profile }: { profile: SystemProfile }) {
           ) : null}
         </nav>
       </article>
-      <OnThisPage items={TOC_ITEMS} />
+      <aside className="hidden w-56 shrink-0 self-start xl:block">
+        <div className="sticky top-8">
+          <OnThisPage items={TOC_ITEMS} />
+        </div>
+      </aside>
     </div>
   );
 }

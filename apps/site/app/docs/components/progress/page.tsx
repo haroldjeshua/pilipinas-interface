@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { ProgressDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Progress" };
 
 export default function ProgressPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Progress"
+    <ComponentArticle slug="progress" title="Progress"
       lede="Shows how much of a task is done, or that work is underway with no known duration. It reports state truthfully instead of faking completion."
     >
       <div className="not-typeset my-5">
         <ProgressDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/progress" />
       </div>
 
       <h2>Props</h2>
@@ -45,14 +37,6 @@ export default function ProgressPage() {
         percentage the only description, and do not announce every increment to a live region.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for a task with measurable steps: documents reviewed, steps completed, items uploaded.</li>
-        <li>Use the indeterminate form when the duration is genuinely unknown.</li>
-        <li>Avoid a progress bar for a single button action; use <a href="/docs/components/button">Button</a> with <code>loading</code>.</li>
-        <li>Avoid moving the bar backwards to manufacture suspense.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         The bar fills its container. Keep the label above it so narrow panels do not squeeze the
@@ -65,6 +49,6 @@ export default function ProgressPage() {
         <a href="/docs/components/skeleton">Skeleton</a> handles unknown layout, and{" "}
         <a href="/docs/components/button">Button</a> owns in-flight actions.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

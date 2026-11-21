@@ -21,6 +21,7 @@ const ORDER: PageEntry[] = [
   { href: "/docs/foundations/states", title: "States & Feedback" },
   { href: "/docs/foundations/motion", title: "Motion & Transitions" },
   { href: "/docs/foundations/expressions", title: "Expressions" },
+  { href: "/docs/components", title: "Components Overview" },
   { href: "/docs/components/accordion", title: "Accordion" },
   { href: "/docs/components/badge", title: "Badge" },
   { href: "/docs/components/banner", title: "Banner" },

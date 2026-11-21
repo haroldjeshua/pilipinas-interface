@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
+import { ComponentArticle } from "@/components/component-article";
 import { CommandMenuDemo } from "./demo";
 
 export const metadata: Metadata = { title: "Command Menu" };
 
 export default function CommandMenuPage() {
   return (
-    <DocsArticle
-      kicker="Components"
-      title="Command Menu"
+    <ComponentArticle slug="command-menu" title="Command Menu"
       lede="A search field over a list of actions. The input keeps focus while arrows move the highlight; Enter runs the row under it."
     >
       <div className="not-typeset my-5">
@@ -65,13 +63,6 @@ export default function CommandMenuPage() {
         bind the actual key combination on the control that performs the action.
       </p>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use for navigation and actions across a whole app, not for choosing a value in a form.</li>
-        <li>Use <a href="/docs/components/combobox">Combobox</a> when the user must pick a value from data.</li>
-        <li>Mount one global palette; multiple instances competing for <code>mod+k</code> fight the user.</li>
-      </ul>
-
       <h2>Responsive</h2>
       <p>
         The dialog inherits the <a href="/docs/components/dialog">Dialog</a> widths and the shared
@@ -85,6 +76,6 @@ export default function CommandMenuPage() {
         <a href="/docs/foundations/motion">Motion &amp; Transitions</a> explains why this particular
         popup has no open animation.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DocsArticle } from "@/components/docs-article";
-import { InstallCommand } from "@/components/copy-button";
+import { ComponentArticle } from "@/components/component-article";
 import { ComboboxDemo } from "./combobox-demo";
 import { LocationDemo } from "./location-demo";
 
@@ -10,15 +9,10 @@ export const metadata: Metadata = {
 
 export default function ComboboxPage() {
   return (
-    <DocsArticle kicker="Components" title="Combobox" lede="Type to filter, arrow to move, Enter to pick. The list opens in place; an empty query never becomes a dead end.">
+    <ComponentArticle slug="combobox" title="Combobox" lede="Type to filter, arrow to move, Enter to pick. The list opens in place; an empty query never becomes a dead end.">
 
       <div className="not-typeset my-5 max-w-xs">
         <ComboboxDemo />
-      </div>
-
-      <h2>Install</h2>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/combobox" />
       </div>
 
       <h2>Composition</h2>
@@ -38,13 +32,6 @@ export default function ComboboxPage() {
         <li><code>hideSelected</code>, <code>disabled</code>, <code>name</code>, <code>required</code>, <code>size</code>.</li>
       </ul>
 
-      <h2>Use and avoid</h2>
-      <ul>
-        <li>Use when the option set is large enough to search but small enough to enumerate: agencies, regions, categories.</li>
-        <li>For a closed set of three to seven, use <code>Select</code> or a segmented control instead.</li>
-        <li>Do not bundle stale PSGC data; inject a verified export from the consumer.</li>
-      </ul>
-
       <h2>For Philippine locations</h2>
       <p>
         Region, province, city and barangay selection from the PSGC hierarchy. Values come from a
@@ -60,6 +47,6 @@ export default function ComboboxPage() {
         ladder as the other controls. List rows use the <a href="/docs/foundations/colors">Colors</a> hover and
         selected fills.
       </p>
-    </DocsArticle>
+    </ComponentArticle>
   );
 }
