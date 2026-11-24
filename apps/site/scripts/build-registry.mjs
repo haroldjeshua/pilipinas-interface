@@ -312,7 +312,7 @@ const ITEMS = [
     description:
       "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",
     type: "registry:ui",
-    dependencies: ["motion"],
+    dependencies: ["motion", "sugar-high"],
     registryDependencies: [self("core"), self("button"), self("tooltip"), self("scroll-area")],
     files: [
       { path: "registry/default/ui/code-block.tsx", content: src("components/ui/code-block.tsx"), type: "registry:ui", target: "components/ui/code-block.tsx" },
