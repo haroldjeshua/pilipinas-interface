@@ -685,6 +685,19 @@
   border-color: rgb(198 161 59 / 0.25) !important;
 }
 
+/* PhilHealth declares light values only. They are used in both appearances:
+   ward white is the declared ground, and no dark palette is invented. */
+.system-theme-philhealth {
+  --system-accent: #0e5a72;
+  --system-accent-ink: #d8eef2;
+  --system-surface: #f7fafa;
+}
+
+.system-theme-philhealth [data-scene-stage] {
+  background: var(--system-surface) !important;
+  border-color: #dfe9e9 !important;
+}
+
 /* ── End system theme scopes ─────────────────────────────────────── */
 
 :where(.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {
