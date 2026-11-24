@@ -668,6 +668,23 @@
   --system-card: #1c2330;
 }
 
+/* Pilipinas declares a dark card-stock skin. It is used in both appearances:
+   no light palette is invented for a concept that has none. */
+.system-theme-pilipinas-gov,
+.dark .system-theme-pilipinas-gov {
+  --system-accent: #c6a13b;
+  --system-accent-ink: #101114;
+  --system-surface: #101114;
+  --system-card: #101114;
+}
+
+/* Tailwind utilities outrank the components layer, so the stage tint needs
+   to win explicitly over Scene's bg utility. */
+.system-theme-pilipinas-gov [data-scene-stage] {
+  background: var(--system-surface) !important;
+  border-color: rgb(198 161 59 / 0.25) !important;
+}
+
 /* ── End system theme scopes ─────────────────────────────────────── */
 
 :where(.typeset h1, .typeset h2, .typeset h3, .typeset h4, .typeset h5, .typeset h6):not(:where(.typeset .not-typeset, .typeset .not-typeset *)) {

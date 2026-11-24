@@ -51,7 +51,10 @@ export function Scene({
         ) : null}
       </header>
 
-      <div className="my-4 rounded-2xl border border-black/5 bg-[var(--surface-2)] p-4 sm:p-5 dark:border-white/10">
+      <div
+        data-scene-stage
+        className="my-4 rounded-2xl border border-black/5 bg-[var(--surface-2)] p-4 sm:p-5 dark:border-white/10"
+      >
         {prompt ? (
           <p className="mb-3 text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300">{prompt}</p>
         ) : null}
