@@ -54,7 +54,7 @@ export default function ImplementationsIndexPage() {
           </p>
         </Link>
 
-        <Link href="/implementation/pilipinas-gov" className={tileClass} aria-label="pilipinas.gov, in design">
+        <Link href="/implementation/pilipinas-gov" className={tileClass} aria-label="Pilipinas, in design">
           <div className="flex h-28 items-center gap-3 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
             <span className="inline-flex size-12 items-center justify-center rounded-xl bg-neutral-900 text-[18px] font-semibold text-neutral-100 dark:bg-neutral-100 dark:text-neutral-900">
               PI
@@ -64,12 +64,12 @@ export default function ImplementationsIndexPage() {
                 Under construction
               </p>
               <p className="text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-                The national portal. Built entirely from this registry.
+                An independent, conceptual public information experience.
               </p>
             </div>
           </div>
           <p className="mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
-            pilipinas.gov
+            Pilipinas
           </p>
           <p className="mt-0.5 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
             In design · built from the registry

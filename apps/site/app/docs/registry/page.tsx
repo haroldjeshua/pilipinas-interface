@@ -53,9 +53,9 @@ export default function RegistryPage() {
 
       <h2>Expressions</h2>
       <p>
-        Opt-in theme layers for PH.GOV and sector-style audiences. The default skin is Fluid
-        Functionalism; expressions layer civic semantics through <code>:root</code> and{" "}
-        <code>.dark</code> blocks without touching surfaces, typography or motion.
+        Opt-in layers for civic and sector-style audiences. The default skin stays unchanged;
+        expressions add civic semantics through <code>:root</code> and <code>.dark</code> blocks
+        without touching surfaces, typography or motion.
       </p>
       <div className="not-typeset my-4 flex flex-col gap-2">
         <InstallCommand command="npx shadcn@latest add @pilipinas/ph-gov-theme" />
@@ -73,7 +73,7 @@ export default function RegistryPage() {
       <h2>What the install does</h2>
       <ul>
         <li>
-          Writes <code>components/ui/{`{accordion,badge,banner,breadcrumb,button,card,checkbox,code-block,combobox,dialog,field,government-id-input,input,location-selector,radio-group,scroll-area,select,switch,table,tabs,textarea,tooltip}`}.tsx</code> into your project
+          Writes <code>components/ui/{`{accordion,alert,avatar,badge,banner,breadcrumb,button,card,checkbox,code-block,combobox,dialog,field,government-id-input,input,location-selector,popover,progress,radio-group,scroll-area,select,skeleton,switch,table,tabs,textarea,tooltip}`}.tsx</code> into your project
         </li>
         <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
         <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>

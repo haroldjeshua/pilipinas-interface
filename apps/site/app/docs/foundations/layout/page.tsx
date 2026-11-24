@@ -11,7 +11,7 @@ export default function LayoutPage() {
     <DocsArticle
       kicker="Foundation"
       title="Layout & Spacing"
-      lede="Space is a system, not a collection of magic numbers. PH-INT uses one spacing base, one size ladder for controls, and a small set of layout relationships that hold from phone to ledger."
+      lede="Space is a system, not a collection of magic numbers. Pilipinas Interface uses one spacing base, one size ladder for controls, and a small set of layout relationships that hold from phone to ledger."
     >
       <h2 id="spacing-scale">Spacing scale</h2>
       <p>
@@ -41,7 +41,7 @@ export default function LayoutPage() {
 
       <h2 id="primitives">Layout primitives</h2>
       <p>
-        PH-INT does not ship a layout grid component. Use the platform: normal document flow for
+        Pilipinas Interface does not ship a layout grid component. Use the platform: normal document flow for
         reading, flex for one-dimensional rows, and CSS grid for two-dimensional columns. Registry
         components only add behavior where a bare element is not enough.
       </p>

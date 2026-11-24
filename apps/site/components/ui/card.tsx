@@ -27,7 +27,7 @@ import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
 // ---------------------------------------------------------------------------
 // Card is shadcn/ui's compositional card — the same parts and `data-slot`
 // contract (Card, CardHeader, CardTitle, CardDescription, CardAction,
-// CardContent, CardFooter) — with PH-INT tokens on top: a surface one step
+// CardContent, CardFooter) — with Pilipinas Interface tokens on top: a surface one step
 // above its substrate, a weight-animated title, and a sibling CardGroup that
 // owns layout plus the fluid hover highlight that previews where a click lands.
 //

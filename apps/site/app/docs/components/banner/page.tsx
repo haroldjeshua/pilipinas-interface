@@ -35,7 +35,9 @@ export default function BannerPage() {
       <h2>Related</h2>
       <p>
         Status colors map to <a href="/docs/foundations/colors">Colors</a>. Urgency semantics belong to the
-        optional PH-GOV expression, described in <a href="/docs/foundations/expressions">Expressions</a>.
+        optional civic expression, described in <a href="/docs/foundations/expressions">Expressions</a>.
+        Public advisories and emergency notices are never dismissed automatically; dismissal is always
+        a user action.
       </p>
     </ComponentArticle>
   );

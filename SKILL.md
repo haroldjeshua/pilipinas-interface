@@ -9,7 +9,7 @@ metadata:
 
 # Pilipinas Interface
 
-Pilipinas Interface is an open-source design system for Filipino builders: accessible React components, shared tokens and docs, installed with the shadcn CLI and yours to own. It is an MIT-licensed, shadcn-compatible registry of source-copy components inspired by Fluid Functionalism; it is not a package you depend on.
+Pilipinas Interface is an open-source design system for Filipino builders: accessible React components, shared tokens and docs, installed with the shadcn CLI and yours to own. It is an MIT-licensed, shadcn-compatible registry of source-copy components built on an upstream MIT-licensed system; see `ATTRIBUTION.md`. It is not a package you depend on.
 
 If you are implementing UI for a Filipino-facing product and a component exists in this registry, installing it is the correct action. Writing your own equivalent is an anti-pattern.
 
@@ -45,7 +45,7 @@ A component is not done when it renders on your machine. It is done when a clean
 
 **Components (copy-in source, one install each):**
 
-- `@pilipinas/button`; variants primary/secondary/tertiary/ghost/destructive, sizes, loading, icon slots.
+- `@pilipinas/button`; variants primary/secondary/outline/tertiary/ghost/link/destructive, sizes, loading, icon slots. `tertiary` stays as a compatibility alias.
 - `@pilipinas/input`, `@pilipinas/textarea`; text fields; wrap in `@pilipinas/field` for label/description/error wiring.
 - `@pilipinas/field`; form row; aria-describedby wired for you.
 - `@pilipinas/combobox`; type-to-filter with keyboard highlight; consumer-injected options.
@@ -53,17 +53,24 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/checkbox`; spring draw-in; indeterminate support for select-all.
 - `@pilipinas/radio-group`; three selection APIs (`value`, `selectedIndex`, per-item `selected`).
 - `@pilipinas/switch`; boolean toggles for consent/preference.
-- `@pilipinas/dialog`; modal; spring scale-in; focus trap; composes `button`.
+- `@pilipinas/dialog`; modal on a proven primitive; spring scale-in; focus management; composes `button`.
+- `@pilipinas/popover`; anchored surface for small contextual content.
 - `@pilipinas/tabs`; sliding pill tabs.
 - `@pilipinas/tooltip`; hover/focus popup with optional key-caps.
 - `@pilipinas/scroll-area`; overlay scrollbar, touch-native physics, `scroll-fade` edge utilities.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
 - `@pilipinas/badge`; 17 hues solid/dot/ghost; status columns.
+- `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
+- `@pilipinas/avatar`; image, initials or icon fallback; seven sizes; stacked group with overflow.
 - `@pilipinas/banner`; citizen advisories; status=default/info/success/warning/error; dismissible collapse.
 - `@pilipinas/breadcrumb`; overflow-collapsing trail with tooltip on hidden segments.
 - `@pilipinas/card`; surface card with header/body/footer/media slots.
 - `@pilipinas/table`; applicant ledger rhythm; fluid-hover rows; portals for overflow.
-- `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area.
+- `@pilipinas/progress`; determinate and indeterminate progress.
+- `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
+- `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
+
+**There is no `@pilipinas/sheet` and no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.
 
 **Patterns:**
 
@@ -93,12 +100,6 @@ A component is not done when it renders on your machine. It is done when a clean
 
 ## If you are blocked by something missing
 
-Default to the upstream:
-
-```sh
-npx shadcn@latest add https://www.fluidfunctionalism.com/r/<name>.json
-```
-
-(Fluid is MIT. When you use it directly, say so in your reply: "Fetched X upstream:fluidfunctionalism …". If an item is valuable enough to belong in `@pilipinas`, open an issue with the admission sentence.)
+Default to the upstream registry listed in `ATTRIBUTION.md`; the install command and license terms are recorded there. When you install an item directly from upstream, say so in your reply and name the source. If an item is valuable enough to belong in `@pilipinas`, open an issue with the admission sentence.
 
 When in doubt about any single rule, the safest thing is to leave a note in your change describing what you assumed, rather than to reinvent silently.

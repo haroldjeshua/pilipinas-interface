@@ -4,9 +4,9 @@ import { SYSTEM_ORDER } from "@/lib/systems";
 import { SystemsSidebar } from "@/components/systems/systems-sidebar";
 
 /**
- * pilipinas.gov — the flagship placeholder. Honest by construction:
+ * Pilipinas — the flagship placeholder. Honest by construction:
  * nothing here is ratified; the dossier exists so the gallery tells the
- * whole story — one implementation in design, six sector directions proposed.
+ * whole story — one concept in design, six sector directions proposed.
  */
 export function PilipinasGovDossier() {
   const next = SYSTEM_ORDER[0];
@@ -18,7 +18,7 @@ export function PilipinasGovDossier() {
     >
       <SystemsSidebar />
       <article className="typeset min-w-0 w-full max-w-[880px]">
-        <h1 className="font-display">pilipinas.gov</h1>
+        <h1 className="font-display">Pilipinas</h1>
         <p className="!mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-neutral-400 dark:text-neutral-500">
           {PILIPINAS_GOV.agency}
         </p>
@@ -32,9 +32,10 @@ export function PilipinasGovDossier() {
             Under construction
           </span>
           <p className="text-[13px] leading-6 text-amber-950 dark:text-amber-100/90">
-            pilipinas.gov is in design. Scope, tone, and tokens are unratified, and nothing on
-            this page should be read as an official specification. This dossier is the placeholder
-            it grows into.
+            Pilipinas is a concept in design. Scope, tone, and tokens are unratified. It is an
+            independent, digital public information experience, not an official government website,
+            portal, service or agency. Nothing on this page should be read as an official
+            specification.
           </p>
         </div>
 
@@ -42,16 +43,15 @@ export function PilipinasGovDossier() {
         <p>
           Pilipinas Interface is the foundation. The registry, the tokens, the base components, the
           icons — they exist so that any Filipino builder, individual, NGO, startup, or agency, can
-          ship something honest without re-deriving accessibility and Filipino-first idioms from
-          scratch.
+          ship something honest without re-deriving accessibility and Filipino idioms from scratch.
         </p>
         <p>
-          pilipinas.gov is the first planned implementation of that foundation: a public national
-          portal built entirely from the same blocks every consumer of this registry installs. It is
-          the proof that a large, high-stakes, citizen-facing use case can run on the open registry
-          — and the forcing function that will expose anywhere the base components strain at
-          national scale. When that happens, the fix lands back here, in the public registry, not in
-          a private fork.
+          Pilipinas is the first planned implementation of that foundation: an independent,
+          conceptual public information experience built from the same blocks every consumer of this
+          registry installs. It is a way to test a large, high-stakes, reader-facing use case on the
+          open registry — and a forcing function that exposes where the base components strain at
+          scale. When that happens, the fix lands back here, in the public registry, not in a
+          private fork. Its eventual domain stays outside government namespaces.
         </p>
 
         <h2 id="what-this-will-be" className="scroll-mt-16">What this will be</h2>
@@ -61,8 +61,8 @@ export function PilipinasGovDossier() {
         </p>
         <ul>
           <li>
-            <strong>One doorway.</strong> A single, legible front door to national services —
-            search-first, low-ceremony, no account wall for public information.
+            <strong>One doorway.</strong> A single, legible place to read and find public
+            information — search-first, low-ceremony, no account wall.
           </li>
           <li>
             <strong>Built from the open registry.</strong> Components from{" "}
@@ -78,7 +78,7 @@ export function PilipinasGovDossier() {
             everywhere else.
           </li>
           <li>
-            <strong>Reciprocal.</strong> Every component gap the portal finds in this registry gets
+            <strong>Reciprocal.</strong> Every component gap the concept finds in this registry gets
             fixed upstream, in the open — that is the whole operating principle.
           </li>
         </ul>
@@ -86,13 +86,13 @@ export function PilipinasGovDossier() {
         {/* Illustrative panels — explicitly not the brand */}
         <div className="not-typeset my-6">
           <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
-            Illustrative only. Not the portal&apos;s final tokens.
+            Illustrative only. Not the concept&apos;s final tokens.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="overflow-hidden rounded-xl border border-neutral-800 bg-[#101114]">
               <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
                 <span className="size-2 rounded-full bg-[#C6A13B]" />
-                <span className="font-mono text-[10px] text-neutral-400">pilipinas.gov</span>
+                <span className="font-mono text-[10px] text-neutral-400">pilipinas.harv.computer</span>
               </div>
               <div className="p-4">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C6A13B]">
@@ -109,7 +109,7 @@ export function PilipinasGovDossier() {
             <div className="overflow-hidden rounded-xl border border-neutral-800 bg-[#101114]">
               <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
                 <span className="size-2 rounded-full bg-[#C6A13B]" />
-                <span className="font-mono text-[10px] text-neutral-400">pilipinas.gov</span>
+                <span className="font-mono text-[10px] text-neutral-400">pilipinas.harv.computer</span>
               </div>
               <div className="p-4">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C6A13B]">
@@ -133,9 +133,9 @@ export function PilipinasGovDossier() {
               Exists today
             </p>
             <ul className="mt-2 list-disc pl-4 text-[12px] leading-6 text-neutral-700 dark:text-neutral-300">
-              <li>The open registry — 24 installable items</li>
+              <li>The open registry — 29 items, core included</li>
               <li>Base components, tokens, icons, docs</li>
-              <li>Expressions layer (PH-GOV expression included)</li>
+              <li>Expressions layer (the opt-in civic expression included)</li>
               <li>This documentation site, dogfooding both</li>
             </ul>
           </div>
@@ -144,28 +144,28 @@ export function PilipinasGovDossier() {
               Not yet
             </p>
             <ul className="mt-2 list-disc pl-4 text-[12px] leading-6 text-neutral-500 dark:text-neutral-400">
-              <li>Ratified pilipinas.gov tokens and brand</li>
+              <li>Ratified Pilipinas tokens and brand</li>
               <li>Public launch, hosting, or availability</li>
               <li>Ratified service scope and IA</li>
-              <li>Registry-parity guarantees for the portal build</li>
+              <li>Registry-parity guarantees for the concept build</li>
             </ul>
           </div>
         </div>
 
         <h2 id="until-then" className="scroll-mt-16">Until then</h2>
-        <p>Everything the portal will be built from exists today, openly:</p>
+        <p>Everything the concept will be built from exists today, openly:</p>
         <ul>
           <li>
             <Link href="/docs/foundations/get-started">Get started</Link> — install the CLI and your first
             component in five minutes.
           </li>
           <li>
-            <Link href="/docs/foundations/expressions">Expressions</Link> — the opt-in PH-GOV theme
-            layer that becomes the portal&apos;s starting palette.
+            <Link href="/docs/foundations/expressions">Expressions</Link> — the opt-in civic theme
+            layer that becomes the concept&apos;s starting palette.
           </li>
           <li>
             <Link href="/systems">Systems</Link> — six sector directions proposed for the agencies
-            the portal will link to.
+            the concept will link to.
           </li>
           <li>
             <Link href="/docs/registry">The registry</Link> — every item, every constraint, in the

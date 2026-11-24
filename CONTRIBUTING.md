@@ -19,7 +19,7 @@ If you cannot say it plainly; with a concrete use case, not a vibe; the change d
 
 ## What we do not accept
 
-- Bulk re-publishes of upstream Fluid Functionalism items without a Philippine-context justification (see the one-sentence rule).
+- Bulk re-publishes of upstream items without a Philippine-context justification (see the one-sentence rule).
 - Breaking the registry contract (`public/r/*.json` shape, `@pilipinas/*` names) without a migration plan.
 - Claims in component docs that outrun reality (measured numbers you did not measure, benchmarks you did not run).
 

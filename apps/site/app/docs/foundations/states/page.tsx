@@ -11,7 +11,7 @@ export default function StatesPage() {
     <DocsArticle
       kicker="Foundation"
       title="States & Feedback"
-      lede="An interface has to say where it is, what happened, and what a person can do next. PH-INT names those conditions once so components and patterns do not invent their own."
+      lede="An interface has to say where it is, what happened, and what a person can do next. Pilipinas Interface names those conditions once so components and patterns do not invent their own."
     >
       <h2 id="vocabulary">The vocabulary</h2>
       <p>
