@@ -62,6 +62,29 @@ export default function MotionPage() {
         <li><strong>Stagger</strong> is 30&ndash;80ms between related rows when several enter together.</li>
       </ul>
 
+      <h2 id="composition">Overlays and loading</h2>
+      <p>
+        Overlays and loading states compose the tiers above; they do not invent a new timing
+        language. <code>Dialog</code> enters and exits its backdrop and panel with{" "}
+        <code>spring.slow</code>. A close holds the portal mounted until the exit finishes, with a
+        fallback timer derived from the tier's exit duration. That is why a dialog never snaps shut
+        when the tab is throttled.
+      </p>
+      <p>
+        <code>spring.moderate</code> is critically damped: it lands without overshoot. The tier is
+        intended for short travel and panels that must settle precisely. <code>Popover</code> stays
+        lighter, using a short CSS opacity and transform transition rather than a spring. A future
+        drawer or sheet should start from <code>moderate</code>, not from a new motion primitive.
+      </p>
+      <p>
+        Loading motion describes real state. <code>Skeleton</code> pulses while the shape is known
+        and stops under reduced motion. <code>Progress</code> moves its fill with a 300ms width
+        transition, the upper bound of the UI range; an indeterminate bar pulses and stops under
+        reduced motion. <code>Banner</code> composes tiers for its height collapse instead of
+        adding a separate timing value. None of these states should be faked to imply speed, and a
+        loading delay is not a reason to add a splash screen to an informational page.
+      </p>
+
       <h2 id="appropriateness">Appropriate and inappropriate</h2>
       <ul>
         <li>Animate a panel opening from its trigger; do not scale a popover from the viewport center.</li>
@@ -90,7 +113,9 @@ export default function MotionPage() {
       <h2 id="related">Related</h2>
       <p>
         See <a href="/docs/components/accordion">Accordion</a>,{" "}
-        <a href="/docs/components/banner">Banner</a> and{" "}
+        <a href="/docs/components/banner">Banner</a>,{" "}
+        <a href="/docs/components/progress">Progress</a>,{" "}
+        <a href="/docs/components/skeleton">Skeleton</a> and{" "}
         <a href="/docs/components/scroll-area">Scroll Area</a> for motion in components,{" "}
         <a href="/docs/foundations/states">States &amp; Feedback</a> for when a state should simply
         appear, and the PhilSys <a href="/systems/philsys/foundations/motion">motion delta</a> for a
