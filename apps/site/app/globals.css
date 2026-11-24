@@ -643,7 +643,7 @@
 }
 
 /* ── System theme scopes ───────────────────────────────────────────
-   Scoped to `.system-theme-<slug>` only — PH-INT base tokens (`--surface-*`,
+   Scoped to `.system-theme-<slug>` only — Pilipinas Interface base tokens (`--surface-*`,
    `--focus-ring`, etc.) remain untouched so /docs and every other route are
    unaffected. Systems layer their delta on top, with their own accent
    for primary actions and status ink. */
@@ -1087,7 +1087,7 @@
     inherits: false;
     initial-value: 1;}
 
-/* ── PH-INT preferences ─────────────────────────────────────────────
+/* ── Pilipinas Interface preferences ─────────────────────────────────────────────
    Every customization dimension resolves to a centralized token here.
    Components keep reading the same semantic tokens; nothing branches on a
    preference in component code. The inline bootstrap in layout.tsx writes the

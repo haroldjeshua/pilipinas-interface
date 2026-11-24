@@ -14,7 +14,7 @@ export default function ExpressionsPage() {
     >
       <h2 id="what-is-an-expression">What an expression is</h2>
       <p>
-        PH-INT keeps one neutral base. An expression adds CSS variables in a subtree. It is not a
+        Pilipinas Interface keeps one neutral base. An expression adds CSS variables in a subtree. It is not a
         new component library, a flag recoloring, or an agency brand guide.
       </p>
       <p>

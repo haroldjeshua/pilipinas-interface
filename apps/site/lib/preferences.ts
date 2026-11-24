@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// PH-INT preferences — one small, persisted object that drives the existing
+// Pilipinas Interface preferences — one small, persisted object that drives the existing
 // token/architecture seams. It does not invent a second theme system:
 //
 //   appearance  -> `.dark` + `color-scheme` (the inline bootstrap in layout.tsx)
@@ -42,7 +42,7 @@ export interface Preferences {
 
 export type PreferenceKey = keyof Preferences;
 
-/** Sensible defaults: follow the OS, keep the PH-INT baseline untouched. */
+/** Sensible defaults: follow the OS, keep the Pilipinas Interface baseline untouched. */
 export const DEFAULT_PREFERENCES: Preferences = {
   appearance: "system",
   density: "default",

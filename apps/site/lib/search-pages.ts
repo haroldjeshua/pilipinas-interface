@@ -31,7 +31,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/foundations/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
   { value: "/docs/foundations/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
   { value: "/docs/foundations/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
-  { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in PH-GOV theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "ph-gov", "sector", "expression"] },
+  { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in civic theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "civic", "sector", "expression"] },
 
   // — Components —
   { value: "/docs/components", label: "Components Overview", description: "Browse the reusable building blocks", group: "Components", keywords: ["catalog", "components", "index"] },
@@ -61,7 +61,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/tooltip", label: "Tooltip", description: "Short hint on hover or focus", group: "Components", keywords: ["hint", "hover", "shortcut"] },
 
   // — Systems —
-  { value: "/systems/pilipinas-gov", label: "pilipinas.gov", description: "The national portal — first implementation, under construction", group: "Systems", keywords: ["pilipinas.gov", "national portal", "ph-gov", "implementation"] },
+  { value: "/systems/pilipinas-gov", label: "Pilipinas", description: "Independent, conceptual public information experience — in design", group: "Systems", keywords: ["pilipinas", "public information", "concept", "implementation"] },
   { value: "/systems/philsys", label: "PhilSys", description: "National ID dossier — card stock, seal ink, bayad gold", group: "Systems", keywords: ["national id", "ephilid", "psa", "ra 11055"] },
   { value: "/systems/philhealth", label: "PhilHealth", description: "Clinical calm for contributions and claims", group: "Systems", keywords: ["health", "claims", "coverage", "ra 11223"] },
   { value: "/systems/pagibig", label: "Pag-IBIG Fund", description: "Aspirational homeward-bound savings and housing", group: "Systems", keywords: ["hdmf", "housing", "loan", "ra 9679"] },

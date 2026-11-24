@@ -152,7 +152,7 @@ export default function DocsIndexPage() {
 
       <h2 id="why">Why these docs are public</h2>
       <p>
-        PH-INT is built against the source it ships. Every token, component and rule here is meant to
+        Pilipinas Interface is built against the source it ships. Every token, component and rule here is meant to
         be copied, read and changed by the people using it.
       </p>
     </DocsArticle>

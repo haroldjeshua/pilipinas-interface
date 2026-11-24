@@ -17,7 +17,7 @@ Early. `@pilipinas/*` ships registry items (components + `core` runtime) includi
 
 - Copy-in, never a dependency. Registry/source hybrid; no npm packages unless real use justifies one.
 - Filipino builders first; Philippine public-service context is a consumer, not the project's skin.
-- Built on [Fluid Functionalism](https://www.fluidfunctionalism.com/) (MIT, Micka Touillaud); see [ATTRIBUTION.md](./ATTRIBUTION.md).
+- Built on an upstream MIT-licensed component system; see [ATTRIBUTION.md](./ATTRIBUTION.md) for the full notice.
 
 ## Working files
 

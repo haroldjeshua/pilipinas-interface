@@ -77,7 +77,7 @@ export default function Research02ContrastPage() {
       <h2>Cited by</h2>
       <ul>
         <li><Link href="/docs/components/banner">Banner</Link>; high-contrast warning/error fills calibrated for outdoor readability.</li>
-        <li><Link href="/docs/foundations/expressions">Expressions</Link>; the PH-GOV urgency family inherits these floors.</li>
+        <li><Link href="/docs/foundations/expressions">Expressions</Link>; the optional civic urgency family inherits these floors.</li>
         <li><Link href="/research/01-context">01; Filipino Digital Context</Link>; the device nit baseline this calibration assumes.</li>
       </ul>
       <p className="text-[12px] text-neutral-500">Source: initial-vision, content/research/02-color-contrast-outdoor.mdx (2026-06-16, status draft).</p>

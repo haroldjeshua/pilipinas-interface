@@ -52,7 +52,7 @@ export default function SystemsIndexPage() {
       <p className="mt-2 max-w-[68ch] text-[13px] text-neutral-500 dark:text-neutral-400">
         Looking for a real implementation?{" "}
         <Link href="/implementation" className="underline underline-offset-2">
-          See what&rsquo;s being built with PH-INT
+          See what&rsquo;s being built with Pilipinas Interface
         </Link>
         .
       </p>

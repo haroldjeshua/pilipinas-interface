@@ -4,7 +4,7 @@ Settled decisions for `/systems`. Enforced; not a wish list.
 
 ## Definition
 
-A **system** in `/systems` is a documented expression of the base PH-INT foundation for one context: tokens, tone, rules and scenes that dress the same registry components for one doorway.
+A **system** in `/systems` is a documented expression of the base Pilipinas Interface foundation for one context: tokens, tone, rules and scenes that dress the same registry components for one doorway.
 
 Two boundaries, both enforced:
 
@@ -19,7 +19,7 @@ Two boundaries, both enforced:
 | Docs | `/docs` | Would it exist no matter which skin is applied? |
 | Systems | `/systems` | Would it change if you swapped the tokens and the voice? |
 | Patterns | `/patterns` | Is it a recurring problem, independent of one agency's look? |
-| Implementation | `/implementation` | Is it a real thing built or being built with PH-INT? |
+| Implementation | `/implementation` | Is it a real thing built or being built with Pilipinas Interface? |
 | Research | `/research` | Is it an argument or a finding, not a UI artifact? |
 
 Rule of thumb: docs is what the parts are; patterns is how parts recur; systems is how the parts feel in one doorway; implementation is who shipped it; research is why.
@@ -111,7 +111,7 @@ Phase 5 — agent affordances last: copy prompt → Markdown route if cheap → 
 ## Settled decisions
 
 - Nav stays "Systems"; definition line on the index page.
-- `pilipinas.gov` remains in `/systems` as the flagship "First implementation — under construction" dossier; its foundations/tokens get built later; only when the portal ships does it move to `/implementation`.
+- **Pilipinas** is the flagship "First implementation — under construction" dossier at `/implementation/pilipinas-gov`, with a permanent redirect from the old `/systems` path. It is an independent, conceptual digital public information experience, not an official government portal, service or agency, and its domain direction stays outside government namespaces. Its foundations and tokens are not ratified; nothing moves to a shipped state until the concept is real. Route-slug and expression-name changes are separate decisions.
 - Signature-rule element is **opt-in**, per system, one line if a system genuinely has one; never a required field, foundation page or prompt.
 - Scene language: mixed English/Filipino per scene; tag `FIL`/`EN`/`MIX` subtly.
 - Crafts attached to systems come first (typography, contrast, iconography, motion) — the other routes (Research, Implementation) can follow.

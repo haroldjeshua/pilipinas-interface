@@ -39,7 +39,7 @@ function Window({
 
 const WINDOWS: Record<string, ReactNode> = {
   "pilipinas-gov": (
-    <Window title="services.pilipinas.gov">
+    <Window title="pilipinas.harv.computer">
       <div className="flex h-6 items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-50 px-1.5">
         <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neutral-400"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
         <span className="text-[9px] text-neutral-400">Search services…</span>

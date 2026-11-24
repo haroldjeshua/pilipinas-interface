@@ -308,7 +308,7 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
                 ? "[&_pre]:whitespace-pre-wrap [&_pre]:break-words"
                 : "[&_pre]:whitespace-pre",
               // Token colors. Scoped to the block so page text is untouched,
-              // and remapped to PH-INT roles where one already exists.
+              // and remapped to Pilipinas Interface roles where one already exists.
               "sh-theme [--sh-keyword:var(--code-keyword)] [--sh-identifier:var(--code-identifier)] [--sh-class:var(--code-class)] [--sh-string:var(--code-string)] [--sh-comment:var(--code-comment)] [--sh-sign:var(--code-sign)] [--sh-property:var(--code-property)] [--sh-entity:var(--code-entity)] [--sh-jsxliterals:var(--code-jsx)] [--sh-space:currentColor]"
             )}
           >
