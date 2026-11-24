@@ -1,6 +1,6 @@
 # PhilHealth scene proposal: Phase 4
 
-Status: **Proposed, deferred.** No scenes have been built. The five moments below are kept as the working scene template; `systems-brief.md` records the decision to build the first scene foundation on Pilipinas instead. The next sector rolls out only after its scene list is confirmed and its delta is real.
+Status: **Built.** The five moments below ship on `/systems/philhealth`, adapted from the Pilipinas scene foundation. The scene scope uses only the light values declared in `lib/systems/philhealth.ts`, including ward white as the stage in both appearances. No dark palette is invented. The template was confirmed in `systems-brief.md` before the build.
 
 ## Source
 

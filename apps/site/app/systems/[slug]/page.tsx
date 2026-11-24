@@ -4,6 +4,7 @@ import { SYSTEM_ORDER, getSystem } from "@/lib/systems";
 import { SystemDossier } from "@/components/systems/system-dossier";
 import { EntrySystemShell } from "@/components/systems/entry-system-shell";
 import { Scene } from "@/components/systems/scene";
+import { SystemTheme } from "@/components/systems/system-theme";
 import { philsys } from "@/lib/systems/philsys";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
@@ -151,6 +152,96 @@ async function PhilSysEntry() {
   );
 }
 
+async function PhilHealthEntry() {
+  return (
+    <EntrySystemShell slug="philhealth">
+      <SystemTheme slug="philhealth">
+        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
+          PhilHealth · RA 11223 · Proposed
+        </p>
+        <h1 className="font-display">PhilHealth</h1>
+        <p className="lede">Clinical calm for the contribution-and-claim ledger.</p>
+        <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
+          Money in, benefits out, legible at every step.
+        </p>
+
+        <Scene
+          id="coverage"
+          label="Coverage"
+          caption="The one-line answer before any table."
+          footer={{ meta: "Checked just now", actions: [{ label: "View details", emphasis: "default" }] }}
+          rule="Answer the question in one sentence before showing a table."
+        >
+          <div className="space-y-3">
+            <p className="text-[16px] font-semibold text-neutral-900 dark:text-neutral-100">
+              You are covered until Dec 2026.
+            </p>
+            <Badge size="compact" color="emerald" variant="solid">Active</Badge>
+          </div>
+        </Scene>
+
+        <Scene
+          id="premiums"
+          label="Money in"
+          caption="A contribution row that reads as a ledger."
+          footer={{ meta: "Last 6 months" }}
+          rule="Every peso figure says what kind it is: premium, balance or benefit ceiling."
+        >
+          <div className="flex items-center justify-between gap-3 py-1 text-[13px]">
+            <span className="text-neutral-700 dark:text-neutral-300">Regular contribution · Nov 2026</span>
+            <span className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">₱ 400.00 / month</span>
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-500">Premium, not a balance</p>
+        </Scene>
+
+        <Scene
+          id="claim"
+          label="Claim status"
+          caption="No accounting codes out loud."
+          footer={{ meta: "Updated today" }}
+          rule="A status is an icon and a human sentence, never a raw code."
+        >
+          <div className="space-y-3">
+            <p className="text-[13px] leading-6 text-neutral-800 dark:text-neutral-200">
+              We are checking your documents. This usually takes a few days.
+            </p>
+            <Badge size="compact" color="amber" variant="dot">In review</Badge>
+          </div>
+        </Scene>
+
+        <Scene
+          id="verify"
+          label="Verify dependents"
+          caption="A fixable state, not a warning."
+          footer={{
+            meta: "2 dependents pending",
+            actions: [{ label: "Upload documents", emphasis: "signature" }],
+          }}
+          rule="Pending is amber and fixable, never scarlet. Keep the hint inline."
+        >
+          <Field>
+            <FieldLabel htmlFor="ph-pin">PhilHealth ID number (PIN)</FieldLabel>
+            <Input id="ph-pin" placeholder="12 3456 7890 01" />
+            <FieldDescription>The number on your membership card, not your TIN.</FieldDescription>
+          </Field>
+        </Scene>
+
+        <Scene
+          id="at-desk"
+          label="At the desk"
+          caption="Legible from a hospital hallway."
+          footer={{ meta: "Admissions · 3F" }}
+          rule="One reassuring line per page, never applied to legal or official text."
+        >
+          <p className="font-serif text-[20px] italic leading-8 text-neutral-900 dark:text-neutral-100">
+            You are covered.
+          </p>
+        </Scene>
+      </SystemTheme>
+    </EntrySystemShell>
+  );
+}
+
 export default async function SystemDossierPage({
   params,
 }: {
@@ -158,6 +249,7 @@ export default async function SystemDossierPage({
 }) {
   const { slug } = await params;
   if (slug === "philsys") return <PhilSysEntry />;
+  if (slug === "philhealth") return <PhilHealthEntry />;
   const profile = getSystem(slug);
   if (!profile) notFound();
   return <SystemDossier profile={profile} />;
