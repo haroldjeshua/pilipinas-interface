@@ -75,6 +75,7 @@ A component is not done when it renders on your machine. It is done when a clean
 **Patterns:**
 
 - `@pilipinas/location-selector`; PSGC-aware cascading address input (region → province → city → barangay). Consumer-injected PSA data; Filipino-first labels; `dataCurrency` display. **Do not** invent PSGC codes below region 13 (NCR) or region 01–17.
+- `@pilipinas/government-id-input`; government ID selection with inline format hints and validation. Consumer-injected type list; Filipino-first labels; aria-wired hints. Never assume a uniform ID format.
 
 **Expressions (opt-in, not default):**
 
@@ -94,6 +95,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - Never edit `apps/site/public/r/*.json` or `apps/site/public/r/**/*.css` by hand. Fix the source (`apps/site/components/|components/ui/|lib/|hooks/`), then `node apps/site/scripts/build-registry.mjs`.
 - Always run `node apps/site/scripts/smoke-install.mjs <item>` after any registry-item change. If the fresh project fails `tsc` or `next build`, the item does not ship.
 - Additive changes to `core` require updating `SHARED_FILES` in the generator and rebuilding.
+- Run `npm run check:drift` from `apps/site` after any registry, docs inventory or skill inventory change. It catches undeclared imports and names that have fallen out of sync.
 - No global re-inheritance shenanigans; the registry's items must each work standalone in a fresh project.
 - New components go through one full cycle: build → `node scripts/build-registry.mjs` → `node scripts/smoke-install.mjs <name>` → manual test of the docs page in a browser → commit.
 - Do not touch `initial-vision`, `ph-int-design-system`, or `phase-*` branches. Everything ships from `main`.

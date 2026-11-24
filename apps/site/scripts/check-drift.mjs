@@ -1,0 +1,131 @@
+// Pilipinas Interface — drift guard.
+// Catches the three facts that have drifted in this repo before:
+//   1. a component imports a package its registry item never declares
+//      (code-block shipped without `sugar-high` in its dependencies)
+//   2. SKILL.md lists an inventory that disagrees with registry.json
+//   3. a docs component page exists with no registry item, or a registry
+//      item has no docs page and no declared home elsewhere
+//
+// Usage: node scripts/check-drift.mjs
+// No dependencies. Reads generated artifacts only; never edits them.
+
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+
+const ROOT = resolve(import.meta.dirname, "..");
+const REPO = resolve(ROOT, "..", "..");
+const R_DIR = resolve(ROOT, "public", "r");
+const readRepo = (rel) => readFileSync(resolve(REPO, rel), "utf-8");
+
+const index = JSON.parse(readFileSync(resolve(R_DIR, "registry.json"), "utf-8"));
+const byName = new Map(index.items.map((item) => [item.name, item]));
+
+const findings = [];
+const flag = (check, message) => findings.push({ check, message });
+
+// Packages every consumer project already has. Declaring these per item
+// would be noise; the smoke harness installs the same baseline.
+const HOST_PACKAGES = new Set(["react", "react-dom", "next"]);
+
+// Docs pages intentionally outside the component catalog.
+const SITE_ONLY_DOCS = new Set(["command-menu"]);
+
+// Registry items documented somewhere other than /docs/components/<name>.
+const DOCUMENTED_ELSEWHERE = new Map([
+  ["core", "/docs/registry"],
+  ["input", "/docs/components/field"],
+  ["textarea", "/docs/components/field"],
+  ["location-selector", "/patterns/ph-address-input"],
+  ["government-id-input", "/patterns/government-id-input"],
+  ["ph-gov-theme", "/docs/foundations/expressions"],
+]);
+
+// ---------------------------------------------------------------------------
+// 1. Declared dependencies vs. bare imports in shipped source.
+// ---------------------------------------------------------------------------
+
+const packageOf = (specifier) => {
+  if (specifier.startsWith("@")) return specifier.split("/").slice(0, 2).join("/");
+  return specifier.split("/")[0];
+};
+
+const importPattern = /(?:from\s*|import\s*\(|require\s*\()\s*["']([^"']+)["']/g;
+
+function declaredWithDependencies(itemName) {
+  const allowed = new Set();
+  const seen = new Set();
+  const visit = (name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const item = byName.get(name);
+    if (!item) return;
+    for (const dep of item.dependencies ?? []) allowed.add(packageOf(dep));
+    for (const url of item.registryDependencies ?? []) {
+      visit(url.split("/").pop().replace(/\.json$/, ""));
+    }
+  };
+  visit(itemName);
+  return allowed;
+}
+
+for (const item of index.items) {
+  const detail = JSON.parse(readFileSync(resolve(R_DIR, `${item.name}.json`), "utf-8"));
+  const allowed = declaredWithDependencies(item.name);
+  const imports = new Set();
+  for (const file of detail.files ?? []) {
+    for (const match of (file.content ?? "").matchAll(importPattern)) {
+      const specifier = match[1];
+      if (specifier.startsWith("@/") || specifier.startsWith(".") || specifier.startsWith("node:")) continue;
+      imports.add(packageOf(specifier));
+    }
+  }
+  for (const name of imports) {
+    if (HOST_PACKAGES.has(name) || allowed.has(name)) continue;
+    flag("dependencies", `${item.name}: imports "${name}" but no item in its dependency chain declares it`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2. SKILL.md inventory vs. registry inventory.
+// ---------------------------------------------------------------------------
+
+const skillNames = new Set();
+for (const line of readRepo("SKILL.md").split(/\r?\n/)) {
+  // The skill names non-items in a negative statement; those are not inventory.
+  if (/there is no/i.test(line)) continue;
+  for (const match of line.matchAll(/@pilipinas\/([a-z0-9-]+)/g)) skillNames.add(match[1]);
+}
+for (const name of skillNames) {
+  if (!byName.has(name)) flag("skill", `SKILL.md lists @pilipinas/${name}, which is not in the registry`);
+}
+for (const name of byName.keys()) {
+  if (!skillNames.has(name)) flag("skill", `registry item "${name}" is missing from SKILL.md`);
+}
+
+// ---------------------------------------------------------------------------
+// 3. Docs component pages vs. registry inventory.
+// ---------------------------------------------------------------------------
+
+const docsSlugs = readdirSync(resolve(ROOT, "app", "docs", "components"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+
+for (const slug of docsSlugs) {
+  if (byName.has(slug) || SITE_ONLY_DOCS.has(slug)) continue;
+  flag("docs", `/docs/components/${slug} has no matching registry item and is not marked site-only`);
+}
+for (const name of byName.keys()) {
+  if (docsSlugs.includes(name) || DOCUMENTED_ELSEWHERE.has(name)) continue;
+  flag("docs", `registry item "${name}" has no docs page and no documented home`);
+}
+
+// ---------------------------------------------------------------------------
+// Report.
+// ---------------------------------------------------------------------------
+
+if (findings.length) {
+  console.error(`drift detected (${findings.length}):`);
+  for (const { check, message } of findings) console.error(`  [${check}] ${message}`);
+  process.exit(1);
+}
+console.log(`drift guard OK — ${index.items.length} registry items, ${docsSlugs.length} component pages, ${skillNames.size} skill names`);
