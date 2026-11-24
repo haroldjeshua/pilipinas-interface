@@ -223,7 +223,8 @@
       "description": "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",
       "type": "registry:ui",
       "dependencies": [
-        "motion"
+        "motion",
+        "sugar-high"
       ],
       "registryDependencies": [
         "https://pilipinas-interface.vercel.app/r/core.json",
