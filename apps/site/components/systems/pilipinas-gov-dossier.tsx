@@ -2,6 +2,11 @@ import Link from "next/link";
 import { PILIPINAS_GOV } from "@/lib/systems/pilipinas-gov";
 import { SYSTEM_ORDER } from "@/lib/systems";
 import { SystemsSidebar } from "@/components/systems/systems-sidebar";
+import { SystemTheme } from "@/components/systems/system-theme";
+import { Scene } from "@/components/systems/scene";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 
 /**
  * Pilipinas — the flagship placeholder. Honest by construction:
@@ -18,6 +23,7 @@ export function PilipinasGovDossier() {
     >
       <SystemsSidebar />
       <article className="typeset min-w-0 w-full max-w-[880px]">
+        <SystemTheme slug="pilipinas-gov">
         <h1 className="font-display">Pilipinas</h1>
         <p className="!mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-neutral-400 dark:text-neutral-500">
           {PILIPINAS_GOV.agency}
@@ -53,6 +59,122 @@ export function PilipinasGovDossier() {
           scale. When that happens, the fix lands back here, in the public registry, not in a
           private fork. Its eventual domain stays outside government namespaces.
         </p>
+
+        <h2 id="scenes" className="scroll-mt-16">Scenes</h2>
+        <p>
+          Five moments form the foundation. Each is a proposed shape the sector dossiers can adapt.
+          Every record below is illustrative: no real service, document, office or member is
+          represented.
+        </p>
+
+        <Scene
+          id="front-door"
+          label="Front door"
+          caption="Public information without an account wall."
+          footer={{
+            meta: "Checked just now",
+            actions: [{ label: "Browse information", emphasis: "signature" }],
+          }}
+          rule="Search first. One doorway, no sign-in for public information."
+        >
+          <Field>
+            <FieldLabel htmlFor="p-search">What are you looking for?</FieldLabel>
+            <Input id="p-search" placeholder="Search public information" />
+            <FieldDescription>Advisories, directories, documents and service guides.</FieldDescription>
+          </Field>
+        </Scene>
+
+        <Scene
+          id="advisory"
+          label="Advisory"
+          caption="Important information stays until the reader acts."
+          footer={{ meta: "Published 22 Nov 2026" }}
+          rule="Public advisories and emergency notices never auto-dismiss."
+        >
+          <div className="space-y-2 text-[13px] leading-6 text-neutral-800 dark:text-neutral-200">
+            <p className="font-semibold">Front desk closed on a public holiday</p>
+            <p>Services resume on the next working day. Online guides stay available.</p>
+          </div>
+          <div className="mt-3">
+            <Badge size="compact" color="amber" variant="solid">Advisory</Badge>
+          </div>
+        </Scene>
+
+        <Scene
+          id="directory"
+          label="Directory"
+          caption="A sector list with a status a reader can act on."
+          footer={{ meta: "Six directions proposed" }}
+          rule="A status is an icon and a human sentence, never a raw enum."
+        >
+          <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+            {[
+              ["Identity", "In design"],
+              ["Health", "Proposed"],
+              ["Housing", "Proposed"],
+            ].map(([label, status]) => (
+              <div key={label} className="flex items-center justify-between gap-3 py-2.5 text-[13px]">
+                <span className="text-neutral-800 dark:text-neutral-200">{label}</span>
+                <Badge size="compact" color={status === "In design" ? "blue" : "gray"} variant="dot">
+                  {status}
+                </Badge>
+              </div>
+            ))}
+          </div>
+        </Scene>
+
+        <Scene
+          id="status"
+          label="Status"
+          caption="A reference you can read aloud at a counter."
+          footer={{ meta: "Illustrative reference", actions: [{ label: "Copy reference", emphasis: "default" }] }}
+          rule="Show the reference in tabular mono. Never truncate it."
+        >
+          <div className="flex flex-col gap-1">
+            <span className="text-[10px] uppercase tracking-[0.12em] text-neutral-500">Reference</span>
+            <div className="flex items-center justify-between rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
+              <span className="font-mono text-[15px] tabular-nums tracking-[0.05em] text-neutral-900 dark:text-neutral-100">
+                2026-0412-8890-17
+              </span>
+              <Badge size="compact" color="emerald" variant="solid">Received</Badge>
+            </div>
+          </div>
+        </Scene>
+
+        <Scene
+          id="public-document"
+          label="Public document"
+          caption="Sourced and cited, with the summary kept apart from the text."
+          footer={{ meta: "Illustrative only" }}
+          rule="Never fabricate a document, number, date or office. Link to the original and label summaries separately."
+        >
+          <div className="space-y-3 text-[13px] leading-6 text-neutral-800 dark:text-neutral-200">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.12em] text-neutral-500">
+                Memorandum circular · illustrative
+              </p>
+              <p className="font-semibold">An illustrative title, not an official document</p>
+              <p className="text-[11px] text-neutral-500">Issuing office and date not shown</p>
+            </div>
+            <div className="border-t border-neutral-200 pt-3 dark:border-neutral-800">
+              <p className="text-[10px] uppercase tracking-[0.12em] text-neutral-500">
+                Summary, not official text
+              </p>
+              <p>A short plain-language description belongs here, separate from the authoritative body.</p>
+            </div>
+            <p className="text-[11px]">
+              Source:{" "}
+              <a
+                href="https://www.officialgazette.gov.ph/"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                Official Gazette
+              </a>
+              . Verify the original publication before using any document.
+            </p>
+          </div>
+        </Scene>
 
         <h2 id="what-this-will-be" className="scroll-mt-16">What this will be</h2>
         <p>
@@ -204,6 +326,7 @@ export function PilipinasGovDossier() {
             </span>
           </Link>
         </nav>
+        </SystemTheme>
       </article>
     </div>
   );
