@@ -55,7 +55,7 @@ Long titles, dense text, incomplete metadata, multilingual content, source attri
 
 ## Definition of done for this brief
 
-This file is the deliverable. The next step is a real, linkable document set and a confirmed route under `/patterns`. Implementation starts only when both exist and the one-sentence admission rule in `CONTRIBUTING.md` can be answered plainly.
+This file is the deliverable. The Office of the President use case appears first as a public-document scene in the Pilipinas scene foundation, then becomes a pattern page once a real, linkable document set and a route under `/patterns` are confirmed. Implementation starts only when both exist and the one-sentence admission rule in `CONTRIBUTING.md` can be answered plainly.
 
 ## Open decisions
 

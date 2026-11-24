@@ -43,7 +43,7 @@ A "Looking for a real implementation?" line links to `/implementation`.
 Mini docs site, same chrome across systems:
 
 - **Left nav:** Introduction · Foundations (only pages with a real delta vs `/docs`) · Anti-slop · Components (registry-composed) · `← All systems` switcher (sliding pill, matching the docs sidebar pattern).
-- **Right rail:** On this page (scroll-tracked) · Copy prompt (system brief) · GitHub link.
+- **No right rail.** The On-this-page rail is scoped to `/docs/components/*` only. Systems keep the left nav; the copy-prompt brief lives in the dossier body.
 - **Footer:** one disclaimer line: *"A proposed design direction by Pilipinas Interface. Not an official brand of [agency]."* · "Read the research" link.
 - No page opens with a wall of prose.
 
@@ -98,7 +98,7 @@ Phase 3 — systems index redesign.
 
 Phase 4 — roll-out one system per pass; only after that system's scene list is confirmed (PhilHealth → Pag-IBIG → LTO → DFA → DSWD).
 
-Phase 5 — agent affordances last: copy prompt → Markdown route if cheap → Human/Agent toggle. Quantified meta descriptions only from real data.
+Phase 5 — agent affordances last: the copy-prompt brief stays in the dossier body. No Markdown route, Human/Agent toggle or GitHub rail. Quantified meta descriptions only from real data.
 
 ## Non-goals
 
@@ -116,3 +116,19 @@ Phase 5 — agent affordances last: copy prompt → Markdown route if cheap → 
 - Scene language: mixed English/Filipino per scene; tag `FIL`/`EN`/`MIX` subtly.
 - Crafts attached to systems come first (typography, contrast, iconography, motion) — the other routes (Research, Implementation) can follow.
 - Rollout is strict phase gates: PhilSys first, then index, then sectors one at a time.
+- The Pilipinas route slug stays `/implementation/pilipinas-gov`. The copy already uses the name Pilipinas; keeping the slug avoids breaking links.
+- The `@pilipinas/ph-gov-theme` registry item keeps its name for now. It is an opt-in theme, not the Pilipinas implementation. Its docs describe the civic semantics plainly and do not imply an official government theme. A rename would break copy-in consumers and is deferred until a real migration need exists.
+
+## Scene foundation priority
+
+The five-moment scene shape in `philhealth-scenes.md` is the working template: a front-door answer, a money or record ledger, a status in a sentence, a fixable verification, and a reader-facing moment. The first full foundation should be the context whose moments the other dossiers can adapt.
+
+| Candidate | Fit | Boundary |
+|---|---|---|
+| TAPh | Real, already built. Strong stress test for archives, filters and dense data | It is a real project, so it belongs in `/implementation`. "Design-system-ified" does not make it a system dossier. Use it later to test archival patterns |
+| Pilipinas | The flagship concept and the "one doorway" that sector systems link to. Its moments are the generic ones: front door, advisory, directory, status, public document | Best foundation for other dossiers. Already has honest copy and a declared skin. No new agency craft is needed |
+| Office of the President | Directly exercises the document and editorial pattern: memoranda, circulars, metadata, reader layouts, archives | No validated visual delta exists yet, and a system without a real delta does not ship. Start as a document scene inside the Pilipinas foundation and the document pattern brief; promote to its own system only after research supplies real values |
+
+Recommendation: build the scene foundation on **Pilipinas**, with one scene for sourced public documents drawing on the Office of the President use case. Keep TAPh as an implementation and a later pattern stress test. This gives the other dossiers a reusable set of moments without inventing a visual language for an agency.
+
+Dark mode follows the declared Pilipinas skin: the dark ground and gold accent already in `lib/systems/pilipinas-gov.ts`. Use them in both appearances rather than inventing a light palette. If a light variant is wanted later, it needs real values.
