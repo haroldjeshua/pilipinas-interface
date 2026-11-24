@@ -5,6 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint . --no-warn-ignored",
+    "check:drift": "node scripts/check-drift.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },
