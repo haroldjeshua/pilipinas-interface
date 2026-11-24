@@ -10,19 +10,22 @@ const GROUPS: { title: string; items: { label: string; href: string }[] }[] = [
     title: "Introduction",
     items: [{ label: "Introduction", href: "" }],
   },
-  {
-    title: "Foundations",
-    items: [
-      { label: "Color", href: "/foundations/color" },
-      { label: "Typography", href: "/foundations/typography" },
-      { label: "Space", href: "/foundations/space" },
-      { label: "Radius", href: "/foundations/radius" },
-      { label: "Elevation", href: "/foundations/elevation" },
-      { label: "Motion", href: "/foundations/motion" },
-      { label: "Iconography", href: "/foundations/iconography" },
-    ],
-  },
 ];
+
+// Foundation delta pages exist for PhilSys only. Other systems must not show
+// links to routes that return 404.
+const FOUNDATION_GROUP: { title: string; items: { label: string; href: string }[] } = {
+  title: "Foundations",
+  items: [
+    { label: "Color", href: "/foundations/color" },
+    { label: "Typography", href: "/foundations/typography" },
+    { label: "Space", href: "/foundations/space" },
+    { label: "Radius", href: "/foundations/radius" },
+    { label: "Elevation", href: "/foundations/elevation" },
+    { label: "Motion", href: "/foundations/motion" },
+    { label: "Iconography", href: "/foundations/iconography" },
+  ],
+};
 
 /**
  * Left nav for /systems/[slug] entry pages. Mirrors the docs sidebar's sliding
@@ -32,6 +35,7 @@ const GROUPS: { title: string; items: { label: string; href: string }[] }[] = [
 export function EntrySystemNav({ slug }: { slug: string }) {
   const pathname = usePathname();
   const base = `/systems/${slug}`;
+  const groups = slug === "philsys" ? [...GROUPS, FOUNDATION_GROUP] : GROUPS;
 
   return (
     <nav aria-label="System entry contents" className="hidden w-56 shrink-0 self-start lg:block">
@@ -42,7 +46,7 @@ export function EntrySystemNav({ slug }: { slug: string }) {
         ← Systems
       </Link>
       <div className="mt-6 flex flex-col gap-6">
-        {GROUPS.map((group) => (
+        {groups.map((group) => (
           <div key={group.title}>
             <p className="px-1 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
               {group.title}
