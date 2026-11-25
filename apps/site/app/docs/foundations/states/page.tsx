@@ -79,11 +79,9 @@ export default function StatesPage() {
 
       <h2 id="connectivity">Connectivity and recovery</h2>
       <p>
-        Filipino usage is often mobile, shared and interrupted. Save work locally, make retry an
-        explicit action, and distinguish &ldquo;we could not reach the service&rdquo; from
-        &ldquo;your submission failed&rdquo;. The device and network constraints are recorded in{" "}
-        <a href="/research/01-context">Filipino Digital Context</a>; the flow-level rules for
-        progress and error handling are in{" "}
+        Mobile, shared and interrupted use is common. Save work locally, make retry explicit, and
+        distinguish a network failure from a failed submission. Evidence is in{" "}
+        <a href="/research/01-context">Filipino Digital Context</a> and{" "}
         <a href="/research/05-service-flows">Service Flow UX</a>.
       </p>
 
