@@ -5,7 +5,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type View = "cultural" | "sector" | "custom";
+type View = "national" | "cultural" | "sector" | "custom";
+
+const NATIONAL = {
+  name: "National",
+  descriptor: "Flag colors as a restrained expression",
+  note: "Cobalt, sun and crimson with ink and paper. Reference values, not an official palette.",
+  colors: [
+    "var(--ph-cobalt-600)",
+    "var(--ph-sun-500)",
+    "var(--ph-crimson-600)",
+    "var(--ph-ink)",
+    "var(--ph-paper)",
+  ],
+} as const;
 
 const CULTURAL = [
   {
@@ -116,7 +129,7 @@ export function ExpressionGallery() {
   return (
     <div className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
       <div className="flex flex-wrap gap-1.5 border-b border-neutral-200 p-4 dark:border-neutral-800">
-        {(["cultural", "sector", "custom"] as const).map((value) => (
+        {(["national", "cultural", "sector", "custom"] as const).map((value) => (
           <Button
             key={value}
             size="compact"
@@ -124,10 +137,50 @@ export function ExpressionGallery() {
             aria-pressed={view === value}
             onClick={() => setView(value)}
           >
-            {value === "cultural" ? "Cultural themes" : value === "sector" ? "Sector themes" : "Custom themes"}
+            {value === "national" ? "National" : value === "cultural" ? "Cultural themes" : value === "sector" ? "Sector themes" : "Custom themes"}
           </Button>
         ))}
       </div>
+
+      {view === "national" ? (
+        <div className="grid gap-5 p-5 md:grid-cols-[220px_1fr]">
+          <div>
+            <p className="m-0 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{NATIONAL.name}</p>
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">{NATIONAL.descriptor}</p>
+            <p className="mt-3 text-[11px] leading-4 text-neutral-500">{NATIONAL.note}</p>
+            <p className="mt-3 font-mono text-[10px] text-neutral-400">Reference tokens, not an official palette</p>
+          </div>
+          <div
+            className="rounded-2xl p-5 shadow-[0_1px_2px_oklch(0_0_0/0.06),0_12px_32px_oklch(0_0_0/0.08)] dark:shadow-[0_1px_2px_oklch(0_0_0/0.3),0_12px_32px_oklch(0_0_0/0.35)]"
+            style={{ background: NATIONAL.colors[4], color: NATIONAL.colors[3] }}
+          >
+            <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">National study</p>
+            <p className="m-0 mt-1 text-[28px] font-semibold leading-tight tracking-tight">{NATIONAL.name}</p>
+            <p className="m-0 mt-1 text-[12px] opacity-70">{NATIONAL.note}</p>
+            <div className="mt-5 flex h-8 overflow-hidden rounded-lg shadow-[0_1px_2px_oklch(0_0_0/0.08)]">
+              {NATIONAL.colors.map((color) => (
+                <span key={color} className="flex-1" style={{ background: color }} aria-hidden />
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {NATIONAL.colors.map((color) => (
+                <button
+                  key={color}
+                  type="button"
+                  onClick={() => { copy(color); setCopied(color); }}
+                  title={`Copy ${color}`}
+                  className="h-10 w-10 rounded-md transition-transform duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                  style={{ background: color, boxShadow: "0 0 0 1px oklch(0 0 0 / 0.12)" }}
+                  aria-label={`Copy ${color}`}
+                />
+              ))}
+            </div>
+            <p className="mt-2 font-mono text-[10px] opacity-70" aria-live="polite">
+              {copied ?? "Click a swatch to copy its token"}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {view === "cultural" ? (
         <div className="grid gap-5 p-5 md:grid-cols-[220px_1fr]">

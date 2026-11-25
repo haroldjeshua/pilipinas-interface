@@ -66,14 +66,6 @@ export default function LayoutPage() {
         sits in.
       </p>
 
-      <h2 id="composition">Page composition</h2>
-      <ul>
-        <li>One primary action per screen. Additional actions are secondary or ghost.</li>
-        <li>One decision per block. Requirements, reference numbers and confirmations get their own rows.</li>
-        <li>Progressive disclosure belongs in <code>Accordion</code>; a long advisory belongs in <code>Banner</code>.</li>
-        <li>Use surface and ink to group before adding borders or nested panels.</li>
-      </ul>
-
       <h2 id="responsive">Responsive behavior</h2>
       <p>
         The project uses Tailwind&apos;s default breakpoints: <code>sm</code> 40rem, <code>md</code>{" "}
@@ -95,11 +87,9 @@ export default function LayoutPage() {
 
       <h2 id="density">Density and preferences</h2>
       <p>
-        Density is a token multiplier, not a separate design: <code>compact</code> 0.875,{" "}
-        <code>default</code> 1, <code>spacious</code> 1.125. It scales <code>--spacing</code> and,
-        at Compact, switches controls to the 28px step. The text-size preference scales the same
-        base by 1.15 or 1.3. Browser zoom and responsive layout remain independent. Values and
-        behavior are in <a href="/docs/foundations/colors">Colors</a> and{" "}
+        Density scales <code>--spacing</code> by 0.875, 1 or 1.125 and switches controls to 28px at
+        Compact. Text size scales the same base by 1.15 or 1.3. Browser zoom stays independent.
+        Values live in <a href="/docs/foundations/colors">Colors</a> and{" "}
         <a href="/docs/foundations/typography">Typography</a>.
       </p>
 

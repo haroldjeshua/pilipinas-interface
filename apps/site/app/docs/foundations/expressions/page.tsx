@@ -24,8 +24,8 @@ export default function ExpressionsPage() {
 
       <h2 id="explore">Explore the studies</h2>
       <p>
-        Pick a view. Cultural and sector studies are historical references, not shipped tokens.
-        Click a swatch to copy its value.
+        Pick a view. The national study uses the reference ramps on the Colors page. Cultural and
+        sector studies are historical references, not shipped tokens. Click a swatch to copy its value.
       </p>
       <ExpressionGallery />
       <p className="text-[12px] text-neutral-500">
@@ -54,13 +54,9 @@ export default function ExpressionsPage() {
 
       <h2 id="cultural-themes">Cultural studies</h2>
       <p>
-        Amihan, Dagat and Narra came from monsoon, sea and tree studies. Their palettes were
-        illustrative. Habagat, Sampaguita, Palay, Mayon, Kawayan, Sierra and Taal were also studied.
-        None shipped.
-      </p>
-      <p>
-        A Baybayin direction was sketched, not built. It stays in research until someone answers the
-        checks below with evidence.
+        Amihan, Dagat and Narra came from monsoon, sea and tree studies. Other nature and heritage
+        palettes were explored. None shipped. A Baybayin direction was sketched, not built; it stays
+        in research until the admission checks have evidence.
       </p>
 
       <h2 id="sector-themes">Sector studies</h2>
