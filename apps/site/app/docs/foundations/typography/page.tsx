@@ -2,41 +2,45 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { DocsArticle } from "@/components/docs-article";
 import { TypeLab } from "./type-lab";
+import { TypeSetSwitcher, type TypeSet } from "./type-set-switcher";
+import { specimenFontVariables } from "./fonts";
 
 export const metadata: Metadata = {
   title: "Typography",
 };
 
-const FAMILIES = [
+const TYPE_SETS: TypeSet[] = [
   {
-    label: "Display",
-    name: "Geist Serif",
-    css: "var(--font-geist-serif)",
-    classification: "Display serif",
-    role: "Page titles and system names.",
+    name: "Interface",
+    note: "The default for controls, forms and reading.",
+    state: "Loaded site-wide",
+    faces: [
+      { role: "Sans", name: "Inter", css: "var(--font-inter)", classification: "Neo-grotesque sans", note: "Controls, labels and body copy." },
+      { role: "Serif", name: "Newsreader", css: "var(--font-newsreader)", classification: "Reading serif", note: "Long-form reading where a softer voice helps." },
+      { role: "Mono", name: "JetBrains Mono", css: "var(--font-jetbrains-mono)", classification: "Fixed-width", note: "References, codes and keycaps." },
+    ],
   },
   {
-    label: "Interface",
-    name: "Inter Variable",
-    css: "var(--font-inter)",
-    classification: "Neo-grotesque sans",
-    role: "Controls, labels and body copy.",
+    name: "Geist",
+    note: "A compact, system-adjacent trio for dense screens.",
+    state: "Loaded site-wide",
+    faces: [
+      { role: "Sans", name: "Geist", css: "var(--font-geist)", classification: "Interface sans", note: "Dense rows and UI labels." },
+      { role: "Serif", name: "Geist Serif", css: "var(--font-geist-serif)", classification: "Display serif", note: "Page titles and system names." },
+      { role: "Mono", name: "Geist Mono", css: "var(--font-geist-mono)", classification: "Fixed-width", note: "PSNs, code and keycaps." },
+    ],
   },
   {
-    label: "Prose",
-    name: "Newsreader",
-    css: "var(--font-newsreader)",
-    classification: "Reading serif",
-    role: "Long-form reading where a softer voice helps.",
+    name: "Editorial",
+    note: "For documents, archives and long-form presentation.",
+    state: "Loaded on this page",
+    faces: [
+      { role: "Sans", name: "Allo", css: "var(--font-allo)", classification: "Variable sans", note: "A friendly, adjustable interface voice." },
+      { role: "Serif", name: "Redaction", css: "var(--font-redaction)", classification: "Editorial serif", note: "Headlines and document titles." },
+      { role: "Mono", name: "Paper Mono", css: "var(--font-paper-mono)", classification: "Fixed-width", note: "Document references and metadata." },
+    ],
   },
-  {
-    label: "Mono",
-    name: "Geist Mono",
-    css: "var(--font-geist-mono)",
-    classification: "Fixed-width",
-    role: "Reference numbers, PSNs, code and keycaps.",
-  },
-] as const;
+];
 
 const HIERARCHY = [
   {
@@ -107,53 +111,6 @@ const HIERARCHY = [
   },
 ] as const;
 
-function FamilySpecimen({
-  label,
-  name,
-  css,
-  classification,
-  role,
-}: (typeof FAMILIES)[number]) {
-  return (
-    <div className="not-typeset my-4 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
-      <div className="grid md:grid-cols-[minmax(0,1fr)_190px]">
-        <div className="p-5 sm:p-7">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">{label}</p>
-          <p
-            className="mt-3 truncate text-[clamp(34px,5.5vw,64px)] leading-none tracking-[-0.03em] text-neutral-900 dark:text-neutral-50"
-            style={{ fontFamily: css }}
-          >
-            {name}
-          </p>
-          <div className="mt-5 space-y-1 font-mono text-[12px] text-neutral-600 dark:text-neutral-400">
-            <p className="m-0">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
-            <p className="m-0">abcdefghijklmnopqrstuvwxyz</p>
-            <p className="m-0">0123456789</p>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-neutral-200 pt-3 text-[11px] text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
-            <span>{classification}</span>
-            <span className="font-mono">{css}</span>
-          </div>
-          <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">{role}</p>
-        </div>
-        <div
-          aria-hidden
-          className="relative hidden overflow-hidden border-l border-neutral-200 bg-neutral-50 md:block dark:border-neutral-800 dark:bg-neutral-900/30"
-        >
-          <span
-            className="absolute -bottom-10 left-3 text-[clamp(140px,13vw,210px)] leading-none text-neutral-900 dark:text-neutral-100"
-            style={{ fontFamily: css }}
-          >
-            Aa
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** The specimen uses the element each role is for: document title, section
- *  heading, subsection, paragraph, caption and reference code. */
 function Sample({ row }: { row: (typeof HIERARCHY)[number] }) {
   const style: CSSProperties = {
     fontFamily: row.css,
@@ -180,69 +137,62 @@ function Sample({ row }: { row: (typeof HIERARCHY)[number] }) {
 
 export default function TypographyPage() {
   return (
-    <DocsArticle
-      kicker="Foundation"
-      title="Typography"
-      lede="Four families, one ladder. Inter carries the interface, Geist Serif holds display moments, Newsreader reads long prose, and Geist Mono keeps references and code honest."
-    >
-      <h2 id="typefaces">Typefaces</h2>
-      <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-        Each family has one job. The specimens show the full alphabet and numerals in the face the
-        components actually load, with the CSS variable that selects it.
-      </p>
-      <div className="not-typeset">
-        {FAMILIES.map((family) => (
-          <FamilySpecimen key={family.name} {...family} />
-        ))}
-      </div>
-
-      <h2 id="try-it">Try it</h2>
-      <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-        Switch family, size and weight, or type your own string. Sizes resolve through the live
-        type tokens, so the specimen also reflects the site-wide text-size preference.
-      </p>
-      <TypeLab />
-
-      <h2 id="hierarchy">Hierarchy</h2>
-      <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-        Six roles cover the interface scale. The heading you read at the top of this page is
-        Display: 28px on desktop, in Geist Serif. Hero headlines on the index pages are larger
-        (48px, rising to 60px) and use the <code>font-display</code> utility directly; they are a
-        deliberate step outside this ladder, not a seventh token.
-      </p>
-      <div
-        data-toc-ignore
-        className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800"
+    <div className={specimenFontVariables}>
+      <DocsArticle
+        kicker="Foundation"
+        title="Typography"
+        lede="Three type sets, one size ladder. Each set pairs a sans, a serif and a mono face; choose the one that fits the surface."
       >
-        {HIERARCHY.map((row) => (
-          <div
-            key={row.role}
-            className="grid gap-3 border-b border-neutral-200 p-5 last:border-b-0 dark:border-neutral-800 md:grid-cols-[190px_1fr] md:gap-8"
-          >
-            <div className="pt-1">
-              <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{row.role}</p>
-              <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">{row.font}</p>
-              <p className="mt-1 font-mono text-[10px] leading-4 text-neutral-400">{row.px}</p>
-              <p className="mt-1 break-all font-mono text-[10px] leading-4 text-neutral-400">{row.token}</p>
-              <p className="break-all font-mono text-[10px] leading-4 text-neutral-400">{row.compact}</p>
-            </div>
-            <Sample row={row} />
-          </div>
-        ))}
-      </div>
+        <h2 id="type-sets">Type sets</h2>
+        <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+          A type set is a curated trio, not a new token layer. Interface and Geist load across the
+          site. Editorial loads on this page only. Each face can be copied into a project by its
+          own license.
+        </p>
+        <TypeSetSwitcher sets={TYPE_SETS} />
 
-      <h2 id="in-code">In code</h2>
-      <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-        Components read these tokens through the shared type-scale helpers, and a size context can
-        pin a region to the compact step. Prose uses the <code>.typeset</code> container; body copy
-        sits in muted foreground while headings and links carry the foreground color. Weight and
-        optical size ride <code>font-variation-settings</code>, not separate font files.
-      </p>
-      <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-500 dark:text-neutral-400">
-        The text-size preference scales the ladder and its spacing together: <code>Larger</code>{" "}
-        multiplies it by 1.15 and <code>Largest</code> by 1.3. Browser zoom and responsive layout
-        stay independent of that preference.
-      </p>
-    </DocsArticle>
+        <h2 id="try-it">Try it</h2>
+        <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+          Switch face, size and weight, or type your own string. Sizes resolve through the live type
+          tokens, so the specimen follows the site-wide text-size preference.
+        </p>
+        <TypeLab />
+
+        <h2 id="hierarchy">Hierarchy</h2>
+        <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+          Six roles cover the interface scale. Index heroes use <code>font-display</code> at 48px,
+          rising to 60px, as a deliberate step outside this ladder.
+        </p>
+        <div
+          data-toc-ignore
+          className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800"
+        >
+          {HIERARCHY.map((row) => (
+            <div
+              key={row.role}
+              className="grid gap-3 border-b border-neutral-200 p-5 last:border-b-0 dark:border-neutral-800 md:grid-cols-[190px_1fr] md:gap-8"
+            >
+              <div className="pt-1">
+                <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{row.role}</p>
+                <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">{row.font}</p>
+                <p className="mt-1 font-mono text-[10px] leading-4 text-neutral-400">{row.px}</p>
+                <p className="mt-1 break-all font-mono text-[10px] leading-4 text-neutral-400">{row.token}</p>
+                <p className="break-all font-mono text-[10px] leading-4 text-neutral-400">{row.compact}</p>
+              </div>
+              <Sample row={row} />
+            </div>
+          ))}
+        </div>
+
+        <h2 id="in-code">In code</h2>
+        <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+          Components read the type tokens through shared helpers, and a size context can pin a region
+          to the compact step. Weight and optical size ride <code>font-variation-settings</code>, not
+          separate font files. The text-size preference scales the ladder and its spacing by 1.15 or
+          1.3; browser zoom stays independent. The lab uses the shared Slider source; its size,
+          tracking and leading changes stay local to the specimen.
+        </p>
+      </DocsArticle>
+    </div>
   );
 }
