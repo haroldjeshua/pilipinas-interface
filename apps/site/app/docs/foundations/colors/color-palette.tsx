@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { usePreferences } from "@/lib/preferences-context";
+import { useIcons } from "@/lib/icon-context";
+import { SegmentedControl } from "@/components/segmented-control";
 import { cn } from "@/lib/utils";
 
 type Swatch = {
@@ -58,8 +60,10 @@ const GROUPS: Group[] = [
 ];
 
 const ACCENTS: Swatch[] = [
-  { token: "Neutral", role: "Default accent", light: "#6B97FF", dark: "#8FAEFF", fixed: "#6B97FF" },
-  { token: "Pilipinas", role: "Curated accent", light: "#B15B3A", dark: "#E08A6B", fixed: "#B15B3A" },
+  { token: "Neutral", role: "Upstream default", light: "#6B97FF", dark: "#8FAEFF", fixed: "#6B97FF" },
+  { token: "Pilipinas", role: "Project-curated", light: "#B15B3A", dark: "#E08A6B", fixed: "#B15B3A" },
+  { token: "Cobalt", role: "National color", light: "oklch(0.550 0.196 264.1)", dark: "oklch(0.720 0.145 264.1)", fixed: "#1746C7" },
+  { token: "Crimson", role: "National color", light: "oklch(0.550 0.177 14.1)", dark: "oklch(0.720 0.140 14.1)", fixed: "#B91F45" },
 ];
 
 function copy(text: string) {
@@ -112,37 +116,28 @@ function Tile({ swatch }: { swatch: Swatch }) {
  *  so switching the preference updates the fills without a reload. */
 export function ColorPalette() {
   const { preferences, setPreference } = usePreferences();
+  const icons = useIcons();
+  const Sun = icons.sun;
+  const Moon = icons.moon;
+  const Monitor = icons.monitor;
 
   return (
     <div className="not-typeset">
-      <fieldset className="my-5 flex flex-wrap items-center gap-3 border-b border-neutral-200 pb-5 dark:border-neutral-800">
-        <legend className="sr-only">Preview appearance</legend>
+      <div className="my-5 flex flex-wrap items-center gap-3 border-b border-neutral-200 pb-5 dark:border-neutral-800">
         <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">
           Preview
         </span>
-        {(["light", "dark", "system"] as const).map((value) => (
-          <label key={value} className="relative cursor-pointer">
-            <input
-              type="radio"
-              name="docs-color-mode"
-              value={value}
-              checked={preferences.appearance === value}
-              onChange={() => setPreference("appearance", value)}
-              className="peer sr-only"
-            />
-            <span
-              className={cn(
-                "inline-flex h-8 items-center rounded-md border px-3 text-[11px] font-medium capitalize transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--focus-ring)]",
-                preferences.appearance === value
-                  ? "border-neutral-900 bg-neutral-900 text-neutral-50 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
-                  : "border-neutral-200 text-neutral-600 hover:bg-[var(--hover)] dark:border-neutral-700 dark:text-neutral-400"
-              )}
-            >
-              {value}
-            </span>
-          </label>
-        ))}
-      </fieldset>
+        <SegmentedControl
+          label="Preview appearance"
+          options={[
+            { value: "light", label: "Light", icon: <Sun size={14} /> },
+            { value: "dark", label: "Dark", icon: <Moon size={14} /> },
+            { value: "system", label: "System", icon: <Monitor size={14} /> },
+          ]}
+          value={preferences.appearance}
+          onChange={(value) => setPreference("appearance", value as "light" | "dark" | "system")}
+        />
+      </div>
 
       {GROUPS.map((group) => (
         <section key={group.title} className="mb-8">

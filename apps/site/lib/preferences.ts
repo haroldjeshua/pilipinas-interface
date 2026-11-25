@@ -20,7 +20,7 @@ export const LEGACY_THEME_KEY = "theme";
 export const APPEARANCES = ["light", "dark", "system"] as const;
 export const DENSITIES = ["compact", "default", "spacious"] as const;
 export const SHAPES = ["sharp", "rounded", "pill"] as const;
-export const ACCENTS = ["neutral", "pilipinas"] as const;
+export const ACCENTS = ["neutral", "pilipinas", "cobalt", "crimson"] as const;
 export const TEXT_SIZES = ["default", "larger", "largest"] as const;
 export const DIRECTIONS = ["default", "civic"] as const;
 
