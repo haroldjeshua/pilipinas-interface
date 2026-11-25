@@ -21,7 +21,85 @@ export default function ColorsPage() {
         accent ring. Click any tile to copy its token name. The preview control switches the
         appearance preference used across the site.
       </p>
+      <p>
+        The neutral accent is the upstream default. Pilipinas is a project-curated warm accent.
+        Cobalt and Crimson come from the national colors and can be selected in the appearance
+        preferences. An accent changes interaction ink only; status hues stay untouched.
+      </p>
       <ColorPalette />
+
+      <h2 id="national-colors">National colors</h2>
+      <p>
+        A low-key reference set drawn from the national flag: cobalt, sun yellow and crimson, with a
+        reader-friendly ink, paper and white. These are available as tokens but are not wired into
+        components, status roles or the default skin. Use them only where a document or collection
+        genuinely calls for that reference.
+      </p>
+      <div className="not-typeset my-4 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
+          {[
+            { name: "Cobalt", token: "--ph-cobalt", hex: "#1746C7", ink: false },
+            { name: "Sun", token: "--ph-sun", hex: "#F4CD46", ink: true },
+            { name: "Crimson", token: "--ph-crimson", hex: "#B91F45", ink: false },
+            { name: "Ink", token: "--ph-ink", hex: "#20211F", ink: false },
+            { name: "Paper", token: "--ph-paper", hex: "#F5F3EC", ink: true },
+            { name: "White", token: "--ph-white", hex: "#FFFFFF", ink: true },
+          ].map((color) => (
+            <div key={color.token}>
+              <div
+                className="flex h-20 items-end justify-start border-b border-black/5 p-2 dark:border-white/10"
+                style={{ backgroundColor: `var(${color.token})` }}
+              >
+                <span
+                  className="font-mono text-[9px]"
+                  style={{ color: color.ink ? "var(--ph-ink)" : "#FFFFFF" }}
+                >
+                  {color.hex}
+                </span>
+              </div>
+              <div className="p-2.5">
+                <p className="text-[12px] font-semibold text-neutral-900 dark:text-neutral-100">
+                  {color.name}
+                </p>
+                <p className="mt-0.5 break-all font-mono text-[9px] text-neutral-400 dark:text-neutral-500">
+                  {color.token}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="text-[12px] text-neutral-500 dark:text-neutral-400">
+        Sun, Paper and White carry ink text; Cobalt, Crimson and Ink carry white. The six values are
+        a fixed reference in both appearances and do not follow the accent preference.
+      </p>
+
+      <h2 id="national-shades">Shades</h2>
+      <p>
+        Cobalt, Sun and Crimson each have a 12-step ramp from 50 to 1000. The steps hold one hue and
+        vary lightness and chroma, so a pale wash and a deep ink still read as the same color.
+        They are reference tokens; no component reads them by default.
+      </p>
+      <div className="not-typeset my-4 space-y-4">
+        {(["cobalt", "sun", "crimson"] as const).map((name) => (
+          <div key={name}>
+            <p className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">
+              {name}
+            </p>
+            <div className="grid grid-cols-6 gap-1 sm:grid-cols-12">
+              {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950, 1000].map((step) => (
+                <div key={step} className="overflow-hidden rounded-md border border-black/5 dark:border-white/10">
+                  <div className="h-10" style={{ backgroundColor: `var(--ph-${name}-${step})` }} />
+                  <p className="bg-white px-1 py-1 text-center font-mono text-[9px] text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
+                    {step}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-1 font-mono text-[9px] text-neutral-400">--ph-{name}-50 … --ph-{name}-1000</p>
+          </div>
+        ))}
+      </div>
 
       <h2 id="in-context">In context</h2>
       <p>
