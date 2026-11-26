@@ -25,6 +25,20 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </Alert>`,
     brief: brief("alert"),
   },
+  "file-upload": {
+    title: "File Upload",
+    install: install("file-upload"),
+    code: `<FileUpload
+  label="Supporting document"
+  description="PDF or image, up to 5 MB."
+  accept=".pdf,image/*"
+  maxSize={5 * 1024 * 1024}
+  value={files}
+  onChange={setFiles}
+/>
+<FileUpload variant="dropzone" label="Add launch assets" accept="image/*" />`,
+    brief: brief("file-upload"),
+  },
   "date-picker": {
     title: "Date Picker",
     install: install("date-picker"),

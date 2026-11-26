@@ -60,6 +60,7 @@ export const COMPONENT_ITEMS = [
   { label: "Table", slug: "table", category: "Content and navigation", note: "Dense ledgers with merged selection fills." },
   { label: "Tabs", slug: "tabs", category: "Content and navigation", note: "Peer views of one object." },
   { label: "Text Field", slug: "field", category: "Forms", note: "Label, control, description and error as one contract." },
+  { label: "File Upload", slug: "file-upload", category: "Forms", note: "Native file picker with a named file list." },
   { label: "Tooltip", slug: "tooltip", category: "Actions and feedback", note: "A short hint on hover or focus." },
 ] as const satisfies readonly DocsNavItem[];
 

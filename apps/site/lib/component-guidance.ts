@@ -38,6 +38,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Let the middle collapse on narrow panels.",
     dont: "Repeat the main navigation or show the current page as a link.",
   },
+  "file-upload": {
+    usage: "A bounded set of files chosen through the native picker before submission.",
+    do: "State the accepted types and size, keep the native picker, and pass real status only when it exists.",
+    dont: "Simulate an upload, hide a rejection, or let the dropzone replace keyboard and OS file access.",
+  },
   "date-picker": {
     usage: "One calendar date in a form where a free-form string would invite the wrong format.",
     do: "Set the locale explicitly and keep the label beside the control through Field.",
