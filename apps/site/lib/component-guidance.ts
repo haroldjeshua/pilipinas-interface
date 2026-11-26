@@ -38,6 +38,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Let the middle collapse on narrow panels.",
     dont: "Repeat the main navigation or show the current page as a link.",
   },
+  "empty-state": {
+    usage: "A region with no items yet, where the reader needs a reason and one way forward.",
+    do: "Write the title as a sentence and keep one action that fills the region.",
+    dont: "Use it for an error or a loading region; use FieldError or Skeleton.",
+  },
   button: {
     usage: "The one clear action in a region.",
     do: "Use a specific label and pick one modifier per role; keep one contained action per region.",
@@ -107,6 +112,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     usage: "A loading placeholder where the layout is already known.",
     do: "Keep a heading or status line so the region still makes sense.",
     dont: "Show it for instant responses or leave it in place permanently.",
+  },
+  slider: {
+    usage: "A bounded numeric choice where a number has a known range and an exact step.",
+    do: "Name the quantity, keep the step meaningful, and use a discrete steps list for bands.",
+    dont: "Use it for free-form numbers or as a progress indicator; use Text Field and Progress.",
   },
   switch: {
     usage: "A boolean preference that takes effect as soon as it changes.",

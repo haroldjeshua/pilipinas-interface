@@ -55,7 +55,8 @@ export default function StatesPage() {
       <h2 id="empty-and-error">Empty and error</h2>
       <p>
         An empty state explains why the list is empty and offers the one action that fills it.{" "}
-        <code>TableEmpty</code> and <code>ComboboxEmpty</code> implement this. An error says what
+        <a href="/docs/components/empty-state">Empty State</a> covers panels and pages;{" "}
+        <code>TableEmpty</code> and <code>ComboboxEmpty</code> handle their own scopes. An error says what
         failed, whether data was kept, and how to retry. Field-level errors belong in{" "}
         <code>FieldError</code>, tied to the control with <code>aria-describedby</code> and announced
         with <code>role="alert"</code>.

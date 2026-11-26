@@ -25,6 +25,16 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </Alert>`,
     brief: brief("alert"),
   },
+  "empty-state": {
+    title: "Empty State",
+    install: install("empty-state"),
+    code: `<EmptyState
+  title="No applications yet"
+  description="Start an application and it will appear here."
+  action={<Button size="compact">Start application</Button>}
+/>`,
+    brief: brief("empty-state"),
+  },
   avatar: {
     title: "Avatar",
     install: install("avatar"),
@@ -187,6 +197,20 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     code: `<Progress label="Documents reviewed" value={40} max={100} showValue />
 <Progress label="Checking your reference" />`,
     brief: brief("progress"),
+  },
+  slider: {
+    title: "Slider",
+    install: install("slider"),
+    code: `<Slider
+  label="Household size"
+  value={3}
+  onChange={setHousehold}
+  min={1}
+  max={10}
+  step={1}
+/>
+<Slider size="compact" label="Age range" value={[20, 70]} onChange={setRange} />`,
+    brief: brief("slider"),
   },
   "radio-group": {
     title: "Radio Group",
