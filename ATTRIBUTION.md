@@ -14,6 +14,8 @@ Anything shipped in the Fluid Functionalism registry but not re-published under 
 npx shadcn@latest add https://www.fluidfunctionalism.com/r/<name>.json
 ```
 
+The Calendar and Date Picker additionally compose the MIT-licensed `@daypicker/react` package. Its notice ships with the installed package.
+
 ## What is ours
 
 - The `@pilipinas/*` registry names, the Pilipinas Interface docs site and its copy, and the PSGC-aware patterns (`location-selector`) layered on top.
