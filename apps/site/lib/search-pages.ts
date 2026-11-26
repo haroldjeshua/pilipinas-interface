@@ -48,6 +48,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
   { value: "/docs/components/command-menu", label: "Command Menu", description: "Search-driven action palette", group: "Components", keywords: ["command", "palette", "shortcut"] },
   { value: "/docs/components/dialog", label: "Dialog", description: "Focused interruption for a decision", group: "Components", keywords: ["modal", "confirm", "overlay"] },
+  { value: "/docs/components/date-picker", label: "Date Picker", description: "One calendar date with a named locale", group: "Components", keywords: ["calendar", "date", "petsa"] },
   { value: "/docs/components/popover", label: "Popover", description: "Anchored secondary surface", group: "Components", keywords: ["anchor", "panel", "filter"] },
   { value: "/docs/components/pagination", label: "Pagination", description: "Move through a known page count", group: "Components", keywords: ["pages", "archive", "next"] },
   { value: "/docs/components/progress", label: "Progress", description: "Determinate or indeterminate task progress", group: "Components", keywords: ["loading", "bar", "status"] },

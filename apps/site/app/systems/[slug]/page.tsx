@@ -164,6 +164,13 @@ async function PhilHealthEntry() {
         <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
           Money in, benefits out, legible at every step.
         </p>
+        <div className="not-typeset my-5 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-amber-400/50 bg-amber-50 px-4 py-3 dark:border-amber-400/20 dark:bg-amber-400/5">
+          <Badge size="compact" color="amber" variant="solid">In progress</Badge>
+          <p className="m-0 text-[12px] leading-5 text-amber-950 dark:text-amber-100/80">
+            The scenes are drafted. Foundation deltas are still being worked out, so this is not a
+            finished direction yet.
+          </p>
+        </div>
 
         <Scene
           id="coverage"

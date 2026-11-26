@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
+import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
   title: "Implementations",
@@ -10,14 +11,39 @@ export const metadata: Metadata = {
 
 const tileClass =
   "group flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-700";
-const dashedTileClass =
-  "flex flex-col rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900/30";
+const plannedTileClass =
+  "relative flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50/70 p-5 dark:border-neutral-800 dark:bg-neutral-900/30";
+
+const soonBadgeClass = "absolute right-4 top-4 z-10";
+
+/** A blurred, no-detail preview. Not a skeleton: nothing is loading here.
+ *  The low contrast says "direction only" without asking to be read. */
+function PlannedPreview({ kind }: { kind: "document" | "intake" }) {
+  return (
+    <div aria-hidden className="flex h-28 flex-col justify-center gap-2 rounded-xl bg-white/60 p-4 opacity-60 dark:bg-neutral-900/50">
+      {kind === "document" ? (
+        <>
+          <span className="h-3 w-2/3 rounded bg-[var(--selected)]" />
+          <span className="h-2 w-full rounded bg-[var(--selected)]" />
+          <span className="h-2 w-4/5 rounded bg-[var(--selected)]" />
+          <span className="mt-1 h-5 w-24 rounded bg-[var(--selected)]" />
+        </>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          {[0, 1, 2, 3].map((cell) => (
+            <div key={cell} className="h-10 rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700" />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ImplementationsIndexPage() {
   return (
     <DocsArticle
       title="Implementations"
-      lede="Worked examples built entirely from the registry. Each one is a real flow, not a demo, and every component in it installs with one shadcn command. More land as the proofs do."
+      lede="Worked examples built from the registry. Clickable cards are real flows; cards marked Soon are planned directions with nothing to open yet."
     >
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2">
         <Link href="/implementation/scholarship-application" className={tileClass} aria-label="Scholarship Application">
@@ -76,35 +102,44 @@ export default function ImplementationsIndexPage() {
           </p>
         </Link>
 
-        <div className={dashedTileClass} aria-label="Document request flow, coming soon">
-          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
-            Coming soon
-          </p>
-          <p className="mt-3 text-[13px] font-semibold text-neutral-700 dark:text-neutral-200">
-            Document request, end to end
-          </p>
+        <div className={plannedTileClass} aria-label="Document request flow, planned, not built">
+          <Badge size="compact" color="blue" variant="solid" className={soonBadgeClass}>Soon</Badge>
+          <PlannedPreview kind="document" />
+          <div className="mt-4">
+            <p className="text-[13px] font-semibold text-neutral-700 dark:text-neutral-200">
+              Document request, end to end
+            </p>
+          </div>
           <p className="mt-1 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-            Request, pay, receive a reference number you can read aloud at a window. The receipt flow every LGU form should have.
+            Request, pay and receive a reference number you can read aloud at a window.
+          </p>
+          <p className="mt-3 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+            Planned · not built · no public link yet
           </p>
         </div>
 
-        <div className={dashedTileClass} aria-label="Barangay permit intake, coming soon">
-          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
-            Coming soon
-          </p>
-          <p className="mt-3 text-[13px] font-semibold text-neutral-700 dark:text-neutral-200">
-            Barangay permit intake
-          </p>
+        <div className={plannedTileClass} aria-label="Barangay permit intake, planned, not built">
+          <Badge size="compact" color="blue" variant="solid" className={soonBadgeClass}>Soon</Badge>
+          <PlannedPreview kind="intake" />
+          <div className="mt-4">
+            <p className="text-[13px] font-semibold text-neutral-700 dark:text-neutral-200">
+              Barangay permit intake
+            </p>
+          </div>
           <p className="mt-1 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-            Single-screen intake with the PSGC cascade, document checklist, and a status pill the resident can trust.
+            One screen with the PSGC cascade, a document checklist and a status a resident can trust.
+          </p>
+          <p className="mt-3 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
+            Planned · not built · no public link yet
           </p>
         </div>
       </div>
 
       <p>
-        New implementations get added as they prove useful, not as marketing. If you shipped one
-        against this registry, open a pull request; the admission rules live in{" "}
-        <code>CONTRIBUTING.md</code>.
+        Cards marked Soon are directions, not working implementations. They have no demo and no public
+        link yet, and they are not clickable. New implementations get added as they prove useful, not
+        as marketing. If you shipped one against this registry, open a pull request; the admission
+        rules live in <code>CONTRIBUTING.md</code>.
       </p>
     </DocsArticle>
   );

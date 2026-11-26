@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { SystemProfile } from "@/lib/systems/types";
-import { SYSTEM_ORDER } from "@/lib/systems";
+import { SYSTEM_ORDER, SYSTEM_STATUS } from "@/lib/systems";
 import { SystemPreviews } from "@/components/systems/system-previews";
 import { SystemsSidebar } from "@/components/systems/systems-sidebar";
 import { CopyBlock } from "@/components/copy-button";
+import { Badge } from "@/components/ui/badge";
 
 /**
  * One sector dossier, design.how/systems shape: kicker → title → lede →
@@ -26,6 +27,15 @@ export function SystemDossier({ profile }: { profile: SystemProfile }) {
         <p className="!mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-neutral-400 dark:text-neutral-500">
           {profile.agency}
         </p>
+        {SYSTEM_STATUS[profile.slug] === "planned" ? (
+          <div className="not-typeset my-5 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 px-4 py-3 dark:border-neutral-700 dark:bg-neutral-900/30">
+            <Badge size="compact" color="blue" variant="solid">Soon</Badge>
+            <p className="m-0 text-[12px] leading-5 text-neutral-600 dark:text-neutral-300">
+              Work in progress. This is a proposal dossier; its tokens and scenes are still being
+              defined. There is no finished direction to adopt yet.
+            </p>
+          </div>
+        ) : null}
         <p>{profile.lede}</p>
 
         <h2 id="introduction" className="scroll-mt-16">Introduction</h2>
