@@ -253,6 +253,23 @@
       ]
     },
     {
+      "name": "sheet",
+      "title": "Sheet",
+      "description": "Edge-anchored panel on Base UI Drawer with side and inset modes, four backdrop treatments and reduced-motion transitions.",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "date-picker",
       "title": "Date Picker",
       "description": "Field or ghost date trigger over the shared Calendar, with typeable dates, clearable values and BCP 47 locale labels.",
