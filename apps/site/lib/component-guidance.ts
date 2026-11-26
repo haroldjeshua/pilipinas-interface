@@ -38,10 +38,15 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Let the middle collapse on narrow panels.",
     dont: "Repeat the main navigation or show the current page as a link.",
   },
+  pagination: {
+    usage: "A known page count for a list or archive that cannot fit on one screen.",
+    do: "Keep the current page visible and let the ends collapse into one ellipsis.",
+    dont: "Shrink buttons to fit, or use it for an unknown or endless result set.",
+  },
   "empty-state": {
     usage: "A region with no items yet, where the reader needs a reason and one way forward.",
-    do: "Write the title as a sentence and keep one action that fills the region.",
-    dont: "Use it for an error or a loading region; use FieldError or Skeleton.",
+    do: "Pick one variant across the product, write the title as a sentence, and keep one action.",
+    dont: "Use it while loading or for an error; use Skeleton or a retry message instead.",
   },
   button: {
     usage: "The one clear action in a region.",

@@ -47,6 +47,7 @@ export const COMPONENT_ITEMS = [
   { label: "Command Menu", slug: "command-menu", category: "Content and navigation", note: "An app-wide palette. Documented, site-only." },
   { label: "Dialog", slug: "dialog", category: "Actions and feedback", note: "A focused interruption for one decision." },
   { label: "Empty State", slug: "empty-state", category: "Actions and feedback", note: "An empty region with a reason and one next action." },
+  { label: "Pagination", slug: "pagination", category: "Content and navigation", note: "Moves through a known number of pages." },
   { label: "Popover", slug: "popover", category: "Actions and feedback", note: "A small anchored surface for secondary content." },
   { label: "Progress", slug: "progress", category: "Actions and feedback", note: "Determinate and indeterminate task progress." },
   { label: "Radio Group", slug: "radio-group", category: "Forms", note: "Mutually exclusive choices with long labels." },
