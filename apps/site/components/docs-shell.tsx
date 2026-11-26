@@ -8,6 +8,7 @@ import { MainMenu } from "@/components/main-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { LogoMark } from "@/components/site-header";
 import { spring } from "@/lib/springs";
+import { DOCS_TITLES } from "@/lib/docs-nav";
 
 interface SidebarCtx {
   hidden: boolean;
@@ -15,34 +16,8 @@ interface SidebarCtx {
 }
 const DocsSidebarContext = createContext<SidebarCtx>({ hidden: false, toggle: () => {} });
 
-const PAGE_TITLES: Record<string, string> = {
-  "/docs": "Overview",
-  "/docs/foundations/get-started": "Get Started",
-  "/docs/foundations/colors": "Colors",
-  "/docs/foundations/typography": "Typography",
-  "/docs/foundations/icons": "Icons",
-  "/docs/foundations/layout": "Layout & Spacing",
-  "/docs/foundations/states": "States & Feedback",
-  "/docs/foundations/motion": "Motion & Transitions",
-  "/docs/foundations/expressions": "Expressions",
-  "/docs/components/alert": "Alert",
-  "/docs/components/avatar": "Avatar",
-  "/docs/components/button": "Button",
-  "/docs/components/combobox": "Combobox",
-  "/docs/components/code-block": "Code Block",
-  "/docs/components/dialog": "Dialog",
-  "/docs/components/popover": "Popover",
-  "/docs/components/progress": "Progress",
-  "/docs/components/skeleton": "Skeleton",
-  "/docs/components/command-menu": "Command Menu",
-  "/docs/components/field": "Text Field",
-  "/docs/components/select": "Select",
-  "/docs/components/tabs": "Tabs",
-  "/docs/components/tooltip": "Tooltip",
-};
-
 function currentTitle(pathname: string): string {
-  return PAGE_TITLES[pathname] ?? pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " ") ?? "";
+  return DOCS_TITLES[pathname] ?? pathname.split("/").filter(Boolean).pop()?.replace(/-/g, " ") ?? "";
 }
 
 /** Below this width the sidebar is a drawer, not a fixed column. */

@@ -120,6 +120,23 @@ for (const name of byName.keys()) {
 }
 
 // ---------------------------------------------------------------------------
+// 4. Docs navigation vs. docs pages. The IA lives in one typed module; every
+//    component page must have a nav item and every nav item a page.
+// ---------------------------------------------------------------------------
+
+const navSource = readRepo("apps/site/lib/docs-nav.ts");
+const componentBlock = navSource.split("export const COMPONENT_ITEMS")[1]?.split("] as const")[0] ?? "";
+const navSlugs = new Set(
+  [...componentBlock.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((match) => match[1])
+);
+for (const slug of docsSlugs) {
+  if (!navSlugs.has(slug)) flag("nav", `docs-nav.ts has no component item for ${slug}`);
+}
+for (const slug of navSlugs) {
+  if (!docsSlugs.includes(slug)) flag("nav", `docs-nav.ts lists ${slug}, which has no docs page`);
+}
+
+// ---------------------------------------------------------------------------
 // Report.
 // ---------------------------------------------------------------------------
 
