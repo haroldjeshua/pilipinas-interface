@@ -38,6 +38,7 @@ const DOCUMENTED_ELSEWHERE = new Map([
   ["location-selector", "/patterns/ph-address-input"],
   ["government-id-input", "/patterns/government-id-input"],
   ["ph-gov-theme", "/docs/foundations/expressions"],
+  ["calendar", "/docs/components/date-picker"],
 ]);
 
 // ---------------------------------------------------------------------------

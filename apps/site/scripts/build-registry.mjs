@@ -57,7 +57,7 @@ const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
-  "checkbox", "radio-group", "switch", "slider",
+  "checkbox", "radio-group", "switch", "slider", "calendar", "date-picker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination",
   "government-id-input",
   "ph-gov-theme",
@@ -303,6 +303,33 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "calendar",
+    title: "Calendar",
+    description:
+      "Month grid for one day or a range with one fluid hover across both months, booked days and keyboard navigation.",
+    type: "registry:ui",
+    dependencies: ["@daypicker/react", "motion"],
+    registryDependencies: [self("core"), self("button"), self("tooltip")],
+    files: [
+      { path: "registry/default/ui/calendar.tsx", content: src("components/ui/calendar.tsx"), type: "registry:ui", target: "components/ui/calendar.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "date-picker",
+    title: "Date Picker",
+    description:
+      "Field or ghost date trigger over the shared Calendar, with typeable dates, clearable values and BCP 47 locale labels.",
+    type: "registry:ui",
+    dependencies: ["@daypicker/react", "motion"],
+    registryDependencies: [self("core"), self("button"), self("popover"), self("calendar"), self("scroll-area")],
+    files: [
+      { path: "registry/default/ui/date-picker.tsx", content: src("components/ui/date-picker.tsx"), type: "registry:ui", target: "components/ui/date-picker.tsx" },
+      { path: "registry/default/ui/date-picker-core.tsx", content: src("components/ui/date-picker-core.tsx"), type: "registry:ui", target: "components/ui/date-picker-core.tsx" },
     ],
     categories: ["components"],
   },

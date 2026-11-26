@@ -218,6 +218,44 @@
       ]
     },
     {
+      "name": "calendar",
+      "title": "Calendar",
+      "description": "Month grid for one day or a range with one fluid hover across both months, booked days and keyboard navigation.",
+      "type": "registry:ui",
+      "dependencies": [
+        "@daypicker/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json",
+        "https://pilipinas-interface.vercel.app/r/tooltip.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "description": "Field or ghost date trigger over the shared Calendar, with typeable dates, clearable values and BCP 47 locale labels.",
+      "type": "registry:ui",
+      "dependencies": [
+        "@daypicker/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json",
+        "https://pilipinas-interface.vercel.app/r/popover.json",
+        "https://pilipinas-interface.vercel.app/r/calendar.json",
+        "https://pilipinas-interface.vercel.app/r/scroll-area.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "pagination",
       "title": "Pagination",
       "description": "Page navigation with ellipsis collapse, a labelled landmark, page info, go-to and range variants.",
