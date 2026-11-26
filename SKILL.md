@@ -63,6 +63,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/badge`; 17 hues solid/dot/ghost; status columns.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
+- `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.
 - `@pilipinas/avatar`; image, initials or icon fallback; seven sizes; stacked group with overflow.
 - `@pilipinas/banner`; citizen advisories; status=default/info/success/warning/error; dismissible collapse.
 - `@pilipinas/breadcrumb`; overflow-collapsing trail with tooltip on hidden segments.

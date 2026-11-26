@@ -58,7 +58,7 @@ const UI_ITEMS = [
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch", "slider",
-  "card", "table", "breadcrumb", "alert", "avatar", "empty-state",
+  "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -303,6 +303,19 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "pagination",
+    title: "Pagination",
+    description:
+      "Page navigation with ellipsis collapse, a labelled landmark, page info, go-to and range variants.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core"), self("button"), self("input"), self("select")],
+    files: [
+      { path: "registry/default/ui/pagination.tsx", content: src("components/ui/pagination.tsx"), type: "registry:ui", target: "components/ui/pagination.tsx" },
     ],
     categories: ["components"],
   },

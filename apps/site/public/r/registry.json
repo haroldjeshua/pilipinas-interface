@@ -218,6 +218,22 @@
       ]
     },
     {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Page navigation with ellipsis collapse, a labelled landmark, page info, go-to and range variants.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json",
+        "https://pilipinas-interface.vercel.app/r/input.json",
+        "https://pilipinas-interface.vercel.app/r/select.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "empty-state",
       "title": "Empty State",
       "description": "A standalone empty condition with a title, explanation and one next action, drawn from the shared icon slot map and shape tokens.",
