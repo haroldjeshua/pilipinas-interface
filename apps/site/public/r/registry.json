@@ -218,6 +218,35 @@
       ]
     },
     {
+      "name": "empty-state",
+      "title": "Empty State",
+      "description": "A standalone empty condition with a title, explanation and one next action, drawn from the shared icon slot map and shape tokens.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Animated slider with a spring-snapped thumb, step pips, compact scrubber, range mode and Base UI keyboard support.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "code-block",
       "title": "Code Block",
       "description": "Code/output surface with language label and a copy button that composes Button + Tooltip, scrolling through ScrollArea.",
