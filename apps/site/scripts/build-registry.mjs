@@ -58,7 +58,7 @@ const UI_ITEMS = [
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker",
-  "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination",
+  "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -329,6 +329,19 @@ const ITEMS = [
     registryDependencies: [self("core"), self("button"), self("tooltip")],
     files: [
       { path: "registry/default/ui/calendar.tsx", content: src("components/ui/calendar.tsx"), type: "registry:ui", target: "components/ui/calendar.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "sheet",
+    title: "Sheet",
+    description:
+      "Edge-anchored panel on Base UI Drawer with side and inset modes, four backdrop treatments and reduced-motion transitions.",
+    type: "registry:ui",
+    dependencies: ["@base-ui/react", "motion"],
+    registryDependencies: [self("core"), self("button")],
+    files: [
+      { path: "registry/default/ui/sheet.tsx", content: src("components/ui/sheet.tsx"), type: "registry:ui", target: "components/ui/sheet.tsx" },
     ],
     categories: ["components"],
   },
