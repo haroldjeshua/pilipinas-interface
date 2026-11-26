@@ -165,50 +165,51 @@
   --destructive-light: #FEF2F2;
   --overlay: 0 0 0;
   --fluid-accent: #6B97FF;
-  /* Reference-only national colors. Not wired into components or status roles. */
-  --ph-cobalt: #1746C7;
-  --ph-sun: #F4CD46;
-  --ph-crimson: #B91F45;
-  --ph-ink: #20211F;
-  --ph-paper: #F5F3EC;
-  --ph-white: #FFFFFF;
-  /* National shade ramps. Constant hue, gamut-checked in sRGB, steps 50 to 1000. */
-  --ph-cobalt-50: oklch(0.970 0.013 264.1);
-  --ph-cobalt-100: oklch(0.940 0.028 264.1);
-  --ph-cobalt-200: oklch(0.880 0.058 264.1);
-  --ph-cobalt-300: oklch(0.800 0.100 264.1);
-  --ph-cobalt-400: oklch(0.720 0.145 264.1);
-  --ph-cobalt-500: oklch(0.620 0.204 264.1);
-  --ph-cobalt-600: oklch(0.550 0.196 264.1);
-  --ph-cobalt-700: oklch(0.480 0.165 264.1);
-  --ph-cobalt-800: oklch(0.400 0.134 264.1);
-  --ph-cobalt-900: oklch(0.320 0.103 264.1);
-  --ph-cobalt-950: oklch(0.240 0.072 264.1);
-  --ph-cobalt-1000: oklch(0.160 0.041 264.1);
-  --ph-sun-50: oklch(0.970 0.012 92.4);
-  --ph-sun-100: oklch(0.940 0.021 92.4);
-  --ph-sun-200: oklch(0.880 0.043 92.4);
-  --ph-sun-300: oklch(0.800 0.076 92.4);
-  --ph-sun-400: oklch(0.720 0.115 92.4);
-  --ph-sun-500: oklch(0.620 0.127 92.4);
-  --ph-sun-600: oklch(0.550 0.112 92.4);
-  --ph-sun-700: oklch(0.480 0.098 92.4);
-  --ph-sun-800: oklch(0.400 0.082 92.4);
-  --ph-sun-900: oklch(0.320 0.066 92.4);
-  --ph-sun-950: oklch(0.240 0.052 92.4);
-  --ph-sun-1000: oklch(0.160 0.031 92.4);
-  --ph-crimson-50: oklch(0.970 0.014 14.1);
-  --ph-crimson-100: oklch(0.940 0.026 14.1);
-  --ph-crimson-200: oklch(0.880 0.052 14.1);
-  --ph-crimson-300: oklch(0.800 0.093 14.1);
-  --ph-crimson-400: oklch(0.720 0.140 14.1);
-  --ph-crimson-500: oklch(0.620 0.187 14.1);
-  --ph-crimson-600: oklch(0.550 0.177 14.1);
-  --ph-crimson-700: oklch(0.480 0.149 14.1);
-  --ph-crimson-800: oklch(0.400 0.121 14.1);
-  --ph-crimson-900: oklch(0.320 0.093 14.1);
-  --ph-crimson-950: oklch(0.240 0.065 14.1);
-  --ph-crimson-1000: oklch(0.160 0.037 14.1);
+  /* Reference-only national colors, authored in OKLCH. The 500 step of each
+     ramp is the base token's exact value, so the preview and the ramp agree. */
+  --ph-cobalt: oklch(0.456 0.206 264.1);
+  --ph-sun: oklch(0.859 0.153 92.4);
+  --ph-crimson: oklch(0.513 0.187 14.1);
+  --ph-ink: oklch(0.246 0.004 128.6);
+  --ph-paper: oklch(0.964 0.010 93.6);
+  --ph-white: oklch(1 0 89.9);
+  /* Constant hue, gamut-checked in sRGB, steps 50 to 1000. */
+  --ph-cobalt-50: oklch(0.980 0.009 264.1);
+  --ph-cobalt-100: oklch(0.950 0.023 264.1);
+  --ph-cobalt-200: oklch(0.900 0.048 264.1);
+  --ph-cobalt-300: oklch(0.840 0.079 264.1);
+  --ph-cobalt-400: oklch(0.700 0.156 264.1);
+  --ph-cobalt-500: oklch(0.456 0.206 264.1);
+  --ph-cobalt-600: oklch(0.410 0.196 264.1);
+  --ph-cobalt-700: oklch(0.370 0.175 264.1);
+  --ph-cobalt-800: oklch(0.320 0.144 264.1);
+  --ph-cobalt-900: oklch(0.270 0.113 264.1);
+  --ph-cobalt-950: oklch(0.220 0.082 264.1);
+  --ph-cobalt-1000: oklch(0.170 0.051 264.1);
+  --ph-sun-50: oklch(0.985 0.015 92.4);
+  --ph-sun-100: oklch(0.970 0.028 92.4);
+  --ph-sun-200: oklch(0.940 0.054 92.4);
+  --ph-sun-300: oklch(0.910 0.092 92.4);
+  --ph-sun-400: oklch(0.885 0.130 92.4);
+  --ph-sun-500: oklch(0.859 0.153 92.4);
+  --ph-sun-600: oklch(0.790 0.145 92.4);
+  --ph-sun-700: oklch(0.700 0.130 92.4);
+  --ph-sun-800: oklch(0.600 0.107 92.4);
+  --ph-sun-900: oklch(0.480 0.084 92.4);
+  --ph-sun-950: oklch(0.360 0.061 92.4);
+  --ph-sun-1000: oklch(0.240 0.038 92.4);
+  --ph-crimson-50: oklch(0.980 0.009 14.1);
+  --ph-crimson-100: oklch(0.950 0.025 14.1);
+  --ph-crimson-200: oklch(0.900 0.052 14.1);
+  --ph-crimson-300: oklch(0.840 0.089 14.1);
+  --ph-crimson-400: oklch(0.700 0.159 14.1);
+  --ph-crimson-500: oklch(0.513 0.187 14.1);
+  --ph-crimson-600: oklch(0.460 0.178 14.1);
+  --ph-crimson-700: oklch(0.400 0.159 14.1);
+  --ph-crimson-800: oklch(0.340 0.131 14.1);
+  --ph-crimson-900: oklch(0.280 0.103 14.1);
+  --ph-crimson-950: oklch(0.220 0.075 14.1);
+  --ph-crimson-1000: oklch(0.170 0.047 14.1);
   --focus-ring: var(--fluid-accent);
   --tint: rgb(0 0 0 / 0.08);
   --tint-hover: rgb(0 0 0 / 0.065);
@@ -1212,12 +1213,12 @@
 /* Accents change interaction ink only — semantic success/warning/error/info
    tokens stay untouched, so an accent never redefines meaning. */
 [data-accent="pilipinas"] { --fluid-accent: #B15B3A; }
-[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-600); }
-[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-600); }
+[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-500); }
+[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-500); }
 .dark[data-accent="neutral"] { --fluid-accent: #8FAEFF; }
 .dark[data-accent="pilipinas"] { --fluid-accent: #E08A6B; }
-.dark[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-400); }
-.dark[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-400); }
+.dark[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-300); }
+.dark[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-300); }
 
 /* Civic: a restrained institutional expression — warm paper, ink-forward
    actions and a hairline rule on the nav. Not a filter over the baseline. */

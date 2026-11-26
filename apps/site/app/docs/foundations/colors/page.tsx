@@ -38,12 +38,12 @@ export default function ColorsPage() {
       <div className="not-typeset my-4 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
           {[
-            { name: "Cobalt", token: "--ph-cobalt", hex: "#1746C7", ink: false },
-            { name: "Sun", token: "--ph-sun", hex: "#F4CD46", ink: true },
-            { name: "Crimson", token: "--ph-crimson", hex: "#B91F45", ink: false },
-            { name: "Ink", token: "--ph-ink", hex: "#20211F", ink: false },
-            { name: "Paper", token: "--ph-paper", hex: "#F5F3EC", ink: true },
-            { name: "White", token: "--ph-white", hex: "#FFFFFF", ink: true },
+            { name: "Cobalt", token: "--ph-cobalt", value: "oklch(0.456 0.206 264.1)", ink: false },
+            { name: "Sun", token: "--ph-sun", value: "oklch(0.859 0.153 92.4)", ink: true },
+            { name: "Crimson", token: "--ph-crimson", value: "oklch(0.513 0.187 14.1)", ink: false },
+            { name: "Ink", token: "--ph-ink", value: "oklch(0.246 0.004 128.6)", ink: false },
+            { name: "Paper", token: "--ph-paper", value: "oklch(0.964 0.010 93.6)", ink: true },
+            { name: "White", token: "--ph-white", value: "oklch(1 0 89.9)", ink: true },
           ].map((color) => (
             <div key={color.token}>
               <div
@@ -54,7 +54,7 @@ export default function ColorsPage() {
                   className="font-mono text-[9px]"
                   style={{ color: color.ink ? "var(--ph-ink)" : "#FFFFFF" }}
                 >
-                  {color.hex}
+                  {color.value}
                 </span>
               </div>
               <div className="p-2.5">
@@ -76,9 +76,10 @@ export default function ColorsPage() {
 
       <h2 id="national-shades">Shades</h2>
       <p>
-        Cobalt, Sun and Crimson each have a 12-step ramp from 50 to 1000. The steps hold one hue and
-        vary lightness and chroma, so a pale wash and a deep ink still read as the same color.
-        They are reference tokens; no component reads them by default.
+        Cobalt, Sun and Crimson each have a 12-step ramp from 50 to 1000, authored in OKLCH. The
+        steps hold one hue and vary lightness and chroma, so a pale wash and a deep ink still read as
+        the same color. Step 500 is the exact value of the base token. They are reference tokens;
+        no component reads them by default.
       </p>
       <div className="not-typeset my-4 space-y-4">
         {(["cobalt", "sun", "crimson"] as const).map((name) => (
