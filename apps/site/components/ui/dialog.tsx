@@ -180,10 +180,15 @@ interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {
    *  panel whose height follows its content (a command menu) keeps its top
    *  edge still. @default "center" */
   position?: "center" | "top";
+  /** Backdrop treatment. `scrim` is the default and keeps the page legible
+   *  but secondary. `blur` adds a small blur. `transparent` keeps the click
+   *  catcher with no visible tint. `none` removes the backdrop element, so
+   *  dismissal relies on the close button and Escape. @default "scrim" */
+  backdrop?: "scrim" | "blur" | "transparent" | "none";
 }
 
 const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
-  ({ className, children, size = "sm", container, showCloseButton = true, position = "center", ...props }, ref) => {
+  ({ className, children, size = "sm", container, showCloseButton = true, position = "center", backdrop = "scrim", ...props }, ref) => {
     const icons = useIcons();
     const XIcon = icons.x;
     const shape = useShape();
@@ -212,35 +217,40 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
 
     return (
       <DialogPrimitive.Portal container={container ?? undefined}>
-        <DialogPrimitive.Backdrop
-          render={(backdropProps, state) => {
-            const exiting = state.transitionStatus === "ending";
-            const rest = omit(
-              backdropProps as React.HTMLAttributes<HTMLDivElement>,
-              [
-                "style",
-                "onDrag",
-                "onDragStart",
-                "onDragEnd",
-                "onAnimationStart",
-                "onAnimationEnd",
-                "onAnimationIteration",
-              ]
-            );
-            return (
-              <motion.div
-                {...rest}
-                className={cn(
-                  container ? "absolute" : "fixed",
-                  "inset-0 z-[var(--z-overlay,40)] bg-black/40 dark:bg-black/80"
-                )}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: exiting ? 0 : 1 }}
-                transition={exiting ? spring.slow.exit : spring.slow}
-              />
-            );
-          }}
-        />
+        {backdrop !== "none" ? (
+          <DialogPrimitive.Backdrop
+            render={(backdropProps, state) => {
+              const exiting = state.transitionStatus === "ending";
+              const rest = omit(
+                backdropProps as React.HTMLAttributes<HTMLDivElement>,
+                [
+                  "style",
+                  "onDrag",
+                  "onDragStart",
+                  "onDragEnd",
+                  "onAnimationStart",
+                  "onAnimationEnd",
+                  "onAnimationIteration",
+                ]
+              );
+              return (
+                <motion.div
+                  {...rest}
+                  className={cn(
+                    container ? "absolute" : "fixed",
+                    "inset-0 z-[var(--z-overlay,40)]",
+                    backdrop === "scrim" && "bg-black/40 dark:bg-black/80",
+                    backdrop === "blur" && "bg-black/25 backdrop-blur-sm dark:bg-black/50",
+                    backdrop === "transparent" && "bg-transparent"
+                  )}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: exiting ? 0 : 1 }}
+                  transition={exiting ? spring.slow.exit : spring.slow}
+                />
+              );
+            }}
+          />
+        ) : null}
         <DialogPrimitive.Popup
           ref={ref}
           render={(popupProps, state) => {

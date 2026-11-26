@@ -25,17 +25,31 @@ export default function DialogPage() {
       <ul>
         <li><code>Dialog</code>: <code>open</code>, <code>defaultOpen</code>, <code>onOpenChange</code>, <code>modal</code>.</li>
         <li><code>DialogContent</code>: <code>size="sm" | "lg" | "xl"</code>, <code>position="center" | "top"</code>, <code>container</code>, <code>showCloseButton</code>.</li>
+        <li><code>backdrop="scrim" | "blur" | "transparent" | "none"</code>: the treatment behind the panel.</li>
         <li><code>DialogTrigger</code> / <code>DialogClose</code>: <code>render</code>, <code>asChild</code>.</li>
       </ul>
 
       <h2>Behavior and states</h2>
       <p>
         The backdrop, Escape and outside press close the dialog; a controlled caller can react
-        through <code>onOpenChange</code>. The exit spring is held until it finishes instead of
-        being cut by unmount. Pass <code>container</code> with <code>modal={false}</code> to scope a
-        dialog to a bounded region, as the preview above does. <code>xl</code> is the canvas for a
-        composed layout with a sidebar beside a panel.
+        through <code>onOpenChange</code>. The default <code>scrim</code> keeps the page legible but
+        secondary. <code>blur</code> adds a small blur when the background is decorative.{" "}
+        <code>transparent</code> keeps the outside-press surface with no visible tint, and{" "}
+        <code>none</code> removes it so dismissal relies on the close button and Escape. The exit
+        spring is held until it finishes instead of being cut by unmount. The specimen above opens
+        over the page, so the treatment can be judged against the real chrome. Pass{" "}
+        <code>container</code> with <code>modal={false}</code> only when a dialog must be scoped to a
+        bounded region. <code>xl</code> is the canvas for a composed layout with a sidebar beside a
+        panel.
       </p>
+
+      <h2>Choosing a treatment</h2>
+      <ul>
+        <li><strong>Confirmation</strong>: use the default scrim. The decision is the only thing that matters.</li>
+        <li><strong>Advisory</strong>: use the scrim, and keep the message plain. Do not use a dialog for a public notice that must persist.</li>
+        <li><strong>Composed content</strong>: use <code>xl</code> with a transparent or absent backdrop when the panel itself is the canvas.</li>
+        <li>Blur is optional. It costs paint work and should never be the only signal that a layer opened.</li>
+      </ul>
 
       <h2>Accessibility</h2>
       <p>
