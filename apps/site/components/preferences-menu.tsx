@@ -87,62 +87,61 @@ const DIRECTION: { value: DirectionPreference; label: string; hint: string }[] =
   { value: "civic", label: "Civic", hint: "Paper and ink" },
 ];
 
-/** Native radio behind a choice chip: arrow keys, labels and AT for free. */
-function Chip<T extends string>({
+/** One compact setting row: a short label and a small icon segmented control.
+ *  Native radios keep arrow keys and screen-reader labels without custom JS. */
+function OptionRow<T extends string, O extends { value: T; label: string }>({
+  legend,
   group,
   value,
-  current,
+  options,
   onSelect,
-  children,
-  align = "center",
+  render,
 }: {
+  legend: string;
   group: string;
   value: T;
-  current: T;
+  options: readonly O[];
   onSelect: (value: T) => void;
-  children: ReactNode;
-  align?: "center" | "start";
+  render: (option: O) => ReactNode;
 }) {
-  const selected = current === value;
   return (
-    <label className="relative min-w-0 flex-1 cursor-pointer">
-      <input
-        type="radio"
-        name={group}
-        value={value}
-        checked={selected}
-        onChange={() => onSelect(value)}
-        className="peer sr-only"
-      />
-      <span
-        className={cn(
-          "flex h-10 items-center rounded-lg border px-2.5 text-[12px] font-medium leading-4",
-          "transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96]",
-          "peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--focus-ring)] peer-focus-visible:ring-offset-1",
-          align === "center" ? "justify-center gap-2 text-center" : "justify-start gap-2",
-          selected
-            ? "border-neutral-900 bg-neutral-900 text-neutral-50 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
-            : "border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:bg-[var(--hover)] dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:text-neutral-200"
-        )}
+    <div className="flex items-center justify-between gap-3 border-t border-neutral-200 py-2 first:border-t-0 first:pt-0 dark:border-neutral-800">
+      <span className="text-[12px] text-neutral-600 dark:text-neutral-300">{legend}</span>
+      <div
+        role="radiogroup"
+        aria-label={legend}
+        className="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-[var(--selected)] p-0.5"
       >
-        {children}
-      </span>
-    </label>
-  );
-}
-
-function Group({ legend, children }: { legend: string; children: ReactNode }) {
-  return (
-    <fieldset className="border-t border-neutral-200 py-3.5 first:border-t-0 first:pt-0 dark:border-neutral-800">
-      <legend className="sr-only">{legend}</legend>
-      <p
-        aria-hidden
-        className="mb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500"
-      >
-        {legend}
-      </p>
-      <div className="flex gap-2">{children}</div>
-    </fieldset>
+        {options.map((option) => {
+          const selected = option.value === value;
+          return (
+            <label key={option.value} className="relative cursor-pointer">
+              <input
+                type="radio"
+                name={group}
+                value={option.value}
+                checked={selected}
+                onChange={() => onSelect(option.value)}
+                className="peer sr-only"
+              />
+              <span
+                aria-hidden
+                className={cn(
+                  "flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-[11px] transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96]",
+                  "peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--focus-ring)]",
+                  selected
+                    ? "bg-[var(--surface-1)] text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {render(option)}
+              </span>
+              <span className="sr-only">{option.label}</span>
+            </label>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -234,15 +233,10 @@ function PreferencesPanel() {
           style={style}
           className="not-typeset fixed z-[70] flex max-h-[calc(100vh-24px)] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-[var(--popover)] text-neutral-900 shadow-[var(--shadow-6)] dark:border-neutral-800 dark:text-neutral-100"
         >
-          <div className="flex shrink-0 items-start justify-between gap-3 px-4 pb-3.5 pt-4">
-            <div className="min-w-0">
-              <p className="font-display text-[15px] font-medium leading-5 tracking-tight">
-                Interface preferences
-              </p>
-              <p className="mt-0.5 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
-                Appearance and accessibility, across the whole site.
-              </p>
-            </div>
+          <div className="flex shrink-0 items-center justify-between gap-2 px-4 pb-2 pt-3">
+            <p className="text-[12px] font-semibold leading-4 text-foreground">
+              Interface preferences
+            </p>
             <button
               ref={closeRef}
               type="button"
@@ -255,103 +249,80 @@ function PreferencesPanel() {
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-1">
-            <Group legend="Appearance">
-              {APPEARANCE.map((option) => {
+            <OptionRow
+              legend="Theme"
+              group="appearance"
+              value={preferences.appearance}
+              options={APPEARANCE}
+              onSelect={(value) => setPreference("appearance", value)}
+              render={(option) => {
                 const Icon: IconComponent = icons[option.icon];
-                return (
-                  <Chip
-                    key={option.value}
-                    group="appearance"
-                    value={option.value}
-                    current={preferences.appearance}
-                    onSelect={(value) => setPreference("appearance", value)}
-                  >
-                    <Icon size={14} strokeWidth={1.5} aria-hidden />
-                    {option.label}
-                  </Chip>
-                );
-              })}
-            </Group>
-
-            <Group legend="Text size">
-              {TEXT_SIZE.map((option) => (
-                <Chip
-                  key={option.value}
-                  group="text-size"
-                  value={option.value}
-                  current={preferences.textSize}
-                  onSelect={(value) => setPreference("textSize", value)}
-                >
-                  <span aria-hidden className="font-display leading-none" style={{ fontSize: option.sample }}>
-                    Aa
-                  </span>
-                  <span>{option.label}</span>
-                </Chip>
-              ))}
-            </Group>
-
-            <Group legend="Density">
-              {DENSITY.map((option) => (
-                <Chip
-                  key={option.value}
-                  group="density"
-                  value={option.value}
-                  current={preferences.density}
-                  onSelect={(value) => setPreference("density", value)}
-                >
-                  {option.label}
-                </Chip>
-              ))}
-            </Group>
-
-            <Group legend="Shape">
-              {SHAPE.map((option) => (
-                <Chip
-                  key={option.value}
-                  group="shape"
-                  value={option.value}
-                  current={preferences.shape}
-                  onSelect={(value) => setPreference("shape", value)}
-                >
-                  <span aria-hidden className="size-3.5 shrink-0 border border-current" style={{ borderRadius: option.radius }} />
-                  {option.label}
-                </Chip>
-              ))}
-            </Group>
-
-            <Group legend="Accent">
-              {ACCENT.map((option) => (
-                <Chip
-                  key={option.value}
-                  group="accent"
-                  value={option.value}
-                  current={preferences.accent}
-                  onSelect={(value) => setPreference("accent", value)}
-                  align="start"
-                >
-                  <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: option.swatch }} />
-                  <span className="truncate">{option.label}</span>
-                </Chip>
-              ))}
-            </Group>
-
-            <Group legend="Visual direction">
-              {DIRECTION.map((option) => (
-                <Chip
-                  key={option.value}
-                  group="direction"
-                  value={option.value}
-                  current={preferences.direction}
-                  onSelect={(value) => setPreference("direction", value)}
-                  align="start"
-                >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate">{option.label}</span>
-                    <span className="truncate text-[10px] opacity-60">{option.hint}</span>
-                  </span>
-                </Chip>
-              ))}
-            </Group>
+                return <Icon size={14} strokeWidth={1.5} aria-hidden />;
+              }}
+            />
+            <OptionRow
+              legend="Text size"
+              group="text-size"
+              value={preferences.textSize}
+              options={TEXT_SIZE}
+              onSelect={(value) => setPreference("textSize", value)}
+              render={(option) => (
+                <span className="font-display leading-none" style={{ fontSize: option.sample }}>Aa</span>
+              )}
+            />
+            <OptionRow
+              legend="Density"
+              group="density"
+              value={preferences.density}
+              options={DENSITY}
+              onSelect={(value) => setPreference("density", value)}
+              render={(option) => (
+                <span className="flex flex-col gap-[3px]">
+                  {[0, 1, 2].map((row) => (
+                    <span
+                      key={row}
+                      className="block h-[2px] w-3 rounded-full bg-current"
+                      style={{ marginBottom: option.value === "compact" ? 0 : option.value === "spacious" ? 3 : 1 }}
+                    />
+                  ))}
+                </span>
+              )}
+            />
+            <OptionRow
+              legend="Shape"
+              group="shape"
+              value={preferences.shape}
+              options={SHAPE}
+              onSelect={(value) => setPreference("shape", value)}
+              render={(option) => (
+                <span className="size-3.5 border border-current" style={{ borderRadius: option.radius }} />
+              )}
+            />
+            <OptionRow
+              legend="Accent"
+              group="accent"
+              value={preferences.accent}
+              options={ACCENT}
+              onSelect={(value) => setPreference("accent", value)}
+              render={(option) => (
+                <span className="size-3 rounded-full" style={{ background: option.swatch }} />
+              )}
+            />
+            <OptionRow
+              legend="Direction"
+              group="direction"
+              value={preferences.direction}
+              options={DIRECTION}
+              onSelect={(value) => setPreference("direction", value)}
+              render={(option) => (
+                <span
+                  className={cn(
+                    "size-3.5 border border-current",
+                    option.value === "civic" ? "rounded-sm bg-[#F5F2EA]" : "rounded-[3px] bg-[var(--surface-1)]"
+                  )}
+                />
+              )}
+            />
           </div>
 
           <div className="flex shrink-0 items-center justify-between gap-2 border-t border-neutral-200 px-4 py-3 dark:border-neutral-800">
@@ -391,7 +362,7 @@ export function PreferencesUIProvider({ children }: { children: ReactNode }) {
   const openPreferences = useCallback((element: HTMLElement | null, isNested = false) => {
     if (!element) return;
     const rect = element.getBoundingClientRect();
-    const width = Math.min(372, window.innerWidth - 24);
+    const width = Math.min(300, window.innerWidth - 24);
     const alignLeft = rect.left < window.innerWidth / 2;
     let left = alignLeft ? rect.left : rect.right - width;
     left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
