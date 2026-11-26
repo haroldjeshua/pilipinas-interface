@@ -57,7 +57,7 @@ const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
-  "checkbox", "radio-group", "switch", "slider", "calendar", "date-picker",
+  "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination",
   "government-id-input",
   "ph-gov-theme",
@@ -303,6 +303,19 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "file-upload",
+    title: "File Upload",
+    description:
+      "Native file picker with a named file list, consumer-owned validation and determinate progress.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core"), self("field"), self("input"), self("button"), self("progress")],
+    files: [
+      { path: "registry/default/ui/file-upload.tsx", content: src("components/ui/file-upload.tsx"), type: "registry:ui", target: "components/ui/file-upload.tsx" },
     ],
     categories: ["components"],
   },
