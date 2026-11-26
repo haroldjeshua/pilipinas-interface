@@ -1,0 +1,21 @@
+{
+  "name": "empty-state",
+  "title": "Empty State",
+  "description": "A standalone empty condition with a title, explanation and one next action, drawn from the shared icon slot map and shape tokens.",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://pilipinas-interface.vercel.app/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/empty-state.tsx",
+      "content": "\"use client\";\n\nimport type { HTMLAttributes, ReactNode } from \"react\";\nimport { useIcons, type IconName } from \"@/lib/icon-context\";\nimport { fontWeights } from \"@/lib/font-weight\";\nimport { useShape } from \"@/lib/shape-context\";\nimport { cn } from \"@/lib/utils\";\n\ninterface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, \"title\"> {\n  /** One short line saying what belongs here. */\n  title: ReactNode;\n  /** One line on how content gets here. */\n  description?: ReactNode;\n  /** The control that creates the first item, e.g. a Button. */\n  action?: ReactNode;\n  /** An icon role from the shared slot map, not a glyph from a library. */\n  icon?: IconName;\n  /** Compact keeps panels from growing when a list is briefly empty. */\n  size?: \"default\" | \"compact\";\n}\n\n/** A standalone empty condition for cards, panels and pages. Table rows use\n *  TableEmpty instead; combobox popups use ComboboxEmpty. This one owns no\n *  layout context beyond its own box. */\nfunction EmptyState({\n  title,\n  description,\n  action,\n  icon = \"inbox\",\n  size = \"default\",\n  className,\n  ...props\n}: EmptyStateProps) {\n  const icons = useIcons();\n  const Icon = icons[icon];\n  const shape = useShape();\n\n  return (\n    <div\n      {...props}\n      className={cn(\n        \"flex flex-col items-center justify-center gap-2 border border-neutral-200 bg-[var(--surface-1)] text-center dark:border-neutral-800\",\n        shape.container,\n        size === \"compact\" ? \"px-4 py-5\" : \"px-5 py-8\",\n        className\n      )}\n    >\n      <span\n        aria-hidden\n        className={cn(\n          \"flex size-9 items-center justify-center bg-[var(--selected)] text-neutral-600 dark:text-neutral-300\",\n          shape.item\n        )}\n      >\n        <Icon size={18} strokeWidth={1.5} />\n      </span>\n      <span className=\"text-foreground\" style={{ fontVariationSettings: fontWeights.semibold }}>\n        {title}\n      </span>\n      {description ? (\n        <span className=\"max-w-[46ch] text-[13px] leading-5 text-muted-foreground\">\n          {description}\n        </span>\n      ) : null}\n      {action ? <div className=\"mt-2\">{action}</div> : null}\n    </div>\n  );\n}\n\nEmptyState.displayName = \"EmptyState\";\n\nexport { EmptyState };\nexport type { EmptyStateProps };\n",
+      "type": "registry:ui",
+      "target": "components/ui/empty-state.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ]
+}

@@ -57,8 +57,8 @@ const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
   "location-selector", "accordion", "badge", "banner",
-  "checkbox", "radio-group", "switch",
-  "card", "table", "breadcrumb", "alert", "avatar",
+  "checkbox", "radio-group", "switch", "slider",
+  "card", "table", "breadcrumb", "alert", "avatar", "empty-state",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -303,6 +303,32 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "empty-state",
+    title: "Empty State",
+    description:
+      "A standalone empty condition with a title, explanation and one next action, drawn from the shared icon slot map and shape tokens.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/empty-state.tsx", content: src("components/ui/empty-state.tsx"), type: "registry:ui", target: "components/ui/empty-state.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "slider",
+    title: "Slider",
+    description:
+      "Animated slider with a spring-snapped thumb, step pips, compact scrubber, range mode and Base UI keyboard support.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/slider.tsx", content: src("components/ui/slider.tsx"), type: "registry:ui", target: "components/ui/slider.tsx" },
     ],
     categories: ["components"],
   },
