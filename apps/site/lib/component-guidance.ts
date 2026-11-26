@@ -38,6 +38,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Let the middle collapse on narrow panels.",
     dont: "Repeat the main navigation or show the current page as a link.",
   },
+  sheet: {
+    usage: "Contextual detail that enters from an edge without replacing the page.",
+    do: "Keep one titled panel, match the side to the content, and scope inset sheets to a real container.",
+    dont: "Use it for a single decision; use Dialog. Do not add snap points to a side that has no drag.",
+  },
   "file-upload": {
     usage: "A bounded set of files chosen through the native picker before submission.",
     do: "State the accepted types and size, keep the native picker, and pass real status only when it exists.",
