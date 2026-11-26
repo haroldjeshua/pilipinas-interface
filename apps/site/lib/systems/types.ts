@@ -33,6 +33,11 @@ export interface PreviewSkin {
   mutedText: string;
 }
 
+/** How complete a system dossier is. Reference entries have scenes and
+ *  foundation deltas; in-progress entries have one of them; planned entries
+ *  only have the shared template. */
+export type SystemStatus = "reference" | "in-progress" | "planned";
+
 export interface SystemProfile {
   slug: string;
   /** Display name, e.g. "PhilSys". */

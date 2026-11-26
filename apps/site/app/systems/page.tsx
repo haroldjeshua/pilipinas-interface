@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SYSTEM_ORDER } from "@/lib/systems";
+import { SYSTEM_ORDER, SYSTEM_STATUS } from "@/lib/systems";
 import { FauxWindow } from "@/components/systems/faux-windows";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Systems",
@@ -50,6 +52,10 @@ export default function SystemsIndexPage() {
         </strong>
       </p>
       <p className="mt-2 max-w-[68ch] text-[13px] text-neutral-500 dark:text-neutral-400">
+        PhilSys is the reference entry. PhilHealth has scenes in progress. Directions marked Soon have
+        a proposal dossier only; their tokens and scenes are still being defined.
+      </p>
+      <p className="mt-2 max-w-[68ch] text-[13px] text-neutral-500 dark:text-neutral-400">
         Looking for a real implementation?{" "}
         <Link href="/implementation" className="underline underline-offset-2">
           See what&rsquo;s being built with Pilipinas Interface
@@ -78,9 +84,17 @@ export default function SystemsIndexPage() {
             <Link
               href={`/systems/${entry.slug}`}
               aria-label={`${entry.name} — open dossier`}
-              className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none ring-offset-2 transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+              className="group relative block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none ring-offset-2 transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
             >
-              <div className="h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-56">
+              {SYSTEM_STATUS[entry.slug] === "planned" ? (
+                <Badge size="compact" color="blue" variant="solid" className="absolute right-4 top-4 z-10">Soon</Badge>
+              ) : SYSTEM_STATUS[entry.slug] === "in-progress" ? (
+                <Badge size="compact" color="amber" variant="dot" className="absolute right-4 top-4 z-10">In progress</Badge>
+              ) : null}
+              <div className={cn(
+                "h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-56",
+                SYSTEM_STATUS[entry.slug] === "planned" && "opacity-50"
+              )}>
                 <FauxWindow slug={entry.slug} />
               </div>
               <div className="flex items-baseline justify-between gap-4 px-5 py-4">

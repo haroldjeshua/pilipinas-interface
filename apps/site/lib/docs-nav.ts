@@ -45,6 +45,7 @@ export const COMPONENT_ITEMS = [
   { label: "Code Block", slug: "code-block", category: "Content and navigation", note: "Copyable source and command snippets." },
   { label: "Combobox", slug: "combobox", category: "Forms", note: "Searchable options and a create row." },
   { label: "Command Menu", slug: "command-menu", category: "Content and navigation", note: "An app-wide palette. Documented, site-only." },
+  { label: "Date Picker", slug: "date-picker", category: "Forms", note: "Chooses one calendar date with a named locale." },
   { label: "Dialog", slug: "dialog", category: "Actions and feedback", note: "A focused interruption for one decision." },
   { label: "Empty State", slug: "empty-state", category: "Actions and feedback", note: "An empty region with a reason and one next action." },
   { label: "Pagination", slug: "pagination", category: "Content and navigation", note: "Moves through a known number of pages." },

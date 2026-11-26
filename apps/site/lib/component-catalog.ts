@@ -25,6 +25,18 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </Alert>`,
     brief: brief("alert"),
   },
+  "date-picker": {
+    title: "Date Picker",
+    install: install("date-picker"),
+    code: `<DatePicker
+  aria-label="Petsa ng aplikasyon"
+  value={date}
+  onValueChange={setDate}
+  locale="fil-PH"
+/>
+<DatePicker variant="ghost" aria-label="Date" locale="en-PH" numberOfMonths={2} />`,
+    brief: brief("date-picker"),
+  },
   "empty-state": {
     title: "Empty State",
     install: install("empty-state"),

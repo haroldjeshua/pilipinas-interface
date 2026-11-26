@@ -38,6 +38,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Let the middle collapse on narrow panels.",
     dont: "Repeat the main navigation or show the current page as a link.",
   },
+  "date-picker": {
+    usage: "One calendar date in a form where a free-form string would invite the wrong format.",
+    do: "Set the locale explicitly and keep the label beside the control through Field.",
+    dont: "Use it for a time, a range, or a date the browser could fill more honestly with a native input.",
+  },
   pagination: {
     usage: "A known page count for a list or archive that cannot fit on one screen.",
     do: "Keep the current page visible and let the ends collapse into one ellipsis.",
