@@ -218,6 +218,23 @@
       ]
     },
     {
+      "name": "file-upload",
+      "title": "File Upload",
+      "description": "Native file picker with a named file list, consumer-owned validation and determinate progress.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/field.json",
+        "https://pilipinas-interface.vercel.app/r/input.json",
+        "https://pilipinas-interface.vercel.app/r/button.json",
+        "https://pilipinas-interface.vercel.app/r/progress.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "calendar",
       "title": "Calendar",
       "description": "Month grid for one day or a range with one fluid hover across both months, booked days and keyboard navigation.",

@@ -64,6 +64,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
 - `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.
+- `@pilipinas/file-upload`; native file picker with a named file list and consumer-owned progress.
 - `@pilipinas/calendar`; month grid for a day or range with one fluid hover across months.
 - `@pilipinas/date-picker`; field or ghost date trigger over the shared Calendar, with a BCP 47 locale.
 - `@pilipinas/avatar`; image, initials or icon fallback; seven sizes; stacked group with overflow.
