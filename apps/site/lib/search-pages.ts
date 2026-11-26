@@ -54,6 +54,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/progress", label: "Progress", description: "Determinate or indeterminate task progress", group: "Components", keywords: ["loading", "bar", "status"] },
   { value: "/docs/components/field", label: "Text Field", description: "Label, helper, error contract", group: "Components", keywords: ["input", "form", "label"] },
   { value: "/docs/components/empty-state", label: "Empty State", description: "Empty region with one next action", group: "Components", keywords: ["empty", "no results", "blank"] },
+  { value: "/docs/components/file-upload", label: "File Upload", description: "Native picker with a named file list", group: "Components", keywords: ["file", "attachment", "upload"] },
   { value: "/docs/components/radio-group", label: "Radio Group", description: "Single-select long-label rows", group: "Components", keywords: ["radio", "choice", "select-one"] },
   { value: "/docs/components/scroll-area", label: "Scroll Area", description: "Bespoke shape-system scrollbar; scroll-fade edges", group: "Components", keywords: ["scroll", "scrollbar", "overflow", "fade"] },
   { value: "/docs/components/select", label: "Select", description: "Closed set of choices with typeahead", group: "Components", keywords: ["dropdown", "choice", "option"] },
