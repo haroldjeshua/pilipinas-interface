@@ -55,6 +55,7 @@ export const COMPONENT_ITEMS = [
   { label: "Scroll Area", slug: "scroll-area", category: "Content and navigation", note: "Thin scrollbars and edge fades for nested overflow." },
   { label: "Select", slug: "select", category: "Forms", note: "A closed set of choices with typeahead." },
   { label: "Skeleton", slug: "skeleton", category: "Actions and feedback", note: "Placeholders that hold the shape of loading content." },
+  { label: "Sheet", slug: "sheet", category: "Actions and feedback", note: "Edge-anchored panel for contextual detail." },
   { label: "Slider", slug: "slider", category: "Forms", note: "A bounded numeric choice with a spring-snapped thumb." },
   { label: "Switch", slug: "switch", category: "Forms", note: "Boolean preferences that take effect immediately." },
   { label: "Table", slug: "table", category: "Content and navigation", note: "Dense ledgers with merged selection fills." },

@@ -25,6 +25,20 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </Alert>`,
     brief: brief("alert"),
   },
+  sheet: {
+    title: "Sheet",
+    install: install("sheet"),
+    code: `<Sheet side="right">
+  <SheetTrigger render={<Button>Open details</Button>} />
+  <SheetContent size="sm">
+    <SheetHeader>
+      <SheetTitle>Reference details</SheetTitle>
+      <SheetDescription>Shown in a panel from the side.</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>`,
+    brief: brief("sheet"),
+  },
   "file-upload": {
     title: "File Upload",
     install: install("file-upload"),

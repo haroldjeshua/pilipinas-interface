@@ -59,6 +59,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/scroll-area", label: "Scroll Area", description: "Bespoke shape-system scrollbar; scroll-fade edges", group: "Components", keywords: ["scroll", "scrollbar", "overflow", "fade"] },
   { value: "/docs/components/select", label: "Select", description: "Closed set of choices with typeahead", group: "Components", keywords: ["dropdown", "choice", "option"] },
   { value: "/docs/components/skeleton", label: "Skeleton", description: "Loading placeholder for known layouts", group: "Components", keywords: ["placeholder", "loading", "shimmer"] },
+  { value: "/docs/components/sheet", label: "Sheet", description: "Edge panel with backdrop and inset modes", group: "Components", keywords: ["drawer", "side", "panel"] },
   { value: "/docs/components/slider", label: "Slider", description: "Bounded numeric choice with snap points", group: "Components", keywords: ["range", "scrub", "number"] },
   { value: "/docs/components/switch", label: "Switch", description: "Boolean consent and preference toggles", group: "Components", keywords: ["toggle", "consent", "preference"] },
   { value: "/docs/components/table", label: "Table", description: "Applicant ledger, dense by default", group: "Components", keywords: ["ledger", "rows", "sort"] },
