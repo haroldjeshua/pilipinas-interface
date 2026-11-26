@@ -29,6 +29,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Empty State",
     install: install("empty-state"),
     code: `<EmptyState
+  variant="spot"
   title="No applications yet"
   description="Start an application and it will appear here."
   action={<Button size="compact">Start application</Button>}
@@ -190,6 +191,16 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   </PopoverContent>
 </Popover>`,
     brief: brief("popover"),
+  },
+  pagination: {
+    title: "Pagination",
+    install: install("pagination"),
+    code: `<Pagination
+  page={page}
+  totalPages={12}
+  onPageChange={setPage}
+/>`,
+    brief: brief("pagination"),
   },
   progress: {
     title: "Progress",
