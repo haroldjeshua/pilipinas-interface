@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DocsArticle } from "@/components/docs-article";
 import { InstallCommand } from "@/components/copy-button";
 import { CodeBlock } from "@/components/ui/code-block";
+import { HowItWorks } from "./how-it-works";
 
 export const metadata: Metadata = {
   title: "Get Started",
@@ -18,9 +19,17 @@ export default function GetStartedPage() {
       <p>
         Pilipinas Interface ships source, not a package. The shadcn CLI copies components and their
         shared runtime into your project under <code>@/</code>, where you can read and change them.
-        It is built on Base UI primitives and HugeIcons, with no third-party registry fetched at
-        install time.
+        It is built on Base UI primitives and one slot-based icon set, with no third-party registry
+        fetched at install time.
       </p>
+
+      <h2 id="how-it-works">How it works</h2>
+      <p>
+        Four layers, one path: decide the language, own the source, compose the recurring case,
+        then dress it for a context. These are live glimpses of the real components, not mock
+        screenshots.
+      </p>
+      <HowItWorks />
 
       <h2 id="register">Register the registry</h2>
       <div className="not-typeset my-4">
