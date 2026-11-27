@@ -39,7 +39,9 @@ places.
 8. After changes, regenerate the registry when source changed, then from
    `apps/site` run `npm run check:drift`, `npx tsc --noEmit`,
    `npx eslint . --no-warn-ignored`, `npx vitest run` and `npx next build`.
-   Smoke-install any changed registry item.
+   Smoke-install any changed registry item. Design-rule lint warnings are
+   advisory: fix the real ones, never disable a rule to silence a warning, and
+   record exceptions and known findings in `docs/backlogs/lint-pilot.md`.
 9. Fix violations at the source. Never disable a rule or add an unexplained
    exception; record intentional exceptions in the relevant doc or backlog file.
 10. Never hand-edit `apps/site/public/r/*.json`. Regenerate them, and record
