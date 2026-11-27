@@ -39,6 +39,7 @@ const SHARED_FILES = [
   { target: "lib/omit.ts" },
   { target: "lib/elevated.tsx" },
   { target: "lib/popup.ts" },
+  { target: "lib/overlay-backdrop.ts" },
   { target: "lib/surface-context.tsx" },
   { target: "lib/surface-classes.ts" },
   { target: "lib/type-scale.ts" },

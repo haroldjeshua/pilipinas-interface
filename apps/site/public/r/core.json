@@ -79,6 +79,12 @@
       "target": "lib/popup.ts"
     },
     {
+      "path": "registry/default/lib/overlay-backdrop.ts",
+      "content": "import { cn } from \"@/lib/utils\";\n\n/** Shared vocabulary for Dialog and Sheet. Each component renders its own\n *  backdrop element; only the treatment classes live here. */\nexport type OverlayBackdrop = \"scrim\" | \"blur\" | \"transparent\" | \"none\";\n\nexport function overlayBackdropClass(treatment: OverlayBackdrop, scoped = false) {\n  return cn(\n    scoped ? \"absolute\" : \"fixed\",\n    \"inset-0 z-[var(--z-overlay,40)]\",\n    treatment === \"scrim\" && \"bg-black/40 dark:bg-black/80\",\n    treatment === \"blur\" && \"bg-black/25 backdrop-blur-sm dark:bg-black/50\",\n    treatment === \"transparent\" && \"bg-transparent\"\n  );\n}\n",
+      "type": "registry:lib",
+      "target": "lib/overlay-backdrop.ts"
+    },
+    {
       "path": "registry/default/lib/surface-context.tsx",
       "content": "\"use client\";\n\nimport { createContext, useContext, type ReactNode } from \"react\";\n\n// ---------------------------------------------------------------------------\n// The surface level the children sit on, on an 8-step ladder (1 is the page).\n// Raised components (menus, popovers, dialogs) read it and pick their own\n// level relative to it instead of hard-coding one, then provide their new\n// level to what they contain. A menu that hard-codes its background ends up\n// the same color as the dialog it opens in and melts into it; reading the\n// substrate lands it one step up wherever it opens, with no prop passed down.\n// ---------------------------------------------------------------------------\n\n// No provider means the page itself.\nconst SurfaceContext = createContext<number>(1);\n\nexport function useSurface(): number {\n  return useContext(SurfaceContext);\n}\n\nexport function SurfaceProvider({\n  value,\n  children,\n}: {\n  value: number;\n  children: ReactNode;\n}) {\n  // Clamped to the ladder: a deep stack keeps resolving to a real surface\n  // token instead of a level with no background or shadow defined.\n  return (\n    <SurfaceContext.Provider value={Math.max(1, Math.min(8, value))}>\n      {children}\n    </SurfaceContext.Provider>\n  );\n}\n",
       "type": "registry:lib",

@@ -13,10 +13,11 @@ import {
 } from "react";
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { cn } from "@/lib/utils";
+import { overlayBackdropClass, type OverlayBackdrop } from "@/lib/overlay-backdrop";
 import { useIcons } from "@/lib/icon-context";
 
 type SheetSide = "bottom" | "top" | "left" | "right";
-type SheetBackdrop = "scrim" | "blur" | "transparent" | "none";
+
 type SheetSize = "sm" | "md" | "lg" | number | string;
 
 interface SheetProps {
@@ -29,6 +30,10 @@ interface SheetProps {
   modal?: boolean | "trap-focus";
   /** Set false to disable outside press and swipe dismissal. @default true */
   dismissible?: boolean;
+  /** Bottom-side snap points. Fractions are viewport heights; numbers above 1 are pixels. */
+  snapPoints?: (number | string)[];
+  snapPoint?: number | string | null;
+  onSnapPointChange?: (point: number | string | null) => void;
   children?: ReactNode;
 }
 
@@ -46,7 +51,7 @@ interface SheetContentProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   /** Preset or custom length. @default "md" */
   size?: SheetSize;
   /** Treatment behind the panel. @default "scrim" */
-  backdrop?: SheetBackdrop;
+  backdrop?: OverlayBackdrop;
   /** Scope the panel to a bounded region instead of the viewport. */
   container?: HTMLElement | null;
   /** The ✕ in the panel header. @default true */
@@ -70,6 +75,9 @@ function Sheet({
   onOpenChange,
   modal = true,
   dismissible = true,
+  snapPoints,
+  snapPoint,
+  onSnapPointChange,
   children,
 }: SheetProps) {
   return (
@@ -81,6 +89,9 @@ function Sheet({
         modal={modal}
         disablePointerDismissal={!dismissible}
         swipeDirection={SWIPE[side]}
+        snapPoints={snapPoints}
+        snapPoint={snapPoint}
+        onSnapPointChange={onSnapPointChange}
       >
         {children}
       </DrawerPrimitive.Root>
@@ -128,14 +139,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
       <DrawerPrimitive.Portal container={container ?? undefined}>
         {backdrop !== "none" ? (
           <DrawerPrimitive.Backdrop
-            className={cn(
-              "sheet-backdrop",
-              container ? "absolute" : "fixed",
-              "inset-0 z-[var(--z-overlay,40)]",
-              backdrop === "scrim" && "bg-black/40 dark:bg-black/80",
-              backdrop === "blur" && "bg-black/25 backdrop-blur-sm dark:bg-black/50",
-              backdrop === "transparent" && "bg-transparent"
-            )}
+            className={cn("sheet-backdrop", overlayBackdropClass(backdrop, !!container))}
           />
         ) : null}
         <DrawerPrimitive.Viewport className={cn(container ? "absolute inset-0" : "fixed inset-0", "z-[var(--z-modal,50)]")}>
@@ -151,7 +155,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
               {showCloseButton ? (
                 <DrawerPrimitive.Close
                   aria-label="Close panel"
-                  className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-[var(--hover)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                  className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                 >
                   <XIcon size={16} strokeWidth={1.5} aria-hidden />
                 </DrawerPrimitive.Close>
