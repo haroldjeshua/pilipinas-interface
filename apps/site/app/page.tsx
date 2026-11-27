@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteByline } from "@/components/site-byline";
-import { HomeCarousel } from "@/components/home-carousel";
+import { HomeMarquee } from "@/components/home-marquee";
 
 export default function Home() {
   return (
     <main className="relative flex min-h-svh flex-col bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
       <SiteNav />
 
-      {/* ── Component marquee: continuous left → right strip of our registry ── */}
-      <section aria-hidden="true" className="relative flex min-h-[220px] flex-1 select-none flex-col justify-center overflow-hidden">
-        <HomeCarousel />
+      {/* ── Concept marquee: first-screen studies for public-service contexts ── */}
+      <section aria-hidden="true" className="relative flex min-h-[320px] flex-1 select-none flex-col justify-center overflow-hidden">
+        <HomeMarquee />
       </section>
 
       {/* ── Headline block: anchored low, above the byline ───────────── */}
