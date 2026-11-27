@@ -19,6 +19,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { fontWeights } from "@/lib/font-weight";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { overlayBackdropClass, type OverlayBackdrop } from "@/lib/overlay-backdrop";
 import { useIcons } from "@/lib/icon-context";
 import { spring, exitFallbackMs } from "@/lib/springs";
 import { omit } from "@/lib/omit";
@@ -184,7 +185,7 @@ interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {
    *  but secondary. `blur` adds a small blur. `transparent` keeps the click
    *  catcher with no visible tint. `none` removes the backdrop element, so
    *  dismissal relies on the close button and Escape. @default "scrim" */
-  backdrop?: "scrim" | "blur" | "transparent" | "none";
+  backdrop?: OverlayBackdrop;
 }
 
 const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
@@ -236,13 +237,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
               return (
                 <motion.div
                   {...rest}
-                  className={cn(
-                    container ? "absolute" : "fixed",
-                    "inset-0 z-[var(--z-overlay,40)]",
-                    backdrop === "scrim" && "bg-black/40 dark:bg-black/80",
-                    backdrop === "blur" && "bg-black/25 backdrop-blur-sm dark:bg-black/50",
-                    backdrop === "transparent" && "bg-transparent"
-                  )}
+                  className={overlayBackdropClass(backdrop, !!container)}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: exiting ? 0 : 1 }}
                   transition={exiting ? spring.slow.exit : spring.slow}
