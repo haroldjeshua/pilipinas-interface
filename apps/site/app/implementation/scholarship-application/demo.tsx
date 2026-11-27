@@ -170,7 +170,8 @@ export function ApplicationDemo() {
             <CardTitle>Review your application</CardTitle>
             <CardDescription>Nothing here is submitted until you press the button.</CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-4">
+          <CardContent>
+            <div className="flex flex-col gap-4">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
               {summary.map(([k, v]) => (
                 <div key={k} className="contents">
@@ -191,6 +192,7 @@ export function ApplicationDemo() {
               <Button onClick={() => setSubmitted(`2026-${String(Math.floor(Math.random() * 9000) + 1000)}`)} disabled={!consentReady}>
                 Submit application
               </Button>
+            </div>
             </div>
           </CardContent>
         </Card>

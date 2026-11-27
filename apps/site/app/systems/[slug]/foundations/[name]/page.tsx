@@ -34,7 +34,7 @@ export default async function FoundationDeltaPage({ params }: Params) {
         PhilSys · Foundations
       </p>
       <h1 className="font-display">{page.title}</h1>
-      <p className="lede">{page.lead}</p>
+      <p className="mt-1 text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">{page.lead}</p>
 
       <h2 id="specimen" className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
         Specimen

@@ -376,9 +376,9 @@ function IconLab() {
                 copy(`icons.${name}`);
                 setCopied(name);
               }}
-              className="justify-start font-mono text-[11px]"
+              className="justify-start"
             >
-              {name}
+              <span className="font-mono text-[11px]">{name}</span>
             </Button>
           );
         })}

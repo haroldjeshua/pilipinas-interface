@@ -38,7 +38,7 @@ async function PhilSysEntry() {
         PSA · RA 11055 · Proposed
       </p>
       <h1 className="font-display">PhilSys</h1>
-      <p className="lede">Ceremonial and certain, for identity.</p>
+      <p className="mt-1 text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">Ceremonial and certain, for identity.</p>
       <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
         The national ID, treated as an artifact — never a database row.
       </p>
@@ -160,7 +160,7 @@ async function PhilHealthEntry() {
           PhilHealth · RA 11223 · Proposed
         </p>
         <h1 className="font-display">PhilHealth</h1>
-        <p className="lede">Clinical calm for the contribution-and-claim ledger.</p>
+        <p className="mt-1 text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">Clinical calm for the contribution-and-claim ledger.</p>
         <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
           Money in, benefits out, legible at every step.
         </p>
