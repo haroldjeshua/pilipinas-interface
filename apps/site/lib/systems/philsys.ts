@@ -35,7 +35,7 @@ export const philsys: SystemProfile = {
     space: "4px base; generous 24px block rhythm on forms; receipts keep 16px so nothing collides at arm's length.",
     elevation: "Flat by default. Elevation exists only to separate a dialog from its dimmed backdrop; paper never floats.",
     motion: "220ms ease-out for panel reveals; no springs on status changes — identity states must feel certain, not playful.",
-    iconography: "HugeIcons, 1.5px stroke, 24px grid; seal and card glyphs are the two exceptions, drawn as filled marks.",
+    iconography: "Slot-map stroke icons, 2px stroke, 24px grid; seal and card glyphs are the two exceptions, drawn as filled marks.",
   },
   antiSlop: [
     "Never ALL-CAPS a full sentence in body copy — reserve caps for labels and the word PHILSYS itself.",

@@ -309,7 +309,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               {LeadingIcon && (
                 <LeadingIcon
                   size={iconSize}
-                  strokeWidth={1.5}
+                  strokeWidth={2}
                   className="transition-[stroke-width] duration-80 group-hover:stroke-[2]"
                 />
               )}
@@ -321,7 +321,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               {TrailingIcon && (
                 <TrailingIcon
                   size={iconSize}
-                  strokeWidth={1.5}
+                  strokeWidth={2}
                   className="transition-[stroke-width] duration-80 group-hover:stroke-[2]"
                 />
               )}

@@ -64,8 +64,8 @@ export default function RegistryPage() {
       <h2>The core item</h2>
       <p>
         Every component pulls in <code>@pilipinas/core</code> automatically: the shared lib and
-        hooks (<code>utils</code>, <code>springs</code>, shape and size contexts, the HugeIcons
-        <code>icon-context</code>, <code>fluid-provider</code>, <code>popup</code>, elevation,
+        hooks (<code>utils</code>, <code>springs</code>, shape and size contexts, the
+        <code>icon-context</code> slot map, <code>fluid-provider</code>, <code>popup</code>, elevation,
         surface classes, the type scale). Nothing reaches out to a third-party registry, so what
         you install is exactly what ships in this repo.
       </p>

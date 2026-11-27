@@ -35,7 +35,7 @@ export const philhealth: SystemProfile = {
     space: "4px base; tables carry 12px row padding by default — dense but breathable; claim summaries get 24px.",
     elevation: "None. Depth comes from hairline borders (#E2EAEA) and a single 4px bottom border on focused rows.",
     motion: "180ms linear on progress; claim steps advance with a 240ms ease-out — measured, not celebratory.",
-    iconography: "HugeIcons 1.5px stroke; cross, shield-check, and document glyphs only in the color of the section they belong to.",
+    iconography: "Slot-map stroke icons, 2px stroke; cross, shield-check, and document glyphs only in the color of the section they belong to.",
   },
   antiSlop: [
     "Never imply coverage the member doesn't have — 'likely covered' is fine; fake certainty is not.",

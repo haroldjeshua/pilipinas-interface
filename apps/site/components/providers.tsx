@@ -13,7 +13,7 @@
 //     drive setShape() and setSize() directly.
 //   - shape: rounded, pill or sharp corners (ShapeProvider).
 //   - size: the 36px default step or the 28px compact one (SizeProvider).
-//   - icons: HugeIcons for every component that reads from the slot map.
+//   - icons: Keyline for every component that reads from the slot map.
 //
 // Theme is painted by a tiny inline bootstrap in app/layout.tsx before first
 // paint, then kept in sync by PreferencesProvider. No library between the
@@ -24,11 +24,11 @@ import type { ReactNode } from "react";
 import { FluidProvider } from "@/lib/fluid-provider";
 import { PreferencesProvider } from "@/lib/preferences-context";
 import { PreferencesUIProvider } from "@/components/preferences-menu";
-import { hugeiconsIcons } from "@/lib/icons-hugeicons";
+import { keylineIcons } from "@/lib/icons-keyline";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <FluidProvider icons={hugeiconsIcons}>
+    <FluidProvider icons={keylineIcons}>
       <PreferencesProvider>
         <PreferencesUIProvider>{children}</PreferencesUIProvider>
       </PreferencesProvider>

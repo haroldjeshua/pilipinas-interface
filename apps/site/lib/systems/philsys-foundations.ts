@@ -101,7 +101,7 @@ export const PHILSYS_FOUNDATIONS: Record<FoundationKey, FoundationPage> = {
   },
   iconography: {
     title: "Iconography",
-    lead: "HugeIcons throughout, 1.5px stroke, 24px grid. Seal and card glyphs are the two exceptions.",
+    lead: "Slot-map stroke icons throughout, 2px stroke, 24px grid. Seal and card glyphs are the two exceptions.",
     rows: [
       { name: "Grid", value: "24px grid", rationale: "Hit targets stay practical; 1.5px stroke reads at small sizes." },
       { name: "Seal / card glyphs", value: "filled marks", rationale: "Two exceptions, used with extreme rarity." },

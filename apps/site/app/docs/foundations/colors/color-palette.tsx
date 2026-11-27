@@ -130,9 +130,9 @@ export function ColorPalette() {
         <SegmentedControl
           label="Preview appearance"
           options={[
-            { value: "light", label: "Light", icon: <Sun size={14} /> },
-            { value: "dark", label: "Dark", icon: <Moon size={14} /> },
-            { value: "system", label: "System", icon: <Monitor size={14} /> },
+            { value: "light", label: "Light", icon: <Sun size={14} strokeWidth={2} /> },
+            { value: "dark", label: "Dark", icon: <Moon size={14} strokeWidth={2} /> },
+            { value: "system", label: "System", icon: <Monitor size={14} strokeWidth={2} /> },
           ]}
           value={preferences.appearance}
           onChange={(value) => setPreference("appearance", value as "light" | "dark" | "system")}

@@ -30,7 +30,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/foundations/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
   { value: "/docs/foundations/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
   { value: "/docs/foundations/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
-  { value: "/docs/foundations/icons", label: "Icons", description: "HugeIcons slot map", group: "Foundation", keywords: ["icons", "glyphs"] },
+  { value: "/docs/foundations/icons", label: "Icons", description: "Role-based icon slots", group: "Foundation", keywords: ["icons", "glyphs"] },
   { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in civic theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "civic", "sector", "expression"] },
 
   // — Components —

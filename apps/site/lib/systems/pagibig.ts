@@ -35,7 +35,7 @@ export const pagibig: SystemProfile = {
     space: "4px base; loan summaries use 32px section breaks — the number must breathe.",
     elevation: "One soft 2px/8px shadow for modals only; milestone cards may carry a hairline gold top border instead of shadow.",
     motion: "240ms ease-out; progress bars animate logarithmically toward milestones, never backward.",
-    iconography: "HugeIcons 1.5px stroke; home, key, document, and shield-check carry the wayfinding; no cartoon houses.",
+    iconography: "Slot-map stroke icons, 2px stroke; home, key, document, and shield-check carry the wayfinding; no cartoon houses.",
   },
   antiSlop: [
     "Never celebrate with confetti before the money moves — earned moments only, and earned rarely.",

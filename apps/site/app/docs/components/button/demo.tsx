@@ -39,7 +39,7 @@ export function ButtonDemo() {
         <Button leadingIcon={ArrowRight}>Continue</Button>
         <Button variant="outline" trailingIcon={ArrowRight}>Next step</Button>
         <Button size="icon" aria-label="Mark as important">
-          <StarIcon size={16} strokeWidth={1.5} aria-hidden />
+          <StarIcon size={16} strokeWidth={2} aria-hidden />
         </Button>
       </Row>
       <Row label="Sizes">

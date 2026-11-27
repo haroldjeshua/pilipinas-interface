@@ -35,7 +35,7 @@ export const dswd: SystemProfile = {
     space: "4px base; dense enough for a 5-inch screen, generous 20px gaps between decision blocks — never more than two choices on screen.",
     elevation: "None. Depth is carried by marigold keylines and 1px #E8E6E0 borders; no shadows, no floating chrome.",
     motion: "220ms ease-out; stepped reveals on success screens — one confirming message at a time, never a wall.",
-    iconography: "HugeIcons 2px stroke at 28px — large, high-contrast, paired with words for every single meaning.",
+    iconography: "Slot-map stroke icons, 2px stroke at 28px — large, high-contrast, paired with words for every single meaning.",
   },
   antiSlop: [
     "Never frame a benefit as charity — 'you are entitled to' is the grammar; 'maawa na kayo' never is.",

@@ -35,7 +35,7 @@ export const lto: SystemProfile = {
     space: "4px base; road-relevant tap targets 52px minimum; receipts at 12px rows so they print on a thermal roll.",
     elevation: "Flat surfaces with 1px #E4E4DE borders. The only raised element is the QR stub on receipts.",
     motion: "150ms snap on state changes; no parallax, no bounce — motion exists to confirm, never to delight.",
-    iconography: "HugeIcons 1.5px stroke at 28px for dashboard glyphs; every status pairs icon + word + shape — never color alone.",
+    iconography: "Slot-map stroke icons, 2px stroke at 28px for dashboard glyphs; every status pairs icon + word + shape — never color alone.",
   },
   antiSlop: [
     "Never signal compliance with color alone — pair a glyph and a word with every status pill.",

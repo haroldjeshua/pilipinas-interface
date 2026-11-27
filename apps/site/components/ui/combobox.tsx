@@ -482,7 +482,7 @@ function FieldControls({
             aria-label="Clear"
             className={cn(clearButtonClass, fieldButtonRadius[shape.variant], compact ? "size-5" : "size-6", clearHitArea(compact))}
           >
-            <XIcon size={iconSize} strokeWidth={1.5} />
+            <XIcon size={iconSize} strokeWidth={2} />
           </ComboboxPrimitive.Clear>
         </span>
       )}
@@ -549,7 +549,7 @@ const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
           {Icon && (
             <Icon
               size={sizeClasses.icon}
-              strokeWidth={1.5}
+              strokeWidth={2}
               className="shrink-0 text-muted-foreground transition-[color,stroke-width] duration-80 group-focus-within:text-foreground group-focus-within:stroke-[2]"
             />
           )}
@@ -684,7 +684,7 @@ const ComboboxChips = forwardRef<HTMLInputElement, ComboboxChipsProps>(
             <span className={cn("flex shrink-0 items-center", compact ? "h-5" : "h-6")}>
               <Icon
                 size={sizeClasses.icon}
-                strokeWidth={1.5}
+                strokeWidth={2}
                 className="shrink-0 text-muted-foreground transition-[color,stroke-width] duration-80 group-focus-within:text-foreground group-focus-within:stroke-[2]"
               />
             </span>

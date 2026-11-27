@@ -21,7 +21,8 @@ export default function IconsPage() {
         changes every component at once; no component source is edited.
       </p>
       <p>
-        The default set draws on a 24px grid with a 1.5px stroke. Components scale the glyph with
+        The default set draws on a 24px grid with a 2px keyline, and the site's interface uses its
+        stroke treatment with rounded corners. Components scale the glyph with
         their own size step: 16px at default, 14px at compact. The gallery below renders every slot
         at 16, 24 or 32px: 16 matches controls and dense rows, 24 is the baseline, and 32 suits a
         standalone icon. A 44px minimum belongs to the touch target of the control, not the glyph.
@@ -32,7 +33,8 @@ export default function IconsPage() {
       <h2 id="slot-map">Slot map</h2>
       <p>
         Search by slot name, then click a tile to copy the expression a component would use. The
-        gallery reads the active provider, so it always shows the icons this site renders.
+        Style and Corners filters change only the preview. They start on the treatment this site
+        ships; the slot name never changes with the drawing.
       </p>
       <IconGrid />
 

@@ -101,7 +101,7 @@ function Pagination({
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
       >
-        <PreviousIcon size={16} strokeWidth={1.5} aria-hidden />
+        <PreviousIcon size={16} strokeWidth={2} aria-hidden />
       </Button>
       {showNumbers ? (
         <ul className="flex items-center gap-1">
@@ -135,7 +135,7 @@ function Pagination({
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
       >
-        <NextIcon size={16} strokeWidth={1.5} aria-hidden />
+        <NextIcon size={16} strokeWidth={2} aria-hidden />
       </Button>
     </>
   );

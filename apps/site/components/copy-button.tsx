@@ -27,7 +27,7 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
       {copied ? (
         <CheckIcon size={14} strokeWidth={2} className="size-3.5" />
       ) : (
-        <CopyIcon size={14} strokeWidth={1.5} className="size-3.5" />
+        <CopyIcon size={14} strokeWidth={2} className="size-3.5" />
       )}
     </button>
   );

@@ -182,7 +182,7 @@ function FileUpload({
           )}
         >
           <span className="flex size-9 items-center justify-center rounded-lg bg-[var(--selected)] text-neutral-600 dark:text-neutral-300">
-            <UploadIcon size={18} strokeWidth={1.5} aria-hidden />
+            <UploadIcon size={18} strokeWidth={2} aria-hidden />
           </span>
           <div>
             <FieldLabel htmlFor={inputId} className="cursor-pointer text-[13px]">
@@ -247,7 +247,7 @@ function FileUpload({
                     />
                   ) : (
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[var(--selected)] text-neutral-600 dark:text-neutral-300">
-                      <FileIcon size={16} strokeWidth={1.5} aria-hidden />
+                      <FileIcon size={16} strokeWidth={2} aria-hidden />
                     </span>
                   )}
                   <span className="min-w-0 flex-1">
@@ -264,7 +264,7 @@ function FileUpload({
                       ) : null}
                       {state === "error" ? (
                         <span className="inline-flex items-center gap-1 text-destructive">
-                          <AlertIcon size={12} strokeWidth={1.5} aria-hidden />
+                          <AlertIcon size={12} strokeWidth={2} aria-hidden />
                           {message ?? "Upload failed"}
                         </span>
                       ) : null}
@@ -290,7 +290,7 @@ function FileUpload({
                     disabled={disabled}
                     onClick={() => remove(file)}
                   >
-                    <XIcon size={16} strokeWidth={1.5} aria-hidden />
+                    <XIcon size={16} strokeWidth={2} aria-hidden />
                   </Button>
                 </div>
                 {amount !== undefined ? (

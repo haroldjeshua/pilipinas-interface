@@ -4,8 +4,8 @@
 // Items never reference third-party registries. Every @pilipinas item ships
 // against this repo's own copies of the shared runtime (the "core" item), so
 // a consumer's install is fully self-contained: no surprise writes from
-// fluidfunctionalism.com, and our HugeIcons context never gets clobbered by
-// another registry's lucide-based icon-context.
+// fluidfunctionalism.com, and our Keyline context never gets clobbered by
+// another registry's icon-context.
 //
 // Usage:
 //   node scripts/build-registry.mjs                  # production URLs (committed artifacts)
@@ -35,7 +35,7 @@ const SHARED_FILES = [
   { target: "lib/shape-context.tsx" },
   { target: "lib/size-context.tsx" },
   { target: "lib/icon-context.tsx" },
-  { target: "lib/icons-hugeicons.tsx", deps: ["@hugeicons/react", "@hugeicons/core-free-icons"] },
+  { target: "lib/icons-keyline.tsx", deps: ["@keyline-icons/react"] },
   { target: "lib/omit.ts" },
   { target: "lib/elevated.tsx" },
   { target: "lib/popup.ts" },
@@ -73,8 +73,7 @@ const ITEMS = [
     type: "registry:lib",
     dependencies: [
       "motion",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons",
+      "@keyline-icons/react",
       "clsx",
       "tailwind-merge",
     ],

@@ -55,8 +55,7 @@ async function main() {
           "tailwind-merge": "^3.6.0",
           motion: "^14.14.0",
           "@base-ui/react": "^1.9.0",
-          "@hugeicons/react": "^1.1.10",
-          "@hugeicons/core-free-icons": "^4.4.0",
+          "@keyline-icons/react": "^3.2.0",
         },
         devDependencies: {
           typescript: "^5",
@@ -78,7 +77,6 @@ async function main() {
         rsc: true,
         tsx: true,
         tailwind: { config: "", css: "app/globals.css", baseColor: "neutral", cssVariables: true, prefix: "" },
-        iconLibrary: "hugeicons",
         rtl: false,
         aliases: {
           components: "@/components",

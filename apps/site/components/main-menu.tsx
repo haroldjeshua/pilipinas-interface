@@ -152,7 +152,7 @@ export function MainMenu({
                   }}
                   className="flex size-9 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
                 >
-                  <XIcon size={18} strokeWidth={1.5} aria-hidden />
+                  <XIcon size={18} strokeWidth={2} aria-hidden />
                 </button>
               </div>
 
@@ -183,7 +183,7 @@ export function MainMenu({
                           </span>
                           <ArrowRightIcon
                             size={20}
-                            strokeWidth={1.5}
+                            strokeWidth={2}
                             aria-hidden
                             className={`shrink-0 transition-all duration-200 ease-out ${
                               active
@@ -207,7 +207,7 @@ export function MainMenu({
                     aria-label="GitHub repository"
                     className="flex size-9 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                   >
-                    <GithubIcon size={17} strokeWidth={1.5} aria-hidden />
+                    <GithubIcon size={17} strokeWidth={2} aria-hidden />
                   </a>
                 </div>
                 <p className="mt-3 px-1 text-[11px] leading-4 text-neutral-400 dark:text-neutral-500">

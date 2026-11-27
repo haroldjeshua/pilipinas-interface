@@ -300,7 +300,7 @@ function ElevationLab() {
         </p>
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-[11px] text-neutral-500">
-        <PipetteIcon size={13} strokeWidth={1.5} aria-hidden />
+        <PipetteIcon size={13} strokeWidth={2} aria-hidden />
         Elevation never signals urgency.
       </p>
     </Lab>
@@ -384,7 +384,7 @@ function IconLab() {
         })}
       </div>
       <p className="mt-3 font-mono text-[11px] text-neutral-500" aria-live="polite">
-        {copied ? `Copied icons.${copied}` : `${results.length} slots · 24px grid · 1.5px stroke`}
+        {copied ? `Copied icons.${copied}` : `${results.length} slots · 24px grid · 2px keyline`}
       </p>
     </Lab>
   );
