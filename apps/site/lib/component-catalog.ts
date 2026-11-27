@@ -3,7 +3,8 @@
 
 export interface ComponentDocEntry {
   title: string;
-  install: string;
+  /** Site-only examples have no registry item and therefore no install command. */
+  install?: string;
   code: string;
   brief: string;
 }
@@ -184,7 +185,6 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   },
   "command-menu": {
     title: "Command Menu",
-    install: install("command-menu"),
     code: `<CommandMenuDialog open={open} onOpenChange={setOpen} shortcut="mod+k">
   <CommandMenu items={items} onSelect={(item) => router.push(item.value)}>
     <CommandMenuInput />
