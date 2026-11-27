@@ -73,8 +73,12 @@ export default function MotionPage() {
       <p>
         <code>spring.moderate</code> is critically damped: it lands without overshoot. The tier is
         intended for short travel and panels that must settle precisely. <code>Popover</code> stays
-        lighter, using a short CSS opacity and transform transition rather than a spring. A future
-        drawer or sheet should start from <code>moderate</code>, not from a new motion primitive.
+        lighter, using a short CSS opacity and transform transition rather than a spring.
+        <code>Sheet</code> follows the same CSS route: its panel transitions with a 240ms eased
+        transform and a 160ms backdrop fade, and the transform tracks the drag through the
+        primitive&apos;s swipe variables. Reduced motion removes both transitions. It shares the
+        overlay vocabulary with Dialog but renders its own backdrop, so no second motion primitive
+        is needed.
       </p>
       <p>
         Loading motion describes real state. <code>Skeleton</code> pulses while the shape is known
