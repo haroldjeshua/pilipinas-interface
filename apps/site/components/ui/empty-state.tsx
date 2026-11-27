@@ -67,7 +67,7 @@ function Visual({
                 : "text-transparent"
             )}
           >
-            <Icon size={16} strokeWidth={1.5} />
+            <Icon size={16} strokeWidth={2} />
           </span>
         ))}
       </div>
@@ -91,7 +91,7 @@ function Visual({
         className={cn("relative flex size-12 items-center justify-center", shape.container)}
         style={{ background: "color-mix(in oklab, var(--fluid-accent) 12%, transparent)" }}
       >
-        <Icon size={22} strokeWidth={1.5} className="text-foreground" />
+        <Icon size={22} strokeWidth={2} className="text-foreground" />
         {variant === "badge" ? (
           <span
             className={cn("absolute -bottom-1 -right-1 flex size-4 items-center justify-center bg-[var(--fluid-accent)] text-[9px] text-background", shape.item)}
@@ -108,7 +108,7 @@ function Visual({
       aria-hidden
       className={cn("flex size-9 items-center justify-center bg-[var(--selected)] text-neutral-600 dark:text-neutral-300", shape.item, hidden && "invisible")}
     >
-      <Icon size={18} strokeWidth={1.5} />
+      <Icon size={18} strokeWidth={2} />
     </span>
   );
 }

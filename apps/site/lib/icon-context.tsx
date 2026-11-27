@@ -3,11 +3,11 @@
 // ---------------------------------------------------------------------------
 // Components never import an icon directly: they look one up by the role it
 // plays (`useIcons()["chevron-down"]`). That keeps the icon set swappable in
-// one place. The default set is HugeIcons (see `icons-hugeicons.tsx`).
+// one place. The default set is Keyline (see `icons-keyline.tsx`).
 // ---------------------------------------------------------------------------
 
 import { createContext, useContext, useMemo, type ComponentType, type ReactNode } from "react";
-import { hugeiconsIcons } from "./icons-hugeicons";
+import { keylineIcons } from "./icons-keyline";
 
 // The whole contract an icon has to meet. Components pass `strokeWidth` and
 // also animate stroke width through `className` (1.5 → 2 on hover is a
@@ -23,7 +23,7 @@ export type IconComponent = ComponentType<IconComponentProps>;
 
 // Names describe the role, not the glyph, so a library whose icon is called
 // something else still fills the same slot (`more-horizontal` is Ellipsis in
-// some libraries, MoreHorizontalIcon in HugeIcons).
+// some libraries, MoreHorizontalIcon in Keyline).
 export type IconName =
   | "chevron-right" | "chevron-down" | "x" | "copy" | "menu" | "menu-09" | "dot"
   | "monitor" | "sun" | "moon" | "rectangle-horizontal" | "circle" | "square"
@@ -41,13 +41,13 @@ export type IconName =
   | "sliders-horizontal" | "info" | "circle-alert" | "file" | "minus"
   | "maximize" | "minimize" | "grip-vertical" | "tag" | "filter" | "github" | "external";
 
-export const defaultIcons: Record<IconName, IconComponent> = hugeiconsIcons;
+export const defaultIcons: Record<IconName, IconComponent> = keylineIcons;
 
 const IconContext = createContext<Record<IconName, IconComponent> | null>(null);
 
 /**
  * Returns a single icon component for the given name.
- * Falls back to the default (HugeIcons) set if no provider is present, so a
+ * Falls back to the default (Keyline) set if no provider is present, so a
  * component works on its own before any IconProvider is set up.
  *
  * Fine for passing an icon on as a prop. To render it as `<Icon />`, take it
@@ -60,7 +60,7 @@ function useIcon(name: IconName): IconComponent {
 
 /**
  * Returns the full icon map.
- * Falls back to the default (HugeIcons) set if no provider is present.
+ * Falls back to the default (Keyline) set if no provider is present.
  */
 function useIcons(): Record<IconName, IconComponent> {
   const icons = useContext(IconContext);
@@ -69,7 +69,7 @@ function useIcons(): Record<IconName, IconComponent> {
 
 /**
  * Swap some or all icons for components from another library.
- * Names left out of `icons` keep their default (HugeIcons) component, so a
+ * Names left out of `icons` keep their default (Keyline) component, so a
  * partial map never leaves a component without an icon.
  *
  * Pass a stable `icons` object (module scope or memoized): an inline object

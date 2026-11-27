@@ -41,7 +41,7 @@ A component is not done when it renders on your machine. It is done when a clean
 
 ## What the registry ships (at the time this skill was written)
 
-**Core (always installed automatically when a component needs it)**; `@pilipinas/core`: shared lib and hooks every component imports (`utils`, springs, shape-context, size-context, icon-context with HugeIcons defaults, `fluid-provider`, elevation layer, popup chrome, surface classes, the type scale). It is not useful on its own; it is what keeps installs offline after fetch.
+**Core (always installed automatically when a component needs it)**; `@pilipinas/core`: shared lib and hooks every component imports (`utils`, springs, shape-context, size-context, icon-context with Keyline stroke defaults, `fluid-provider`, elevation layer, popup chrome, surface classes, the type scale). It is not useful on its own; it is what keeps installs offline after fetch.
 
 **Components (copy-in source, one install each):**
 
@@ -91,7 +91,7 @@ A component is not done when it renders on your machine. It is done when a clean
 ## Rules the project holds fixed
 
 1. **Copy-in, never a dependency.** The consumer installs source; they own it. Do not suggest `npm install @pilipinas/...`; it does not exist and will not.
-2. **No other icon library.** HugeIcons is the default mapping behind `icon-context`. Never add Phosphor, Tabler, Lucide, Untitled, heroicons, or your own glyphs in registry items.
+2. **One icon set, behind slots.** Keyline is the default mapping behind `icon-context`. Never add a second icon library or your own glyphs in registry items; ask for a slot instead.
 3. **No invented PSGC cells.** Values below region are never bundled and never fabricated. Consumers inject their PSA export. When you need example data, use the placeholder `DEMO-*` shape shown in this repo's pattern docs.
 4. **Fluid composition, not static stacking.** If a component exists, use it as-is (props), compose it, or ask; do not res-pin CSS variables inside a registry item unless the item's value is explicitly that CSS declaration.
 5. **`open ? closed : undefined` idioms are the shadcn pattern**, not the Fluid idiom; use the latter (`defaultValue`, index-based APIs) when touching Fluid-flavored items.

@@ -157,7 +157,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
                   aria-label="Close panel"
                   className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                 >
-                  <XIcon size={16} strokeWidth={1.5} aria-hidden />
+                  <XIcon size={16} strokeWidth={2} aria-hidden />
                 </DrawerPrimitive.Close>
               ) : null}
               {children}

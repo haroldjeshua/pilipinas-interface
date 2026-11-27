@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /**
  * Faux app windows for the systems gallery — built to the Stageshow still-frame
- * rules with this codebase's own primitives and HugeIcons (no kit, no hand-drawn
+ * rules with this codebase's own primitives and slot-map icons (no kit, no hand-drawn
  * glyphs): quiet centered-pill window chrome, real words on the subject,
  * bars where filler is, one accent per sector, one family per scene.
  */

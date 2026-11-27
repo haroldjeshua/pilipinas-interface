@@ -35,7 +35,7 @@ export const dfa: SystemProfile = {
     space: "4px base; appointment cards carry 28px padding — the one number that matters must feel framed.",
     elevation: "Flat with hairline #E6E4DC borders; the confirmation panel alone earns a full shadow for the screenshot-worthy receipt.",
     motion: "200ms ease-out on step transitions; the QR reveal animates once on load — never loops.",
-    iconography: "HugeIcons 1.5px; plane, document-check, calendar, and pin carry wayfinding; no passport clipart.",
+    iconography: "Slot-map stroke icons, 2px stroke; plane, document-check, calendar, and pin carry wayfinding; no passport clipart.",
   },
   antiSlop: [
     "Never publish an empty-state 'no slots available' with no explanation of when slots are released.",

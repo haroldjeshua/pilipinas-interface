@@ -854,7 +854,7 @@ const CommandMenuInput = forwardRef<HTMLInputElement, CommandMenuInputProps>(
         {Icon && (
           <Icon
             size={sizeClasses.icon}
-            strokeWidth={1.5}
+            strokeWidth={2}
             className="shrink-0 text-muted-foreground transition-[color,stroke-width] duration-80 group-focus-within/command-input:text-foreground group-focus-within/command-input:stroke-[2]"
           />
         )}

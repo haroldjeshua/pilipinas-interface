@@ -159,7 +159,7 @@ function CopyButton({
             animate={idle ? SHOWN : HIDDEN}
             transition={idle ? ENTER : LEAVE}
           >
-            <CopyIcon size={14} strokeWidth={1.5} />
+            <CopyIcon size={14} strokeWidth={2} />
           </motion.span>
           <motion.span
             className={cn(

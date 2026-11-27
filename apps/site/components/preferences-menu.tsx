@@ -244,7 +244,7 @@ function PreferencesPanel() {
               onClick={closePreferences}
               className="flex size-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
             >
-              <XIcon size={15} strokeWidth={1.5} aria-hidden />
+              <XIcon size={15} strokeWidth={2} aria-hidden />
             </button>
           </div>
 
@@ -257,7 +257,7 @@ function PreferencesPanel() {
               onSelect={(value) => setPreference("appearance", value)}
               render={(option) => {
                 const Icon: IconComponent = icons[option.icon];
-                return <Icon size={14} strokeWidth={1.5} aria-hidden />;
+                return <Icon size={14} strokeWidth={2} aria-hidden />;
               }}
             />
             <OptionRow
@@ -334,7 +334,7 @@ function PreferencesPanel() {
               onClick={reset}
               className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-neutral-600 transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
             >
-              <RotateIcon size={12} strokeWidth={1.5} aria-hidden />
+              <RotateIcon size={12} strokeWidth={2} aria-hidden />
               Reset
             </button>
           </div>
@@ -439,7 +439,7 @@ export function PreferencesIconButton({
         className
       )}
     >
-      <SlidersIcon size={16} strokeWidth={1.5} aria-hidden />
+      <SlidersIcon size={16} strokeWidth={2} aria-hidden />
       <span
         aria-hidden
         className="absolute bottom-1 right-1 size-[5px] rounded-full ring-1 ring-[var(--surface-1)]"

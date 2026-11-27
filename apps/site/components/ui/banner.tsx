@@ -105,7 +105,7 @@ function StatusGlyph({ status, size }: { status: ColoredStatus; size: number }) 
           d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
           fill="currentColor"
           stroke="currentColor"
-          strokeWidth={1.5}
+          strokeWidth={2}
           strokeLinejoin="round"
         />
       ) : (
@@ -489,7 +489,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
           )}
         >
           {OutlineIcon ? (
-            <OutlineIcon size={iconSize} strokeWidth={1.5} />
+            <OutlineIcon size={iconSize} strokeWidth={2} />
           ) : (
             status !== "default" && <StatusGlyph status={status} size={iconSize} />
           )}
@@ -510,7 +510,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
               shape.button
             )}
           >
-            <XIcon size={compact ? 13 : 15} strokeWidth={1.5} />
+            <XIcon size={compact ? 13 : 15} strokeWidth={2} />
           </button>
         )}
       </div>

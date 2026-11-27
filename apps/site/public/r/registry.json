@@ -10,8 +10,7 @@
       "type": "registry:lib",
       "dependencies": [
         "motion",
-        "@hugeicons/react",
-        "@hugeicons/core-free-icons",
+        "@keyline-icons/react",
         "clsx",
         "tailwind-merge"
       ],

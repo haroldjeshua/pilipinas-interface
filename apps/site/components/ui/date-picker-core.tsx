@@ -1180,7 +1180,7 @@ function DatePickerCore(props: DatePickerProps & { Popover: ComponentType<DatePi
     <Icon
       aria-hidden
       size={sizeClasses.icon}
-      strokeWidth={1.5}
+      strokeWidth={2}
       className="shrink-0 text-muted-foreground"
     />
   );
@@ -1370,7 +1370,7 @@ function DatePickerCore(props: DatePickerProps & { Popover: ComponentType<DatePi
       {field && (
         <CalendarIcon
           size={sizeClasses.icon}
-          strokeWidth={1.5}
+          strokeWidth={2}
           className="shrink-0 text-muted-foreground"
         />
       )}
@@ -1440,7 +1440,7 @@ function DatePickerCore(props: DatePickerProps & { Popover: ComponentType<DatePi
       )}
     >
       {field && (
-        <CalendarIcon size={sizeClasses.icon} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+        <CalendarIcon size={sizeClasses.icon} strokeWidth={2} className="shrink-0 text-muted-foreground" />
       )}
       <span className="inline-grid text-left tabular-nums">
         <span aria-hidden className="invisible col-start-1 row-start-1 whitespace-pre">
@@ -1812,7 +1812,7 @@ function DatePickerCore(props: DatePickerProps & { Popover: ComponentType<DatePi
               if (hasTimeRange) setTimeRange(null);
             }}
           >
-            <ClearIcon size={sizeClasses.icon} strokeWidth={1.5} />
+            <ClearIcon size={sizeClasses.icon} strokeWidth={2} />
           </motion.button>
         )}
       </AnimatePresence>

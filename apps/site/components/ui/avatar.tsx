@@ -176,7 +176,7 @@ function AvatarIcon({ icon: Icon, className }: AvatarIconProps) {
       data-slot="avatar-icon"
       className={cn("absolute inset-0 flex items-center justify-center", className)}
     >
-      <Glyph size={Math.round(SIZE_PX[size] * 0.5)} strokeWidth={1.5} aria-hidden />
+      <Glyph size={Math.round(SIZE_PX[size] * 0.5)} strokeWidth={2} aria-hidden />
     </span>
   );
 }
