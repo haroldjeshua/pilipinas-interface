@@ -51,11 +51,16 @@ Answers to the pilot questions:
 7. The shared `note` plus the scoped rule set are enough for a contributor to
    read a warning without learning a second vocabulary.
 
-Real candidates, not false positives:
+Real candidates, now resolved:
 
-- `gap-4` on `CardContent` in `app/implementation/scholarship-application/demo.tsx:173`.
-- Typography and font overrides on `Button` in `components/systems/foundation-lab.tsx:379`.
-- Three `className="lede"` uses under `app/systems/[slug]/` with no matching CSS.
+- `gap-4` on `CardContent` in `app/implementation/scholarship-application/demo.tsx`
+  moved to a plain wrapper, leaving the card's own spacing contract intact.
+- Typography overrides on `Button` in `components/systems/foundation-lab.tsx`
+  moved to a label span; the button keeps its type treatment.
+- Three `className="lede"` uses under `app/systems/[slug]/` were dead classes;
+  they now carry real paragraph utilities.
+
+The scoped warning count fell from 133 to 127 after these fixes.
 
 ## Recommendation
 
@@ -64,9 +69,9 @@ them to errors, and do not enable `no-inline-styles` in this phase. The checks
 are most valuable where agents edit consumer code; the component internals are
 already covered by the contracts in `apps/site/lib/component-contracts.ts`.
 
-Before any enforcement: fix the three real candidates above, document the
-deliberate arbitrary-value exceptions as an allow list, and decide whether
-marker classes should be declared with `@utility` or exempted by name.
+Before any enforcement: document the deliberate arbitrary-value exceptions as
+an allow list, and decide whether marker classes should be declared with
+`@utility` or exempted by name.
 
 Distribution: the warning set is repository-local. Registry and copyable-source
 consumers own their code and their own lint config; contract boundaries travel
