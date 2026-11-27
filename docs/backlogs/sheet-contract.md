@@ -24,5 +24,6 @@ A Sheet is an edge-anchored panel for contextual detail, navigation or a mobile 
 
 - No GSAP. Motion already covers springs, and Drawer covers gestures.
 - No universal overlay abstraction. Shared primitives already exist in `springs`, `popup`, `elevated`, surface/shape contexts, z-index tokens and the root `MotionConfig`.
+- Dialog and Sheet share one backdrop vocabulary and one class resolver in `lib/overlay-backdrop.ts`. Each component still renders its own backdrop element, because dismissal and swipe semantics differ.
 - No native `<dialog>` rewrite. Base UI Drawer extends Dialog with gestures, snap points and non-modal behavior.
 - Do not invent snap points or swipe directions without a real panel that needs them.
