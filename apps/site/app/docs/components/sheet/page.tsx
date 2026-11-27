@@ -16,18 +16,19 @@ export default function SheetPage() {
       <h2>Composition</h2>
       <p>
         <code>Sheet</code> wraps the Base UI Drawer primitive, which extends Dialog with swipe
-        gestures, snap points and non-modal behavior. <code>SheetSide</code> is set on the root so
-        focus, swipe direction and positioning agree. <code>SheetContent</code> renders the panel and
-        the optional backdrop; the header, title, description, footer and close parts compose the
-        same way as Dialog.
+        gestures, snap points and non-modal behavior. Set <code>side</code> on the root so focus,
+        swipe direction and positioning agree. <code>SheetContent</code> renders the panel and the
+        optional backdrop. The header, title, description, footer and close parts follow the Dialog
+        composition.
       </p>
 
       <h2>Props</h2>
       <ul>
         <li><code>Sheet</code>: <code>side</code>, <code>open</code>, <code>defaultOpen</code>, <code>onOpenChange</code>, <code>modal</code>, <code>dismissible</code>.</li>
+        <li><code>snapPoints</code>, <code>snapPoint</code>, <code>onSnapPointChange</code>: bottom-side snap positions passed to Drawer.</li>
         <li><code>SheetContent</code>: <code>size</code>, <code>backdrop</code>, <code>container</code>, <code>showCloseButton</code>.</li>
         <li><code>size="sm" | "md" | "lg"</code> or a custom length; presets map to a width or height depending on the side.</li>
-        <li><code>backdrop="scrim" | "blur" | "transparent" | "none"</code>; the same vocabulary as Dialog, rendered here.</li>
+        <li><code>backdrop="scrim" | "blur" | "transparent" | "none"</code>; the shared overlay vocabulary, rendered by Sheet.</li>
         <li><code>side="bottom" | "top" | "left" | "right"</code>; sets the swipe direction to match.</li>
       </ul>
 

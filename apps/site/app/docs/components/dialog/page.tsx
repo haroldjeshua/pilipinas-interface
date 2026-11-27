@@ -44,12 +44,16 @@ export default function DialogPage() {
       </p>
 
       <h2>Choosing a treatment</h2>
-      <ul>
-        <li><strong>Confirmation</strong>: use the default scrim. The decision is the only thing that matters.</li>
-        <li><strong>Advisory</strong>: use the scrim, and keep the message plain. Do not use a dialog for a public notice that must persist.</li>
-        <li><strong>Composed content</strong>: use <code>xl</code> with a transparent or absent backdrop when the panel itself is the canvas.</li>
-        <li>Blur is optional. It costs paint work and should never be the only signal that a layer opened.</li>
-      </ul>
+      <p>
+        Confirmation and advisory dialogs use the default scrim. The decision or notice is the only
+        thing that matters, so the page behind it should stay visible but secondary. A dialog is not
+        the right home for a public notice that must persist.
+      </p>
+      <p>
+        Composed content uses <code>xl</code> with a transparent or absent backdrop when the panel
+        itself is the canvas. Blur is optional. It costs paint work and should never be the only sign
+        that a layer opened. Sheet uses the same four treatments, rendered by its own backdrop.
+      </p>
 
       <h2>Accessibility</h2>
       <p>
