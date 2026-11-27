@@ -42,6 +42,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: cd apps/site && npx tsc --noEmit
       - run: cd apps/site && npx eslint . --no-warn-ignored
+      - run: cd apps/site && npm run check:drift
       - run: cd apps/site && pnpm exec vitest run
 
   smoke:

@@ -60,7 +60,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/tooltip`; hover/focus popup with optional key-caps.
 - `@pilipinas/scroll-area`; overlay scrollbar, touch-native physics, `scroll-fade` edge utilities.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
-- `@pilipinas/badge`; 17 hues solid/dot/ghost; status columns.
+- `@pilipinas/badge`; 18 colors solid/dot/ghost; status columns.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
 - `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.
@@ -77,7 +77,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
-**There is no `@pilipinas/sheet` and no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.
+**There is no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.
 
 **Patterns:**
 
