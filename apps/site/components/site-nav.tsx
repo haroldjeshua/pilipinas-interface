@@ -27,7 +27,8 @@ const HIDE_AFTER = 96;
  * The site-wide pill navigation. Sticky, and it gets out of the way: hides on
  * scroll down, slides back in on scroll up. Three-column grid so the center
  * column sits at the optical center whatever the logo or the controls weigh.
- * Below md the pill nav hides and the inline Menu button takes over.
+ * Below md the pill nav hides and the inline Menu button takes that center
+ * column, leaving the logo left and the search and appearance controls right.
  */
 export function SiteNav() {
   const pathname = usePathname();
@@ -69,32 +70,35 @@ export function SiteNav() {
         <LogoMark size={22} />
       </Link>
 
-      <nav
-        aria-label="Site sections"
-        className="hidden items-center gap-1 justify-self-center overflow-x-auto text-[13px] text-neutral-600 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex dark:text-neutral-400"
-      >
-        {ITEMS.map((item) => {
-          const active =
-            item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className="relative shrink-0 rounded-lg px-3 py-1.5 transition-colors hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-neutral-900 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-100"
-            >
-              {active && (
-                <motion.span
-                  layoutId="site-nav-active"
-                  className="absolute inset-0 rounded-lg bg-neutral-200/70 dark:bg-neutral-800"
-                  transition={{ ...spring.fast }}
-                />
-              )}
-              <span className="relative">{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      <div className="flex justify-center">
+        <nav
+          aria-label="Site sections"
+          className="hidden items-center gap-1 overflow-x-auto text-[13px] text-neutral-600 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex dark:text-neutral-400"
+        >
+          {ITEMS.map((item) => {
+            const active =
+              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className="relative shrink-0 rounded-lg px-3 py-1.5 transition-colors hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-neutral-900 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-100"
+              >
+                {active && (
+                  <motion.span
+                    layoutId="site-nav-active"
+                    className="absolute inset-0 rounded-lg bg-neutral-200/70 dark:bg-neutral-800"
+                    transition={{ ...spring.fast }}
+                  />
+                )}
+                <span className="relative">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <MainMenu floating={false} buttonClassName="md:hidden" />
+      </div>
 
       <div className="flex items-center justify-self-end gap-1.5">
         <button
@@ -104,10 +108,9 @@ export function SiteNav() {
           title="Search the site (⌘K)"
           className="hidden size-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex dark:text-neutral-400 dark:hover:text-neutral-100"
         >
-          <SearchIcon size={16} strokeWidth={1.5} aria-hidden />
+          <SearchIcon size={16} strokeWidth={2} aria-hidden />
         </button>
         <PreferencesIconButton />
-        <MainMenu floating={false} buttonClassName="md:hidden" />
       </div>
     </motion.header>
   );

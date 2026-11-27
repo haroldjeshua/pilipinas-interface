@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
-/** One mini component sketch per @pilipinas item, tinted to our neutral theme. */
+// ARCHIVED 2026-11-27. Replaced on the home page by the concept marquee in
+// components/home-marquee.tsx. Kept for reference; not imported or built.
+//
+// One mini component sketch per @pilipinas item, tinted to our neutral theme.
 interface CarouselItem {
   id: string;
   label: string;
