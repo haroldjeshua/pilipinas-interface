@@ -134,6 +134,61 @@ export default function ColorsPage() {
         </div>
       </div>
 
+      <h2 id="layers">Which token to use</h2>
+      <p>
+        There are three layers. Build with the first one; the other two are not component APIs.
+      </p>
+      <ul>
+        <li>
+          <strong>Semantic roles.</strong> <code>--background</code>, <code>--foreground</code>,{" "}
+          <code>--primary</code>, <code>--secondary</code>, <code>--muted</code>, <code>--border</code>,{" "}
+          <code>--input</code>, <code>--ring</code>, <code>--hover</code>, <code>--active</code>,{" "}
+          <code>--selected</code>, <code>--surface-1</code> to <code>--surface-8</code>, the{" "}
+          <code>--info</code> / <code>--success</code> / <code>--warning</code> statuses and the{" "}
+          <code>--fs-*</code> / <code>--lh-*</code> type ladder. Their values change with appearance and
+          accent while the role stays the same. <code>@theme inline</code> exposes them as utilities such as{" "}
+          <code>bg-surface-2</code>, <code>text-muted-foreground</code> and <code>text-body</code>. The
+          mappings live in <code>apps/site/app/globals.css</code>.
+        </li>
+        <li>
+          <strong>Reference values.</strong> The <code>--ph-*</code> national ramps and Tailwind&apos;s
+          built-in palette are available values, not the vocabulary for building an interface. National steps
+          hold their color in both appearances.
+        </li>
+        <li>
+          <strong>Private component values.</strong> Variables such as <code>--btn-bg</code>,{" "}
+          <code>--btn-red</code> and <code>--tint</code> belong to a component&apos;s own painting. Read them
+          when maintaining that component; do not set them from an application.
+        </li>
+      </ul>
+      <p>
+        Registry components read the same roles through <code>var(--token, fallback)</code>, so a copied file
+        still renders in a project that has not emitted the full theme. If a treatment cannot be expressed by
+        a role, add the role to the stylesheet with light and dark values and map it in{" "}
+        <code>@theme inline</code> instead of hardcoding a color in a component.
+      </p>
+
+      <h2 id="exceptions">Where literal colors are deliberate</h2>
+      <p>
+        A few components carry literal colors on purpose. These are exceptions, not a pattern to copy.
+      </p>
+      <ul>
+        <li>
+          <strong>Badge.</strong> Its eighteen color values are fixed. A solid badge mixes its hue into{" "}
+          <code>--background</code> at 15% and keeps the label on <code>--foreground</code>, so the status
+          reads the same in both appearances without a second palette per theme.
+        </li>
+        <li>
+          <strong>Destructive Button.</strong> It uses a red wash with an inline fallback value so the
+          treatment still resolves when the project has not emitted that theme color.
+        </li>
+        <li>
+          <strong>Status roles.</strong> <code>--info</code>, <code>--success</code> and{" "}
+          <code>--warning</code> are semantic names with separate light and dark literal values. Consumers
+          use the role, never the literal.
+        </li>
+      </ul>
+
       <h2 id="avoid">Avoid</h2>
       <ul>
         <li>Do not fill primary buttons with the accent. It is a focus and selection color.</li>

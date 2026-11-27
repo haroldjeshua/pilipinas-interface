@@ -4,6 +4,7 @@ import { CopyBlock, InstallCommand } from "@/components/copy-button";
 import { CodeBlock } from "@/components/ui/code-block";
 import { COMPONENT_DOCS } from "@/lib/component-catalog";
 import { COMPONENT_GUIDANCE } from "@/lib/component-guidance";
+import { COMPONENT_CONTRACTS } from "@/lib/component-contracts";
 
 /** The first child of a component page is its live preview. Everything after
  *  it stays as the written documentation. Keeping this split here means each
@@ -37,6 +38,7 @@ export function ComponentArticle({
 }) {
   const entry = COMPONENT_DOCS[slug];
   const guidance = COMPONENT_GUIDANCE[slug];
+  const contract = COMPONENT_CONTRACTS[slug];
   const [preview, ...rest] = Children.toArray(children);
 
   return (
@@ -46,14 +48,16 @@ export function ComponentArticle({
       lede={lede}
       aside={
         <>
-          <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
-            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
-              Install
-            </p>
-            <div className="mt-2">
-              <InstallCommand command={entry.install} />
+          {entry.install ? (
+            <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
+                Install
+              </p>
+              <div className="mt-2">
+                <InstallCommand command={entry.install} />
+              </div>
             </div>
-          </div>
+          ) : null}
           <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
             <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
               For your coding agent
@@ -77,6 +81,21 @@ export function ComponentArticle({
             <li><strong>Do.</strong> {guidance.do}</li>
             <li><strong>Don&apos;t.</strong> {guidance.dont}</li>
           </ul>
+        </>
+      ) : null}
+      {contract ? (
+        <>
+          <h2 id="customization-boundary">Customization boundary</h2>
+          <p>{contract.responsibility}</p>
+          <h3 id="you-may-change">What you may change</h3>
+          <ul>
+            {contract.consumerMayOverride.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <h3 id="component-owns">What the component owns</h3>
+          <ul>
+            {contract.controlled.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          {contract.note ? <p>{contract.note}</p> : null}
         </>
       ) : null}
       {rest}

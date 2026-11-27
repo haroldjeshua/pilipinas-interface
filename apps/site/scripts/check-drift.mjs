@@ -1,10 +1,13 @@
 // Pilipinas Interface — drift guard.
-// Catches the three facts that have drifted in this repo before:
+// Catches the facts that have drifted in this repo before:
 //   1. a component imports a package its registry item never declares
 //      (code-block shipped without `sugar-high` in its dependencies)
 //   2. SKILL.md lists an inventory that disagrees with registry.json
 //   3. a docs component page exists with no registry item, or a registry
 //      item has no docs page and no declared home elsewhere
+//   4. SKILL.md denies an item that does ship
+//   5. a docs catalog install command points at a non-existent item
+//   6. a component contract names a page or item that does not exist
 //
 // Usage: node scripts/check-drift.mjs
 // No dependencies. Reads generated artifacts only; never edits them.
@@ -91,16 +94,37 @@ for (const item of index.items) {
 // ---------------------------------------------------------------------------
 
 const skillNames = new Set();
+const deniedSkillNames = new Set();
 for (const line of readRepo("SKILL.md").split(/\r?\n/)) {
-  // The skill names non-items in a negative statement; those are not inventory.
-  if (/there is no/i.test(line)) continue;
-  for (const match of line.matchAll(/@pilipinas\/([a-z0-9-]+)/g)) skillNames.add(match[1]);
+  // A negative statement is a claim that an item does NOT ship. Check those
+  // claims instead of skipping them: a false "there is no X" is worse than a
+  // missing inventory line, because an agent will believe the denial.
+  const target = /there is no/i.test(line) ? deniedSkillNames : skillNames;
+  for (const match of line.matchAll(/@pilipinas\/([a-z0-9-]+)/g)) target.add(match[1]);
 }
 for (const name of skillNames) {
   if (!byName.has(name)) flag("skill", `SKILL.md lists @pilipinas/${name}, which is not in the registry`);
 }
 for (const name of byName.keys()) {
   if (!skillNames.has(name)) flag("skill", `registry item "${name}" is missing from SKILL.md`);
+}
+for (const name of deniedSkillNames) {
+  if (byName.has(name)) {
+    flag("skill", `SKILL.md says there is no @pilipinas/${name}, but it is in the registry`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2b. Install commands in the component catalog vs. the registry inventory.
+//     Site-only examples carry no install command at all.
+// ---------------------------------------------------------------------------
+
+const catalogSource = readRepo("apps/site/lib/component-catalog.ts");
+for (const match of catalogSource.matchAll(/install\(\s*"([a-z0-9-]+)"\s*\)/g)) {
+  const name = match[1];
+  if (!byName.has(name)) {
+    flag("catalog", `component-catalog.ts offers an install command for ${name}, which is not in the registry`);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -135,6 +159,19 @@ for (const slug of docsSlugs) {
 }
 for (const slug of navSlugs) {
   if (!docsSlugs.includes(slug)) flag("nav", `docs-nav.ts lists ${slug}, which has no docs page`);
+}
+
+// ---------------------------------------------------------------------------
+// 5. Component contracts vs. docs pages and registry items.
+// ---------------------------------------------------------------------------
+
+const contractSource = readRepo("apps/site/lib/component-contracts.ts");
+const contractSlugs = new Set(
+  [...contractSource.matchAll(/^  ([a-z0-9-]+): \{/gm)].map((match) => match[1])
+);
+for (const slug of contractSlugs) {
+  if (!docsSlugs.includes(slug)) flag("contract", `component-contracts.ts has no docs page for ${slug}`);
+  if (!byName.has(slug)) flag("contract", `component-contracts.ts has no registry item for ${slug}`);
 }
 
 // ---------------------------------------------------------------------------
