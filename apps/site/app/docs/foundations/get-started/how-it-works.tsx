@@ -1,0 +1,177 @@
+"use client";
+
+import { useState } from "react";
+import { CopyButton } from "@/components/copy-button";
+import { SystemTheme } from "@/components/systems/system-theme";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useIcons } from "@/lib/icon-context";
+import { cn } from "@/lib/utils";
+
+const INSTALL = "npx shadcn@latest add @pilipinas/button";
+
+const STEPS = [
+  {
+    index: "01",
+    title: "Foundation",
+    body: "Tokens, themes and type decide the language before a screen exists. Switch the preview between appearances.",
+  },
+  {
+    index: "02",
+    title: "Components",
+    body: "Install copyable source, then use its supported variants and states. Press the button to see its loading state.",
+  },
+  {
+    index: "03",
+    title: "Patterns",
+    body: "Compose recurring Philippine contexts, such as an address cascade, with the data your own product supplies.",
+  },
+  {
+    index: "04",
+    title: "Systems",
+    body: "One coherent expression dresses the same components for a doorway. It stays a proposal, never an official brand.",
+  },
+] as const;
+
+function MiniField({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-2 border-b border-border pb-1 last:border-b-0">
+      <span className="text-[10px] leading-4 text-muted-foreground">{label}</span>
+      <span className="truncate font-mono text-[10px] text-foreground">{value}</span>
+    </div>
+  );
+}
+
+export function HowItWorks() {
+  const [appearance, setAppearance] = useState<"light" | "dark">("light");
+  const [loading, setLoading] = useState(false);
+  const icons = useIcons();
+  const CheckIcon = icons.check;
+
+  return (
+    <section className="not-typeset mb-14 mt-10" aria-labelledby="how-it-works">
+      <div className="mb-6 grid gap-6 sm:grid-cols-2 sm:gap-8">
+        {/* Foundation */}
+        <div>
+          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
+            <div
+              className={cn(
+                "w-full rounded-xl border border-border bg-card p-3 shadow-surface-2",
+                appearance === "dark" && "dark"
+              )}
+            >
+              <p className="text-[10px] font-semibold text-foreground">Surface and ink</p>
+              <div className="mt-2 grid grid-cols-4 gap-1.5">
+                {[
+                  { label: "surface", className: "bg-surface-2" },
+                  { label: "ink", className: "bg-foreground" },
+                  { label: "primary", className: "bg-primary" },
+                  { label: "line", className: "bg-border" },
+                ].map((swatch) => (
+                  <div key={swatch.label} className="flex flex-col items-center gap-1">
+                    <span className={cn("h-6 w-full rounded border border-border", swatch.className)} />
+                    <span className="font-mono text-[8px] text-muted-foreground">{swatch.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex items-center gap-1.5">
+                {(["light", "dark"] as const).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={appearance === value}
+                    onClick={() => setAppearance(value)}
+                    className={cn(
+                      "rounded-md border px-2 py-0.5 text-[10px] capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]",
+                      appearance === value
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border text-muted-foreground hover:bg-hover"
+                    )}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">01 · Foundation</p>
+          <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[0].title}</p>
+          <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[0].body}</p>
+        </div>
+
+        {/* Components */}
+        <div>
+          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
+            <div className="w-full rounded-xl border border-border bg-card p-3 shadow-surface-2">
+              <p className="text-[10px] font-semibold text-foreground">Your component</p>
+              <div className="mt-3 flex justify-center">
+                <Button
+                  size="compact"
+                  loading={loading}
+                  onClick={() => setLoading((value) => !value)}
+                >
+                  Submit application
+                </Button>
+              </div>
+              <div className="mt-3 flex items-center gap-2 rounded-md border border-border bg-surface-2 px-2 py-1.5">
+                <code className="min-w-0 flex-1 truncate font-mono text-[9px] text-muted-foreground">
+                  {INSTALL}
+                </code>
+                <CopyButton value={INSTALL} label="Copy install command" />
+              </div>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">02 · Components</p>
+          <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[1].title}</p>
+          <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[1].body}</p>
+        </div>
+
+        {/* Patterns */}
+        <div>
+          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
+            <div className="w-full rounded-xl border border-border bg-card p-3 shadow-surface-2">
+              <p className="text-[10px] font-semibold text-foreground">Address cascade</p>
+              <div className="mt-2">
+                <MiniField label="Rehiyon" value="NCR" />
+                <MiniField label="Lalawigan" value="DEMO-PROVINCE" />
+                <MiniField label="Lungsod / Bayan" value="DEMO-CITY" />
+                <MiniField label="Barangay" value="DEMO-BARANGAY" />
+              </div>
+              <p className="mt-2 flex items-center gap-1 text-[9px] text-muted-foreground">
+                <CheckIcon size={11} strokeWidth={2} aria-hidden />
+                Your PSA data fills the lower levels.
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">03 · Patterns</p>
+          <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[2].title}</p>
+          <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[2].body}</p>
+        </div>
+
+        {/* Systems */}
+        <div>
+          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
+            <SystemTheme slug="philsys">
+              <div className="w-full rounded-xl border border-border bg-card p-3 shadow-surface-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[10px] font-semibold text-foreground">Ready for pickup</p>
+                  <Badge size="compact" color="amber" variant="dot">Proposed</Badge>
+                </div>
+                <p className="mt-2 font-mono text-[9px] text-muted-foreground">DEMO-REF-0001</p>
+                <p className="mt-1 text-[9px] leading-4 text-muted-foreground">
+                  Bring one valid ID and this reference.
+                </p>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-active">
+                  <div className="h-full w-2/3 rounded-full bg-primary" />
+                </div>
+              </div>
+            </SystemTheme>
+          </div>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">04 · Systems</p>
+          <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[3].title}</p>
+          <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[3].body}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
