@@ -15,9 +15,8 @@
 //   - size: the 36px default step or the 28px compact one (SizeProvider).
 //   - icons: Keyline for every component that reads from the slot map.
 //
-// Theme is painted by a tiny inline bootstrap in app/layout.tsx before first
-// paint, then kept in sync by PreferencesProvider. No library between the
-// user and the CSS.
+// PreferencesProvider reads stored settings after hydration and keeps the DOM
+// tokens in sync. No inline script is rendered inside the React tree.
 // ---------------------------------------------------------------------------
 
 import type { ReactNode } from "react";
