@@ -15,6 +15,22 @@ export default function PhAddressInputPage() {
       title="Philippine Address & Location"
       lede="A Philippine address is a PSGC decision wrapped in optional local detail. This pattern defines how the cascade, the free-form lines and the stored codes fit together across services."
     >
+      <h2>Live example</h2>
+      <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
+        Illustrative data for every region so the cascade can be completed. A real service injects a
+        verified PSA export. The output keeps codes for storage and labels for reading.
+      </p>
+      <div className="not-typeset relative left-1/2 my-6 w-screen -translate-x-1/2">
+        <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
+          <div className="flex min-h-[75vh] items-stretch">
+            <AddressCompositionDemo />
+          </div>
+        </div>
+      </div>
+      <div className="not-typeset my-4">
+        <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
+      </div>
+
       <h2>Where this appears</h2>
       <p>
         Enrollment, permits, benefits, delivery and relief registration all ask for a location, but
@@ -22,18 +38,6 @@ export default function PhAddressInputPage() {
         delivery note may only need the city and a landmark. Deciding the required depth is part of
         the pattern, not an implementation detail left to each form.
       </p>
-
-      <h2>Live example</h2>
-      <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
-        Illustrative data only. Nothing below region is bundled; a real service injects a verified
-        PSA export. The output keeps codes for storage and labels for reading.
-      </p>
-      <div className="not-typeset my-5">
-        <AddressCompositionDemo />
-      </div>
-      <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
-      </div>
 
       <h2>Anatomy</h2>
       <ul>
