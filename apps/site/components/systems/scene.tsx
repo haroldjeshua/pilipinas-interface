@@ -31,6 +31,8 @@ export function Scene({
     actions?: {
       label: string;
       emphasis?: "signature" | "default";
+      /** Navigation actions use a link; in-place actions use onClick. */
+      href?: string;
       onClick?: () => void;
     }[];
   };
@@ -38,11 +40,11 @@ export function Scene({
   rule?: string;
 }) {
   return (
-    <section aria-labelledby={`${id}-label`} className="not-typeset">
+    <section aria-labelledby={id} className="not-typeset">
       <header className="flex flex-col items-start gap-1 border-t border-neutral-200 pt-5 dark:border-neutral-800">
         <h2
           id={id}
-          className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500"
+          className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400"
         >
           {label}
         </h2>
@@ -68,17 +70,25 @@ export function Scene({
               <span className="flex items-center gap-2">
                 {footer.actions?.slice(0, 2).map((action) => {
                   const isSignature = action.emphasis === "signature";
+                  const className = isSignature
+                    ? "inline-flex h-10 items-center rounded-md bg-[var(--system-accent)] px-4 text-[13px] font-semibold text-[var(--system-accent-ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    : "inline-flex h-10 items-center rounded-md border border-neutral-300 px-3 text-[13px] text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800";
+                  const external = action.href?.startsWith("http") ?? false;
+                  if (action.href) {
+                    return (
+                      <a
+                        key={action.label}
+                        href={action.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className={className}
+                      >
+                        {action.label}
+                      </a>
+                    );
+                  }
                   return (
-                    <button
-                      key={action.label}
-                      type="button"
-                      onClick={action.onClick}
-                      className={
-                        isSignature
-                          ? "inline-flex h-10 items-center rounded-md bg-[var(--system-accent)] px-4 text-[13px] font-semibold text-[var(--system-accent-ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                          : "inline-flex h-10 items-center rounded-md border border-neutral-300 px-3 text-[13px] text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800"
-                      }
-                    >
+                    <button key={action.label} type="button" onClick={action.onClick} className={className}>
                       {action.label}
                     </button>
                   );

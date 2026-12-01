@@ -5,16 +5,21 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { spring } from "@/lib/springs";
 
-const GROUPS: { title: string; items: { label: string; href: string }[] }[] = [
+interface NavGroup {
+  title: string;
+  items: { label: string; href: string }[];
+}
+
+const GROUPS: NavGroup[] = [
   {
     title: "Introduction",
     items: [{ label: "Introduction", href: "" }],
   },
 ];
 
-// Foundation delta pages exist for PhilSys only. Other systems must not show
-// links to routes that return 404.
-const FOUNDATION_GROUP: { title: string; items: { label: string; href: string }[] } = {
+/** Page-level groups. Scene anchors live in the right rail, not here, so the
+ *  two sides of the entry never repeat the same list. */
+const FOUNDATION_GROUP: NavGroup = {
   title: "Foundations",
   items: [
     { label: "Color", href: "/foundations/color" },
@@ -27,18 +32,27 @@ const FOUNDATION_GROUP: { title: string; items: { label: string; href: string }[
   ],
 };
 
-/**
- * Left nav for /systems/[slug] entry pages. Mirrors the docs sidebar's sliding
- * pill pattern, unique to the `/systems/[slug]` route so it never leaks into
- * /docs or other systems.
- */
+const STUDY_GROUP: NavGroup = {
+  title: "Study",
+  items: [{ label: "Study", href: "/study" }],
+};
+
+const FOUNDATION_SLUGS = new Set(["philsys", "ootp-ph"]);
+const STUDY_SLUGS = new Set(["ootp-ph"]);
+
+/** Left nav for /systems/[slug]. The docs sidebar's sliding pill is reused
+ *  here, scoped to system entries only. */
 export function EntrySystemNav({ slug }: { slug: string }) {
   const pathname = usePathname();
   const base = `/systems/${slug}`;
-  const groups = slug === "philsys" ? [...GROUPS, FOUNDATION_GROUP] : GROUPS;
+  const groups: NavGroup[] = [
+    ...GROUPS,
+    ...(FOUNDATION_SLUGS.has(slug) ? [FOUNDATION_GROUP] : []),
+    ...(STUDY_SLUGS.has(slug) ? [STUDY_GROUP] : []),
+  ];
 
   return (
-    <nav aria-label="System entry contents" className="hidden w-56 shrink-0 self-start lg:block">
+    <nav aria-label="System entry contents" className="sticky top-16 hidden w-56 shrink-0 self-start lg:block">
       <Link
         href="/systems"
         className="flex items-center gap-2 border-b border-neutral-200 pb-4 text-[13px] text-neutral-800 transition-colors hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-200 dark:hover:text-neutral-50"
