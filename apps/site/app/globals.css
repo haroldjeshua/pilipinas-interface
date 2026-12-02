@@ -743,6 +743,160 @@
   border-color: #dfe9e9 !important;
 }
 
+/* OotP PH is monochrome and editorial. One light stage in both appearances.
+   No paper texture and no dark palette are invented. */
+.system-theme-ootp-ph {
+  --system-accent: #8c2f2f;
+  --system-accent-ink: #ffffff;
+  --system-surface: #fafaf8;
+  --system-card: #ffffff;
+}
+
+.system-theme-ootp-ph [data-scene-stage] {
+  --foreground: #151515;
+  --muted-foreground: #6b6b6b;
+  --border: #e2e2de;
+  --surface-1: #fafaf8;
+  --surface-2: #ffffff;
+  --card: #ffffff;
+  --focus-ring: #8c2f2f;
+  background-color: #fafaf8 !important;
+  border: 1px solid #e2e2de !important;
+}
+
+/* Remap the shared Scene's dark utilities inside the light-only stage only.
+   The page outside the stage keeps the site's dark tokens so scene labels and
+   captions stay legible in both appearances. */
+.system-theme-ootp-ph [data-scene-stage] .dark\:bg-neutral-900 { background: #ffffff !important; }
+.system-theme-ootp-ph [data-scene-stage] .dark\:border-neutral-600,
+.system-theme-ootp-ph [data-scene-stage] .dark\:border-neutral-700,
+.system-theme-ootp-ph [data-scene-stage] .dark\:border-neutral-800 { border-color: #e2e2de !important; }
+.system-theme-ootp-ph [data-scene-stage] .dark\:text-neutral-100 { color: #151515 !important; }
+.system-theme-ootp-ph [data-scene-stage] .dark\:text-neutral-300,
+.system-theme-ootp-ph [data-scene-stage] .dark\:text-neutral-400 { color: #6b6b6b !important; }
+
+.ootp-ph-type { font-synthesis: none; }
+.ootp-ph-type [data-op-display] {
+  font-family: var(--font-redaction), ui-serif, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.ootp-ph-type [data-op-display] em { font-style: italic; }
+.ootp-ph-type [data-op-body] {
+  font-family: var(--font-newsreader), ui-serif, serif;
+  font-weight: 400;
+}
+.ootp-ph-type [data-op-mono] {
+  font-family: var(--font-paper-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.ootp-ph-type a {
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+}
+.ootp-ph-type [data-op-size="hero"] { font-size: 44px; line-height: 1.05; }
+.ootp-ph-type [data-op-size="article"] { font-size: 30px; line-height: 1.1; }
+.ootp-ph-type [data-op-size="document"] { font-size: 22px; line-height: 1.2; }
+
+.ootp-ph-type [data-op-scene] section > header h2 {
+  font-family: var(--font-redaction), ui-serif, serif;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.ootp-ph-type [data-op-scene] section > header p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.ootp-ph-type [data-op-scene] .font-mono.uppercase {
+  font-size: 12px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+.ootp-ph-type [data-op-scene] [data-scene-stage] { padding: 0; }
+.ootp-ph-type [data-op-scene] [data-scene-stage] > div {
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 32px;
+}
+
+/* Buttons are quiet outlined controls. No hover floods to black. */
+.ootp-ph-type [data-op-scene] button {
+  border-color: #e2e2de !important;
+  color: #151515 !important;
+  background: transparent !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.ootp-ph-type [data-op-scene] button:hover {
+  background: #ecece8 !important;
+  border-color: #c9c9c3 !important;
+}
+
+.ootp-ph-type [data-op-hero] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 40px;
+  align-items: end;
+  min-height: 320px;
+}
+.ootp-ph-type [data-op-index] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ootp-ph-type [data-op-index] > div { border-top: 1px solid var(--border); padding-top: 12px; }
+.ootp-ph-type [data-op-numeral] {
+  font-family: var(--font-paper-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: #6b6b6b;
+}
+.ootp-ph-type [data-op-filters] { display: flex; gap: 8px; margin-bottom: 24px; }
+.ootp-ph-type [data-op-filters] button {
+  border-radius: 999px !important;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+.ootp-ph-type [data-op-register] > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+}
+.ootp-ph-type [data-op-article] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 32px;
+  min-height: 340px;
+}
+.ootp-ph-type [data-op-article-body] { max-width: 68ch; }
+.ootp-ph-type [data-op-article-rail] {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 16px;
+}
+.ootp-ph-type [data-op-document] {
+  max-width: 68ch;
+  border-top: 2px solid var(--system-accent);
+  padding-top: 16px;
+  min-height: 360px;
+}
+
+@media (max-width: 700px) {
+  .ootp-ph-type [data-op-hero],
+  .ootp-ph-type [data-op-article] { grid-template-columns: 1fr; gap: 20px; }
+  .ootp-ph-type [data-op-article-rail] {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+    padding-inline-start: 0;
+    padding-top: 12px;
+  }
+  .ootp-ph-type [data-op-index] { grid-template-columns: 1fr; }
+}
+
 /* ── End system theme scopes ─────────────────────────────────────── */
 
 /* Sheet motion. Base UI supplies swipe variables and starting/ending state

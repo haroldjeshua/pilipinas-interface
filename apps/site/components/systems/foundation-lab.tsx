@@ -10,6 +10,7 @@ import { useIcons, type IconName } from "@/lib/icon-context";
 import { usePreferences } from "@/lib/preferences-context";
 import { typeStyles, typeClass } from "@/lib/size-context";
 import { cn } from "@/lib/utils";
+import { contrastRatio, contrastLabel } from "@/lib/color-contrast";
 import {
   PHILSYS_FOUNDATIONS,
   type FoundationKey,
@@ -48,23 +49,6 @@ function copy(text: string) {
   } catch {
     // clipboard unavailable — the value is still visible on screen
   }
-}
-
-function luminance(hex: string): number {
-  const clean = hex.replace("#", "");
-  const channel = (offset: number) => {
-    const value = parseInt(clean.slice(offset, offset + 2), 16) / 255;
-    return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
-  };
-  return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
-}
-
-function contrastRatio(a: string, b: string): number {
-  const first = luminance(a);
-  const second = luminance(b);
-  const lighter = Math.max(first, second);
-  const darker = Math.min(first, second);
-  return (lighter + 0.05) / (darker + 0.05);
 }
 
 function rowHex(value: string): string {
@@ -128,11 +112,11 @@ function ColorLab() {
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[11px] text-neutral-600 dark:text-neutral-400">
         <span>
           On card stock <strong className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">{onPaper.toFixed(2)}:1</strong>{" "}
-          {onPaper >= 4.5 ? "AA text" : onPaper >= 3 ? "AA large only" : "decorative only"}
+          {contrastLabel(onPaper)}
         </span>
         <span>
           On seal ink <strong className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">{onInk.toFixed(2)}:1</strong>{" "}
-          {onInk >= 4.5 ? "AA text" : onInk >= 3 ? "AA large only" : "decorative only"}
+          {contrastLabel(onInk)}
         </span>
       </div>
     </Lab>

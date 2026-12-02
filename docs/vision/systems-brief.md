@@ -94,9 +94,12 @@ Phase 1 — shell + primitives. Entry layout (left nav, right rail, dock if any)
 
 Phase 2 — PhilSys as the reference entry. Six scenes (pickup, status-in-a-sentence, PSN, name-as-printed, why-we-ask, receipt-at-terminal), foundations pages, Anti-slop, Direction block, Copy prompt. Nothing else proceeds until this is approved.
 
-Phase 3 — systems index redesign.
+Phase 3 — systems index redesign. Each `/systems/[slug]` entry now uses nested
+layouts: `(entry)` owns the fixed flagship hero, `foundations` and `study` own
+their own shells. Nested page titles follow `{Page} · {System} · Pilipinas
+Interface`.
 
-Phase 4 — roll-out one system per pass; only after that system's scene list is confirmed (PhilHealth → Pag-IBIG → LTO → DFA → DSWD).
+Phase 4 — roll out one System per pass after confirming its scene list. LTO is the active first studio exploration under the approved LTO brief; other planned entries remain deferred until this pass is reviewed.
 
 Phase 5 — agent affordances last: the copy-prompt brief stays in the dossier body. No Markdown route, Human/Agent toggle or GitHub rail. Quantified meta descriptions only from real data.
 
@@ -130,5 +133,7 @@ The five-moment scene shape in `philhealth-scenes.md` is the working template: a
 | Office of the President | Directly exercises the document and editorial pattern: memoranda, circulars, metadata, reader layouts, archives | No validated visual delta exists yet, and a system without a real delta does not ship. Start as a document scene inside the Pilipinas foundation and the document pattern brief; promote to its own system only after research supplies real values |
 
 Recommendation: build the scene foundation on **Pilipinas**, with one scene for sourced public documents drawing on the Office of the President use case. Keep TAPh as an implementation and a later pattern stress test. This gives the other dossiers a reusable set of moments without inventing a visual language for an agency.
+
+Update (2026-11-29): the OP Proper field study records observed information architecture, content and document-provenance issues. This supports a limited standalone exploration at `/systems/ootp-ph`, while the entry remains `in-progress` and does not claim a validated redesign or official affiliation. The Pilipinas-first document scene remains the shared foundation pattern. Editorial structures stay local to OotP until a second real use supports component promotion; the document-pattern initiative remains the cross-system home for that work.
 
 Dark mode follows the declared Pilipinas skin: the dark ground and gold accent already in `lib/systems/pilipinas-gov.ts`. Use them in both appearances rather than inventing a light palette. If a light variant is wanted later, it needs real values.

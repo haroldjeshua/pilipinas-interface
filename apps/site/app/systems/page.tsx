@@ -1,37 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SYSTEM_ORDER, SYSTEM_STATUS } from "@/lib/systems";
+import { EntryGrid, type EntryGridItem } from "@/components/systems/entry-grid";
 import { FauxWindow } from "@/components/systems/faux-windows";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Systems",
-  description:
-    "Design directions for the front desk of the Republic: six sector systems proposed on the open registry.",
+  description: `Design directions for the front desk of the Republic: ${SYSTEM_ORDER.length} sector systems proposed on the open registry.`,
 };
-
-interface Entry {
-  slug: string;
-  name: string;
-  descriptor: string;
-  secondary: string;
-}
 
 const DESCRIPTORS: Record<string, string> = {
   philsys: "PSA · RA 11055",
   philhealth: "Universal Health Care · RA 11223",
+  "ootp-ph": "Office of the President",
   pagibig: "Home Development Mutual Fund · RA 9679",
   lto: "Land Transportation Office · RA 4136",
   dfa: "Department of Foreign Affairs · RA 8239",
   dswd: "Department of Social Welfare and Development",
 };
 
-const entries: Entry[] = SYSTEM_ORDER.map((system) => ({
-  slug: system.slug,
+const entries: EntryGridItem[] = SYSTEM_ORDER.map((system) => ({
   name: system.name,
   descriptor: DESCRIPTORS[system.slug] ?? system.agency,
-  secondary: system.tagline,
+  description: system.tagline,
+  href: `/systems/${system.slug}`,
+  status: SYSTEM_STATUS[system.slug],
+  thumbnail: <FauxWindow slug={system.slug} />,
+  // Temporary until each sector supplies a background image. Derived from the
+  // system's own declared ground and accent, never a generic palette.
+  background: `linear-gradient(135deg, ${system.skin.panelBg} 30%, ${system.skin.accent}2E 100%)`,
 }));
 
 /**
@@ -40,78 +37,31 @@ const entries: Entry[] = SYSTEM_ORDER.map((system) => ({
  */
 export default function SystemsIndexPage() {
   return (
-    <div className="mx-auto w-full max-w-[1080px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16">
-      <h1 className="font-display text-[48px] font-medium leading-[1.02] tracking-[-0.02em] text-neutral-900 dark:text-neutral-50 sm:text-[60px]">
-        Systems
-      </h1>
-      <p className="mt-5 max-w-[68ch] text-[15px] leading-7 text-neutral-600 dark:text-neutral-400">
-        Systems are expressions of the base components, not a second component library.
-        Six sector directions are proposed below.{" "}
-        <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
-          None of this is an official government brand.
-        </strong>
-      </p>
-      <p className="mt-2 max-w-[68ch] text-[13px] text-neutral-500 dark:text-neutral-400">
-        PhilSys is the reference entry. PhilHealth has scenes in progress. Directions marked Soon have
-        a proposal dossier only; their tokens and scenes are still being defined.
-      </p>
-      <p className="mt-2 max-w-[68ch] text-[13px] text-neutral-500 dark:text-neutral-400">
-        Looking for a real implementation?{" "}
-        <Link href="/implementation" className="underline underline-offset-2">
-          See what&rsquo;s being built with Pilipinas Interface
-        </Link>
-        .
-      </p>
+    <div className="mx-auto w-full max-w-[1920px] px-5 pb-20 pt-14 sm:px-10 sm:pt-20 lg:px-16">
+      <section className="grid gap-8 border-b border-border pb-10 md:grid-cols-[1fr_1fr] md:items-end">
+        <div>
+          <p className="font-mono text-caption uppercase tracking-widest text-muted-foreground">Pilipinas Interface / Design directions</p>
+          <h1 className="mt-4 font-display text-[clamp(3.5rem,8vw,7rem)] font-medium leading-[0.92] tracking-[-0.055em] text-foreground">Systems</h1>
+        </div>
+        <div className="max-w-[58ch] md:justify-self-end">
+          <p className="text-title leading-7 text-muted-foreground">
+            Distinct product expressions, shaped from a shared foundation. {SYSTEM_ORDER.length} studies across public life.
+          </p>
+          <p className="mt-3 text-body leading-6 text-muted-foreground">
+            Independent design explorations. None represents or speaks for a government agency.
+          </p>
+          <p className="mt-3 text-body text-muted-foreground">
+          Looking for a real implementation?{" "}
+          <Link href="/implementation" className="underline underline-offset-2">
+            See what&rsquo;s being built with Pilipinas Interface
+          </Link>
+          .</p>
+        </div>
+      </section>
 
-      <ol className="my-32 flex flex-col gap-12">
-        {entries.map((entry) => (
-          <li
-            key={entry.slug}
-            className="grid grid-cols-1 gap-5 md:grid-cols-[160px_1fr] md:gap-12"
-          >
-            <div className="flex items-baseline gap-3 md:flex-col md:items-start md:gap-1 md:pt-2">
-              <Link
-                href={`/systems/${entry.slug}`}
-                className="text-[15px] font-semibold leading-6 text-neutral-900 dark:text-neutral-100 hover:underline"
-              >
-                {entry.name}
-              </Link>
-              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
-                {entry.descriptor}
-              </p>
-            </div>
-
-            <Link
-              href={`/systems/${entry.slug}`}
-              aria-label={`${entry.name} — open dossier`}
-              className="group relative block overflow-hidden rounded-2xl border border-neutral-200 bg-white outline-none ring-offset-2 transition-shadow duration-200 ease-out shadow-sm hover:shadow-[0_16px_40px_oklch(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
-            >
-              {SYSTEM_STATUS[entry.slug] === "planned" ? (
-                <Badge size="compact" color="blue" variant="solid" className="absolute right-4 top-4 z-10">Soon</Badge>
-              ) : SYSTEM_STATUS[entry.slug] === "in-progress" ? (
-                <Badge size="compact" color="amber" variant="dot" className="absolute right-4 top-4 z-10">In progress</Badge>
-              ) : null}
-              <div className={cn(
-                "h-44 overflow-hidden bg-neutral-100 dark:bg-neutral-800/40 sm:h-56",
-                SYSTEM_STATUS[entry.slug] === "planned" && "opacity-50"
-              )}>
-                <FauxWindow slug={entry.slug} />
-              </div>
-              <div className="flex items-baseline justify-between gap-4 px-5 py-4">
-                <p className="max-w-[56ch] text-[13px] leading-5 text-neutral-600 dark:text-neutral-300">
-                  {entry.secondary}
-                </p>
-                <span
-                  aria-hidden
-                  className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400 transition-transform duration-200 ease-out group-hover:translate-x-1 dark:text-neutral-500"
-                >
-                  Open →
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <div className="py-12">
+        <EntryGrid items={entries} />
+      </div>
 
       <p className="mx-auto max-w-[62ch] text-center text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
         The sector directions are proposals by Pilipinas Interface. No agency affiliation,

@@ -2,16 +2,15 @@
 // Pilipinas Interface preferences — one small, persisted object that drives the existing
 // token/architecture seams. It does not invent a second theme system:
 //
-//   appearance  -> `.dark` + `color-scheme` (the inline bootstrap in layout.tsx)
+//   appearance  -> `.dark` + `color-scheme` (applied by PreferencesProvider)
 //   density     -> `--spacing` + `SizeProvider` (compact controls)
 //   shape       -> `ShapeProvider` (existing radius hierarchy)
 //   accent      -> `--fluid-accent` / `--focus-ring`
 //   textSize    -> `--text-scale` (the `--fs-*` / `--lh-*` token ladder)
 //   direction   -> `data-direction` CSS overrides (paper/ink expression)
 //
-// The inline bootstrap mirrors the stored object onto <html> before paint so
-// nothing flashes; PreferencesProvider keeps React and the DOM in sync after
-// hydration. This module is framework-free and safe to import anywhere.
+// PreferencesProvider mirrors the stored object onto <html> after hydration.
+// This module is framework-free and safe to import anywhere.
 // ---------------------------------------------------------------------------
 
 export const PREFS_KEY = "ph-int-preferences";
@@ -91,8 +90,7 @@ export function readPreferences(): Preferences {
       return { ...DEFAULT_PREFERENCES, appearance: legacy };
     }
 
-    // Storage can be blocked (private mode). The inline bootstrap still
-    // mirrored the preferences onto <html>, so read those attributes back.
+    // Storage can be blocked (private mode); read any current DOM attributes.
     const root = document.documentElement;
     const attr = (name: string) => root.getAttribute(`data-${name}`);
     return {

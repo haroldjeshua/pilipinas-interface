@@ -9,13 +9,12 @@ import {
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { PSGC_STABLE_RELEASE } from "@/lib/psgc-regions";
+import { PSGC_REGIONS, PSGC_STABLE_RELEASE } from "@/lib/psgc-regions";
 import { DEMO_DATA } from "./demo";
 
-const REGION_LABELS: Record<string, string> = {
-  "1300000000": "National Capital Region",
-  "1100000000": "Davao Region",
-};
+const REGION_LABELS: Record<string, string> = Object.fromEntries(
+  PSGC_REGIONS.map((region) => [region.code, region.name])
+);
 
 /** A contextual address: the PSGC cascade plus the fields that are genuinely
  * optional, and an output that keeps codes and labels separate. */
@@ -37,7 +36,7 @@ export function AddressCompositionDemo() {
   const complete = Boolean(selection.barangay);
 
   return (
-    <div className="not-typeset w-full max-w-xl overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
+    <div className="not-typeset w-full max-w-none overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
         <p className="m-0 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
           Composing a full address
@@ -45,7 +44,7 @@ export function AddressCompositionDemo() {
         <Badge color="gray" variant="dot">PSGC {PSGC_STABLE_RELEASE} · demo</Badge>
       </div>
 
-      <div className="grid gap-6 p-5 md:grid-cols-2">
+      <div className="grid gap-8 p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:p-8">
         <div className="space-y-5">
           <LocationSelector
             data={DEMO_DATA}
