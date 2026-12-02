@@ -68,34 +68,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  var root = document.documentElement;
-                  var p = null;
-                  try { p = JSON.parse(localStorage.getItem("ph-int-preferences") || "null"); } catch (_) {}
-                  if (!p || typeof p !== "object") p = {};
-                  var appearance = p.appearance || localStorage.getItem("theme") || "system";
-                  if (appearance !== "light" && appearance !== "dark" && appearance !== "system") appearance = "system";
-                  var dark = appearance === "dark" || (appearance === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-                  root.classList.toggle("dark", dark);
-                  root.style.setProperty("color-scheme", dark ? "dark" : "light");
-                  var attr = function (key, value, allowed) {
-                    root.setAttribute("data-" + key, allowed.indexOf(value) > -1 ? value : allowed[0]);
-                  };
-                  attr("appearance", appearance, ["light", "dark", "system"]);
-                  attr("density", p.density, ["default", "compact", "spacious"]);
-                  attr("shape", p.shape, ["rounded", "sharp", "pill"]);
-                  attr("accent", p.accent, ["neutral", "pilipinas"]);
-                  attr("text-size", p.textSize, ["default", "larger", "largest"]);
-                  attr("direction", p.direction, ["default", "civic"]);
-                } catch (_) {}
-              })();
-            `,
-          }}
-        />
         <Providers>
           {children}
           <GlobalCommandMenu />
