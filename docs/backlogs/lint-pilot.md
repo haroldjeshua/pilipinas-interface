@@ -78,3 +78,13 @@ consumers own their code and their own lint config; contract boundaries travel
 as the component docs and the typed contract module, not as a hidden package
 configuration. No package consumer exists today because `packages/*` has no
 tracked source.
+
+## Recorded exception: OotP PH light stage
+
+`.system-theme-ootp-ph [data-scene-stage]` remaps the shared `Scene` dark
+utilities with `!important`. This is deliberate: the paper stage is light in
+both appearances, while the `Scene` primitive carries `dark:*` classes for
+other Systems. The remaps are scoped to the stage only, so page-level chrome
+keeps the site's dark tokens and its contrast. No lint rule was disabled, and
+no new global token was added. The Stage E review confirmed the scope with
+Lighthouse accessibility 1.00 on both the entry and its Study page.

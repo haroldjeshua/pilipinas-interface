@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SYSTEM_ORDER, getSystem } from "@/lib/systems";
 import { SystemDossier } from "@/components/systems/system-dossier";
-import { EntrySystemShell } from "@/components/systems/entry-system-shell";
 import { Scene } from "@/components/systems/scene";
 import { SystemTheme } from "@/components/systems/system-theme";
-import { philsys } from "@/lib/systems/philsys";
+import { OotPPhEntry } from "@/components/systems/ootp-ph-entry";
+import { LtoEntry } from "@/components/systems/lto-entry";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 import { Badge } from "@/components/ui/badge";
@@ -25,22 +25,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const profile = getSystem(slug);
   if (!profile) return {};
-  if (slug === "philsys") {
-    return { title: "PhilSys", description: philsys.tagline };
-  }
-  return { title: profile.name, description: profile.tagline };
+  return { title: `Introduction · ${profile.name}`, description: profile.tagline };
 }
 
-async function PhilSysEntry() {
+function PhilSysEntry() {
   return (
-    <EntrySystemShell slug="philsys">
+    <>
       <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
         PSA · RA 11055 · Proposed
       </p>
       <h1 className="font-display">PhilSys</h1>
       <p className="mt-1 text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">Ceremonial and certain, for identity.</p>
       <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
-        The national ID, treated as an artifact — never a database row.
+        The national ID, treated as an artifact, never a database row.
       </p>
 
       <Scene
@@ -102,7 +99,7 @@ async function PhilSysEntry() {
         <Field>
           <FieldLabel htmlFor="f-name">Given name</FieldLabel>
           <Input id="f-name" placeholder="JUAN MIGUEL" />
-          <FieldDescription>Exactly as printed on your PSA birth certificate — accents and all.</FieldDescription>
+          <FieldDescription>Exactly as printed on your PSA birth certificate, accents and all.</FieldDescription>
         </Field>
       </Scene>
 
@@ -136,7 +133,7 @@ async function PhilSysEntry() {
           Direction
         </h2>
         <p className="mt-2 max-w-[62ch] text-[15px] leading-7 text-neutral-700 dark:text-neutral-300">
-          PhilSys is for every Filipino who will carry the card. The system refuses spectacle, drops nothing for tradition, and never treats identity as urgency. What is intentionally absent matters: no gamification, no countdowns, no ceremony that belongs to a wedding, not an ID.
+          PhilSys is for every Filipino who will carry the card. The system refuses spectacle, drops nothing for tradition, and never treats identity as urgency. What is intentionally absent matters: no gamification, no countdowns, no ceremony that belongs to a wedding.
         </p>
         <h2 id="read-research" className="scroll-mt-16 mt-6 text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500">
           Read the research
@@ -148,104 +145,102 @@ async function PhilSysEntry() {
           Go to research
         </a>
       </section>
-    </EntrySystemShell>
+    </>
   );
 }
 
-async function PhilHealthEntry() {
+function PhilHealthEntry() {
   return (
-    <EntrySystemShell slug="philhealth">
-      <SystemTheme slug="philhealth">
-        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
-          PhilHealth · RA 11223 · Proposed
+    <SystemTheme slug="philhealth">
+      <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500">
+        PhilHealth · RA 11223 · Proposed
+      </p>
+      <h1 className="font-display">PhilHealth</h1>
+      <p className="mt-1 text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">Clinical calm for the contribution-and-claim ledger.</p>
+      <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
+        Money in, benefits out, legible at every step.
+      </p>
+      <div className="not-typeset my-5 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-amber-400/50 bg-amber-50 px-4 py-3 dark:border-amber-400/20 dark:bg-amber-400/5">
+        <Badge size="compact" color="amber" variant="solid">In progress</Badge>
+        <p className="m-0 text-[12px] leading-5 text-amber-950 dark:text-amber-100/80">
+          The scenes are drafted. Foundation deltas are still being worked out, so this is not a
+          finished direction yet.
         </p>
-        <h1 className="font-display">PhilHealth</h1>
-        <p className="mt-1 text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">Clinical calm for the contribution-and-claim ledger.</p>
-        <p className="mt-3 max-w-[52ch] text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
-          Money in, benefits out, legible at every step.
-        </p>
-        <div className="not-typeset my-5 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-amber-400/50 bg-amber-50 px-4 py-3 dark:border-amber-400/20 dark:bg-amber-400/5">
-          <Badge size="compact" color="amber" variant="solid">In progress</Badge>
-          <p className="m-0 text-[12px] leading-5 text-amber-950 dark:text-amber-100/80">
-            The scenes are drafted. Foundation deltas are still being worked out, so this is not a
-            finished direction yet.
+      </div>
+
+      <Scene
+        id="coverage"
+        label="Coverage"
+        caption="The one-line answer before any table."
+        footer={{ meta: "Checked just now", actions: [{ label: "View details", emphasis: "default" }] }}
+        rule="Answer the question in one sentence before showing a table."
+      >
+        <div className="space-y-3">
+          <p className="text-[16px] font-semibold text-neutral-900 dark:text-neutral-100">
+            You are covered until Dec 2026.
           </p>
+          <Badge size="compact" color="emerald" variant="solid">Active</Badge>
         </div>
+      </Scene>
 
-        <Scene
-          id="coverage"
-          label="Coverage"
-          caption="The one-line answer before any table."
-          footer={{ meta: "Checked just now", actions: [{ label: "View details", emphasis: "default" }] }}
-          rule="Answer the question in one sentence before showing a table."
-        >
-          <div className="space-y-3">
-            <p className="text-[16px] font-semibold text-neutral-900 dark:text-neutral-100">
-              You are covered until Dec 2026.
-            </p>
-            <Badge size="compact" color="emerald" variant="solid">Active</Badge>
-          </div>
-        </Scene>
+      <Scene
+        id="premiums"
+        label="Money in"
+        caption="A contribution row that reads as a ledger."
+        footer={{ meta: "Last 6 months" }}
+        rule="Every peso figure says what kind it is: premium, balance or benefit ceiling."
+      >
+        <div className="flex items-center justify-between gap-3 py-1 text-[13px]">
+          <span className="text-neutral-700 dark:text-neutral-300">Regular contribution · Nov 2026</span>
+          <span className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">₱ 400.00 / month</span>
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-500">Premium, not a balance</p>
+      </Scene>
 
-        <Scene
-          id="premiums"
-          label="Money in"
-          caption="A contribution row that reads as a ledger."
-          footer={{ meta: "Last 6 months" }}
-          rule="Every peso figure says what kind it is: premium, balance or benefit ceiling."
-        >
-          <div className="flex items-center justify-between gap-3 py-1 text-[13px]">
-            <span className="text-neutral-700 dark:text-neutral-300">Regular contribution · Nov 2026</span>
-            <span className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">₱ 400.00 / month</span>
-          </div>
-          <p className="mt-2 text-[11px] text-neutral-500">Premium, not a balance</p>
-        </Scene>
-
-        <Scene
-          id="claim"
-          label="Claim status"
-          caption="No accounting codes out loud."
-          footer={{ meta: "Updated today" }}
-          rule="A status is an icon and a human sentence, never a raw code."
-        >
-          <div className="space-y-3">
-            <p className="text-[13px] leading-6 text-neutral-800 dark:text-neutral-200">
-              We are checking your documents. This usually takes a few days.
-            </p>
-            <Badge size="compact" color="amber" variant="dot">In review</Badge>
-          </div>
-        </Scene>
-
-        <Scene
-          id="verify"
-          label="Verify dependents"
-          caption="A fixable state, not a warning."
-          footer={{
-            meta: "2 dependents pending",
-            actions: [{ label: "Upload documents", emphasis: "signature" }],
-          }}
-          rule="Pending is amber and fixable, never scarlet. Keep the hint inline."
-        >
-          <Field>
-            <FieldLabel htmlFor="ph-pin">PhilHealth ID number (PIN)</FieldLabel>
-            <Input id="ph-pin" placeholder="12 3456 7890 01" />
-            <FieldDescription>The number on your membership card, not your TIN.</FieldDescription>
-          </Field>
-        </Scene>
-
-        <Scene
-          id="at-desk"
-          label="At the desk"
-          caption="Legible from a hospital hallway."
-          footer={{ meta: "Admissions · 3F" }}
-          rule="One reassuring line per page, never applied to legal or official text."
-        >
-          <p className="font-serif text-[20px] italic leading-8 text-neutral-900 dark:text-neutral-100">
-            You are covered.
+      <Scene
+        id="claim"
+        label="Claim status"
+        caption="No accounting codes out loud."
+        footer={{ meta: "Updated today" }}
+        rule="A status is an icon and a human sentence, never a raw code."
+      >
+        <div className="space-y-3">
+          <p className="text-[13px] leading-6 text-neutral-800 dark:text-neutral-200">
+            We are checking your documents. This usually takes a few days.
           </p>
-        </Scene>
-      </SystemTheme>
-    </EntrySystemShell>
+          <Badge color="amber" variant="dot">In review</Badge>
+        </div>
+      </Scene>
+
+      <Scene
+        id="verify"
+        label="Verify dependents"
+        caption="A fixable state, not a warning."
+        footer={{
+          meta: "2 dependents pending",
+          actions: [{ label: "Upload documents", emphasis: "signature" }],
+        }}
+        rule="Pending is amber and fixable, never scarlet. Keep the hint inline."
+      >
+        <Field>
+          <FieldLabel htmlFor="ph-pin">PhilHealth ID number (PIN)</FieldLabel>
+          <Input id="ph-pin" placeholder="12 3456 7890 01" />
+          <FieldDescription>The number on your membership card, not your TIN.</FieldDescription>
+        </Field>
+      </Scene>
+
+      <Scene
+        id="at-desk"
+        label="At the desk"
+        caption="Legible from a hospital hallway."
+        footer={{ meta: "Admissions · 3F" }}
+        rule="One reassuring line per page, never applied to legal or official text."
+      >
+        <p className="font-serif text-[20px] italic leading-8 text-neutral-900 dark:text-neutral-100">
+          You are covered.
+        </p>
+      </Scene>
+    </SystemTheme>
   );
 }
 
@@ -257,6 +252,8 @@ export default async function SystemDossierPage({
   const { slug } = await params;
   if (slug === "philsys") return <PhilSysEntry />;
   if (slug === "philhealth") return <PhilHealthEntry />;
+  if (slug === "ootp-ph") return <OotPPhEntry />;
+  if (slug === "lto") return <LtoEntry />;
   const profile = getSystem(slug);
   if (!profile) notFound();
   return <SystemDossier profile={profile} />;
