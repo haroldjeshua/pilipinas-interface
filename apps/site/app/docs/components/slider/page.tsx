@@ -26,8 +26,10 @@ export default function SliderPage() {
         <li><code>value</code>: <code>number</code> or <code>[number, number]</code>; <code>onChange</code> receives the same shape.</li>
         <li><code>min</code>, <code>max</code>, <code>step</code>: bounds and increment. Defaults are 0, 100 and 1.</li>
         <li><code>steps</code>: a discrete list of allowed values. Arrow keys walk the list and <code>step</code> is ignored.</li>
-        <li><code>showSteps</code>, <code>showValue</code>, <code>valuePosition</code>, <code>formatValue</code>: step dots and value display options.</li>
-        <li><code>size="compact"</code>: the dense scrubber with a pill track; the default step shows pips or a scrubber through <code>variant</code>.</li>
+        <li><code>showSteps</code>, <code>showValue</code>, <code>formatValue</code>: step dots and value display options.</li>
+        <li><code>valuePosition="left" | "right" | "top" | "bottom" | "tooltip"</code>: where the value label sits. Default <code>left</code>.</li>
+        <li><code>variant="pips" | "scrubber"</code>: the default-step layout. Default <code>pips</code>; ignored by the compact design.</li>
+        <li><code>size="compact"</code>: the dense scrubber with a pill track; otherwise the slider follows the surrounding size context.</li>
         <li><code>disabled</code>: blocks all interaction.</li>
       </ul>
 
