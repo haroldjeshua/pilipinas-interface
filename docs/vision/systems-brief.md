@@ -94,10 +94,11 @@ Phase 1 — shell + primitives. Entry layout (left nav, right rail, dock if any)
 
 Phase 2 — PhilSys as the reference entry. Six scenes (pickup, status-in-a-sentence, PSN, name-as-printed, why-we-ask, receipt-at-terminal), foundations pages, Anti-slop, Direction block, Copy prompt. Nothing else proceeds until this is approved.
 
-Phase 3 — systems index redesign. Each `/systems/[slug]` entry now uses nested
-layouts: `(entry)` owns the fixed flagship hero, `foundations` and `study` own
-their own shells. Nested page titles follow `{Page} · {System} · Pilipinas
-Interface`.
+Phase 3 — systems index redesign. Each `/systems/[slug]` entry uses nested
+layouts: the shared `[slug]/layout.tsx` owns the flagship hero so it stays
+visible on the introduction, `foundations` and `study`; `(entry)`, `foundations`
+and `study` each own their reading shell and right rail. Nested page titles
+follow `{Page} · {System} · Pilipinas Interface`.
 
 Phase 4 — roll out one System per pass after confirming its scene list. LTO is the active first studio exploration under the approved LTO brief; other planned entries remain deferred until this pass is reviewed.
 
