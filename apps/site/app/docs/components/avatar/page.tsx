@@ -43,6 +43,20 @@ export default function AvatarPage() {
         <li><code>AvatarGroup</code>: <code>size</code>, <code>shape</code>, <code>max</code>.</li>
       </ul>
 
+      <h2>Behavior and states</h2>
+      <p>
+        The image shows once it loads; an error or a missing <code>src</code> reveals the initials or
+        icon fallback underneath. There is no loading placeholder and no hover animation. A group
+        overlaps its children and collapses extras into a +N chip when <code>max</code> is set.
+      </p>
+
+      <h2>Responsive</h2>
+      <p>
+        Sizes are fixed pixels from the shared ladder, so an avatar never stretches with its
+        container. In a narrow group, lower <code>max</code> or let the group wrap rather than
+        shrinking the avatars or their overlap.
+      </p>
+
       <h2>Accessibility</h2>
       <p>
         A meaningful avatar uses <code>name</code> so it is announced as an image with a label. A

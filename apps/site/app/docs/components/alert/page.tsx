@@ -35,6 +35,22 @@ export default function AlertPage() {
         <li><code>AlertContent</code>, <code>AlertTitle</code>, <code>AlertDescription</code> take standard element attributes.</li>
       </ul>
 
+      <h2>Behavior and states</h2>
+      <p>
+        An alert stays in the flow and does not dismiss itself. Warning and destructive variants
+        announce as <code>role="alert"</code>; default and success announce as{" "}
+        <code>role="status"</code>. The tone is reinforced by the icon and border, never carried by
+        color alone. A message that must be acknowledged or persist across a page belongs in a{" "}
+        <a href="/docs/components/banner">Banner</a> or a dialog, not here.
+      </p>
+
+      <h2>Responsive</h2>
+      <p>
+        The callout fills its container and the content stacks on narrow panels. Keep the title to
+        one short sentence and let the description wrap; do not replace it with a truncated line or a
+        tooltip on small screens.
+      </p>
+
       <h2>Alert vs Banner</h2>
       <p>
         Alert is a small, non-dismissible callout inside a region.{" "}
