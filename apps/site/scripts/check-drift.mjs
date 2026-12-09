@@ -8,11 +8,13 @@
 //   4. SKILL.md denies an item that does ship
 //   5. a docs catalog install command points at a non-existent item
 //   6. a component contract names a page or item that does not exist
+//   7. a registry:ui item missing its docs page, demo, catalog entry,
+//      guidance entry or component contract
 //
 // Usage: node scripts/check-drift.mjs
 // No dependencies. Reads generated artifacts only; never edits them.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -167,11 +169,43 @@ for (const slug of navSlugs) {
 
 const contractSource = readRepo("apps/site/lib/component-contracts.ts");
 const contractSlugs = new Set(
-  [...contractSource.matchAll(/^  ([a-z0-9-]+): \{/gm)].map((match) => match[1])
+  [...contractSource.matchAll(/^\s+['"]?([a-z0-9-]+)['"]?:\s*\{/gm)].map((match) => match[1])
 );
 for (const slug of contractSlugs) {
   if (!docsSlugs.includes(slug)) flag("contract", `component-contracts.ts has no docs page for ${slug}`);
   if (!byName.has(slug)) flag("contract", `component-contracts.ts has no registry item for ${slug}`);
+}
+
+// ---------------------------------------------------------------------------
+// 6. DoD facts for every component item. Items documented elsewhere and the
+//    explicitly exempted facts below are declared, not silently skipped.
+//    See docs/backlogs/component-dod-guard.md for the reasons.
+// ---------------------------------------------------------------------------
+
+const DOD_EXEMPTIONS = new Map([
+  ["badge", { facts: ["demo file"], reason: "its specimen is inline in page.tsx" }],
+]);
+
+const guidanceSource = readRepo("apps/site/lib/component-guidance.ts");
+const hasKey = (source, name) => new RegExp(`^\\s+['"]?${name}['"]?:\\s*\\{`, "m").test(source);
+const isDemoFile = (file) => /-?demo.*\.tsx$/i.test(file);
+
+for (const item of index.items) {
+  if (item.type !== "registry:ui" || DOCUMENTED_ELSEWHERE.has(item.name)) continue;
+  const name = item.name;
+  const dir = resolve(ROOT, "app", "docs", "components", name);
+  const files = existsSync(dir) ? readdirSync(dir) : [];
+  const exempted = DOD_EXEMPTIONS.get(name)?.facts ?? [];
+  const requireFact = (fact, present) => {
+    if (!present && !exempted.includes(fact)) {
+      flag("dod", `registry item "${name}" has no ${fact}`);
+    }
+  };
+  requireFact("docs page", files.includes("page.tsx"));
+  requireFact("demo file", files.some(isDemoFile));
+  requireFact("catalog entry", hasKey(catalogSource, name));
+  requireFact("guidance entry", hasKey(guidanceSource, name));
+  requireFact("component contract", contractSlugs.has(name));
 }
 
 // ---------------------------------------------------------------------------
