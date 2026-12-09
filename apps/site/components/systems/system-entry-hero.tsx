@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { SystemHero } from "@/components/systems/system-hero";
 
 /**
- * The fixed opening frame for a System entry. Owned by the entry route layout,
- * so every System gets one flagship composition before the reading columns.
+ * The flagship composition for a System with a declared studio entry. Systems
+ * that only have the shared dossier return null — there is no hero to show.
  */
-export function SystemEntryHero({ slug }: { slug: string }) {
+function heroContent(slug: string): ReactNode {
   if (slug === "philsys") {
     return (
       <SystemHero
@@ -80,4 +81,15 @@ export function SystemEntryHero({ slug }: { slug: string }) {
   }
 
   return null;
+}
+
+/**
+ * Shared slot mounted by app/systems/[slug]/layout.tsx. The wrapper matches
+ * EntrySystemShell's width and gutters so the hero sits on the same measure as
+ * the nav, reading column and rail below it.
+ */
+export function SystemEntryHero({ slug }: { slug: string }) {
+  const hero = heroContent(slug);
+  if (!hero) return null;
+  return <div className="mx-auto w-full max-w-[1232px] px-6 pb-2 pt-8 md:px-10">{hero}</div>;
 }

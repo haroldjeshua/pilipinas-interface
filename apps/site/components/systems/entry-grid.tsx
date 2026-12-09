@@ -9,7 +9,6 @@ import { motion, useReducedMotion } from "motion/react";
 
 export interface EntryGridItem {
   name: string;
-  description: string;
   /** Small line under the name. */
   descriptor?: string;
   href?: string;
@@ -24,10 +23,13 @@ export interface EntryGridItem {
   thumbnail?: ReactNode;
 }
 
-const STATUS: Record<string, { label: string; color: "blue" | "amber" | "gray"; variant: "solid" | "dot" }> = {
-  reference: { label: "Reference", color: "gray", variant: "dot" },
-  "in-progress": { label: "In progress", color: "amber", variant: "dot" },
-  planned: { label: "Soon", color: "blue", variant: "solid" },
+// Solid badges keep foreground text on a tinted fill, so they stay readable
+// over the light sector thumbnails in both themes. The dot variant has no fill
+// and would sit white-on-light in dark mode.
+const STATUS: Record<string, { label: string; color: "blue" | "amber" | "gray" }> = {
+  reference: { label: "Reference", color: "gray" },
+  "in-progress": { label: "In progress", color: "amber" },
+  planned: { label: "Soon", color: "blue" },
 };
 
 /** Reusable responsive gallery tile for directory indexes. Currently used by
@@ -38,10 +40,13 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
     <motion.ul
       initial={reduceMotion ? false : "hidden"}
       animate="visible"
-      variants={{ visible: { transition: { staggerChildren: 0.075 } } }}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } },
+      }}
       className={cn("grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3", className)}
     >
-      {items.map((item, index) => {
+      {items.map((item) => {
         const status = item.status ? STATUS[item.status] : undefined;
         const body = (
           <>
@@ -63,26 +68,30 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
                 <div className="absolute inset-0 flex items-center justify-center">{item.mark}</div>
               ) : null}
               {status ? (
-                <Badge size="compact" color={status.color} variant={status.variant} className="absolute right-3 top-3">
+                <Badge size="compact" color={status.color} variant="solid" className="absolute right-3 top-3">
                   {status.label}
                 </Badge>
               ) : null}
             </div>
-            <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 border-t border-border pt-3">
+            <div className="mt-4 border-t border-border pt-3">
               <p className="text-title font-medium text-foreground">{item.name}</p>
-              {status ? <span className="text-caption text-muted-foreground">{status.label}</span> : null}
               {item.descriptor ? (
-                <p className="col-span-2 font-mono text-caption text-muted-foreground">{item.descriptor}</p>
+                <p className="mt-1 font-mono text-caption text-muted-foreground">{item.descriptor}</p>
               ) : null}
-              <p className="col-span-2 mt-1 max-w-[48ch] text-body leading-6 text-muted-foreground">{item.description}</p>
             </div>
           </>
         );
         return (
           <motion.li
             key={item.name}
-            variants={{ hidden: { opacity: 0, y: reduceMotion ? 0 : 14 }, visible: { opacity: 1, y: 0 } }}
-            transition={{ duration: 0.32, ease: [0.23, 1, 0.32, 1], delay: index * 0.015 }}
+            variants={{
+              hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
           >
             {item.href ? (
               <Link
