@@ -133,6 +133,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Keep a heading or status line so the region still makes sense.",
     dont: "Show it for instant responses or leave it in place permanently.",
   },
+  "on-this-page": {
+    usage: "A right-rail contents list for a long page whose headings name its sections.",
+    do: "Pass explicit items when the sections are known on the server, and let scanned headings carry stable ids.",
+    dont: "Use it as site navigation, or hide its links in a tooltip.",
+  },
   slider: {
     usage: "A bounded numeric choice where a number has a known range and an exact step.",
     do: "Name the quantity, keep the step meaningful, and use a discrete steps list for bands.",
