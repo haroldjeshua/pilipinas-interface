@@ -452,9 +452,14 @@ export function HomeMarquee() {
   return (
     <div className="pointer-events-auto relative w-full overflow-hidden py-6">
       {/* 120s keeps the travel speed near the previous 90s set after adding three scenes. */}
-      <div className="marquee flex w-max items-center gap-5 px-5" style={{ animation: "marquee 120s linear infinite" }}>
+      {/* Seamless loop: every item carries its own right padding instead of a
+          track gap + end padding, so the duplicated set starts at exactly
+          50% of the track width and translateX(-50%) lands copy over original. */}
+      <div className="marquee flex w-max items-center" style={{ animation: "marquee 120s linear infinite" }}>
         {[...scenes, ...scenes].map((scene, index) => (
-          <div key={`${scene.id}-${index}`}>{scene.node}</div>
+          <div key={`${scene.id}-${index}`} className="pr-5">
+            {scene.node}
+          </div>
         ))}
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[var(--surface-1)] to-transparent" />
