@@ -110,7 +110,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Badge",
     install: install("badge"),
     code: `<Badge color="amber" variant="dot">For review</Badge>
-<Badge color="emerald" variant="solid">Published</Badge>
+<Badge color="emerald" variant="solid" leadingIcon={Check}>Published</Badge>
 <Badge color="gray" variant="ghost">Archived</Badge>`,
     brief: brief("badge"),
   },
