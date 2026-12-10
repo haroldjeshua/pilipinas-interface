@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
+import type { CSSProperties, ReactNode } from "react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useIcons } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
 
@@ -14,37 +14,88 @@ const RATIO: Record<Ratio, string> = {
   square: "h-64 w-64",
 };
 
-function Scene({
+/** Muted ink on any field: the tile ink at reduced strength, no new token. */
+const muted: CSSProperties = { color: "color-mix(in oklab, currentColor 68%, transparent)" };
+const faint: CSSProperties = { color: "color-mix(in oklab, currentColor 55%, transparent)" };
+const hairline = "1px solid color-mix(in oklab, currentColor 18%, transparent)";
+
+/**
+ * One first-screen study as a full-bleed field: the tile is the scene, not a
+ * card inside a stage. Each ground is a flat national or sector color from
+ * the foundations (ph ramps, system skins, semantic tokens); content sits
+ * directly on it with one focal vignette and room to breathe.
+ */
+function Tile({
   label,
   ratio,
+  ground,
+  ink,
   children,
 }: {
   label: string;
   ratio: Ratio;
+  ground: string;
+  ink: string;
   children: ReactNode;
 }) {
   return (
     <div aria-hidden className="flex w-fit shrink-0 flex-col gap-2">
       <div
-        className={cn(
-          "flex shrink-0 items-center justify-center rounded-2xl bg-surface-2 p-4",
-          RATIO[ratio]
-        )}
+        className={cn("flex shrink-0 flex-col rounded-2xl p-5", RATIO[ratio])}
+        style={{ background: ground, color: ink }}
       >
-        <div className="flex h-full w-full flex-col justify-center rounded-xl border border-border bg-card p-3 shadow-surface-2">
-          {children}
-        </div>
+        {children}
       </div>
       <p className="text-center font-mono text-micro text-muted-foreground">{label}</p>
     </div>
   );
 }
 
-function FieldRow({ label, value }: { label: string; value: string }) {
+/** Translucent pill that follows the tile ink on any ground. */
+function Tag({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-2 border-b border-border py-1 last:border-b-0">
-      <span className="text-micro text-muted-foreground">{label}</span>
-      <span className="truncate font-mono text-micro text-foreground">{value}</span>
+    <span
+      className="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-semibold leading-4"
+      style={{
+        border: "1px solid color-mix(in oklab, currentColor 32%, transparent)",
+        background: "color-mix(in oklab, currentColor 12%, transparent)",
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Faux call-to-action: a styled span, never a focusable control (the strip is aria-hidden). */
+function FauxAction({
+  children,
+  style,
+  className,
+}: {
+  children: ReactNode;
+  style?: CSSProperties;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "flex items-center justify-center rounded-md px-2 py-1.5 text-center text-micro font-semibold",
+        className
+      )}
+      style={style}
+    >
+      {children}
+    </span>
+  );
+}
+
+function Row({ children, last }: { children: ReactNode; last?: boolean }) {
+  return (
+    <div
+      className="flex items-center justify-between gap-2 py-1.5"
+      style={last ? undefined : { borderBottom: hairline }}
+    >
+      {children}
     </div>
   );
 }
@@ -61,165 +112,347 @@ export function HomeMarquee() {
   const ExternalIcon = icons.external;
   const CheckIcon = icons.check;
 
+  const paper = "var(--ph-paper)";
   const scenes: { id: string; node: ReactNode }[] = [
     {
       id: "services",
       node: (
-        <Scene label="Services directory" ratio="landscape">
+        <Tile label="Services directory" ratio="landscape" ground="var(--ph-cobalt-600)" ink={paper}>
           <div className="flex items-center justify-between">
-            <span className="text-caption font-semibold text-foreground">Mga Serbisyo</span>
-            <Badge size="compact" color="gray" variant="ghost">Concept</Badge>
+            <span className="font-display text-[20px] font-medium leading-none">Mga Serbisyo</span>
+            <Tag>Concept</Tag>
           </div>
-          <div className="mt-2 flex items-center gap-2 rounded-md border border-border bg-surface-2 px-2 py-1.5">
-            <SearchIcon size={12} strokeWidth={2} aria-hidden />
-            <span className="text-micro text-muted-foreground">Find a service</span>
+          <div className="mt-4 flex items-center gap-2 rounded-full bg-[var(--ph-paper)] px-3 py-2">
+            <span style={{ color: "var(--ph-cobalt-600)" }} className="inline-flex">
+              <SearchIcon size={13} strokeWidth={2} aria-hidden />
+            </span>
+            <span className="text-micro" style={{ color: "color-mix(in oklab, var(--ph-cobalt-700) 65%, transparent)" }}>
+              Find a service
+            </span>
           </div>
-          <div className="mt-1">
-            {["National ID", "Permit renewal", "Barangay clearance"].map((service) => (
-              <div key={service} className="flex items-center justify-between gap-2 border-b border-border py-1.5 last:border-b-0">
-                <span className="text-micro text-foreground">{service}</span>
-                <ChevronIcon size={12} strokeWidth={2} aria-hidden />
-              </div>
-            ))}
+          <div className="mt-auto">
+            <Row>
+              <span className="text-micro font-medium">National ID</span>
+              <ChevronIcon size={12} strokeWidth={2} aria-hidden />
+            </Row>
+            <Row>
+              <span className="text-micro">Passport appointment</span>
+              <ChevronIcon size={12} strokeWidth={2} aria-hidden />
+            </Row>
+            <Row last>
+              <span className="text-micro">Barangay clearance</span>
+              <ChevronIcon size={12} strokeWidth={2} aria-hidden />
+            </Row>
           </div>
-        </Scene>
+        </Tile>
       ),
     },
     {
       id: "id",
       node: (
-        <Scene label="Digital ID" ratio="portrait">
-          <p className="text-micro text-muted-foreground">Digital ID</p>
-          <div className="mt-3 rounded-lg border border-border bg-surface-2 p-3">
-            <p className="text-micro text-muted-foreground">Name as printed</p>
-            <p className="mt-1 text-caption font-semibold text-foreground">DEMO · JUAN DELA CRUZ</p>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-active">
-              <div className="h-full w-3/4 rounded-full bg-primary" />
+        <Tile label="Digital ID" ratio="portrait" ground="#1B3A5F" ink={paper}>
+          <div className="flex items-center gap-3">
+            <Avatar size="lg" name="Juan dela Cruz">
+              <AvatarFallback />
+            </Avatar>
+            <span className="font-mono text-micro uppercase tracking-[0.14em]" style={muted}>
+              Digital ID
+            </span>
+          </div>
+          <div className="mt-5">
+            <p className="font-mono text-micro uppercase tracking-[0.14em]" style={faint}>
+              Name as printed
+            </p>
+            <p className="mt-1 font-display text-[19px] font-medium leading-tight tracking-[0.02em]">
+              JUAN DELA CRUZ
+            </p>
+          </div>
+          <div
+            className="mt-auto rounded-lg p-3"
+            style={{
+              background: "color-mix(in oklab, currentColor 8%, transparent)",
+              border: "1px solid color-mix(in oklab, currentColor 20%, transparent)",
+            }}
+          >
+            <p className="font-mono text-micro uppercase tracking-[0.12em]" style={faint}>
+              Reference
+            </p>
+            <p className="mt-1 font-mono text-caption font-medium tabular-nums">DEMO-REF-0001</p>
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full" style={{ background: "color-mix(in oklab, currentColor 22%, transparent)" }}>
+              <div className="h-full w-3/4 rounded-full" style={{ background: "#C6A13B" }} />
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <span className="text-micro font-medium">Pickup ready</span>
+              <span className="text-micro" style={muted}>
+                Capture complete
+              </span>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <span className="text-micro text-muted-foreground">Ready for pickup</span>
-            <Badge size="compact" color="amber" variant="dot">Demo</Badge>
-          </div>
-          <p className="mt-1 font-mono text-micro text-muted-foreground">DEMO-REF-0001</p>
-        </Scene>
-      ),
-    },
-    {
-      id: "ledger",
-      node: (
-        <Scene label="Benefits ledger" ratio="landscape">
-          <div className="flex items-center justify-between">
-            <span className="text-caption font-semibold text-foreground">Benefits ledger</span>
-            <span className="font-mono text-micro text-muted-foreground">3 sample rows</span>
-          </div>
-          <div className="mt-2">
-            {[
-              { label: "Consultation", status: "Paid", color: "emerald" as const },
-              { label: "Laboratory", status: "Review", color: "amber" as const },
-              { label: "Medicine", status: "Paid", color: "emerald" as const },
-            ].map((row) => (
-              <div key={row.label} className="flex items-center justify-between gap-2 border-b border-border py-1.5 last:border-b-0">
-                <div className="flex flex-col">
-                  <span className="text-micro text-foreground">{row.label}</span>
-                  <span className="font-mono text-micro text-muted-foreground">DEMO-ROW</span>
-                </div>
-                <Badge size="compact" color={row.color} variant="ghost">{row.status}</Badge>
-              </div>
-            ))}
-          </div>
-        </Scene>
+          <p className="mt-2 text-micro" style={muted}>
+            Bring one valid ID and this reference.
+          </p>
+        </Tile>
       ),
     },
     {
       id: "advisory",
       node: (
-        <Scene label="Public advisory" ratio="wide">
-          <div className="flex items-start gap-2">
-            <Badge size="compact" color="amber" variant="solid">Advisory</Badge>
-            <Badge size="compact" color="gray" variant="ghost">Demo notice</Badge>
+        <Tile label="Public advisory" ratio="wide" ground="var(--warning)" ink="#141310">
+          <div className="flex items-center justify-between">
+            <span className="rounded-full bg-[#141310] px-2 py-0.5 text-[10px] font-semibold leading-4 text-[var(--warning)]">
+              Advisory
+            </span>
+            <Tag>Demo notice</Tag>
           </div>
-          <p className="mt-2 text-caption font-semibold text-foreground">
+          <p className="mt-auto max-w-[26ch] font-display text-[22px] font-medium leading-[1.12]">
             Heavy rain expected this afternoon
           </p>
-          <p className="mt-1 text-micro text-muted-foreground">
-            Stays visible until dismissed. No automatic timer.
-          </p>
-        </Scene>
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="text-micro" style={muted}>
+              Stays visible until dismissed — no automatic timer.
+            </span>
+            <span className="shrink-0 rounded-md bg-[#141310] px-2.5 py-1 text-micro font-semibold text-[var(--ph-paper)]">
+              Got it
+            </span>
+          </div>
+        </Tile>
       ),
     },
     {
-      id: "document",
+      id: "ledger",
       node: (
-        <Scene label="Document record" ratio="portrait">
-          <p className="text-micro text-muted-foreground">Memorandum circular</p>
-          <p className="mt-1 font-mono text-caption text-foreground">DEMO-2026-001</p>
-          <div className="mt-4 flex flex-col gap-2">
-            {["w-full", "w-11/12", "w-4/5", "w-full", "w-2/3"].map((width, index) => (
-              <span key={index} className={cn("h-1.5 rounded-full bg-active", width)} />
+        <Tile label="Benefits ledger" ratio="landscape" ground="#0E5A72" ink={paper}>
+          <div className="flex items-baseline justify-between">
+            <span className="font-display text-[17px] font-medium leading-none">Benefits ledger</span>
+            <span className="font-mono text-micro" style={muted}>3 sample rows</span>
+          </div>
+          <div className="mt-3">
+            {[
+              { label: "Consultation", amount: "₱1,200.00", status: "Paid", dot: "#34D399" },
+              { label: "Laboratory", amount: "₱850.00", status: "Review", dot: "#FBBF24" },
+              { label: "Medicine", amount: "₱640.00", status: "Paid", dot: "#34D399" },
+            ].map((row, index, rows) => (
+              <div
+                key={row.label}
+                className="flex items-center justify-between gap-2 py-1.5"
+                style={index < rows.length - 1 ? { borderBottom: hairline } : undefined}
+              >
+                <span className="text-micro font-medium">{row.label}</span>
+                <span className="flex items-center gap-2.5">
+                  <span className="font-mono text-micro tabular-nums" style={muted}>
+                    {row.amount}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-micro font-medium">
+                    <span className="size-1.5 rounded-full" style={{ background: row.dot }} aria-hidden />
+                    {row.status}
+                  </span>
+                </span>
+              </div>
             ))}
           </div>
-          <div className="mt-auto flex items-center gap-1 text-micro text-muted-foreground">
-            <ExternalIcon size={12} strokeWidth={2} aria-hidden />
-            View source
+          <div className="mt-auto flex items-center justify-between pt-1.5" style={{ borderTop: hairline }}>
+            <span className="text-micro" style={muted}>Total this year</span>
+            <span className="font-mono text-caption font-semibold tabular-nums">₱2,690.00</span>
           </div>
-        </Scene>
+        </Tile>
+      ),
+    },
+    {
+      id: "appointment",
+      node: (
+        <Tile label="Passport appointment" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-micro uppercase tracking-[0.12em]" style={faint}>
+              Passport appointment
+            </span>
+            <Tag>Confirmed</Tag>
+          </div>
+          <div className="mt-auto">
+            <p className="font-display text-[24px] font-medium leading-tight">Dec 3 · 9:40 AM</p>
+            <p className="mt-1 font-mono text-micro tabular-nums" style={muted}>
+              ASEANA site · DEMO-2603-114
+            </p>
+            <p className="mt-2 text-micro leading-4" style={muted}>
+              Bring this confirmation and one valid ID.
+            </p>
+            <FauxAction className="mt-3 border" style={{ borderColor: "color-mix(in oklab, currentColor 28%, transparent)" }}>
+              Add to calendar
+            </FauxAction>
+          </div>
+        </Tile>
       ),
     },
     {
       id: "address",
       node: (
-        <Scene label="Address cascade" ratio="square">
-          <p className="text-caption font-semibold text-foreground">Address</p>
-          <div className="mt-2">
-            <FieldRow label="Rehiyon" value="NCR" />
-            <FieldRow label="Lalawigan" value="DEMO-PROVINCE" />
-            <FieldRow label="Lungsod / Bayan" value="DEMO-CITY" />
-            <FieldRow label="Barangay" value="DEMO-BARANGAY" />
+        <Tile label="Address cascade" ratio="square" ground="var(--ph-sun)" ink="var(--ph-ink)">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-[18px] font-medium leading-none">Address</span>
+            <Tag>PSGC</Tag>
           </div>
-          <p className="mt-3 flex items-center gap-1 text-micro text-muted-foreground">
+          <div className="mt-4">
+            {[
+              { label: "Rehiyon", value: "National Capital Region", done: true },
+              { label: "Lalawigan", value: "— (none in NCR)", done: true },
+              { label: "Lungsod / Bayan", value: "DEMO-CITY", done: false },
+              { label: "Barangay", value: "DEMO-BARANGAY", done: false },
+            ].map((row, index, rows) => (
+              <div
+                key={row.label}
+                className="flex items-baseline justify-between gap-2 py-1.5"
+                style={index < rows.length - 1 ? { borderBottom: "1px solid color-mix(in oklab, currentColor 16%, transparent)" } : undefined}
+              >
+                <span className="text-micro" style={muted}>{row.label}</span>
+                <span className="flex items-center gap-1.5">
+                  {row.done && (
+                    <span className="flex size-3.5 items-center justify-center rounded-full" style={{ background: "var(--ph-ink)", color: "var(--ph-sun)" }} aria-hidden>
+                      <CheckIcon size={9} strokeWidth={3} aria-hidden />
+                    </span>
+                  )}
+                  <span className="truncate font-mono text-micro font-medium">{row.value}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-auto flex items-center gap-1 text-micro" style={muted}>
             <CheckIcon size={12} strokeWidth={2} aria-hidden />
             PSA data supplied by the consumer
           </p>
-        </Scene>
+        </Tile>
+      ),
+    },
+    {
+      id: "document",
+      node: (
+        <Tile label="Document record" ratio="portrait" ground="#8C2F2F" ink={paper}>
+          <p className="font-mono text-micro uppercase tracking-[0.14em]" style={muted}>
+            Memorandum Circular
+          </p>
+          <p className="mt-2 font-display text-[19px] font-medium leading-[1.18]">
+            Directing agencies on common-use procurement.
+          </p>
+          <p className="mt-1 font-mono text-micro tabular-nums" style={muted}>
+            No. DEMO-141, s. 2026
+          </p>
+          <div
+            className="mt-auto rounded-lg p-2.5"
+            style={{
+              background: "color-mix(in oklab, currentColor 10%, transparent)",
+              border: "1px solid color-mix(in oklab, currentColor 22%, transparent)",
+            }}
+          >
+            <p className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
+              Summary — not official text
+            </p>
+            <p className="mt-1 text-micro leading-4" style={{ color: "color-mix(in oklab, currentColor 85%, transparent)" }}>
+              What was issued, and where the original paper lives.
+            </p>
+          </div>
+          <div className="mt-3 flex items-center gap-1 text-micro font-medium">
+            <ExternalIcon size={12} strokeWidth={2} aria-hidden />
+            View source
+          </div>
+        </Tile>
       ),
     },
     {
       id: "flow",
       node: (
-        <Scene label="Application steps" ratio="wide">
-          <p className="text-caption font-semibold text-foreground">Application steps</p>
-          <div className="mt-3 grid grid-cols-5 gap-1.5">
-            {["Eligibility", "Information", "Documents", "Review", "Confirmation"].map((step, index) => (
-              <div key={step} className="flex flex-col items-center gap-1">
-                <span
-                  className={cn(
-                    "flex size-6 items-center justify-center rounded-full font-mono text-micro",
-                    index === 2
-                      ? "bg-primary text-background"
-                      : "bg-active text-muted-foreground"
-                  )}
-                >
-                  {index + 1}
-                </span>
-                <span className={cn(
-                  "text-center text-micro leading-3",
-                  index === 2 ? "text-foreground" : "text-muted-foreground"
-                )}>
-                  {step}
-                </span>
-              </div>
-            ))}
+        <Tile label="Scholarship application" ratio="wide" ground="var(--foreground)" ink="var(--background)">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-[17px] font-medium leading-none">Scholarship application</span>
+            <Tag>Demo flow</Tag>
           </div>
-          <p className="mt-3 text-micro text-muted-foreground">All five steps stay visible.</p>
-        </Scene>
+          <div className="mt-auto grid grid-cols-5 gap-1.5">
+            {["Eligibility", "Information", "Documents", "Review", "Confirmation"].map((step, index) => {
+              const done = index < 2;
+              const current = index === 2;
+              return (
+                <div key={step} className="flex flex-col items-center gap-1.5">
+                  <span
+                    className="flex size-7 items-center justify-center rounded-full font-mono text-micro font-semibold"
+                    style={
+                      done
+                        ? { background: "var(--success)", color: "#141310" }
+                        : current
+                          ? { background: "var(--ph-sun)", color: "var(--ph-ink)" }
+                          : { background: "color-mix(in oklab, currentColor 16%, transparent)", color: "color-mix(in oklab, currentColor 65%, transparent)" }
+                    }
+                  >
+                    {done ? <CheckIcon size={12} strokeWidth={2.5} aria-hidden /> : index + 1}
+                  </span>
+                  <span
+                    className="text-center text-micro leading-3"
+                    style={done || current ? undefined : muted}
+                  >
+                    {step}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-micro" style={muted}>
+            Step 3 of 5 · Documents opens after Information. All steps stay visible.
+          </p>
+        </Tile>
+      ),
+    },
+    {
+      id: "renewal",
+      node: (
+        <Tile label="Vehicle renewal" ratio="landscape" ground="#F2B705" ink="#141310">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
+              Vehicle registration
+            </span>
+            <Tag>Due soon</Tag>
+          </div>
+          <p className="mt-auto font-mono text-[26px] font-medium leading-none tracking-[0.06em]">
+            NBA 2041
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="text-micro" style={muted}>Due Jul 31, 2026</span>
+            <span className="font-mono text-caption font-semibold tabular-nums">₱390.00</span>
+          </div>
+          <FauxAction className="mt-3 bg-[#141310] text-[var(--ph-paper)]">
+            Renew online
+          </FauxAction>
+          <p className="mt-1 text-center text-micro" style={muted}>
+            Surcharge applies after the deadline.
+          </p>
+        </Tile>
+      ),
+    },
+    {
+      id: "assistance",
+      node: (
+        <Tile label="Cash assistance" ratio="square" ground="var(--ph-crimson-600)" ink={paper}>
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
+              4Ps · Health grant
+            </span>
+            <Tag>On schedule</Tag>
+          </div>
+          <div className="mt-auto">
+            <p className="font-mono text-[24px] font-medium leading-none tabular-nums">₱750.00</p>
+            <p className="mt-2 text-micro leading-4" style={{ color: "color-mix(in oklab, currentColor 82%, transparent)" }}>
+              Release week: Dec 8
+              <br />
+              Barangay Rizal hall · Quezon City
+            </p>
+          </div>
+          <FauxAction className="mt-3" style={{ background: "var(--ph-paper)", color: "var(--ph-crimson-600)" }}>
+            See full schedule
+          </FauxAction>
+        </Tile>
       ),
     },
   ];
 
   return (
     <div className="pointer-events-auto relative w-full overflow-hidden py-6">
-      <div className="marquee flex w-max items-center gap-5 px-5" style={{ animation: "marquee 90s linear infinite" }}>
+      {/* 120s keeps the travel speed near the previous 90s set after adding three scenes. */}
+      <div className="marquee flex w-max items-center gap-5 px-5" style={{ animation: "marquee 120s linear infinite" }}>
         {[...scenes, ...scenes].map((scene, index) => (
           <div key={`${scene.id}-${index}`}>{scene.node}</div>
         ))}
