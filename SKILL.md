@@ -60,7 +60,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/tooltip`; hover/focus popup with optional key-caps.
 - `@pilipinas/scroll-area`; overlay scrollbar, touch-native physics, `scroll-fade` edge utilities.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
-- `@pilipinas/badge`; 18 colors solid/dot/ghost; status columns.
+- `@pilipinas/badge`; 18 colors solid/dot/ghost, optional tinted leading icon; status columns.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
 - `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.

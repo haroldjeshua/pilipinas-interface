@@ -25,8 +25,8 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   },
   badge: {
     usage: "A status label scanned before the row is read.",
-    do: "Keep the text label and map your own status enum to a color.",
-    dont: "Use color alone, or put long sentences in a badge.",
+    do: "Keep the text label, map your own status enum to a color, and add a leading icon only as reinforcement.",
+    dont: "Use color or icon alone, recolor outside the fixed set, or put long sentences in a badge.",
   },
   banner: {
     usage: "One advisory that affects everyone on the page.",
