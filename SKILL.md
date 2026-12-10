@@ -45,7 +45,7 @@ A component is not done when it renders on your machine. It is done when a clean
 
 **Components (copy-in source, one install each):**
 
-- `@pilipinas/button`; variants primary/secondary/outline/tertiary/ghost/link/destructive, sizes, loading, icon slots. `tertiary` stays as a compatibility alias.
+- `@pilipinas/button`; variants primary/brand/secondary/outline/tertiary/ghost/link/destructive, sizes, loading, icon slots. `brand` fills from the scope accent pair (`--system-accent`/`-ink`, else `--fluid-accent`/`-ink`). `tertiary` stays as a compatibility alias.
 - `@pilipinas/input`, `@pilipinas/textarea`; text fields; wrap in `@pilipinas/field` for label/description/error wiring.
 - `@pilipinas/field`; form row; aria-describedby wired for you.
 - `@pilipinas/combobox`; type-to-filter with keyboard highlight; consumer-injected options.
@@ -60,7 +60,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/tooltip`; hover/focus popup with optional key-caps.
 - `@pilipinas/scroll-area`; overlay scrollbar, touch-native physics, `scroll-fade` edge utilities.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
-- `@pilipinas/badge`; 18 colors solid/dot/ghost; status columns.
+- `@pilipinas/badge`; 18 colors solid/dot/ghost, optional tinted leading icon; status columns.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
 - `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.
@@ -68,13 +68,14 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/file-upload`; native file picker with a named file list and consumer-owned progress.
 - `@pilipinas/calendar`; month grid for a day or range with one fluid hover across months.
 - `@pilipinas/date-picker`; field or ghost date trigger over the shared Calendar, with a BCP 47 locale.
-- `@pilipinas/avatar`; image, initials or icon fallback; seven sizes; stacked group with overflow.
+- `@pilipinas/avatar`; image, derived-or-explicit initials or icon fallback; seven sizes; circle for individuals, square for organizations; stacked group with overflow.
 - `@pilipinas/banner`; citizen advisories; status=default/info/success/warning/error; dismissible collapse.
 - `@pilipinas/breadcrumb`; overflow-collapsing trail with tooltip on hidden segments.
 - `@pilipinas/card`; surface card with header/body/footer/media slots.
 - `@pilipinas/table`; applicant ledger rhythm; fluid-hover rows; portals for overflow.
 - `@pilipinas/progress`; determinate and indeterminate progress.
 - `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
+- `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
 **There is no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.

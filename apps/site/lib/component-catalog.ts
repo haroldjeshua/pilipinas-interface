@@ -81,13 +81,17 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Avatar",
     install: install("avatar"),
     code: `<Avatar name="Juan dela Cruz">
-  <AvatarImage src="/juan.jpg" alt="Juan dela Cruz" />
-  <AvatarFallback>JC</AvatarFallback>
+  <AvatarImage src="/juan.jpg" alt="" />
+  <AvatarFallback />
+</Avatar>
+
+<Avatar name="Harv Cooperative" shape="square">
+  <AvatarFallback />
 </Avatar>
 
 <AvatarGroup max={4}>
-  <Avatar name="Ana"><AvatarFallback>AR</AvatarFallback></Avatar>
-  <Avatar name="Liza"><AvatarFallback>LT</AvatarFallback></Avatar>
+  <Avatar name="Ana Reyes"><AvatarFallback /></Avatar>
+  <Avatar name="Liza Torres"><AvatarFallback /></Avatar>
 </AvatarGroup>`,
     brief: brief("avatar"),
   },
@@ -106,7 +110,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Badge",
     install: install("badge"),
     code: `<Badge color="amber" variant="dot">For review</Badge>
-<Badge color="emerald" variant="solid">Published</Badge>
+<Badge color="emerald" variant="solid" leadingIcon={Check}>Published</Badge>
 <Badge color="gray" variant="ghost">Archived</Badge>`,
     brief: brief("badge"),
   },
@@ -134,6 +138,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Button",
     install: install("button"),
     code: `<Button variant="primary">Submit application</Button>
+<Button variant="brand">Brand accent</Button>
 <Button variant="outline">Cancel</Button>
 <Button variant="secondary" size="compact">Save draft</Button>
 <Button variant="link">Learn more</Button>
@@ -297,6 +302,16 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     code: `<Skeleton className="h-4 w-40" />
 <SkeletonText lines={3} />`,
     brief: brief("skeleton"),
+  },
+  "on-this-page": {
+    title: "On this page",
+    install: install("on-this-page"),
+    code: `<div data-toc-scope>
+  <h2>Requirements</h2>
+  <h2>How to apply</h2>
+  <OnThisPage />
+</div>`,
+    brief: brief("on-this-page"),
   },
   switch: {
     title: "Switch",

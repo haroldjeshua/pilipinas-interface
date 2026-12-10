@@ -14,9 +14,9 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     dont: "Use it as a page-wide advisory with dismissal; use Banner for that.",
   },
   avatar: {
-    usage: "An identity mark in a row, list or group of people.",
-    do: "Give a meaningful avatar a name and provide initials or an icon fallback.",
-    dont: "Use it for a logo or decorative art; keep those as images.",
+    usage: "An identity mark in a row, list or group: circle for an individual, square for an organization or community.",
+    do: "Pass shape explicitly when person-versus-organization meaning matters, and give a meaningful avatar a name so initials derive and it announces.",
+    dont: "Use it for a logo or decorative art; let the global shape preference decide person vs organization; put actions inside the avatar.",
   },
   accordion: {
     usage: "Long, scannable policy text where most readers need one section.",
@@ -25,8 +25,8 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   },
   badge: {
     usage: "A status label scanned before the row is read.",
-    do: "Keep the text label and map your own status enum to a color.",
-    dont: "Use color alone, or put long sentences in a badge.",
+    do: "Keep the text label, map your own status enum to a color, and add a leading icon only as reinforcement.",
+    dont: "Use color or icon alone, recolor outside the fixed set, or put long sentences in a badge.",
   },
   banner: {
     usage: "One advisory that affects everyone on the page.",
@@ -66,7 +66,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   button: {
     usage: "The one clear action in a region.",
     do: "Use a specific label and pick one modifier per role; keep one contained action per region.",
-    dont: "Put two contained buttons in one section or use active for selection.",
+    dont: "Put two contained buttons (primary or brand) in one section, recolour a brand button without declaring its ink pair, or use active for selection.",
   },
   card: {
     usage: "One record, tile or summary with a clear next step.",
@@ -132,6 +132,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     usage: "A loading placeholder where the layout is already known.",
     do: "Keep a heading or status line so the region still makes sense.",
     dont: "Show it for instant responses or leave it in place permanently.",
+  },
+  "on-this-page": {
+    usage: "A right-rail contents list for a long page whose headings name its sections.",
+    do: "Pass explicit items when the sections are known on the server, and let scanned headings carry stable ids.",
+    dont: "Use it as site navigation, or hide its links in a tooltip.",
   },
   slider: {
     usage: "A bounded numeric choice where a number has a known range and an exact step.",

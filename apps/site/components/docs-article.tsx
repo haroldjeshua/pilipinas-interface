@@ -36,8 +36,11 @@ export function DocsArticle({
         <DocPager />
       </article>
       {aside ? (
-        <aside className="hidden w-56 shrink-0 self-start xl:block">
-          <div className="sticky top-8 flex flex-col gap-6">
+        // The aside itself sticks: sticky on the inner wrapper had no travel
+        // range because the aside was only as tall as its content. A tall rail
+        // scrolls inside its own box instead of clipping past the viewport.
+        <aside className="scroll-fade sticky top-8 hidden max-h-[calc(100svh-4rem)] w-56 shrink-0 self-start overflow-y-auto xl:block">
+          <div className="flex flex-col gap-6">
             <OnThisPage />
             {aside}
           </div>

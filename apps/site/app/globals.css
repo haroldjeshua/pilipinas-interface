@@ -165,6 +165,9 @@
   --destructive-light: #FEF2F2;
   --overlay: 0 0 0;
   --fluid-accent: #6B97FF;
+  /* Ink paired with --fluid-accent for filled brand surfaces. Every accent
+     scope that recolours --fluid-accent must declare this pair too. */
+  --fluid-accent-ink: #141310;
   /* Reference-only national colors, authored in OKLCH. The 500 step of each
      ramp is the base token's exact value, so the preview and the ramp agree. */
   --ph-cobalt: oklch(0.456 0.206 264.1);
@@ -498,6 +501,7 @@
   --destructive-light: #FEF2F2;
   --overlay: 0 0 0;
   --fluid-accent: #6B97FF;
+  --fluid-accent-ink: #141310;
   --focus-ring: var(--fluid-accent);
   --tint: rgb(0 0 0 / 0.08);
   --tint-hover: rgb(0 0 0 / 0.065);
@@ -695,7 +699,7 @@
 
 .system-theme {
   --system-accent: var(--fluid-accent);
-  --system-accent-ink: var(--foreground);
+  --system-accent-ink: var(--fluid-accent-ink, var(--foreground));
   --system-surface: var(--surface-1);
   --system-card: var(--card);
 }
@@ -1438,13 +1442,13 @@
 
 /* Accents change interaction ink only — semantic success/warning/error/info
    tokens stay untouched, so an accent never redefines meaning. */
-[data-accent="pilipinas"] { --fluid-accent: #B15B3A; }
-[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-500); }
-[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-500); }
-.dark[data-accent="neutral"] { --fluid-accent: #8FAEFF; }
-.dark[data-accent="pilipinas"] { --fluid-accent: #E08A6B; }
-.dark[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-300); }
-.dark[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-300); }
+[data-accent="pilipinas"] { --fluid-accent: #B15B3A; --fluid-accent-ink: #ffffff; }
+[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-500); --fluid-accent-ink: #ffffff; }
+[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-500); --fluid-accent-ink: #ffffff; }
+.dark[data-accent="neutral"] { --fluid-accent: #8FAEFF; --fluid-accent-ink: #141310; }
+.dark[data-accent="pilipinas"] { --fluid-accent: #E08A6B; --fluid-accent-ink: #141310; }
+.dark[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-300); --fluid-accent-ink: #141310; }
+.dark[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-300); --fluid-accent-ink: #141310; }
 
 /* Civic: a restrained institutional expression — warm paper, ink-forward
    actions and a hairline rule on the nav. Not a filter over the baseline. */
