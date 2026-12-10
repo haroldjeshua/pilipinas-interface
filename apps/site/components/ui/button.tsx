@@ -32,6 +32,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "text-background",
+        // Brand ink comes from the accent pair the surrounding scope declares:
+        // a sector theme sets --system-accent-ink; otherwise the fluid accent
+        // pair (--fluid-accent-ink) answers. #141310 is the built-in ink for
+        // the default accent, which passes AA on --fluid-accent in both themes.
+        brand: "text-[color:var(--system-accent-ink,var(--fluid-accent-ink,#141310))]",
         secondary: "text-foreground",
         outline: "text-foreground",
         tertiary: "text-foreground",
@@ -126,6 +131,12 @@ interface ButtonProps
 const bgVariants: Record<string, string> = {
   primary:
     "[--btn-bg:var(--foreground)] group-hover:[--btn-bg:color-mix(in_oklab,var(--foreground)_90%,var(--background))] group-active:[--btn-bg:color-mix(in_oklab,var(--foreground)_80%,var(--background))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
+  // Brand fills with the accent the scope declares (sector accent first, then
+  // the fluid accent). Unlike primary it darkens toward black on hover and
+  // press: brand fills are mid-tone with a paired ink at either extreme, so
+  // lightening toward the background would erode that ink's contrast.
+  brand:
+    "[--btn-bg:var(--system-accent,var(--fluid-accent,#6B97FF))] group-hover:[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))] group-active:[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_85%,oklch(0_0_0))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   secondary:
     "[--btn-bg:var(--tint)] group-hover:[--btn-bg:var(--tint-hover)] group-active:[--btn-bg:var(--tint)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   // The border ring is an outer 1px shadow at rest that hands off to an
@@ -167,6 +178,8 @@ const loadingBgVariants: Record<string, string> = Object.fromEntries(
 const activeBgVariants: Record<string, string> = {
   primary:
     "[--btn-bg:color-mix(in_oklab,var(--foreground)_80%,var(--background))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
+  brand:
+    "[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_85%,oklch(0_0_0))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   secondary:
     "[--btn-bg:var(--tint)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   tertiary:
