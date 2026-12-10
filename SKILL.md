@@ -75,6 +75,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/table`; applicant ledger rhythm; fluid-hover rows; portals for overflow.
 - `@pilipinas/progress`; determinate and indeterminate progress.
 - `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
+- `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
 **There is no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.
