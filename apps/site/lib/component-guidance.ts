@@ -14,9 +14,9 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     dont: "Use it as a page-wide advisory with dismissal; use Banner for that.",
   },
   avatar: {
-    usage: "An identity mark in a row, list or group of people.",
-    do: "Give a meaningful avatar a name and provide initials or an icon fallback.",
-    dont: "Use it for a logo or decorative art; keep those as images.",
+    usage: "An identity mark in a row, list or group: circle for an individual, square for an organization or community.",
+    do: "Pass shape explicitly when person-versus-organization meaning matters, and give a meaningful avatar a name so initials derive and it announces.",
+    dont: "Use it for a logo or decorative art; let the global shape preference decide person vs organization; put actions inside the avatar.",
   },
   accordion: {
     usage: "Long, scannable policy text where most readers need one section.",
