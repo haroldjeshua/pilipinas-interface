@@ -11,16 +11,53 @@ import { COMPONENT_CONTRACTS } from "@/lib/component-contracts";
  *  page only declares its slug and content. */
 function Specimen({ label, children, code }: { label: string; children: ReactNode; code: string }) {
   return (
-    <section className="not-typeset my-5 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800" aria-label={label}>
-      <header className="border-b border-neutral-200 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-400 dark:border-neutral-800">
+    <section className="not-typeset my-5 overflow-hidden rounded-xl border border-border" aria-label={label}>
+      <header className="border-b border-border px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </header>
       <div className="flex min-h-44 items-center justify-center bg-[var(--surface-2)] p-6 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]">
         <div className="w-full [&>div]:!m-0">{children}</div>
       </div>
-      <div className="border-t border-neutral-200 dark:border-neutral-800">
+      <div className="border-t border-border">
         <CodeBlock language="tsx" code={code} hideHeader />
       </div>
+    </section>
+  );
+}
+
+/**
+ * One grouped specimen canvas for a section of a component page: live
+ * controls on the dotted ground, source behind a Show code disclosure. The
+ * disclosure is a native details element, so it needs no client state and
+ * stays keyboard-operable. Use one per section so a reader can skim the page
+ * by interactable examples instead of reading prose about controls.
+ */
+export function ComponentSpecimen({ children, code }: { children: ReactNode; code: string }) {
+  return (
+    <section className="not-typeset my-4 overflow-hidden rounded-xl border border-border bg-card">
+      <div className="flex flex-wrap items-center gap-2 bg-[var(--surface-2)] p-5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]">
+        {children}
+      </div>
+      <details className="border-t border-border">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-caption text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] [&::-webkit-details-marker]:hidden">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+            className="size-3.5 shrink-0 transition-transform duration-150 [[open]_&]:rotate-90 motion-reduce:transition-none"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+          Show code
+        </summary>
+        <div className="border-t border-border">
+          <CodeBlock language="tsx" code={code} hideHeader />
+        </div>
+      </details>
     </section>
   );
 }
@@ -29,11 +66,14 @@ export function ComponentArticle({
   slug,
   title,
   lede,
+  previewLabel = "Preview",
   children,
 }: {
   slug: string;
   title?: string;
   lede?: string;
+  /** Header of the opening specimen canvas. Defaults to "Preview". */
+  previewLabel?: string;
   children: ReactNode;
 }) {
   const entry = COMPONENT_DOCS[slug];
@@ -69,7 +109,7 @@ export function ComponentArticle({
         </>
       }
     >
-      <Specimen label="Preview" code={entry.code}>
+      <Specimen label={previewLabel} code={entry.code}>
         {preview}
       </Specimen>
       {guidance ? (
