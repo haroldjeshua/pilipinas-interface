@@ -258,26 +258,42 @@ export function HomeMarquee() {
       ),
     },
     {
-      id: "appointment",
+      id: "receipt",
       node: (
-        <Tile label="Passport appointment" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
+        <Tile label="Official receipt" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={faint}>
-              Passport appointment
+              Receipt
             </span>
-            <Tag>Confirmed</Tag>
+            <Tag>Sample</Tag>
           </div>
           <div className="mt-auto">
-            <p className="font-display text-[24px] font-medium leading-tight">Dec 3 · 9:40 AM</p>
-            <p className="mt-1 font-mono text-micro tabular-nums" style={muted}>
-              ASEANA site · DEMO-2603-114
+            <p className="font-display text-[20px] font-medium leading-tight">Payment received</p>
+            <div className="mt-3">
+              {[
+                { label: "Application fee", amount: "₱100.00" },
+                { label: "Processing", amount: "₱50.00" },
+              ].map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-baseline justify-between py-1.5"
+                  style={{ borderBottom: "1px dashed color-mix(in oklab, currentColor 28%, transparent)" }}
+                >
+                  <span className="text-micro" style={muted}>{row.label}</span>
+                  <span className="font-mono text-micro tabular-nums">{row.amount}</span>
+                </div>
+              ))}
+              <div className="flex items-baseline justify-between pt-2">
+                <span className="text-micro font-medium">Total paid</span>
+                <span className="font-mono text-caption font-semibold tabular-nums">₱150.00</span>
+              </div>
+            </div>
+            <p className="mt-3 font-mono text-micro tabular-nums" style={muted}>
+              DEMO-2026-0847
             </p>
-            <p className="mt-2 text-micro leading-4" style={muted}>
-              Bring this confirmation and one valid ID.
+            <p className="mt-1 text-micro" style={muted}>
+              Sample receipt — not an official document.
             </p>
-            <FauxAction className="mt-3 border" style={{ borderColor: "color-mix(in oklab, currentColor 28%, transparent)" }}>
-              Add to calendar
-            </FauxAction>
           </div>
         </Tile>
       ),
@@ -356,6 +372,58 @@ export function HomeMarquee() {
       ),
     },
     {
+      id: "tracker",
+      node: (
+        <Tile label="Application tracker" ratio="square" ground="#155E75" ink={paper}>
+          <div className="flex items-center justify-between">
+            <span className="font-display text-[17px] font-medium leading-none">Barangay clearance</span>
+            <Tag>Tracker</Tag>
+          </div>
+          <div className="relative mt-5 flex flex-col gap-4 pl-6">
+            <span
+              aria-hidden
+              className="absolute bottom-2 left-[7px] top-2 w-px"
+              style={{ background: "color-mix(in oklab, currentColor 22%, transparent)" }}
+            />
+            <div className="relative">
+              <span
+                className="absolute -left-6 top-0 flex size-[15px] items-center justify-center rounded-full"
+                style={{ background: "var(--success)", color: "#141310" }}
+                aria-hidden
+              >
+                <CheckIcon size={9} strokeWidth={3} />
+              </span>
+              <p className="text-micro font-semibold leading-4">Submitted</p>
+              <p className="font-mono text-micro" style={muted}>Nov 18 · DEMO-0042</p>
+            </div>
+            <div className="relative">
+              <span
+                className="absolute -left-6 top-0 size-[15px] rounded-full"
+                style={{ background: "var(--ph-sun)" }}
+                aria-hidden
+              />
+              <p className="text-micro font-semibold leading-4">Under review</p>
+              <p className="text-micro" style={muted}>
+                We will update this page when the decision is ready.
+              </p>
+            </div>
+            <div className="relative">
+              <span
+                className="absolute -left-6 top-0 size-[15px] rounded-full"
+                style={{ border: "1px solid color-mix(in oklab, currentColor 40%, transparent)" }}
+                aria-hidden
+              />
+              <p className="text-micro font-medium leading-4" style={muted}>Decision</p>
+              <p className="text-micro" style={faint}>Not yet decided</p>
+            </div>
+          </div>
+          <p className="mt-auto text-micro" style={muted}>
+            Updates appear here — no need to visit the hall to ask.
+          </p>
+        </Tile>
+      ),
+    },
+    {
       id: "flow",
       node: (
         <Tile label="Scholarship application" ratio="wide" ground="var(--foreground)" ink="var(--background)">
@@ -424,6 +492,92 @@ export function HomeMarquee() {
       ),
     },
     {
+      id: "appointment",
+      node: (
+        <Tile label="Passport appointment" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-micro uppercase tracking-[0.12em]" style={faint}>
+              Passport appointment
+            </span>
+            <Tag>Confirmed</Tag>
+          </div>
+          <div className="mt-auto">
+            <p className="font-display text-[24px] font-medium leading-tight">Dec 3 · 9:40 AM</p>
+            <p className="mt-1 font-mono text-micro tabular-nums" style={muted}>
+              ASEANA site · DEMO-2603-114
+            </p>
+            <p className="mt-2 text-micro leading-4" style={muted}>
+              Bring this confirmation and one valid ID.
+            </p>
+            <FauxAction className="mt-3 border" style={{ borderColor: "color-mix(in oklab, currentColor 28%, transparent)" }}>
+              Add to calendar
+            </FauxAction>
+          </div>
+        </Tile>
+      ),
+    },
+    {
+      id: "typhoon",
+      node: (
+        <Tile label="Typhoon signal" ratio="landscape" ground="var(--ph-cobalt-700)" ink={paper}>
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
+              Tropical cyclone — Demo
+            </span>
+            <Tag>Signal No. 2</Tag>
+          </div>
+          <div className="flex flex-1 flex-col justify-center gap-2.5">
+            {[
+              { label: "Gusts", value: "118 km/h", width: "82%", fill: "var(--ph-sun)" },
+              { label: "Rainfall", value: "30 mm", width: "58%", fill: "color-mix(in oklab, currentColor 75%, transparent)" },
+              { label: "Waves", value: "3.0 m", width: "40%", fill: "color-mix(in oklab, currentColor 55%, transparent)" },
+            ].map((row) => (
+              <div key={row.label} className="flex items-center gap-3">
+                <span className="w-14 shrink-0 text-micro" style={muted}>{row.label}</span>
+                <span
+                  className="h-1.5 flex-1 overflow-hidden rounded-full"
+                  style={{ background: "color-mix(in oklab, currentColor 18%, transparent)" }}
+                >
+                  <span className="block h-full rounded-full" style={{ width: row.width, background: row.fill }} />
+                </span>
+                <span className="w-16 shrink-0 text-right font-mono text-micro tabular-nums">{row.value}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-auto text-micro" style={muted}>
+            Sample data — not a PAGASA bulletin.
+          </p>
+        </Tile>
+      ),
+    },
+    {
+      id: "corner",
+      node: (
+        <Tile
+          label="Citizen's Corner"
+          ratio="wide"
+          ground="color-mix(in oklab, var(--success) 42%, oklch(0 0 0))"
+          ink={paper}
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-display text-[17px] font-medium leading-none">Citizen&apos;s Corner</span>
+            <Tag>Received · DEMO-0042</Tag>
+          </div>
+          <p className="mt-auto max-w-[30ch] font-display text-[20px] font-medium leading-[1.15]">
+            Streetlight out on our street
+          </p>
+          <div className="mt-2 flex items-baseline justify-between gap-3">
+            <span className="text-micro" style={muted}>
+              Report received by the barangay desk. Updates will be posted here.
+            </span>
+            <span className="shrink-0 text-right text-micro" style={faint}>
+              Potholes · flooding · waste
+            </span>
+          </div>
+        </Tile>
+      ),
+    },
+    {
       id: "assistance",
       node: (
         <Tile label="Cash assistance" ratio="square" ground="var(--ph-crimson-600)" ink={paper}>
@@ -451,11 +605,11 @@ export function HomeMarquee() {
 
   return (
     <div className="pointer-events-auto relative w-full overflow-hidden py-6">
-      {/* 120s keeps the travel speed near the previous 90s set after adding three scenes. */}
+      {/* 170s keeps the travel speed near 52px/s after growing to fourteen scenes. */}
       {/* Seamless loop: every item carries its own right padding instead of a
           track gap + end padding, so the duplicated set starts at exactly
           50% of the track width and translateX(-50%) lands copy over original. */}
-      <div className="marquee flex w-max items-center" style={{ animation: "marquee 120s linear infinite" }}>
+      <div className="marquee flex w-max items-center" style={{ animation: "marquee 170s linear infinite" }}>
         {[...scenes, ...scenes].map((scene, index) => (
           <div key={`${scene.id}-${index}`} className="pr-5">
             {scene.node}

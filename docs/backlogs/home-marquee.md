@@ -24,21 +24,26 @@ no official brand), and the existing registry token and component contracts.
 | Digital ID | `h-72 w-56` portrait | PhilSys skin | Avatar-derived initials, name as printed, reference, pickup status |
 | Public advisory | `h-40 w-120` wide | Warning token | Persistent notice, severity, no auto-dismiss, dismiss affordance |
 | Benefits ledger | `h-48 w-96` landscape | PhilHealth skin | Rows with amounts, status in words, total |
-| Passport appointment | `h-72 w-56` portrait | DFA skin | Date in display type, site and reference, what to bring |
+| Official receipt | `h-72 w-56` portrait | Paper | Dashed fee rows, total, labelled sample-not-official footer |
 | Address cascade | `h-64 w-64` square | National sun | PSGC shape with consumer-supplied data, NCR has no province step |
 | Document record | `h-72 w-64` portrait | OotP PH skin | Editorial anatomy: title, DEMO number, labelled summary, source link |
+| Application tracker | `h-64 w-64` square | Deep cyan | Vertical timeline: submitted, under review, decision pending |
 | Scholarship application | `h-40 w-120` wide | Fluid accent | Five stages visible from the start, completed steps checked |
 | Vehicle renewal | `h-48 w-80` landscape | LTO skin | Plate, due date and fee, one urgent next step |
+| Passport appointment | `h-72 w-56` portrait | DFA skin (paper tile) | Date in display type, site and reference, what to bring |
+| Typhoon signal | `h-48 w-80` landscape | National cobalt deep | Sample bulletin bars: gusts, rainfall, waves, labelled not a PAGASA bulletin |
+| Citizen's Corner | `h-40 w-120` wide | Deep success green | Street-level report received, status pill, update promise |
 | Cash assistance | `h-64 w-64` square | DSWD skin | Payout amount, release week and place, schedule action |
 
 The four ratio families keep the strip from reading as one repeated card. The
 row centers items instead of stretching them, and each caption names only its
 scene. Ratio labels were review context, not part of the interface.
 
-Each stage ground is tinted 12% from the scene's accent and the card carries
-a 2px top rule in the same accent — national ramps (`--ph-*`) for generic
-doorways, sector skins from `lib/systems` where a system exists, semantic
-tokens (warning, fluid accent) elsewhere.
+Each tile is a full-bleed field, not a card on a stage: flat grounds from
+national ramps (`--ph-*`), sector skins, and semantic tokens (warning, fluid
+accent, success), with ink derived from the tile foreground. The loop is
+exact — items carry their own right padding so the duplicated set starts at
+precisely 50% of the track (measured seam error 0px at fourteen scenes).
 
 ## Guardrails
 
