@@ -298,6 +298,16 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 <SkeletonText lines={3} />`,
     brief: brief("skeleton"),
   },
+  "on-this-page": {
+    title: "On this page",
+    install: install("on-this-page"),
+    code: `<div data-toc-scope>
+  <h2>Requirements</h2>
+  <h2>How to apply</h2>
+  <OnThisPage />
+</div>`,
+    brief: brief("on-this-page"),
+  },
   switch: {
     title: "Switch",
     install: install("switch"),
