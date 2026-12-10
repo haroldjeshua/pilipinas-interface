@@ -7,6 +7,7 @@ import {
   forwardRef,
   isValidElement,
   useContext,
+  useEffect,
   useState,
   type HTMLAttributes,
   type ImgHTMLAttributes,
@@ -48,6 +49,18 @@ const FONT_PX: Record<AvatarSize, number> = {
 interface AvatarContextValue {
   size: AvatarSize;
   shape: AvatarShape;
+  /** The accessible name, so a fallback with no children can derive initials. */
+  name?: string;
+}
+
+/** Up to two initials from a name: first letters of the first and last words. */
+function initialsFromName(name: string | undefined): string | undefined {
+  const words = name?.trim().split(/\s+/).filter(Boolean) ?? [];
+  const first = words[0];
+  if (!first) return undefined;
+  if (words.length === 1) return first.charAt(0).toUpperCase();
+  const last = words[words.length - 1] ?? first;
+  return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
 }
 
 const AvatarContext = createContext<AvatarContextValue>({
@@ -83,7 +96,7 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     const dimension = SIZE_PX[size];
 
     return (
-      <AvatarContext.Provider value={{ size, shape: resolvedShape }}>
+      <AvatarContext.Provider value={{ size, shape: resolvedShape, name }}>
         <span
           ref={ref}
           data-slot="avatar"
@@ -142,20 +155,31 @@ interface AvatarFallbackProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
-  ({ className, children, ...props }, ref) => {
-    const { size } = useContext(AvatarContext);
+  ({ className, children, delayMs = 0, ...props }, ref) => {
+    const { size, name } = useContext(AvatarContext);
+    // With no children, initials derive from the avatar's name. With neither,
+    // the fallback is fill only — the quiet placeholder while an image loads.
+    const text = children ?? initialsFromName(name);
+    const [visible, setVisible] = useState(delayMs <= 0);
+    useEffect(() => {
+      if (delayMs <= 0) return;
+      const timer = setTimeout(() => setVisible(true), delayMs);
+      return () => clearTimeout(timer);
+    }, [delayMs]);
     return (
       <span
         ref={ref}
         data-slot="avatar-fallback"
         className={cn(
           "absolute inset-0 flex items-center justify-center font-medium leading-none",
+          delayMs > 0 && "transition-opacity duration-200 ease-out motion-reduce:transition-none",
+          delayMs > 0 && (visible ? "opacity-100" : "opacity-0"),
           className
         )}
         style={{ fontSize: FONT_PX[size] }}
         {...props}
       >
-        {children}
+        {text}
       </span>
     );
   }
@@ -210,8 +234,10 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
             key={index}
             className={cn(
               "relative -ml-2 first:ml-0",
-              // The ring separates overlapping avatars on any surface.
-              "rounded-full ring-2 ring-[var(--surface-1)] dark:ring-[var(--surface-1)]"
+              // The ring separates overlapping avatars on any surface, and its
+              // radius follows the avatar shape so square groups stay square.
+              resolvedShape === "circle" ? "rounded-full" : globalShape.item,
+              "ring-2 ring-[var(--surface-1)] dark:ring-[var(--surface-1)]"
             )}
             style={{ zIndex: shown.length - index }}
           >
@@ -227,7 +253,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
           <span
             className={cn(
               "relative -ml-2 inline-flex items-center justify-center bg-[var(--surface-3)] font-medium text-[var(--muted-foreground)] ring-2 ring-[var(--surface-1)] dark:ring-[var(--surface-1)]",
-              resolvedShape === "circle" ? "rounded-full" : "rounded-[3px]"
+              resolvedShape === "circle" ? "rounded-full" : globalShape.item
             )}
             style={{
               width: SIZE_PX[size],
