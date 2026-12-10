@@ -66,7 +66,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   button: {
     usage: "The one clear action in a region.",
     do: "Use a specific label and pick one modifier per role; keep one contained action per region.",
-    dont: "Put two contained buttons in one section or use active for selection.",
+    dont: "Put two contained buttons (primary or brand) in one section, recolour a brand button without declaring its ink pair, or use active for selection.",
   },
   card: {
     usage: "One record, tile or summary with a clear next step.",
