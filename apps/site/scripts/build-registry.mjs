@@ -56,7 +56,7 @@ const SHARED_FILES = [
 // imports keep resolving for the consumer.
 const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
-  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "code-block",
+  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "on-this-page", "code-block",
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
@@ -303,6 +303,19 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "on-this-page",
+    title: "On this page",
+    description:
+      "Right-rail contents list for long-form pages. Scans h2 and h3 headings in a scope or renders server-known items, with a scroll spy and reduced-motion scrolling.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/on-this-page.tsx", content: src("components/ui/on-this-page.tsx"), type: "registry:ui", target: "components/ui/on-this-page.tsx" },
     ],
     categories: ["components"],
   },

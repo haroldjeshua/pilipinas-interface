@@ -217,6 +217,19 @@
       ]
     },
     {
+      "name": "on-this-page",
+      "title": "On this page",
+      "description": "Right-rail contents list for long-form pages. Scans h2 and h3 headings in a scope or renders server-known items, with a scroll spy and reduced-motion scrolling.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "file-upload",
       "title": "File Upload",
       "description": "Native file picker with a named file list, consumer-owned validation and determinate progress.",

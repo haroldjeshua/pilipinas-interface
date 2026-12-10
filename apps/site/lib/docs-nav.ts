@@ -48,6 +48,7 @@ export const COMPONENT_ITEMS = [
   { label: "Date Picker", slug: "date-picker", category: "Forms", note: "Chooses one calendar date with a named locale." },
   { label: "Dialog", slug: "dialog", category: "Actions and feedback", note: "A focused interruption for one decision." },
   { label: "Empty State", slug: "empty-state", category: "Actions and feedback", note: "An empty region with a reason and one next action." },
+  { label: "On this page", slug: "on-this-page", category: "Content and navigation", note: "A right-rail contents list for long-form pages." },
   { label: "Pagination", slug: "pagination", category: "Content and navigation", note: "Moves through a known number of pages." },
   { label: "Popover", slug: "popover", category: "Actions and feedback", note: "A small anchored surface for secondary content." },
   { label: "Progress", slug: "progress", category: "Actions and feedback", note: "Determinate and indeterminate task progress." },
