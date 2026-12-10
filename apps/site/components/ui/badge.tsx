@@ -3,6 +3,7 @@
 import { forwardRef, type HTMLAttributes } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import type { IconComponent } from "@/lib/icon-context";
 import { useShape } from "@/lib/shape-context";
 import { useSizeVariant } from "@/lib/size-context";
 
@@ -92,6 +93,10 @@ interface BadgeProps
   /** Omitted, the badge follows the surrounding SizeProvider. Legacy
    *  sm/md/lg values still resolve. */
   size?: BadgeSize;
+  /** Leading status glyph from the icon slot map. Tinted to the badge color
+   *  (muted text for gray) and decorative: the label carries the meaning.
+   *  When set, it takes the dot's place in the dot and ghost variants. */
+  leadingIcon?: IconComponent;
 }
 
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
@@ -101,6 +106,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
       variant = "solid",
       size: sizeProp,
       color = "gray",
+      leadingIcon: LeadingIcon,
       children,
       style,
       ...props
@@ -146,7 +152,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         style={{ ...colorStyle, ...style }}
         {...props}
       >
-        {!isSolid && (
+        {!isSolid && !LeadingIcon && (
           <span
             className="shrink-0 rounded-full"
             style={{
@@ -155,6 +161,15 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
               backgroundColor: dotColor,
             }}
           />
+        )}
+        {LeadingIcon && (
+          <span
+            aria-hidden
+            className="inline-flex shrink-0"
+            style={{ color: dotColor }}
+          >
+            <LeadingIcon size={size === "compact" ? 12 : 14} strokeWidth={2} />
+          </span>
         )}
         {/* text-box needs a block container. The badge root is a flex
             container, so the label gets its own span. Height is fixed (h-*),
