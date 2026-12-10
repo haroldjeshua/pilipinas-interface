@@ -94,8 +94,9 @@ export function OnThisPage({ items: itemsProp }: { items?: TocItem[] }) {
       document.removeEventListener("scroll", onScroll, true);
       if (ticking) cancelAnimationFrame(ticking);
     };
-    // itemsProp is static for the lifetime of the page
-  }, []);
+    // Re-scan on navigation: a persistent rail instance must not keep the
+    // previous page's headings (or an empty scan from mounting too early).
+  }, [pathname]);
 
   const items = itemsProp ?? scanned;
   // Docs articles only: the rail shows on /docs/components/*. Indices and
