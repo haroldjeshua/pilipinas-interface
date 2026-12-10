@@ -68,7 +68,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/file-upload`; native file picker with a named file list and consumer-owned progress.
 - `@pilipinas/calendar`; month grid for a day or range with one fluid hover across months.
 - `@pilipinas/date-picker`; field or ghost date trigger over the shared Calendar, with a BCP 47 locale.
-- `@pilipinas/avatar`; image, initials or icon fallback; seven sizes; stacked group with overflow.
+- `@pilipinas/avatar`; image, derived-or-explicit initials or icon fallback; seven sizes; circle for individuals, square for organizations; stacked group with overflow.
 - `@pilipinas/banner`; citizen advisories; status=default/info/success/warning/error; dismissible collapse.
 - `@pilipinas/breadcrumb`; overflow-collapsing trail with tooltip on hidden segments.
 - `@pilipinas/card`; surface card with header/body/footer/media slots.

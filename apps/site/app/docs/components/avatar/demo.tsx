@@ -10,75 +10,128 @@ import {
   type AvatarSize,
 } from "@/components/ui/avatar";
 
-function Block({ label, children }: { label: string; children: ReactNode }) {
+function Caption({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-neutral-200 py-4 first:border-0 first:pt-0 dark:border-neutral-800">
-      <p className="m-0 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">{label}</p>
+    <p className="m-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
       {children}
-    </div>
+    </p>
   );
 }
 
 const SIZES: AvatarSize[] = ["xs", "sm", "md", "default", "lg", "xl", "2xl"];
 
+/** Opening canvas: the content types and how each one falls back. */
 export function AvatarDemo() {
   return (
-    <div className="not-typeset w-full">
-      <Block label="Individual">
+    <div className="flex flex-wrap items-center gap-3">
+      <Avatar name="Sample user">
+        <AvatarImage src="https://i.pravatar.cc/96?img=12" alt="" />
+        <AvatarFallback />
+      </Avatar>
+      <Avatar name="Maria Santos">
+        <AvatarImage src="/does-not-exist.png" alt="" />
+        <AvatarFallback />
+      </Avatar>
+      <Avatar name="Ana Reyes">
+        <AvatarFallback>AR</AvatarFallback>
+      </Avatar>
+      <Avatar name="Pedro Lim">
+        <AvatarIcon />
+      </Avatar>
+      <Avatar decorative>
+        <AvatarFallback />
+      </Avatar>
+    </div>
+  );
+}
+
+export function AvatarShapesDemo() {
+  return (
+    <div className="flex flex-wrap gap-x-10 gap-y-4">
+      <div className="flex flex-col gap-2">
+        <Caption>Circle · individual</Caption>
         <div className="flex items-center gap-3">
-          <Avatar name="Juan dela Cruz"><AvatarFallback>JC</AvatarFallback></Avatar>
-          <Avatar name="Maria Santos"><AvatarIcon /></Avatar>
-          <Avatar name="Ana Reyes" shape="square"><AvatarFallback>AR</AvatarFallback></Avatar>
-        </div>
-      </Block>
-
-      <Block label="Group">
-        <AvatarGroup max={4}>
-          <Avatar name="Juan"><AvatarFallback>JD</AvatarFallback></Avatar>
-          <Avatar name="Maria"><AvatarFallback>MS</AvatarFallback></Avatar>
-          <Avatar name="Ana"><AvatarFallback>AR</AvatarFallback></Avatar>
-          <Avatar name="Pedro"><AvatarFallback>PL</AvatarFallback></Avatar>
-          <Avatar name="Liza"><AvatarFallback>LT</AvatarFallback></Avatar>
-        </AvatarGroup>
-      </Block>
-
-      <Block label="Sizes">
-        <div className="flex flex-wrap items-end gap-3">
-          {SIZES.map((size) => (
-            <Avatar key={size} size={size} name={size} decorative>
-              <AvatarFallback>A</AvatarFallback>
-            </Avatar>
-          ))}
-        </div>
-      </Block>
-
-      <Block label="Group sizes">
-        <div className="flex flex-col gap-3">
-          <AvatarGroup size="sm" max={4}>
-            {["A", "B", "C", "D", "E"].map((n) => (
-              <Avatar key={n} decorative><AvatarFallback>{n}</AvatarFallback></Avatar>
-            ))}
-          </AvatarGroup>
-          <AvatarGroup size="default" max={4}>
-            {["A", "B", "C", "D", "E"].map((n) => (
-              <Avatar key={n} decorative><AvatarFallback>{n}</AvatarFallback></Avatar>
-            ))}
-          </AvatarGroup>
-        </div>
-      </Block>
-
-      <Block label="Image with fallback">
-        <div className="flex items-center gap-3">
-          <Avatar name="Sample user">
-            <AvatarImage src="https://i.pravatar.cc/96?img=12" alt="Sample user" />
-            <AvatarFallback>SU</AvatarFallback>
+          <Avatar name="Juan dela Cruz">
+            <AvatarFallback />
           </Avatar>
-          <Avatar name="Broken image">
-            <AvatarImage src="/does-not-exist.png" alt="" />
-            <AvatarFallback>BI</AvatarFallback>
+          <Avatar name="Maria Santos">
+            <AvatarFallback />
+          </Avatar>
+          <Avatar name="Ana Reyes">
+            <AvatarIcon />
           </Avatar>
         </div>
-      </Block>
+      </div>
+      <div className="flex flex-col gap-2">
+        <Caption>Square · organization</Caption>
+        <div className="flex items-center gap-3">
+          <Avatar name="Harv Cooperative" shape="square">
+            <AvatarFallback />
+          </Avatar>
+          <Avatar name="North Clinic" shape="square">
+            <AvatarFallback />
+          </Avatar>
+          <Avatar name="Barangay Rizal" shape="square">
+            <AvatarFallback />
+          </Avatar>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AvatarSizesDemo() {
+  return (
+    <>
+      {SIZES.map((size) => (
+        <Avatar key={size} size={size} name={`Size ${size}`} decorative>
+          <AvatarFallback>A</AvatarFallback>
+        </Avatar>
+      ))}
+    </>
+  );
+}
+
+/** The person pattern: a small round mark, composed rather than a preset. */
+export function AvatarPersonDemo() {
+  return (
+    <>
+      <Avatar size="xs" name="Juan dela Cruz">
+        <AvatarFallback />
+      </Avatar>
+      <Avatar size="sm" name="Maria Santos">
+        <AvatarFallback />
+      </Avatar>
+      <Avatar size="sm" name="Ana Reyes">
+        <AvatarIcon />
+      </Avatar>
+      <Avatar size="md" name="Pedro Lim">
+        <AvatarFallback />
+      </Avatar>
+      <Avatar size="xs" decorative>
+        <AvatarIcon />
+      </Avatar>
+    </>
+  );
+}
+
+export function AvatarGroupDemo() {
+  return (
+    <div className="flex flex-col gap-4">
+      <AvatarGroup max={4}>
+        <Avatar name="Juan dela Cruz"><AvatarFallback /></Avatar>
+        <Avatar name="Maria Santos"><AvatarFallback /></Avatar>
+        <Avatar name="Ana Reyes"><AvatarFallback /></Avatar>
+        <Avatar name="Pedro Lim"><AvatarFallback /></Avatar>
+        <Avatar name="Liza Torres"><AvatarFallback /></Avatar>
+      </AvatarGroup>
+      <AvatarGroup shape="square" max={4}>
+        <Avatar name="Harv Cooperative"><AvatarFallback /></Avatar>
+        <Avatar name="North Clinic"><AvatarFallback /></Avatar>
+        <Avatar name="Barangay Rizal"><AvatarFallback /></Avatar>
+        <Avatar name="East Market Coop"><AvatarFallback /></Avatar>
+        <Avatar name="South School" decorative><AvatarFallback /></Avatar>
+      </AvatarGroup>
     </div>
   );
 }

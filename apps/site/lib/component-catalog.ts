@@ -81,13 +81,17 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Avatar",
     install: install("avatar"),
     code: `<Avatar name="Juan dela Cruz">
-  <AvatarImage src="/juan.jpg" alt="Juan dela Cruz" />
-  <AvatarFallback>JC</AvatarFallback>
+  <AvatarImage src="/juan.jpg" alt="" />
+  <AvatarFallback />
+</Avatar>
+
+<Avatar name="Harv Cooperative" shape="square">
+  <AvatarFallback />
 </Avatar>
 
 <AvatarGroup max={4}>
-  <Avatar name="Ana"><AvatarFallback>AR</AvatarFallback></Avatar>
-  <Avatar name="Liza"><AvatarFallback>LT</AvatarFallback></Avatar>
+  <Avatar name="Ana Reyes"><AvatarFallback /></Avatar>
+  <Avatar name="Liza Torres"><AvatarFallback /></Avatar>
 </AvatarGroup>`,
     brief: brief("avatar"),
   },
