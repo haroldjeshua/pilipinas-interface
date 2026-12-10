@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
-import { ComponentArticle } from "@/components/component-article";
-import { ButtonDemo } from "./demo";
+import { ComponentArticle, ComponentSpecimen } from "@/components/component-article";
+import {
+  ButtonBrandDemo,
+  ButtonDemo,
+  ButtonIconOnlyDemo,
+  ButtonIconsDemo,
+  ButtonShapesDemo,
+  ButtonSizesDemo,
+  ButtonStatesDemo,
+} from "./demo";
 
 export const metadata: Metadata = { title: "Button" };
 
@@ -9,50 +17,152 @@ export default function ButtonPage() {
     <ComponentArticle
       slug="button"
       title="Button"
-      lede="One clear action per region. Modifiers cover containment, outline, soft fill, flat, link and alert; utilities cover icons, sizes, shape and state."
+      previewLabel="Variants"
+      lede="One clear action per region. Modifiers cover containment, brand accent, outline, soft fill, flat, link and alert; utilities cover icons, sizes, shape and state."
     >
       <ButtonDemo />
 
-      <h2>Variants</h2>
-      <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
-        <table className="w-full text-[12px]">
-          <thead>
-            <tr className="text-left text-neutral-500">
-              <th className="px-3 py-2 font-medium">Variant</th>
-              <th className="px-3 py-2 font-medium">Use</th>
-            </tr>
-          </thead>
-          <tbody className="align-top">
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">primary</td><td className="px-3 py-2">Contained. The one affirmative action in a region.</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">outline</td><td className="px-3 py-2">Bordered, almost no fill. Secondary actions on any surface.</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">secondary</td><td className="px-3 py-2">Soft fill for actions that matter but do not lead.</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">tertiary</td><td className="px-3 py-2">Alias kept for existing code. Use <code>outline</code> in new code.</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">ghost</td><td className="px-3 py-2">Flat. Toolbars and row actions.</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">link</td><td className="px-3 py-2">Underlined text for navigation inside a sentence.</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">destructive</td><td className="px-3 py-2">Alert. Irreversible actions; pair with a confirmation.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2 id="brand">Brand</h2>
+      <ComponentSpecimen
+        code={`<Button variant="brand">Default accent</Button>
 
-      <h2>Sizes and shape</h2>
+{/* National accents ride a data-accent scope. */}
+<span data-accent="cobalt">
+  <Button variant="brand">National · Cobalt</Button>
+</span>
+
+{/* A sector theme declares the accent pair on its scope. */}
+<SystemTheme slug="philsys">
+  <Button variant="brand">Sector · PhilSys</Button>
+</SystemTheme>`}
+      >
+        <ButtonBrandDemo />
+      </ComponentSpecimen>
       <p>
-        <code>default</code> is 36px, <code>compact</code> 28px. <code>icon</code> and{" "}
-        <code>icon-compact</code> are square. Legacy <code>sm</code>/<code>md</code>/<code>lg</code>{" "}
-        aliases still resolve. Corner style comes from the shape preference, so buttons follow the
-        same sharp, rounded or pill hierarchy as every other control.
+        Brand is not a colour picked per button. The <code>brand</code> variant fills from the
+        accent pair the surrounding scope declares and inks itself with the paired ink, so the
+        same control dresses correctly under every theme source. There are four Brand sources,
+        and they all land on the same two tokens:{" "}
+        <code>--system-accent</code> / <code>--system-accent-ink</code> for a themed subtree, or{" "}
+        <code>--fluid-accent</code> / <code>--fluid-accent-ink</code> for the interface accent.
       </p>
-
-      <h2>States</h2>
-      <p>
-        A press compresses the surface by 1px without shifting layout. <code>loading</code> shows the
-        spinner and blocks repeat activation. <code>active</code> holds the pressed look only while a
-        popup is open. Disabled buttons explain why in nearby text rather than relying on the dimmed
-        fill. See <a href="/docs/foundations/states">States &amp; Feedback</a>.
-      </p>
-
-      <h2>Props</h2>
       <ul>
-        <li><code>variant</code>; one of the seven styles above.</li>
+        <li>
+          <strong>Expressions and the preference accent.</strong> The interface accent switcher
+          sets <code>--fluid-accent</code> and its ink on the root — neutral, pilipinas, cobalt
+          and crimson scopes. See <a href="/docs/foundations/expressions">Expressions</a> for how
+          an accent becomes a reusable colour language.
+        </li>
+        <li>
+          <strong>National colors.</strong> The <code>--ph-*</code> ramps on{" "}
+          <a href="/docs/foundations/colors">Colors</a> are reference values. They reach a button
+          only when a scope maps one into the accent pair, as the cobalt and crimson scopes do
+          above; the ramps themselves never style a control.
+        </li>
+        <li>
+          <strong>Custom themes.</strong> A wrapper declares{" "}
+          <code>--system-accent</code> and <code>--system-accent-ink</code> together. Any scope
+          that recolours the fill must declare the ink pair — that is the contract that keeps
+          the label readable.
+        </li>
+        <li>
+          <strong>Sector themes.</strong> Each <a href="/systems">System</a> declares its pair in
+          a <code>.system-theme-&lt;slug&gt;</code> scope, so a sector doorway dresses the same
+          registry button without forking it.
+        </li>
+      </ul>
+
+      <h2 id="sizes">Sizes</h2>
+      <ComponentSpecimen
+        code={`<Button size="default">Default · 36px</Button>
+<Button size="compact">Compact · 28px</Button>
+<Button size="icon" aria-label="Add" />
+<Button size="icon-compact" aria-label="Add compact" />`}
+      >
+        <ButtonSizesDemo />
+      </ComponentSpecimen>
+      <p>
+        <code>default</code> is 36px tall, <code>compact</code> 28px; the icon sizes are square at
+        the same steps. Legacy <code>sm</code>/<code>md</code>/<code>lg</code> aliases still
+        resolve, and omitting <code>size</code> follows the surrounding size context.
+      </p>
+
+      <h2 id="with-icon">With icon</h2>
+      <ComponentSpecimen
+        code={`<Button leadingIcon={Plus}>Leading icon</Button>
+<Button trailingIcon={ArrowRight}>Trailing icon</Button>
+<Button variant="brand" trailingIcon={ArrowRight}>Brand</Button>`}
+      >
+        <ButtonIconsDemo />
+      </ComponentSpecimen>
+      <p>
+        Icons come from the slot map through <code>leadingIcon</code> and{" "}
+        <code>trailingIcon</code>. An icon sits closer to its edge than text does, and its stroke
+        strengthens on hover.
+      </p>
+
+      <h2 id="icon-only">Icon only</h2>
+      <ComponentSpecimen
+        code={`<Button size="icon" aria-label="Add item">
+  <PlusIcon aria-hidden />
+</Button>`}
+      >
+        <ButtonIconOnlyDemo />
+      </ComponentSpecimen>
+      <p>
+        An icon-only button has no visible label, so it needs an{" "}
+        <code>aria-label</code> that names the action, not the glyph.
+      </p>
+
+      <h2 id="shapes">Shapes</h2>
+      <ComponentSpecimen
+        code={`<ShapeProvider defaultShape="sharp">
+  <Button>Sharp</Button>
+</ShapeProvider>
+<ShapeProvider defaultShape="rounded">
+  <Button>Rounded</Button>
+</ShapeProvider>
+<ShapeProvider defaultShape="pill">
+  <Button>Pill</Button>
+</ShapeProvider>`}
+      >
+        <ButtonShapesDemo />
+      </ComponentSpecimen>
+      <p>
+        Corner style comes from the shape context, so buttons follow the same sharp, rounded or
+        pill hierarchy as every other control. Consumers set it once through the provider or the
+        shape preference; a button never picks its own radius.
+      </p>
+
+      <h2 id="states">States</h2>
+      <ComponentSpecimen
+        code={`<Button>Idle</Button>
+<Button loading>Working</Button>
+<Button active>Active</Button>
+<Button disabled>Unavailable</Button>
+<Button variant="destructive">Delete draft</Button>`}
+      >
+        <ButtonStatesDemo />
+      </ComponentSpecimen>
+      <p>
+        A press compresses the surface by 1px without shifting layout.{" "}
+        <code>loading</code> shows the spinner and blocks repeat activation.{" "}
+        <code>active</code> holds the pressed look only while a popup is open. Disabled buttons
+        explain why in nearby text rather than relying on the dimmed fill. See{" "}
+        <a href="/docs/foundations/states">States &amp; Feedback</a>.
+      </p>
+
+      <h2 id="props">Props</h2>
+      <ul>
+        <li>
+          <code>variant</code>; <code>primary</code> (contained neutral),{" "}
+          <code>brand</code> (accent-filled from the scope pair; the dressed primary),{" "}
+          <code>secondary</code> (soft fill), <code>outline</code> (bordered),{" "}
+          <code>tertiary</code> (alias kept for existing code; use{" "}
+          <code>outline</code> in new code), <code>ghost</code> (flat, for toolbars and row
+          actions), <code>link</code> (underlined text for navigation inside a sentence),{" "}
+          <code>destructive</code> (alert; irreversible actions, paired with a confirmation).
+        </li>
         <li><code>size</code>; default, compact, icon or icon-compact.</li>
         <li><code>loading</code>; blocks interaction while work is in flight.</li>
         <li><code>leadingIcon</code> / <code>trailingIcon</code>; icon components from the slot map.</li>
@@ -60,18 +170,22 @@ export default function ButtonPage() {
         <li><code>active</code>; forces the pressed look for an open popup. Not for selected state.</li>
       </ul>
 
-      <h2>Accessibility</h2>
+      <h2 id="accessibility">Accessibility</h2>
       <p>
         Native <code>&lt;button&gt;</code> semantics are preserved, so Enter and Space activate it.
         Keep labels specific, for example <em>Submit application</em> rather than <em>OK</em>. An
         icon-only button needs an <code>aria-label</code>. Keep a 24px minimum target on dense
-        surfaces and prefer the default step on touch layouts.
+        surfaces and prefer the default step on touch layouts. A brand button is only as
+        accessible as its accent pair: any scope that recolours the fill must declare an ink
+        that passes contrast on it.
       </p>
 
       <h2>Related</h2>
       <p>
-        Fills and text colors come from the <a href="/docs/foundations/colors">Colors</a> interaction
-        tokens; labels use the <a href="/docs/foundations/typography">Typography</a> body role.
+        Fills and text colors come from the <a href="/docs/foundations/colors">Colors</a>{" "}
+        interaction tokens; labels use the{" "}
+        <a href="/docs/foundations/typography">Typography</a> body role. Accent pairs and theme
+        scopes are covered on <a href="/docs/foundations/expressions">Expressions</a>.
       </p>
     </ComponentArticle>
   );
