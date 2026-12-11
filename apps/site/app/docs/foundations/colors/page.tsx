@@ -10,16 +10,21 @@ export const metadata: Metadata = {
 
 const tokenLabel: React.CSSProperties = { color: "var(--muted-foreground)" };
 
-function TokenRows({ rows }: { rows: [string, string][] }) {
+function TokenRows({ rows }: { rows: [string, string, (string | undefined)?][] }) {
   return (
     <div className="not-typeset my-3 overflow-hidden rounded-lg border border-border">
-      {rows.map(([token, job], index) => (
+      {rows.map(([token, job, color], index) => (
         <div
           key={token}
           className="flex items-baseline justify-between gap-4 px-3 py-2 text-caption"
           style={index > 0 ? { borderTop: "1px solid var(--border)" } : undefined}
         >
-          <span className="font-mono text-[11px] text-foreground">{token}</span>
+          <span
+            className="font-mono text-[11px] font-medium"
+            style={color ? { color } : { color: "var(--foreground)" }}
+          >
+            {token}
+          </span>
           <span className="text-right" style={tokenLabel}>{job}</span>
         </div>
       ))}
@@ -69,8 +74,8 @@ export default function ColorsPage() {
     >
       <h2 id="palette">Palette</h2>
       <p>
-        Click any tile to copy its token name. The preview control switches the appearance
-        preference used across the site.
+        Click any tile to copy its color value in the format you pick below. The preview
+        control switches the appearance preference used across the site.
       </p>
       <ColorPalette />
 
@@ -208,10 +213,10 @@ export default function ColorsPage() {
       </div>
       <TokenRows
         rows={[
-          ["--destructive", "Irreversible or failed actions"],
-          ["--warning", "Deadlines and required attention"],
-          ["--success", "Completed steps and confirmations"],
-          ["--info", "Neutral updates that are not feedback"],
+          ["--destructive", "Irreversible or failed actions", "var(--destructive)"],
+          ["--warning", "Deadlines and required attention", "var(--warning)"],
+          ["--success", "Completed steps and confirmations", "var(--success)"],
+          ["--info", "Neutral updates that are not feedback", "var(--info)"],
         ]}
       />
 
