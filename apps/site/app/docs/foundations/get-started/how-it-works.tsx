@@ -14,22 +14,22 @@ const STEPS = [
   {
     index: "01",
     title: "Foundation",
-    body: "Tokens, themes and type decide the language before a screen exists. Switch the preview between appearances.",
+    body: "Tokens for color, type and spacing. Switch the preview appearance and the card follows.",
   },
   {
     index: "02",
     title: "Components",
-    body: "Install copyable source, then use its supported variants and states. Press the button to see its loading state.",
+    body: "Copyable source with supported variants. Press the button to see its loading state.",
   },
   {
     index: "03",
     title: "Patterns",
-    body: "Compose recurring Philippine contexts, such as an address cascade, with the data your own product supplies.",
+    body: "Recurring Philippine contexts, like the address cascade, filled with your product's own data.",
   },
   {
     index: "04",
     title: "Systems",
-    body: "One coherent expression dresses the same components for a doorway. It stays a proposal, never an official brand.",
+    body: "One sector expression dresses the same components. A proposal for one doorway, not an agency brand.",
   },
 ] as const;
 
@@ -63,13 +63,16 @@ export function HowItWorks() {
               <p className="text-[10px] font-semibold text-foreground">Surface and ink</p>
               <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {[
-                  { label: "surface", className: "bg-surface-2" },
+                  { label: "surface", className: "bg-surface-1" },
                   { label: "ink", className: "bg-foreground" },
-                  { label: "primary", className: "bg-primary" },
+                  { label: "accent", style: { background: "var(--fluid-accent)" } as const },
                   { label: "line", className: "bg-border" },
                 ].map((swatch) => (
                   <div key={swatch.label} className="flex flex-col items-center gap-1">
-                    <span className={cn("h-6 w-full rounded border border-border", swatch.className)} />
+                    <span
+                      className={cn("h-6 w-full rounded border border-border", swatch.className)}
+                      style={swatch.style}
+                    />
                     <span className="font-mono text-[8px] text-muted-foreground">{swatch.label}</span>
                   </div>
                 ))}
@@ -82,7 +85,7 @@ export function HowItWorks() {
                     aria-pressed={appearance === value}
                     onClick={() => setAppearance(value)}
                     className={cn(
-                      "rounded-md border px-2 py-0.5 text-[10px] capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]",
+                      "rounded-md border px-2.5 py-1 text-[11px] capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]",
                       appearance === value
                         ? "border-foreground bg-foreground text-background"
                         : "border-border text-muted-foreground hover:bg-hover"
@@ -94,7 +97,7 @@ export function HowItWorks() {
               </div>
             </div>
           </div>
-          <p className="mt-4 font-mono text-[10px] text-muted-foreground">01 · Foundation</p>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">01</p>
           <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[0].title}</p>
           <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[0].body}</p>
         </div>
@@ -114,14 +117,14 @@ export function HowItWorks() {
                 </Button>
               </div>
               <div className="mt-3 flex items-center gap-2 rounded-md border border-border bg-surface-2 px-2 py-1.5">
-                <code className="min-w-0 flex-1 truncate font-mono text-[9px] text-muted-foreground">
+                <code className="min-w-0 flex-1 whitespace-normal break-all font-mono text-[10px] leading-4 text-muted-foreground">
                   {INSTALL}
                 </code>
                 <CopyButton value={INSTALL} label="Copy install command" />
               </div>
             </div>
           </div>
-          <p className="mt-4 font-mono text-[10px] text-muted-foreground">02 · Components</p>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">02</p>
           <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[1].title}</p>
           <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[1].body}</p>
         </div>
@@ -133,7 +136,7 @@ export function HowItWorks() {
               <p className="text-[10px] font-semibold text-foreground">Address cascade</p>
               <div className="mt-2">
                 <MiniField label="Rehiyon" value="NCR" />
-                <MiniField label="Lalawigan" value="DEMO-PROVINCE" />
+                <MiniField label="Lalawigan" value="— (none in NCR)" />
                 <MiniField label="Lungsod / Bayan" value="DEMO-CITY" />
                 <MiniField label="Barangay" value="DEMO-BARANGAY" />
               </div>
@@ -143,7 +146,7 @@ export function HowItWorks() {
               </p>
             </div>
           </div>
-          <p className="mt-4 font-mono text-[10px] text-muted-foreground">03 · Patterns</p>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">03</p>
           <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[2].title}</p>
           <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[2].body}</p>
         </div>
@@ -162,12 +165,12 @@ export function HowItWorks() {
                   Bring one valid ID and this reference.
                 </p>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-active">
-                  <div className="h-full w-2/3 rounded-full bg-primary" />
+                  <div className="h-full w-2/3 rounded-full" style={{ background: "var(--system-accent)" }} />
                 </div>
               </div>
             </SystemTheme>
           </div>
-          <p className="mt-4 font-mono text-[10px] text-muted-foreground">04 · Systems</p>
+          <p className="mt-4 font-mono text-[10px] text-muted-foreground">04</p>
           <p className="mt-1.5 text-[14px] font-semibold text-foreground">{STEPS[3].title}</p>
           <p className="mt-2 text-[12px] leading-5 text-muted-foreground">{STEPS[3].body}</p>
         </div>
