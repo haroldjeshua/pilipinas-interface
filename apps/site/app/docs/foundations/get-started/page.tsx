@@ -17,17 +17,15 @@ export default function GetStartedPage() {
     >
       <h2 id="what-it-is">What this is</h2>
       <p>
-        Pilipinas Interface ships source, not a package. The shadcn CLI copies components and their
-        shared runtime into your project under <code>@/</code>, where you can read and change them.
-        It is built on Base UI primitives and one slot-based icon set, with no third-party registry
-        fetched at install time.
+        Pilipinas Interface ships source, not a package. The shadcn CLI copies each component and
+        its shared runtime into your project under <code>@/</code>, where you can read and change
+        them. Components build on Base UI primitives and one slot-based icon set.
       </p>
 
       <h2 id="how-it-works">How it works</h2>
       <p>
-        Four layers, one path: decide the language, own the source, compose the recurring case,
-        then dress it for a context. These are live glimpses of the real components, not mock
-        screenshots.
+        Four layers, in the order you meet them. Most screens need the first two. Patterns and
+        Systems come in when the work gets specific to a place.
       </p>
       <HowItWorks />
 
@@ -57,7 +55,7 @@ export function SubmitApplication() {
         <li>Editable source at <code>components/ui/button.tsx</code>.</li>
         <li>Shared runtime in <code>lib/</code> and <code>hooks/</code> from <code>@pilipinas/core</code>.</li>
         <li>Button spinner keyframes added to <code>globals.css</code>; your token scale is left alone.</li>
-        <li>A clean <code>npx shadcn@latest doctor</code> check.</li>
+        <li>Dependencies declared per item, so the copy compiles in a fresh project.</li>
       </ul>
 
       <h2 id="requirements">Requirements</h2>
@@ -70,8 +68,11 @@ export function SubmitApplication() {
 
       <h2 id="next">Next</h2>
       <p>
-        Add <code>@pilipinas/field</code> and <code>@pilipinas/input</code> when you build a form. The
-        catalog lists every item and its constraints in the <a href="/docs/registry">registry</a>.
+        Add <code>@pilipinas/field</code> and <code>@pilipinas/input</code> when you build a form.
+        The <a href="/docs/registry">registry</a> lists every item and its constraints. When the
+        work gets specific to a Philippine context, start from{" "}
+        <a href="/patterns">Patterns</a>. When it needs a sector voice, look at{" "}
+        <a href="/systems">Systems</a>.
       </p>
     </DocsArticle>
   );

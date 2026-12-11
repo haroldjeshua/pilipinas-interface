@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { DocsArticle } from "@/components/docs-article";
+import { cn } from "@/lib/utils";
 import { TypeLab } from "./type-lab";
 import { TypeSetSwitcher, type TypeSet } from "./type-set-switcher";
 import { specimenFontVariables } from "./fonts";
@@ -31,11 +32,11 @@ const TYPE_SETS: TypeSet[] = [
     ],
   },
   {
-    name: "Editorial",
-    note: "For documents, archives and long-form presentation.",
+    name: "Document",
+    note: "For documents, archives and long-form presentation. Allo is an interim sans while a more editorial pairing is decided.",
     state: "Loaded on this page",
     faces: [
-      { role: "Sans", name: "Allo", css: "var(--font-allo)", classification: "Variable sans", note: "A friendly, adjustable interface voice." },
+      { role: "Sans", name: "Allo", css: "var(--font-allo)", classification: "Variable sans", note: "Interim option. Rounded, so it reads friendly rather than formal." },
       { role: "Serif", name: "Redaction", css: "var(--font-redaction)", classification: "Editorial serif", note: "Headlines and document titles." },
       { role: "Mono", name: "Paper Mono", css: "var(--font-paper-mono)", classification: "Fixed-width", note: "Document references and metadata." },
     ],
@@ -121,17 +122,17 @@ function Sample({ row }: { row: (typeof HIERARCHY)[number] }) {
   const className = "m-0 min-w-0 break-words text-neutral-900 dark:text-neutral-50";
   switch (row.role) {
     case "Display":
-      return <h1 className={className} style={style}>{row.sample}</h1>;
+      return <h1 className={cn(className, "text-balance")} style={style}>{row.sample}</h1>;
     case "Title":
-      return <h2 className={className} style={style}>{row.sample}</h2>;
+      return <h2 className={cn(className, "text-balance")} style={style}>{row.sample}</h2>;
     case "Subtitle":
-      return <h3 className={className} style={style}>{row.sample}</h3>;
+      return <h3 className={cn(className, "text-balance")} style={style}>{row.sample}</h3>;
     case "Caption":
       return <small className={className} style={style}>{row.sample}</small>;
     case "Micro":
-      return <code className={className} style={style}>{row.sample}</code>;
+      return <code className={cn(className, "tabular-nums")} style={style}>{row.sample}</code>;
     default:
-      return <p className={className} style={style}>{row.sample}</p>;
+      return <p className={cn(className, "text-pretty")} style={style}>{row.sample}</p>;
   }
 }
 
@@ -146,7 +147,7 @@ export default function TypographyPage() {
         <h2 id="type-sets">Type sets</h2>
         <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
           A type set is a curated trio, not a new token layer. Interface and Geist load across the
-          site. Editorial loads on this page only. Each face can be copied into a project by its
+          site. Document loads on this page only. Each face can be copied into a project by its
           own license.
         </p>
         <TypeSetSwitcher sets={TYPE_SETS} />
@@ -160,8 +161,9 @@ export default function TypographyPage() {
 
         <h2 id="hierarchy">Hierarchy</h2>
         <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-          Six roles cover the interface scale. Index heroes use <code>font-display</code> at 48px,
-          rising to 60px, as a deliberate step outside this ladder.
+          Six roles cover the interface scale, each with a compact step for dense screens. Index
+          heroes use <code>font-display</code> at 48px, rising to 60px, as a deliberate step
+          outside this ladder.
         </p>
         <div
           data-toc-ignore
@@ -170,14 +172,15 @@ export default function TypographyPage() {
           {HIERARCHY.map((row) => (
             <div
               key={row.role}
-              className="grid gap-3 border-b border-neutral-200 p-5 last:border-b-0 dark:border-neutral-800 md:grid-cols-[190px_1fr] md:gap-8"
+              className="grid gap-3 border-b border-neutral-200 p-5 last:border-b-0 dark:border-neutral-800 md:grid-cols-[190px_1fr] md:items-center md:gap-8"
             >
-              <div className="pt-1">
+              <div>
                 <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{row.role}</p>
-                <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">{row.font}</p>
+                <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
+                  {row.font} · wght {row.weight}
+                </p>
                 <p className="mt-1 font-mono text-[10px] leading-4 text-neutral-400">{row.px}</p>
-                <p className="mt-1 break-all font-mono text-[10px] leading-4 text-neutral-400">{row.token}</p>
-                <p className="break-all font-mono text-[10px] leading-4 text-neutral-400">{row.compact}</p>
+                <p className="mt-1 font-mono text-[9px] leading-4 text-neutral-400">{row.token}</p>
               </div>
               <Sample row={row} />
             </div>
