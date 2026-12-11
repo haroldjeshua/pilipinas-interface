@@ -67,7 +67,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
 
   return (
     <DocsSidebarContext.Provider value={{ hidden, toggle: () => setHidden((v) => !v) }}>
-      <div className="flex h-[100svh] overflow-hidden bg-[var(--surface-2)] dark:bg-[var(--surface-1)]">
+      <div className="flex h-[100svh] overflow-hidden bg-[var(--surface-0)]">
         <AnimatePresence initial={false} mode="popLayout">
           {!hidden && (
             <motion.aside

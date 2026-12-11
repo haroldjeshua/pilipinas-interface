@@ -1,12 +1,69 @@
 import type { Metadata } from "next";
 import { DocsArticle } from "@/components/docs-article";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@/components/ui/alert";
 import { ColorPalette } from "./color-palette";
+import { AccentPreview } from "./accent-preview";
 
 export const metadata: Metadata = {
   title: "Colors",
 };
+
+const tokenLabel: React.CSSProperties = { color: "var(--muted-foreground)" };
+
+function TokenRows({ rows }: { rows: [string, string, (string | undefined)?][] }) {
+  return (
+    <div className="not-typeset my-3 overflow-hidden rounded-lg border border-border">
+      {rows.map(([token, job, color], index) => (
+        <div
+          key={token}
+          className="flex items-baseline justify-between gap-4 px-3 py-2 text-caption"
+          style={index > 0 ? { borderTop: "1px solid var(--border)" } : undefined}
+        >
+          <span
+            className="font-mono text-[11px] font-medium"
+            style={color ? { color } : { color: "var(--foreground)" }}
+          >
+            {token}
+          </span>
+          <span className="text-right" style={tokenLabel}>{job}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Pair({
+  outer,
+  inner,
+  label,
+  misuse,
+}: {
+  outer: string;
+  inner: string;
+  label: string;
+  misuse?: boolean;
+}) {
+  return (
+    <figure className="flex flex-col items-center gap-2">
+      <div
+        className="relative flex size-24 items-center justify-center overflow-hidden rounded-full"
+        style={{ background: outer }}
+        aria-hidden
+      >
+        <div className="size-11 rounded-full" style={{ background: inner }} />
+        {misuse && (
+          <span
+            className="absolute left-1/2 top-1/2 h-px w-[135%] -translate-x-1/2 -translate-y-1/2 rotate-45"
+            style={{ background: "var(--muted-foreground)" }}
+          />
+        )}
+      </div>
+      <figcaption className="text-center font-mono text-[10px]" style={tokenLabel}>
+        {label}
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function ColorsPage() {
   return (
@@ -17,23 +74,159 @@ export default function ColorsPage() {
     >
       <h2 id="palette">Palette</h2>
       <p>
-        Four families cover the whole interface: surfaces, interaction washes, status ink and the
-        accent ring. Click any tile to copy its token name. The preview control switches the
-        appearance preference used across the site.
-      </p>
-      <p>
-        The neutral accent is the upstream default. Pilipinas is a project-curated warm accent.
-        Cobalt and Crimson come from the national colors and can be selected in the appearance
-        preferences. An accent changes interaction ink only; status hues stay untouched.
+        Click any tile to copy its color value in the format you pick below. The preview
+        control switches the appearance preference used across the site.
       </p>
       <ColorPalette />
 
+      <h2 id="surfaces">Surfaces</h2>
+      <p>
+        A field sits one step above its ground. If a field blends in, move the ground down a
+        step, not the field up.
+      </p>
+      <div className="not-typeset my-4 rounded-xl border border-border p-3" style={{ background: "var(--surface-0)" }}>
+        <div className="rounded-lg p-3" style={{ background: "var(--surface-1)" }}>
+          <p className="font-mono text-[10px]" style={tokenLabel}>--surface-1 · page ground</p>
+          <div className="mt-2 rounded-lg p-3" style={{ background: "var(--surface-2)" }}>
+            <p className="font-mono text-[10px]" style={tokenLabel}>--surface-2 · subtle fill</p>
+            <div
+              className="mt-2 rounded-lg border p-3"
+              style={{ background: "var(--surface-3)", borderColor: "var(--border)" }}
+            >
+              <p className="font-mono text-[10px]" style={tokenLabel}>--surface-3 · card</p>
+              <div
+                className="mt-2 flex items-center rounded-md border px-2.5 py-2 text-micro text-foreground"
+                style={{ background: "var(--surface-2)", borderColor: "var(--border)" }}
+              >
+                Field on a card
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <TokenRows
+        rows={[
+          ["--surface-0", "App shell ground, below the page"],
+          ["--surface-1", "The page"],
+          ["--surface-2", "Subtle fills and hover substrates"],
+          ["--surface-3 to --surface-8", "Cards through modal, as elevation rises"],
+        ]}
+      />
+
+      <h2 id="text-and-ink">Text and ink</h2>
+      <div className="not-typeset my-4 rounded-xl border border-border bg-card p-4">
+        <p className="text-body font-semibold text-foreground">Application received</p>
+        <p className="mt-1 max-w-[52ch] text-body leading-6" style={tokenLabel}>
+          Body copy sits in muted ink. Headings and values take the full foreground, so a scan
+          lands on them first.
+        </p>
+        <div className="mt-3 flex items-center justify-between border-t pt-2.5" style={{ borderColor: "var(--border)" }}>
+          <span className="font-mono text-[10px] tabular-nums" style={tokenLabel}>DEMO-2026-0847</span>
+          <span className="text-caption text-muted-foreground">Submitted Nov 18</span>
+        </div>
+      </div>
+      <TokenRows
+        rows={[
+          ["--foreground", "Headings and values"],
+          ["--muted-foreground", "Body copy, meta and captions"],
+          ["--border", "Lines and dividers"],
+        ]}
+      />
+      <p>
+        Foreground, muted and border derive from one warm neutral ramp, so they stay in family
+        when appearance changes. Type scale and density preferences live on{" "}
+        <a href="/docs/foundations/typography">Typography</a> and{" "}
+        <a href="/docs/foundations/layout">Layout &amp; Spacing</a>.
+      </p>
+
+      <h2 id="strokes">Strokes</h2>
+      <div className="not-typeset my-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {[
+          { label: "subtle", style: { borderColor: "color-mix(in oklab, var(--border) 55%, transparent)" } },
+          { label: "base", style: { borderColor: "var(--border)" } },
+          { label: "strong", style: { borderColor: "var(--ring)" } },
+          { label: "focus", style: { borderColor: "var(--focus-ring)", outline: "2px solid var(--focus-ring)", outlineOffset: 2 } },
+        ].map((box) => (
+          <div key={box.label} className="flex flex-col items-center gap-1.5">
+            <span
+              className="block h-16 w-full rounded-lg border bg-card"
+              style={box.style}
+              aria-hidden
+            />
+            <span className="font-mono text-[10px]" style={tokenLabel}>{box.label}</span>
+          </div>
+        ))}
+      </div>
+      <TokenRows
+        rows={[
+          ["--border", "Most rules, cards and table lines"],
+          ["--ring", "Strong lines that must survive busy grounds"],
+          ["--focus-ring", "The focus outline only. Never decoration"],
+        ]}
+      />
+
+      <h2 id="brand">Brand</h2>
+      <p>
+        The accent never recolours status. It fills brand actions, marks selection, and draws
+        the focus ring. Switch the scope and watch all three follow.
+      </p>
+      <AccentPreview />
+      <TokenRows
+        rows={[
+          ["--fluid-accent / --fluid-accent-ink", "Interface accent pair. A scope declares both"],
+          ["--system-accent / --system-accent-ink", "Sector theme pair, declared per system"],
+          ["--ph-cobalt / --ph-crimson", "National steps mapped into the accent pair by a scope"],
+        ]}
+      />
+
+      <h2 id="alerts">Alerts</h2>
+      <p>One set per kind. Status tokens label short feedback, never paragraphs.</p>
+      <div className="not-typeset my-4 flex flex-col gap-2.5">
+        <Alert variant="destructive">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Payment could not be completed</AlertTitle>
+            <AlertDescription>Check the reference number and try again.</AlertDescription>
+          </AlertContent>
+        </Alert>
+        <Alert variant="warning">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>The deadline is Friday</AlertTitle>
+            <AlertDescription>Submit before 5 PM to keep your slot.</AlertDescription>
+          </AlertContent>
+        </Alert>
+        <Alert variant="success">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Application received</AlertTitle>
+            <AlertDescription>Keep the reference number for follow-ups.</AlertDescription>
+          </AlertContent>
+        </Alert>
+        <Alert>
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Requirements updated</AlertTitle>
+            <AlertDescription>One valid ID now covers both steps.</AlertDescription>
+          </AlertContent>
+        </Alert>
+      </div>
+      <TokenRows
+        rows={[
+          ["--destructive", "Irreversible or failed actions", "var(--destructive)"],
+          ["--warning", "Deadlines and required attention", "var(--warning)"],
+          ["--success", "Completed steps and confirmations", "var(--success)"],
+          ["--info", "Neutral updates that are not feedback", "var(--info)"],
+        ]}
+      />
+
       <h2 id="national-colors">National colors</h2>
       <p>
-        A low-key reference set drawn from the national flag: cobalt, sun yellow and crimson, with a
-        reader-friendly ink, paper and white. These are available as tokens but are not wired into
-        components, status roles or the default skin. Use them only where a document or collection
-        genuinely calls for that reference.
+        Cobalt, sun yellow and crimson from the flag, with reader-friendly ink, paper and
+        white. Reference values only: no component reads them by default, and they hold in
+        both appearances. Map a step into the accent pair when a document or collection
+        genuinely calls for that reference. Sun, Paper and White carry ink text; the rest
+        carry white.
       </p>
       <div className="not-typeset my-4 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
@@ -69,17 +262,12 @@ export default function ColorsPage() {
           ))}
         </div>
       </div>
-      <p className="text-[12px] text-neutral-500 dark:text-neutral-400">
-        Sun, Paper and White carry ink text; Cobalt, Crimson and Ink carry white. The six values are
-        a fixed reference in both appearances and do not follow the accent preference.
-      </p>
 
       <h2 id="national-shades">Shades</h2>
       <p>
-        Cobalt, Sun and Crimson each have a 12-step ramp from 50 to 1000, authored in OKLCH. The
-        steps hold one hue and vary lightness and chroma, so a pale wash and a deep ink still read as
-        the same color. Step 500 is the exact value of the base token. They are reference tokens;
-        no component reads them by default.
+        Each hue has a 12-step ramp from 50 to 1000 in OKLCH. Steps hold the hue and vary
+        lightness, so a pale wash and a deep ink still read as the same color. Step 500 is
+        the base token.
       </p>
       <div className="not-typeset my-4 space-y-4">
         {(["cobalt", "sun", "crimson"] as const).map((name) => (
@@ -102,90 +290,82 @@ export default function ColorsPage() {
         ))}
       </div>
 
-      <h2 id="in-context">In context</h2>
-      <p>
-        Most of a page is surface and ink. Interaction fills appear only where a pointer or
-        selection has been. Status colors belong to feedback, and the accent belongs to focus and
-        selection, not to decoration.
-      </p>
-      <div className="not-typeset my-5 grid gap-2.5 sm:grid-cols-3">
-        <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
-          <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">Focus</p>
-          <span
-            className="inline-flex h-9 items-center rounded-md px-3 text-[12px] text-neutral-800 outline outline-2 outline-offset-2 dark:text-neutral-100"
-            style={{ outlineColor: "var(--focus-ring)" }}
-          >
-            Focused control
-          </span>
-          <p className="mt-3 font-mono text-[10px] text-neutral-400">var(--focus-ring)</p>
+      <h2 id="proportion">Proportion</h2>
+      <p>Aim for this split. Ground and card do most of the work; accent earns attention by staying rare.</p>
+      <div className="not-typeset my-4">
+        <div className="flex h-14 overflow-hidden rounded-xl border border-border">
+          <div style={{ width: "55%", background: "var(--surface-1)" }} />
+          <div style={{ width: "25%", background: "var(--surface-3)" }} />
+          <div style={{ width: "12%", background: "var(--selected)" }} />
+          <div style={{ width: "8%", background: "var(--fluid-accent)" }} />
         </div>
-        <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
-          <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">Status</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge color="amber" variant="solid">For review</Badge>
-            <Badge color="emerald" variant="dot">Verified</Badge>
-          </div>
-          <p className="mt-3 font-mono text-[10px] text-neutral-400">--warning · --success</p>
-        </div>
-        <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
-          <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400">Action</p>
-          <Button variant="primary" size="compact">Submit</Button>
-          <p className="mt-3 font-mono text-[10px] text-neutral-400">--foreground on --background</p>
+        <div className="mt-2 grid grid-cols-4 gap-2 text-micro" style={tokenLabel}>
+          <span>Page ground · 55%</span>
+          <span>Cards · 25%</span>
+          <span>Washes · 12%</span>
+          <span>Accent + status · 8%</span>
         </div>
       </div>
 
-      <h2 id="layers">Which token to use</h2>
+      <h2 id="combinations">Combinations</h2>
       <p>
-        There are three layers. Build with the first one; the other two are not component APIs.
+        Pairs work inside one family, or a national color on ink or paper. If two colors sit at
+        nearly the same lightness, the pair fails. Rings show large shapes; small text still
+        needs its own contrast check.
       </p>
+      <div className="not-typeset my-4 grid grid-cols-3 gap-4 sm:grid-cols-5">
+        <Pair outer="var(--ph-paper)" inner="var(--ph-cobalt-500)" label="Cobalt on Paper" />
+        <Pair outer="var(--ph-cobalt-600)" inner="var(--ph-paper)" label="Paper on Cobalt" />
+        <Pair outer="var(--ph-paper)" inner="var(--ph-crimson-500)" label="Crimson on Paper" />
+        <Pair outer="var(--ph-ink)" inner="var(--ph-sun)" label="Sun on Ink" />
+        <Pair outer="var(--ph-sun)" inner="var(--ph-ink)" label="Ink on Sun" />
+      </div>
+      <div className="not-typeset my-4 grid grid-cols-3 gap-4 sm:max-w-[60%]">
+        <Pair outer="var(--ph-paper)" inner="var(--ph-sun)" label="Sun on Paper" misuse />
+        <Pair outer="var(--ph-cobalt-500)" inner="var(--ph-crimson-500)" label="Cobalt on Crimson" misuse />
+        <Pair outer="var(--ph-cobalt-300)" inner="var(--ph-cobalt-500)" label="Cobalt steps together" misuse />
+      </div>
+
+      <h2 id="layers">Which token to use</h2>
       <ul>
         <li>
-          <strong>Semantic roles.</strong> <code>--background</code>, <code>--foreground</code>,{" "}
-          <code>--primary</code>, <code>--secondary</code>, <code>--muted</code>, <code>--border</code>,{" "}
-          <code>--input</code>, <code>--ring</code>, <code>--hover</code>, <code>--active</code>,{" "}
-          <code>--selected</code>, <code>--surface-1</code> to <code>--surface-8</code>, the{" "}
-          <code>--info</code> / <code>--success</code> / <code>--warning</code> statuses and the{" "}
-          <code>--fs-*</code> / <code>--lh-*</code> type ladder. Their values change with appearance and
-          accent while the role stays the same. <code>@theme inline</code> exposes them as utilities such as{" "}
-          <code>bg-surface-2</code>, <code>text-muted-foreground</code> and <code>text-body</code>. The
-          mappings live in <code>apps/site/app/globals.css</code>.
+          <strong>Semantic roles first.</strong> <code>--background</code>,{" "}
+          <code>--foreground</code>, <code>--border</code>, washes, statuses,{" "}
+          <code>--surface-*</code> and the accent pair. Values change with appearance; roles
+          do not. Utilities such as <code>bg-surface-2</code> come from{" "}
+          <code>@theme inline</code> in <code>globals.css</code>.
         </li>
         <li>
-          <strong>Reference values.</strong> The <code>--ph-*</code> national ramps and Tailwind&apos;s
-          built-in palette are available values, not the vocabulary for building an interface. National steps
-          hold their color in both appearances.
+          <strong>Reference values second.</strong> The <code>--ph-*</code> ramps hold their
+          color in both appearances. Map a step into a role; do not build components on the
+          ramp.
         </li>
         <li>
-          <strong>Private component values.</strong> Variables such as <code>--btn-bg</code>,{" "}
-          <code>--btn-red</code> and <code>--tint</code> belong to a component&apos;s own painting. Read them
-          when maintaining that component; do not set them from an application.
+          <strong>Private values stay private.</strong> <code>--btn-bg</code>,{" "}
+          <code>--btn-red</code> and <code>--tint</code> belong to one component's painting.
+          Read them in that component; do not set them from an app.
         </li>
       </ul>
       <p>
-        Registry components read the same roles through <code>var(--token, fallback)</code>, so a copied file
-        still renders in a project that has not emitted the full theme. If a treatment cannot be expressed by
-        a role, add the role to the stylesheet with light and dark values and map it in{" "}
-        <code>@theme inline</code> instead of hardcoding a color in a component.
+        Registry components read roles through <code>var(--token, fallback)</code>, so copied
+        files still render before your theme emits every token. If a treatment needs a new
+        role, add it to the stylesheet with light and dark values first.
       </p>
 
       <h2 id="exceptions">Where literal colors are deliberate</h2>
-      <p>
-        A few components carry literal colors on purpose. These are exceptions, not a pattern to copy.
-      </p>
       <ul>
         <li>
-          <strong>Badge.</strong> Its eighteen color values are fixed. A solid badge mixes its hue into{" "}
-          <code>--background</code> at 15% and keeps the label on <code>--foreground</code>, so the status
-          reads the same in both appearances without a second palette per theme.
+          <strong>Badge.</strong> Eighteen fixed values. Solid mixes the hue into{" "}
+          <code>--background</code> at 15% and keeps the label on{" "}
+          <code>--foreground</code>, so status reads the same in both appearances.
         </li>
         <li>
-          <strong>Destructive Button.</strong> It uses a red wash with an inline fallback value so the
-          treatment still resolves when the project has not emitted that theme color.
+          <strong>Destructive Button.</strong> A red wash with an inline fallback, so it
+          resolves before your theme emits the red tokens.
         </li>
         <li>
-          <strong>Status roles.</strong> <code>--info</code>, <code>--success</code> and{" "}
-          <code>--warning</code> are semantic names with separate light and dark literal values. Consumers
-          use the role, never the literal.
+          <strong>Status roles.</strong> Separate light and dark literals behind one semantic
+          name. Use the role, never the literal.
         </li>
       </ul>
 
@@ -196,16 +376,6 @@ export default function ColorsPage() {
         <li>Do not stack a hover wash on a selected fill; the fills combine unpredictably across appearances.</li>
         <li>Do not use color alone to carry meaning. Keep the text label on every status and badge.</li>
       </ul>
-
-      <h2 id="ink-and-scale">Ink and scale</h2>
-      <p>
-        Foreground, muted and border derive from one warm neutral ramp: <code>oklch(0.21 0.01 70)</code>{" "}
-        foreground, <code>oklch(0.55 0.008 70)</code> muted, and <code>--border</code>{" "}
-        <code>oklch(0.915 0.005 90)</code> in light and <code>oklch(0.27 0.005 90)</code> in dark.
-        The text-size preference scales the type ladder and its spacing together; see{" "}
-        <a href="/docs/foundations/typography">Typography</a>. Density scales <code>--spacing</code> and, at
-        Compact, control height.
-      </p>
     </DocsArticle>
   );
 }

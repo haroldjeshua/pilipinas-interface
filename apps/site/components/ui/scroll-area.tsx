@@ -48,6 +48,8 @@ const ScrollArea = forwardRef<
   ) => {
     const isTouch = useTouchPrimary();
 
+    // Viewport focus is a soft inset ring, not the global outline. A
+    // full-height region outlined at full accent reads as a text selection.
     return (
       <ScrollAreaContext.Provider value={isTouch}>
         {isTouch ? (
@@ -62,7 +64,7 @@ const ScrollArea = forwardRef<
             <div
               data-slot="scroll-area-viewport"
               className={cn(
-                "size-full rounded-[inherit] focus-visible:outline-offset-[-1px]",
+                "size-full rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--focus-ring)_40%,transparent)]",
                 orientation === "vertical" && "overflow-y-auto",
                 orientation === "horizontal" && "overflow-x-auto",
                 orientation === "both" && "overflow-auto",
@@ -82,7 +84,10 @@ const ScrollArea = forwardRef<
           >
             <ScrollAreaPrimitive.Viewport
               data-slot="scroll-area-viewport"
-              className={cn("size-full rounded-[inherit] focus-visible:outline-offset-[-1px]", viewportClassName)}
+              className={cn(
+                "size-full rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--focus-ring)_40%,transparent)]",
+                viewportClassName
+              )}
             >
               {/* Content gives Base UI an intrinsic size to measure
                   horizontal overflow against. */}

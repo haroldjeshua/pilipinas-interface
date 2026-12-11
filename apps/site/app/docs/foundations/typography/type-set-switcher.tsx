@@ -31,7 +31,7 @@ function FamilySpecimen({ face }: { face: TypeSetFace }) {
           >
             {face.name}
           </p>
-          <div className="mt-5 space-y-1 font-mono text-[12px] text-neutral-600 dark:text-neutral-400">
+          <div className="mt-5 space-y-1 text-[12px] text-neutral-600 dark:text-neutral-400" style={fontStyle}>
             <p className="m-0">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
             <p className="m-0">abcdefghijklmnopqrstuvwxyz</p>
             <p className="m-0">0123456789</p>

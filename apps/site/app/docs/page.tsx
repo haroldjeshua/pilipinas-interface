@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DocsArticle } from "@/components/docs-article";
+import { DocsIconsTile } from "./icons-tile";
 
 export const metadata: Metadata = { title: "Documentation" };
 
@@ -61,10 +62,7 @@ export default function DocsIndexPage() {
         </Tile>
 
         <Tile href="/docs/foundations/icons" label="Icons" note="Slot map behind every icon the components use.">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neutral-800 dark:text-neutral-100" aria-hidden="true">
-            <path d="M17 17L21 21" />
-            <circle cx="11" cy="11" r="8" />
-          </svg>
+          <DocsIconsTile />
         </Tile>
 
         <Tile href="/docs/foundations/layout" label="Layout & Spacing" note="One spacing base, size ladder and content boundaries.">
@@ -150,10 +148,34 @@ export default function DocsIndexPage() {
         </Tile>
       </div>
 
-      <h2 id="why">Why these docs are public</h2>
+      <h2 id="build">What you can build</h2>
       <p>
-        Pilipinas Interface is built against the source it ships. Every token, component and rule here is meant to
-        be copied, read and changed by the people using it.
+        Most screens start from the catalog. A form takes Field, Input and Button. A records
+        screen takes Table, Badge and Pagination. The foundation pages explain the tokens and
+        type those components read, so a copied file still behaves when you change it.
+      </p>
+      <ul>
+        <li>
+          <strong>Forms that finish.</strong> Field, Input, Select, Checkbox, Radio Group,
+          Switch, Slider, Date Picker and File Upload. Address cascade and government ID input
+          cover the Philippine cases.
+        </li>
+        <li>
+          <strong>Records and lists.</strong> Table, Card and Pagination for the steady state.
+          Empty State and Skeleton cover the moments before data arrives.
+        </li>
+        <li>
+          <strong>Notices that must be seen.</strong> Banner, Alert, Dialog and Sheet, each with
+          its own rules for persistence and dismissal.
+        </li>
+        <li>
+          <strong>Sector doorways.</strong> Systems dress the same components for six proposed
+          contexts. Research records why the tokens look the way they do.
+        </li>
+      </ul>
+      <p>
+        Start with <Link href="/docs/foundations/get-started">Get Started</Link>. Register the
+        registry once, add one component, and read the file you now own.
       </p>
     </DocsArticle>
   );

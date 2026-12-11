@@ -81,6 +81,7 @@
   50% {
     stroke-dasharray: 26 24;
     stroke-dashoffset: -12;}}
+  --color-surface-0: var(--surface-0);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -245,6 +246,7 @@
   --lh-micro: 14px;
   --fs-micro-compact: 10px;
   --lh-micro-compact: 12px;
+  --surface-0: #F2F2F1;
   --surface-1: #FAFAFA;
   --surface-2: #FCFCFC;
   --surface-3: #FFFFFF;
@@ -293,6 +295,7 @@
   --overlay: 255 255 255;
   --tint: rgb(255 255 255 / 0.25);
   --tint-hover: rgb(255 255 255 / 0.2);
+  --surface-0: #101010;
   --surface-1: #171717;
   --surface-2: #1E1E1E;
   --surface-3: #252525;
@@ -334,6 +337,7 @@
 }
 
 @theme inline {
+  --color-surface-0: var(--surface-0);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -478,6 +482,7 @@
   --code-entity: oklch(0.45 0.13 300);
   --code-jsx: oklch(0.5 0.14 320);
 
+  --surface-0: #F2F2F1;
   --surface-1: #FAFAFA;
   --surface-2: #FCFCFC;
   --surface-3: #FFFFFF;
@@ -575,6 +580,7 @@
   --overlay: 255 255 255;
   --tint: rgb(255 255 255 / 0.25);
   --tint-hover: rgb(255 255 255 / 0.2);
+  --surface-0: #101010;
 }
 
 @layer base {
@@ -1442,7 +1448,7 @@
 
 /* Accents change interaction ink only — semantic success/warning/error/info
    tokens stay untouched, so an accent never redefines meaning. */
-[data-accent="pilipinas"] { --fluid-accent: #B15B3A; --fluid-accent-ink: #ffffff; }
+[data-accent="pilipinas"] { --fluid-accent: #ff5800; --fluid-accent-ink: #141310; }
 [data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-500); --fluid-accent-ink: #ffffff; }
 [data-accent="crimson"] { --fluid-accent: var(--ph-crimson-500); --fluid-accent-ink: #ffffff; }
 .dark[data-accent="neutral"] { --fluid-accent: #8FAEFF; --fluid-accent-ink: #141310; }
