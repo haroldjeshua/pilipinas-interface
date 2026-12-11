@@ -26,6 +26,7 @@ const GROUPS: Group[] = [
     title: "Surfaces",
     note: "Page ground through modal. Full fills, never translucency.",
     items: [
+      { token: "--surface-0", role: "App shell ground", light: "#F2F2F1", dark: "#101010" },
       { token: "--surface-1", role: "Page ground", light: "#FAFAFA", dark: "#171717" },
       { token: "--surface-2", role: "Subtle fill", light: "#FCFCFC", dark: "#1E1E1E" },
       { token: "--surface-3", role: "Elevated", light: "#FFFFFF", dark: "#252525" },
