@@ -77,7 +77,7 @@ const TEXT_SIZE: { value: TextSize; label: string; sample: number }[] = [
 
 const ACCENT: { value: AccentPreference; label: string; swatch: string }[] = [
   { value: "neutral", label: "Neutral", swatch: "#6B97FF" },
-  { value: "pilipinas", label: "Pilipinas", swatch: "#B15B3A" },
+  { value: "pilipinas", label: "Pilipinas", swatch: "#ff5800" },
   { value: "cobalt", label: "Cobalt", swatch: "#1746C7" },
   { value: "crimson", label: "Crimson", swatch: "#B91F45" },
 ];
