@@ -49,14 +49,14 @@ export function HowItWorks() {
   const CheckIcon = icons.check;
 
   return (
-    <section className="not-typeset mb-14 mt-10" aria-labelledby="how-it-works">
-      <div className="mb-6 grid gap-6 sm:grid-cols-2 sm:gap-8">
+    <section className="not-typeset mb-14 mt-10 w-full min-w-0" aria-labelledby="how-it-works">
+      <div className="mb-6 grid min-w-0 gap-6 sm:grid-cols-2 sm:gap-8">
         {/* Foundation */}
-        <div>
-          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
+        <div className="flex min-w-0 flex-col">
+          <div className="flex min-h-52 flex-1 items-center justify-center rounded-2xl border border-border bg-surface-2 p-4 sm:p-6">
             <div
               className={cn(
-                "w-full rounded-xl border border-border bg-card p-3 shadow-surface-2",
+                "w-full max-w-sm rounded-xl border border-border bg-card p-3 shadow-surface-2",
                 appearance === "dark" && "dark"
               )}
             >
@@ -103,9 +103,9 @@ export function HowItWorks() {
         </div>
 
         {/* Components */}
-        <div>
-          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
-            <div className="w-full rounded-xl border border-border bg-card p-3 shadow-surface-2">
+        <div className="flex min-w-0 flex-col">
+          <div className="flex min-h-52 flex-1 items-center justify-center rounded-2xl border border-border bg-surface-2 p-4 sm:p-6">
+            <div className="w-full max-w-sm rounded-xl border border-border bg-card p-3 shadow-surface-2">
               <p className="text-[10px] font-semibold text-foreground">Your component</p>
               <div className="mt-3 flex justify-center">
                 <Button
@@ -130,9 +130,9 @@ export function HowItWorks() {
         </div>
 
         {/* Patterns */}
-        <div>
-          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
-            <div className="w-full rounded-xl border border-border bg-card p-3 shadow-surface-2">
+        <div className="flex min-w-0 flex-col">
+          <div className="flex min-h-52 flex-1 items-center justify-center rounded-2xl border border-border bg-surface-2 p-4 sm:p-6">
+            <div className="w-full max-w-sm rounded-xl border border-border bg-card p-3 shadow-surface-2">
               <p className="text-[10px] font-semibold text-foreground">Address cascade</p>
               <div className="mt-2">
                 <MiniField label="Rehiyon" value="NCR" />
@@ -152,10 +152,10 @@ export function HowItWorks() {
         </div>
 
         {/* Systems */}
-        <div>
-          <div className="flex h-52 items-center justify-center rounded-2xl border border-border bg-surface-2 p-6">
+        <div className="flex min-w-0 flex-col">
+          <div className="flex min-h-52 flex-1 items-center justify-center rounded-2xl border border-border bg-surface-2 p-4 sm:p-6">
             <SystemTheme slug="philsys">
-              <div className="w-full rounded-xl border border-border bg-card p-3 shadow-surface-2">
+              <div className="w-full max-w-sm rounded-xl border border-border bg-card p-3 shadow-surface-2">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[10px] font-semibold text-foreground">Ready for pickup</p>
                   <Badge size="compact" color="amber" variant="dot">Proposed</Badge>
