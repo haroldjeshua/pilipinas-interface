@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
 import { SiteByline } from "@/components/site-byline";
 import { HomeMarquee } from "@/components/home-marquee";
@@ -23,18 +24,12 @@ export default function Home() {
           React components, shared tokens and docs, installed with the shadcn CLI and yours to own.
         </p>
         <div className="mt-6 flex items-center gap-2">
-          <Link
-            href="/docs/foundations/get-started"
-            className="inline-flex h-9 items-center rounded-lg bg-neutral-200/70 px-4 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-300/70 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-          >
-            Get started
-          </Link>
-          <Link
-            href="/docs/components/button"
-            className="inline-flex h-9 items-center rounded-lg bg-neutral-200/70 px-4 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-300/70 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-          >
-            Browse components
-          </Link>
+          <Button variant="brand" asChild>
+            <Link href="/docs/foundations/get-started">Get started</Link>
+          </Button>
+          <Button variant="secondary" asChild>
+            <Link href="/docs/components/button">Browse components</Link>
+          </Button>
         </div>
       </section>
 
