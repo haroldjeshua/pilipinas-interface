@@ -1,28 +1,17 @@
-// Fonts for the typography specimens only. Keeping these out of the root
-// layout means the extra web fonts are not preloaded on every page.
+// The Document trio. These definitions also back the Document type-set
+// preference and the systems pages, so the root layout imports them from
+// here (preload off: they download only when Document is selected or a
+// specimen/system page renders them). Every other face on the typography
+// page — the Editorial, Interface and Geist sets — is defined in the
+// root layout.
 import localFont from "next/font/local";
-import { JetBrains_Mono } from "next/font/google";
-
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-export const geist = localFont({
-  src: [
-    { path: "../../../../assets/fonts/geist/Geist[wght].woff2", weight: "100 900", style: "normal" },
-    { path: "../../../../assets/fonts/geist/Geist-Italic[wght].woff2", weight: "100 900", style: "italic" },
-  ],
-  variable: "--font-geist",
-  display: "swap",
-});
 
 export const allo = localFont({
   src: "../../../../assets/fonts/allo/AlloVariable.woff2",
   variable: "--font-allo",
   weight: "100 900",
   display: "swap",
+  preload: false,
 });
 
 export const redaction = localFont({
@@ -32,6 +21,7 @@ export const redaction = localFont({
   ],
   variable: "--font-redaction",
   display: "swap",
+  preload: false,
 });
 
 export const paperMono = localFont({
@@ -39,11 +29,10 @@ export const paperMono = localFont({
   variable: "--font-paper-mono",
   weight: "100 900",
   display: "swap",
+  preload: false,
 });
 
 export const specimenFontVariables = [
-  jetbrainsMono.variable,
-  geist.variable,
   allo.variable,
   redaction.variable,
   paperMono.variable,
