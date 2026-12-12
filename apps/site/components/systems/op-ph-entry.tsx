@@ -4,9 +4,9 @@ import { CopyBlock } from "@/components/copy-button";
 import { Scene } from "@/components/systems/scene";
 import { SystemTheme } from "@/components/systems/system-theme";
 import { Badge } from "@/components/ui/badge";
-import { redaction, paperMono } from "@/app/docs/foundations/typography/fonts";
-import { ootpPh } from "@/lib/systems/ootp-ph";
-import { OotPRegister } from "@/components/systems/ootp-ph-register";
+import { allo, cormorantGaramond, paperMono, redaction } from "@/app/docs/foundations/typography/fonts";
+import { opPh } from "@/lib/systems/op-ph";
+import { OpRegister } from "@/components/systems/op-ph-register";
 
 const MANDATE = "https://op-proper.gov.ph/mandate-functions/";
 const HISTORY = "https://op-proper.gov.ph/history/";
@@ -24,19 +24,19 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   );
 }
 
-/** Five first-screen studies for OotP PH. All content is illustrative and
+/** Five first-screen studies for OP PH. All content is illustrative and
  *  linked to its public source; nothing here is an official document. The
  *  hero and shell are owned by the entry route layout. */
-export function OotPPhEntry() {
+export function OpPhEntry() {
   return (
-    <div className={`ootp-ph-type ${redaction.variable} ${paperMono.variable}`}>
-      <SystemTheme slug="ootp-ph">
+    <div className={`op-ph-type ${redaction.variable} ${cormorantGaramond.variable} ${allo.variable} ${paperMono.variable}`}>
+      <SystemTheme slug="op-ph">
           <p data-op-mono className="text-caption text-muted-foreground">
             Office of the President · Independent exploration
           </p>
-          <h1 data-op-display className="mt-2 text-display leading-tight">OotP <em>PH</em></h1>
-          <p className="text-subtitle text-muted-foreground">{ootpPh.tagline}</p>
-          <p className="text-body text-muted-foreground">{ootpPh.lede}</p>
+          <h1 data-op-display className="mt-2 text-display leading-tight">OP <em>PH</em></h1>
+          <p className="text-subtitle text-muted-foreground">{opPh.tagline}</p>
+          <p className="text-body text-muted-foreground">{opPh.lede}</p>
           <div className="mt-3 flex items-center gap-2">
             <Badge size="compact" color="amber" variant="dot">In progress</Badge>
             <span className="text-caption text-muted-foreground">Five scenes, no live data</span>
@@ -44,12 +44,11 @@ export function OotPPhEntry() {
 
           <h2 id="direction" className="mt-10">Direction</h2>
           <p className="text-subtitle text-muted-foreground">
-            A plain canvas, near-black type and one italic line per headline. Redaction carries
-            the formal voice, Newsreader carries reading, Paper Mono carries references. No paper
-            texture, no stock imagery, no seal. Structure does the work.
+            Redaction carries display. Cormorant carries reading. Paper Mono carries
+            references. Allo carries controls. No seal, no texture, no stock imagery.
           </p>
           <p className="mt-3 text-caption">
-            <Link href="/systems/ootp-ph/study" className="underline underline-offset-4 hover:text-foreground">
+            <Link href="/systems/op-ph/study" className="underline underline-offset-4 hover:text-foreground">
               Read the studio study →
             </Link>
           </p>
@@ -64,18 +63,11 @@ export function OotPPhEntry() {
               rule="Anti-slop: do not lead with procurement notices."
               footer={{ meta: "Independent design exploration", actions: [{ label: "Read the mandate", href: MANDATE }] }}
             >
-              <div data-op-hero>
-                <div>
-                  <p data-op-mono className="text-caption text-muted-foreground">About the office</p>
-                  <p data-op-display data-op-size="hero" className="mt-3 leading-tight text-foreground">
-                    What the office does, <em>and where the paper is.</em>
-                  </p>
-                  <p data-op-body className="mt-4 text-subtitle text-muted-foreground">
-                    Management, research, legislative and administrative support for the President,
-                    set out in plain order.
-                  </p>
-                </div>
-                <div data-op-index>
+              <div>
+                <p data-op-body>
+                  Public issuances of the Office of the President, kept with their source.
+                </p>
+                <div data-op-index className="mt-6">
                   {[
                     { n: "01", label: "The office", href: HISTORY },
                     { n: "02", label: "Announcements", href: MANDATE },
@@ -100,11 +92,11 @@ export function OotPPhEntry() {
           <div data-op-scene="announcements">
             <Scene
               id="announcements"
-              label="Announcements"
-              caption="A register with filters, not a feed."
-              footer={{ meta: "3 sample rows", actions: [{ label: "Browse archive", href: MC_LIST }] }}
+              label="Issuances register"
+              caption="Archive tiles. Provenance on every record."
+              footer={{ meta: "3 sample records", actions: [{ label: "Browse archive", href: MC_LIST }] }}
             >
-              <OotPRegister />
+              <OpRegister />
             </Scene>
           </div>
 
@@ -120,18 +112,17 @@ export function OotPPhEntry() {
                   <p data-op-display data-op-size="article" className="leading-tight text-foreground">
                     Mandate and functions, <em>in plain order.</em>
                   </p>
-                  <p data-op-body className="mt-2 text-subtitle text-muted-foreground">
+                  <p data-op-body className="mt-2">
                     Management, research, legislative, project and administrative support, set out
                     in plain order.
                   </p>
-                  <p data-op-body className="mt-4 text-body text-muted-foreground">
-                    The office responds to the specific needs and requirements of the President.
-                    Its core functions include management support, consultative and research work,
-                    legislative assistance, special projects and internal administration.
+                  <p data-op-body className="mt-4">
+                    The office responds to the specific needs of the President. Its functions
+                    include management support, research, legislative assistance, special
+                    projects, and internal administration.
                   </p>
-                  <p data-op-body className="mt-3 text-body text-muted-foreground">
-                    The text here is a short illustration of the brief, not a copy of the official
-                    mandate. The source stays on the page.
+                  <p data-op-body className="mt-3">
+                    Illustration, not official text. The source stays on the page.
                   </p>
                 </div>
                 <div data-op-article-rail>
@@ -207,7 +198,7 @@ export function OotPPhEntry() {
 
           <h2 id="anti-slop" className="mt-10">Anti-slop</h2>
           <ul>
-            {ootpPh.antiSlop.map((rule) => <li key={rule}>{rule}</li>)}
+            {opPh.antiSlop.map((rule) => <li key={rule}>{rule}</li>)}
           </ul>
 
           <h2 id="agent-brief" className="mt-8">Agent brief</h2>
@@ -215,11 +206,11 @@ export function OotPPhEntry() {
             A ready-to-paste brief for an agent building in this direction. Nothing is installed.
           </p>
           <div className="not-typeset my-4 flex flex-wrap items-center gap-3">
-            <CopyBlock text={ootpPh.agentPrompt} label="Copy brief" />
-            <span data-op-mono className="text-caption text-muted-foreground">brief — {ootpPh.slug}</span>
+            <CopyBlock text={opPh.agentPrompt} label="Copy brief" />
+            <span data-op-mono className="text-caption text-muted-foreground">brief — {opPh.slug}</span>
           </div>
 
-          <p className="mt-8 text-caption text-muted-foreground">{ootpPh.disclaimer}</p>
+          <p className="mt-8 text-caption text-muted-foreground">{opPh.disclaimer}</p>
       </SystemTheme>
     </div>
   );

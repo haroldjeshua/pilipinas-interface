@@ -67,13 +67,9 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/tooltip", label: "Tooltip", description: "Short hint on hover or focus", group: "Components", keywords: ["hint", "hover", "shortcut"] },
 
   // — Systems —
-  { value: "/systems/pilipinas-gov", label: "Pilipinas", description: "Independent, conceptual public information experience — in design", group: "Systems", keywords: ["pilipinas", "public information", "concept", "implementation"] },
-  { value: "/systems/philsys", label: "PhilSys", description: "National ID dossier — card stock, seal ink, bayad gold", group: "Systems", keywords: ["national id", "ephilid", "psa", "ra 11055"] },
-  { value: "/systems/philhealth", label: "PhilHealth", description: "Clinical calm for contributions and claims", group: "Systems", keywords: ["health", "claims", "coverage", "ra 11223"] },
-  { value: "/systems/pagibig", label: "Pag-IBIG Fund", description: "Aspirational homeward-bound savings and housing", group: "Systems", keywords: ["hdmf", "housing", "loan", "ra 9679"] },
-  { value: "/systems/lto", label: "LTO", description: "Glanceable, colorblind-safe driver bureaucracy", group: "Systems", keywords: ["driver", "vehicle", "registration", "ra 4136"] },
-  { value: "/systems/dfa", label: "DFA", description: "Passport appointments handled like hospitality", group: "Systems", keywords: ["passport", "appointment", "ra 8239"] },
-  { value: "/systems/dswd", label: "DSWD", description: "Benefits, not charity — plain words, high contrast", group: "Systems", keywords: ["4ps", "listahanan", "ra 11310", "social"] },
+  // Only active systems are listed. Coming-soon entries have no route to point at.
+  { value: "/systems/op-ph", label: "OP PH", description: "Office of the President. Flagship system in design", group: "Systems", keywords: ["op ph", "office of the president", "malacanang", "editorial", "issuances"] },
+  { value: "/implementation/pilipinas-gov", label: "Pilipinas", description: "Independent, conceptual public information experience, in design", group: "Systems", keywords: ["pilipinas", "public information", "concept", "implementation"] },
 
   // — Patterns —
   { value: "/patterns/government-id-input", label: "Government ID Input", description: "PH government ID type select + inline format validation", group: "Patterns", keywords: ["id", "government", "umid", "sss", "philhealth", "validation"] },

@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { JetBrains_Mono, Newsreader } from "next/font/google";
-import { allo, paperMono, redaction } from "./docs/foundations/typography/fonts";
+import { allo, cormorantGaramond, paperMono, redaction } from "./docs/foundations/typography/fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
 import { AgentationWrapper } from "@/components/agentation-wrapper";
@@ -161,7 +161,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${timelessSans.variable} ${timelessSerif.variable} ${geistMono.variable} ${helixMono.variable} ${timelessSansVF.variable} ${interDisplay.variable} ${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${geist.variable} ${geistSerif.variable} ${allo.variable} ${redaction.variable} ${paperMono.variable}`}
+      className={`${timelessSans.variable} ${timelessSerif.variable} ${geistMono.variable} ${helixMono.variable} ${timelessSansVF.variable} ${interDisplay.variable} ${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${geist.variable} ${geistSerif.variable} ${allo.variable} ${redaction.variable} ${cormorantGaramond.variable} ${paperMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--surface-1)] font-sans text-neutral-900 antialiased dark:text-neutral-100">

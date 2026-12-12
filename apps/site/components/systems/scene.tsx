@@ -44,12 +44,12 @@ export function Scene({
       <header className="flex flex-col items-start gap-1 border-t border-neutral-200 pt-5 dark:border-neutral-800">
         <h2
           id={id}
-          className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400"
+          className="scroll-mt-16 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
         >
           {label}
         </h2>
         {caption ? (
-          <p className="-mt-0.5 max-w-[56ch] text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">{caption}</p>
+          <p className="-mt-0.5 max-w-[56ch] text-[12px] leading-5 text-muted-foreground">{caption}</p>
         ) : null}
       </header>
 
@@ -64,7 +64,7 @@ export function Scene({
           {children}
           {footer ? (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-800">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-500">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                 {footer.meta}
               </span>
               <span className="flex items-center gap-2">
@@ -99,7 +99,7 @@ export function Scene({
         </div>
       </div>
       {rule ? (
-        <p className="mt-2 max-w-[62ch] text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
+        <p className="mt-2 max-w-[62ch] text-[11px] leading-4 text-muted-foreground">
           {rule}
         </p>
       ) : null}

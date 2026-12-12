@@ -37,8 +37,9 @@ const TYPE_SETS: TypeSet[] = [
     note: "For documents, archives and long-form presentation.",
     state: "Available in preferences",
     faces: [
-      { role: "Sans", name: "Allo", css: "var(--font-allo)", classification: "Variable sans", note: "Interim option. Rounded, so it reads friendly rather than formal." },
-      { role: "Display / Serif", name: "Redaction", css: "var(--font-redaction)", classification: "Editorial serif", note: "Headlines, document titles and prominent reading." },
+      { role: "Sans", name: "Allo", css: "var(--font-allo)", classification: "Variable sans", note: "Controls and interface text. Rounded, so it reads friendly rather than formal." },
+      { role: "Display", name: "Redaction", css: "var(--font-redaction)", classification: "Editorial serif", note: "Headlines and document titles." },
+      { role: "Serif", name: "Cormorant Garamond", css: "var(--font-cormorant-garamond)", classification: "Reading serif", note: "Long-form reading in documents and archives." },
       { role: "Mono", name: "Paper Mono", css: "var(--font-paper-mono)", classification: "Fixed-width", note: "Document references and metadata." },
     ],
   },

@@ -2,17 +2,17 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SystemTheme } from "@/components/systems/system-theme";
-import { ootpPh } from "@/lib/systems/ootp-ph";
-import { redaction, paperMono } from "@/app/docs/foundations/typography/fonts";
+import { opPh } from "@/lib/systems/op-ph";
+import { allo, cormorantGaramond, paperMono, redaction } from "@/app/docs/foundations/typography/fonts";
 
 export const metadata: Metadata = {
-  title: "Study · OotP PH",
+  title: "Study · OP PH",
   description:
     "Field study, product definition and art direction for an independent Office of the President information experience.",
 };
 
 export function generateStaticParams() {
-  return [{ slug: "ootp-ph" }];
+  return [{ slug: "op-ph" }];
 }
 
 const MANDATE = "https://op-proper.gov.ph/mandate-functions/";
@@ -99,25 +99,25 @@ const Review = () =>
     "Content clarity",
   ].map((axis) => <li key={axis}>{axis}</li>);
 
-export default async function OotPStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function OpPhStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (slug !== "ootp-ph") notFound();
+  if (slug !== "op-ph") notFound();
 
   return (
-    <div className={`ootp-ph-type ${redaction.variable} ${paperMono.variable}`}>
+    <div className={`op-ph-type ${redaction.variable} ${cormorantGaramond.variable} ${allo.variable} ${paperMono.variable}`}>
       <>
-        <SystemTheme slug="ootp-ph">
+        <SystemTheme slug="op-ph">
           <p data-op-mono className="text-caption text-muted-foreground">
-            OotP PH · Independent study · 29 November 2026
+            OP PH · Independent study · 29 November 2026
           </p>
           <h1 data-op-display className="mt-2 text-display leading-tight">
             Studio <em>study</em>
           </h1>
           <p className="text-subtitle text-muted-foreground">
-            {ootpPh.lede}
+            {opPh.lede}
           </p>
           <p className="mt-3 text-caption">
-            <Link href="/systems/ootp-ph" className="underline underline-offset-4 hover:text-foreground">
+            <Link href="/systems/op-ph" className="underline underline-offset-4 hover:text-foreground">
               ← Back to the System entry
             </Link>
           </p>
@@ -193,8 +193,8 @@ export default async function OotPStudyPage({ params }: { params: Promise<{ slug
           <p className="text-body text-muted-foreground">
             A monochrome editorial stage: canvas #FAFAF8, ink #151515, graphite #6B6B6B, line
             #E2E2DE and one oxide marker #8C2F2F. Redaction carries display and document titles with
-            one italic line, Newsreader carries long-form body, Paper Mono carries references and
-            dates, and Inter carries controls. There is no paper texture, stock imagery, seal or
+            one italic line, Cormorant Garamond carries long-form reading, Paper Mono carries
+            references and dates, and Allo carries controls. There is no paper texture, stock imagery, seal or
             second palette: both appearances keep the same light stage.
           </p>
 
@@ -243,14 +243,14 @@ export default async function OotPStudyPage({ params }: { params: Promise<{ slug
               <strong className="text-foreground">Interaction completeness — High.</strong> Five
               Scene footer actions looked clickable but had no destination, and three filter buttons
               were painted with a fixed <code>aria-pressed</code>. The Scene primitive now
-              accepts <code>href</code> and renders a link; the five OotP footer actions point to
+              accepts <code>href</code> and renders a link; the five OP footer actions point to
               their real sources. The register is a client component with working pressed state and
               an <code>aria-live</code> region. Keyboard Enter on “Issuances” now narrows three rows
               to one and moves the pressed state.
             </li>
             <li className="text-body text-muted-foreground">
               <strong className="text-foreground">Foundation alignment and contrast — High.</strong>
-              The OotP dark remaps were scoped to the System wrapper, not the paper stage, so scene
+              The OP dark remaps were scoped to the System wrapper, not the paper stage, so scene
               labels fell to 3.36–3.78:1 in dark mode. Remaps are now scoped to
               <code>[data-scene-stage]</code>; page chrome keeps the site's dark tokens. The shared
               Scene label and the site footer also needed a darker dark-mode text token. Lighthouse
@@ -310,7 +310,7 @@ export default async function OotPStudyPage({ params }: { params: Promise<{ slug
           <h2 id="assumptions" className="mt-10">Assumptions</h2>
           <ul className="list-disc pl-5">
             <li className="text-body text-muted-foreground">
-              OotP PH is the active standalone System entry. The earlier Pilipinas-first document
+              OP PH is the active standalone System entry. The earlier Pilipinas-first document
               scene was drafted before this brief; its nested foundation pages are retained as the
               pattern this entry now follows.
             </li>
@@ -325,7 +325,7 @@ export default async function OotPStudyPage({ params }: { params: Promise<{ slug
             </li>
           </ul>
 
-          <p className="mt-10 text-caption text-muted-foreground">{ootpPh.disclaimer}</p>
+          <p className="mt-10 text-caption text-muted-foreground">{opPh.disclaimer}</p>
         </SystemTheme>
       </>
     </div>

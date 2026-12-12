@@ -37,8 +37,8 @@ const STUDY_GROUP: NavGroup = {
   items: [{ label: "Study", href: "/study" }],
 };
 
-const FOUNDATION_SLUGS = new Set(["philsys", "ootp-ph"]);
-const STUDY_SLUGS = new Set(["ootp-ph"]);
+const FOUNDATION_SLUGS = new Set(["op-ph"]);
+const STUDY_SLUGS = new Set(["op-ph"]);
 
 /** Left nav for /systems/[slug]. The docs sidebar's sliding pill is reused
  *  here, scoped to system entries only. */

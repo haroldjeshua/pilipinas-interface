@@ -1,25 +1,22 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { FoundationLab } from "@/components/systems/foundation-lab";
 import { FoundationShowcase } from "@/components/systems/foundation-showcase";
 import { SystemTheme } from "@/components/systems/system-theme";
 import {
-  PHILSYS_FOUNDATIONS,
   PHILSYS_FOUNDATION_KEYS,
   type FoundationKey,
   type FoundationPage,
 } from "@/lib/systems/philsys-foundations";
-import { OOTP_PH_FOUNDATIONS } from "@/lib/systems/ootp-ph-foundations";
-import { getSystem } from "@/lib/systems";
-import { redaction, paperMono } from "@/app/docs/foundations/typography/fonts";
+import { OP_PH_FOUNDATIONS } from "@/lib/systems/op-ph-foundations";
+import { getSystem, isActiveSystem } from "@/lib/systems";
+import { allo, cormorantGaramond, paperMono, redaction } from "@/app/docs/foundations/typography/fonts";
 
 interface Params {
   params: Promise<{ slug: string; name: string }>;
 }
 
 const FOUNDATIONS: Record<string, Record<FoundationKey, FoundationPage>> = {
-  philsys: PHILSYS_FOUNDATIONS,
-  "ootp-ph": OOTP_PH_FOUNDATIONS,
+  "op-ph": OP_PH_FOUNDATIONS,
 };
 
 function foundation(slug: string, name: string): FoundationPage | undefined {
@@ -29,7 +26,7 @@ function foundation(slug: string, name: string): FoundationPage | undefined {
 }
 
 export function generateStaticParams() {
-  return Object.entries(FOUNDATIONS).flatMap(([slug]) =>
+  return Object.keys(FOUNDATIONS).flatMap((slug) =>
     PHILSYS_FOUNDATION_KEYS.map((name) => ({ slug, name }))
   );
 }
@@ -44,10 +41,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-function OotpSpecimen({ name }: { name: FoundationKey }) {
+function OpSpecimen({ name }: { name: FoundationKey }) {
   return (
-    <div className={`ootp-ph-type ${redaction.variable} ${paperMono.variable}`}>
-      <SystemTheme slug="ootp-ph">
+    <div className={`op-ph-type ${redaction.variable} ${cormorantGaramond.variable} ${allo.variable} ${paperMono.variable}`}>
+      <SystemTheme slug="op-ph">
         <div data-scene-stage className="not-typeset rounded-xl border border-border p-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
             Specimen · {name}
@@ -66,6 +63,7 @@ function OotpSpecimen({ name }: { name: FoundationKey }) {
 
 export default async function FoundationDeltaPage({ params }: Params) {
   const { slug, name } = await params;
+  if (!isActiveSystem(slug)) notFound();
   const page = foundation(slug, name);
   if (!page) notFound();
   const key = name as FoundationKey;
@@ -82,13 +80,7 @@ export default async function FoundationDeltaPage({ params }: Params) {
         Specimen
       </h2>
       <div className="not-typeset mt-4">
-        {slug === "philsys" ? (
-          <SystemTheme slug="philsys">
-            <FoundationLab foundation={key} />
-          </SystemTheme>
-        ) : (
-          <OotpSpecimen name={key} />
-        )}
+        <OpSpecimen name={key} />
       </div>
 
       <div className="mt-10">

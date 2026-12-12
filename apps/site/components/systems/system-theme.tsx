@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
-export type SystemSlug = "philsys" | "philhealth" | "ootp-ph" | "pagibig" | "lto" | "dfa" | "dswd" | "pilipinas-gov";
+/** Theme scopes that exist in globals.css: the active System plus the
+ *  Pilipinas implementation. Coming-soon Systems declare no scope yet. */
+export type SystemSlug = "op-ph" | "pilipinas-gov";
 
 /**
  * Wraps a subtree in the system's theme scope. Design system pages in `/systems/[slug]`

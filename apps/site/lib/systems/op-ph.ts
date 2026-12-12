@@ -1,8 +1,8 @@
 import type { SystemProfile } from "./types";
 
-export const ootpPh: SystemProfile = {
-  slug: "ootp-ph",
-  name: "OotP PH",
+export const opPh: SystemProfile = {
+  slug: "op-ph",
+  name: "OP PH",
   agency: "Office of the President of the Philippines",
   tagline: "Find the office, the announcement and the original paper behind it.",
   lede: "An independent study of the OP Proper site and Official Gazette entries, arranged as one reading path.",
@@ -21,14 +21,16 @@ export const ootpPh: SystemProfile = {
     brief: "Give the institution a quiet editorial front door, keep document provenance attached to each issuance, and make long-form institutional copy readable on a phone.",
   },
   palette: [
-    { name: "Canvas", hex: "#FAFAF8", role: "Page and scene ground; plain off-white, not a paper texture" },
+    { name: "Archive ground", hex: "#EDEDE7", role: "Register stage ground; warm gray, not a paper texture" },
+    { name: "Paper", hex: "#FAFAF8", role: "Document sheet and article ground inside the archive stage" },
+    { name: "Tile field", hex: "#E1E1D9", role: "Archive tile field behind the document sheet" },
     { name: "Ink", hex: "#151515", role: "Display type and body; near-black at every size" },
     { name: "Graphite", hex: "#6B6B6B", role: "Metadata, secondary lines and inactive filters" },
     { name: "Line", hex: "#E2E2DE", role: "Hairlines, dividers and filter outlines" },
     { name: "Oxide", hex: "#8C2F2F", role: "One restrained marker for issued states and active rules" },
   ],
   typography:
-    "Redaction for display and document titles, with one italic line in each headline; Newsreader for long-form body; Paper Mono for references, dates and metadata; Inter for controls. No playful sans and no warm paper palette.",
+    "Redaction for display and document titles, with one italic line in each headline; Cormorant Garamond for long-form reading; Paper Mono for references, dates and metadata; Allo for controls.",
   scale: {
     radius: "999px only for filter pills; 2px on controls; 0 on scenes and dividers.",
     space: "4px base. 68ch reading measure. Wide gaps between numbered sections.",
@@ -44,7 +46,7 @@ export const ootpPh: SystemProfile = {
     "Never turn an official document into a dashboard card; keep its provenance visible.",
   ],
   agentPrompt:
-    "You are designing an independent OotP PH study for Pilipinas Interface. (1) Canvas #FAFAF8, ink #151515, graphite #6B6B6B, line #E2E2DE, one oxide #8C2F2F marker — no paper texture, no flag palette. (2) Redaction for display and document titles with one italic line, Newsreader for long-form body, Paper Mono for references, Inter for controls. (3) Separate institution, current communication and official issuances at the front door. (4) Keep document type, number, signed date, issuing office, PDF and source together; label summaries as summaries. (5) No official seal, no invented documents, no implied endorsement.",
+    "You are designing an independent OP PH study for Pilipinas Interface. (1) Archive ground #EDEDE7, paper #FAFAF8, tile field #E1E1D9, ink #151515, graphite #6B6B6B, line #E2E2DE, one oxide #8C2F2F marker. No paper texture, no flag palette. (2) Redaction for display and document titles with one italic line, Cormorant Garamond for long-form reading, Paper Mono for references, Allo for controls. (3) Separate institution, current communication and official issuances at the front door. (4) Keep document type, number, signed date, issuing office, PDF and source together; label summaries as summaries. (5) No official seal, no invented documents, no implied endorsement.",
   preview: {
     host: "op-proper.gov.ph",
     banner: {

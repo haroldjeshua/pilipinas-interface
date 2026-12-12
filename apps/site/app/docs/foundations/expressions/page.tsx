@@ -89,9 +89,9 @@ export default function ExpressionsPage() {
         ))}
       </div>
       <p>
-        PhilSys shows the handoff. It declares its own token deltas, then composes registry
-        components inside them. See its <Link href="/systems/philsys/foundations/color">color delta</Link>{" "}
-        and <Link href="/systems/philsys/foundations/motion">motion delta</Link>.
+        OP PH shows the handoff. It declares its own token deltas, then composes registry
+        components inside them. See its <Link href="/systems/op-ph/foundations/color">color delta</Link>{" "}
+        and <Link href="/systems/op-ph/foundations/motion">motion delta</Link>.
       </p>
 
       <h2 id="related">Related</h2>

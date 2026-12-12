@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { SYSTEM_ORDER, PILIPINAS_GOV } from "@/lib/systems";
+import { SYSTEM_ORDER, PILIPINAS_GOV, isActiveSystem } from "@/lib/systems";
 import { spring } from "@/lib/springs";
 
 /**
@@ -66,10 +66,35 @@ export function SystemsSidebar() {
       <ul className="mt-1 flex flex-col gap-0.5">
         {SYSTEM_ORDER.map((system) => {
           const href = `/systems/${system.slug}`;
-          const active = pathname === href;
+          const active = isActiveSystem(system.slug);
+          const current = pathname === href;
+          const swatch = (
+            <span
+              aria-hidden
+              className="size-2.5 shrink-0 rounded-sm border border-black/10 dark:border-white/10"
+              style={{ backgroundColor: system.palette[2].hex }}
+            />
+          );
+          if (!active) {
+            // Coming-soon: visible in the roadmap, deliberately not a link.
+            return (
+              <li key={system.slug}>
+                <span
+                  aria-disabled="true"
+                  className="flex cursor-not-allowed items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-neutral-400 dark:text-neutral-500"
+                >
+                  {swatch}
+                  {system.name}
+                  <span className="ml-auto rounded-full border border-dashed border-neutral-300 px-1.5 py-px text-[8px] font-semibold uppercase tracking-[0.1em] text-neutral-400 dark:border-neutral-700 dark:text-neutral-500">
+                    Soon
+                  </span>
+                </span>
+              </li>
+            );
+          }
           return (
             <li key={system.slug} className="relative">
-              {active && (
+              {current && (
                 <motion.span
                   layoutId="systems-sidebar-active"
                   className="absolute inset-0 rounded-md bg-[var(--hover)] dark:bg-neutral-800/60"
@@ -78,14 +103,10 @@ export function SystemsSidebar() {
               )}
               <Link
                 href={href}
-                aria-current={active ? "page" : undefined}
+                aria-current={current ? "page" : undefined}
                 className="relative flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 aria-[current=page]:font-medium aria-[current=page]:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-50"
               >
-                <span
-                  aria-hidden
-                  className="size-2.5 shrink-0 rounded-sm border border-black/10 dark:border-white/10"
-                  style={{ backgroundColor: system.palette[2].hex }}
-                />
+                {swatch}
                 {system.name}
               </Link>
             </li>

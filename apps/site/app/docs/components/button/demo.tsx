@@ -40,11 +40,11 @@ export function ButtonBrandDemo() {
       <span data-accent="pilipinas" className="inline-flex">
         <Button variant="brand">Pilipinas accent</Button>
       </span>
-      <SystemTheme slug="philsys">
-        <Button variant="brand">Sector · PhilSys</Button>
+      <SystemTheme slug="op-ph">
+        <Button variant="brand">Sector · OP PH</Button>
       </SystemTheme>
-      <SystemTheme slug="philhealth">
-        <Button variant="brand">Sector · PhilHealth</Button>
+      <SystemTheme slug="pilipinas-gov">
+        <Button variant="brand">Sector · Pilipinas</Button>
       </SystemTheme>
     </>
   );

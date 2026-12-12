@@ -12,7 +12,7 @@ export interface EntryGridItem {
   /** Small line under the name. */
   descriptor?: string;
   href?: string;
-  status?: "reference" | "in-progress" | "planned";
+  status?: "active" | "coming-soon" | "reference" | "in-progress" | "planned";
   /** Background image for the tile. User-supplied; decorative. */
   image?: string;
   /** Temporary gradient until sector images are supplied. */
@@ -27,6 +27,8 @@ export interface EntryGridItem {
 // over the light sector thumbnails in both themes. The dot variant has no fill
 // and would sit white-on-light in dark mode.
 const STATUS: Record<string, { label: string; color: "blue" | "amber" | "gray" }> = {
+  active: { label: "Flagship · In design", color: "amber" },
+  "coming-soon": { label: "Coming soon", color: "gray" },
   reference: { label: "Reference", color: "gray" },
   "in-progress": { label: "In progress", color: "amber" },
   planned: { label: "Soon", color: "blue" },
@@ -48,6 +50,7 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
     >
       {items.map((item) => {
         const status = item.status ? STATUS[item.status] : undefined;
+        const disabled = !item.href;
         const body = (
           <>
             <div
@@ -55,18 +58,22 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
               style={item.background ? { background: item.background } : undefined}
               className="relative aspect-[1.12] overflow-hidden rounded-2xl bg-surface-2 transition-transform duration-300 group-hover:scale-[1.01] group-focus-visible:scale-[1.01]"
             >
-              {item.image ? (
-                <Image src={item.image} alt="" fill unoptimized sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
-              ) : item.thumbnail ? (
-                item.thumbnail
-              ) : (
-                <div className="flex size-full items-center justify-center text-muted-foreground">
-                  {item.mark}
-                </div>
-              )}
-              {item.image && item.mark ? (
-                <div className="absolute inset-0 flex items-center justify-center">{item.mark}</div>
-              ) : null}
+              {/* Disabled previews sit behind glass: blurred and muted, while
+                  the status badge below stays crisp. Scale hides the blur fringe. */}
+              <div className={`absolute inset-0 ${disabled ? "scale-[1.04] opacity-70 saturate-50 blur-[2px]" : ""}`}>
+                {item.image ? (
+                  <Image src={item.image} alt="" fill unoptimized sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+                ) : item.thumbnail ? (
+                  item.thumbnail
+                ) : (
+                  <div className="flex size-full items-center justify-center text-muted-foreground">
+                    {item.mark}
+                  </div>
+                )}
+                {item.image && item.mark ? (
+                  <div className="absolute inset-0 flex items-center justify-center">{item.mark}</div>
+                ) : null}
+              </div>
               {status ? (
                 <Badge size="compact" color={status.color} variant="solid" className="absolute right-3 top-3">
                   {status.label}
@@ -101,7 +108,9 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
                 {body}
               </Link>
             ) : (
-              <div>{body}</div>
+              <div aria-disabled="true" data-disabled className="cursor-not-allowed">
+                {body}
+              </div>
             )}
           </motion.li>
         );

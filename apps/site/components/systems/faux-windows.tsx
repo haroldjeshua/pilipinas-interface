@@ -109,7 +109,7 @@ const WINDOWS: Record<string, ReactNode> = {
       <p className="mt-auto text-right font-mono text-[10px] font-medium">₱24,600<span className="text-[8px] text-muted-foreground"> total</span></p>
     </Window>
   ),
-  "ootp-ph": (
+  "op-ph": (
     <Window title="op-proper.gov.ph">
       <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">Independent study</p>
       <p className="text-[11px] font-semibold leading-[1.25] text-foreground">

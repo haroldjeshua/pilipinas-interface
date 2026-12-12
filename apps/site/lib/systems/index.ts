@@ -1,7 +1,7 @@
 import type { SystemProfile, SystemStatus } from "./types";
+import { opPh } from "./op-ph";
 import { philsys } from "./philsys";
 import { philhealth } from "./philhealth";
-import { ootpPh } from "./ootp-ph";
 import { pagibig } from "./pagibig";
 import { lto } from "./lto";
 import { dfa } from "./dfa";
@@ -9,26 +9,37 @@ import { dswd } from "./dswd";
 
 export { PILIPINAS_GOV } from "./pilipinas-gov";
 
-/** Reading order across systems — also the dossier footer's prev/next sequence. */
-export const SYSTEM_ORDER: SystemProfile[] = [philsys, philhealth, ootpPh, pagibig, lto, dfa, dswd];
+/** Gallery order: the flagship first, then planned systems. This is also the
+ *  order of the coming-soon cards; it does not imply any of them has a route. */
+export const SYSTEM_ORDER: SystemProfile[] = [opPh, philsys, philhealth, pagibig, lto, dfa, dswd];
 
 export const SYSTEMS: Record<string, SystemProfile> = Object.fromEntries(
   SYSTEM_ORDER.map((p) => [p.slug, p])
 );
 
-/** Completeness by evidence, not by ambition. PhilSys has scenes and delta
- *  pages. PhilHealth and OotP PH have scenes only. The remaining four have
- *  the shared template dossier and no scene set yet. */
+/** The only Systems with a route. Everything else is a disabled coming-soon
+ *  card: profile data stays (ideas for a future build) but no slug resolves.
+ *  See docs/backlogs/systems-architecture.md ("Lifecycle + routing"). */
+export const ACTIVE_SYSTEM_SLUGS = new Set(["op-ph"]);
+
+export function isActiveSystem(slug: string): boolean {
+  return ACTIVE_SYSTEM_SLUGS.has(slug);
+}
+
+/** OP PH is the flagship in active development. All other entries are
+ *  planned and not yet available. */
 export const SYSTEM_STATUS: Record<string, SystemStatus> = {
-  philsys: "reference",
-  philhealth: "in-progress",
-  "ootp-ph": "in-progress",
-  pagibig: "planned",
-  lto: "planned",
-  dfa: "planned",
-  dswd: "planned",
+  "op-ph": "active",
+  philsys: "coming-soon",
+  philhealth: "coming-soon",
+  pagibig: "coming-soon",
+  lto: "coming-soon",
+  dfa: "coming-soon",
+  dswd: "coming-soon",
 };
 
+/** Data lookup for gallery cards and metadata. Routing must additionally
+ *  require `isActiveSystem(slug)` so coming-soon slugs never resolve. */
 export function getSystem(slug: string): SystemProfile | undefined {
   return SYSTEMS[slug];
 }
