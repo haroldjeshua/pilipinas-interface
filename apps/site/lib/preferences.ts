@@ -8,6 +8,8 @@
 //   accent      -> `--fluid-accent` / `--focus-ring`
 //   textSize    -> `--text-scale` (the `--fs-*` / `--lh-*` token ladder)
 //   direction   -> `data-direction` CSS overrides (paper/ink expression)
+//   typeSet     -> `data-type-set` CSS overrides (the --font-sans/display/
+//                  serif/mono family tokens; Editorial is the default)
 //
 // PreferencesProvider mirrors the stored object onto <html> after hydration.
 // This module is framework-free and safe to import anywhere.
@@ -22,6 +24,7 @@ export const SHAPES = ["sharp", "rounded", "pill"] as const;
 export const ACCENTS = ["neutral", "pilipinas", "cobalt", "crimson"] as const;
 export const TEXT_SIZES = ["default", "larger", "largest"] as const;
 export const DIRECTIONS = ["default", "civic"] as const;
+export const TYPE_SET_PREFERENCES = ["editorial", "interface", "geist", "document"] as const;
 
 export type Appearance = (typeof APPEARANCES)[number];
 export type Density = (typeof DENSITIES)[number];
@@ -29,6 +32,7 @@ export type ShapePreference = (typeof SHAPES)[number];
 export type AccentPreference = (typeof ACCENTS)[number];
 export type TextSize = (typeof TEXT_SIZES)[number];
 export type DirectionPreference = (typeof DIRECTIONS)[number];
+export type TypeSetPreference = (typeof TYPE_SET_PREFERENCES)[number];
 
 export interface Preferences {
   appearance: Appearance;
@@ -37,6 +41,7 @@ export interface Preferences {
   accent: AccentPreference;
   textSize: TextSize;
   direction: DirectionPreference;
+  typeSet: TypeSetPreference;
 }
 
 export type PreferenceKey = keyof Preferences;
@@ -49,6 +54,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   accent: "neutral",
   textSize: "default",
   direction: "default",
+  typeSet: "editorial",
 };
 
 function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
@@ -75,6 +81,7 @@ export function parsePreferences(raw: string | null): Preferences {
     accent: pick(value.accent, ACCENTS, DEFAULT_PREFERENCES.accent),
     textSize: pick(value.textSize, TEXT_SIZES, DEFAULT_PREFERENCES.textSize),
     direction: pick(value.direction, DIRECTIONS, DEFAULT_PREFERENCES.direction),
+    typeSet: pick(value.typeSet, TYPE_SET_PREFERENCES, DEFAULT_PREFERENCES.typeSet),
   };
 }
 
@@ -100,6 +107,7 @@ export function readPreferences(): Preferences {
       accent: pick(attr("accent"), ACCENTS, DEFAULT_PREFERENCES.accent),
       textSize: pick(attr("text-size"), TEXT_SIZES, DEFAULT_PREFERENCES.textSize),
       direction: pick(attr("direction"), DIRECTIONS, DEFAULT_PREFERENCES.direction),
+      typeSet: pick(attr("type-set"), TYPE_SET_PREFERENCES, DEFAULT_PREFERENCES.typeSet),
     };
   } catch {
     return { ...DEFAULT_PREFERENCES };
@@ -176,6 +184,7 @@ export function applyPreferences(preferences: Preferences): void {
     accent: preferences.accent,
     "text-size": preferences.textSize,
     direction: preferences.direction,
+    "type-set": preferences.typeSet,
   };
   for (const [key, value] of Object.entries(attrs)) {
     root.setAttribute(`data-${key}`, value);

@@ -24,6 +24,7 @@ import type {
   DirectionPreference,
   ShapePreference,
   TextSize,
+  TypeSetPreference,
 } from "@/lib/preferences";
 
 // ---------------------------------------------------------------------------
@@ -87,6 +88,13 @@ const DIRECTION: { value: DirectionPreference; label: string; hint: string }[] =
   { value: "civic", label: "Civic", hint: "Paper and ink" },
 ];
 
+const TYPE_SET: { value: TypeSetPreference; label: string }[] = [
+  { value: "editorial", label: "Editorial" },
+  { value: "interface", label: "Interface" },
+  { value: "geist", label: "Geist" },
+  { value: "document", label: "Document" },
+];
+
 /** One compact setting row: a short label and a small icon segmented control.
  *  Native radios keep arrow keys and screen-reader labels without custom JS. */
 function OptionRow<T extends string, O extends { value: T; label: string }>({
@@ -137,6 +145,49 @@ function OptionRow<T extends string, O extends { value: T; label: string }>({
                 {render(option)}
               </span>
               <span className="sr-only">{option.label}</span>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Type set is a text-only segmented row (no icons): the set names are
+ *  the labels, stacked full-width so all four fit the panel. */
+function TypeSetRow() {
+  const { preferences, setPreference } = usePreferences();
+  return (
+    <div className="border-t border-neutral-200 py-2.5 dark:border-neutral-800">
+      <span className="mb-1.5 block text-[12px] text-neutral-600 dark:text-neutral-300">Type set</span>
+      <div
+        role="radiogroup"
+        aria-label="Type set"
+        className="flex w-full items-stretch gap-0.5 rounded-lg bg-[var(--selected)] p-0.5"
+      >
+        {TYPE_SET.map((option) => {
+          const selected = option.value === preferences.typeSet;
+          return (
+            <label key={option.value} className="relative min-w-0 flex-1 cursor-pointer">
+              <input
+                type="radio"
+                name="type-set"
+                value={option.value}
+                checked={selected}
+                onChange={() => setPreference("typeSet", option.value)}
+                className="peer sr-only"
+              />
+              <span
+                className={cn(
+                  "flex h-8 w-full items-center justify-center rounded-md px-2 text-[11px] font-medium transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96]",
+                  "peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--focus-ring)]",
+                  selected
+                    ? "bg-[var(--surface-1)] text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {option.label}
+              </span>
             </label>
           );
         })}
@@ -260,6 +311,7 @@ function PreferencesPanel() {
                 return <Icon size={14} strokeWidth={2} aria-hidden />;
               }}
             />
+            <TypeSetRow />
             <OptionRow
               legend="Text size"
               group="text-size"
