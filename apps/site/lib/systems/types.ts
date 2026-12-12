@@ -33,10 +33,10 @@ export interface PreviewSkin {
   mutedText: string;
 }
 
-/** How complete a system dossier is. Reference entries have scenes and
- *  foundation deltas; in-progress entries have one of them; planned entries
- *  only have the shared template. */
-export type SystemStatus = "reference" | "in-progress" | "planned";
+/** Lifecycle state of a System entry. `active` systems have a route;
+ *  `coming-soon` systems render as disabled gallery cards with no route.
+ *  See docs/backlogs/systems-architecture.md. */
+export type SystemStatus = "active" | "coming-soon";
 
 export interface SystemProfile {
   slug: string;

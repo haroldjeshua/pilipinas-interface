@@ -154,7 +154,7 @@ export function HowItWorks() {
         {/* Systems */}
         <div className="flex min-w-0 flex-col">
           <div className="flex min-h-52 flex-1 items-center justify-center rounded-2xl border border-border bg-surface-2 p-4 sm:p-6">
-            <SystemTheme slug="philsys">
+            <SystemTheme slug="pilipinas-gov">
               <div className="w-full max-w-sm rounded-xl border border-border bg-card p-3 shadow-surface-2">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[10px] font-semibold text-foreground">Ready for pickup</p>

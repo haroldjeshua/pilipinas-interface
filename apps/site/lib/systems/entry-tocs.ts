@@ -4,27 +4,10 @@ import type { TocItem } from "@/components/on-this-page";
  * Right-rail contents for System entry pages. These are per page, not per
  * System: the left nav names pages, the right rail names sections on the
  * current page. Keeping them distinct is what removes the duplicated rails.
+ * Only the active System (OP PH) has rails; coming-soon entries have no route.
  */
 
-export const PHILSYS_ENTRY_TOC: TocItem[] = [
-  { id: "pickup", text: "Pickup", level: 2 },
-  { id: "status", text: "Status in a sentence", level: 2 },
-  { id: "psn", text: "Your number", level: 2 },
-  { id: "give-name", text: "Given name", level: 2 },
-  { id: "why-asked", text: "Why are we asking?", level: 2 },
-  { id: "receipt", text: "Receipt at the terminal", level: 2 },
-  { id: "direction", text: "Direction", level: 2 },
-];
-
-export const PHILHEALTH_ENTRY_TOC: TocItem[] = [
-  { id: "coverage", text: "Coverage", level: 2 },
-  { id: "premiums", text: "Premiums", level: 2 },
-  { id: "claim", text: "Claim", level: 2 },
-  { id: "verify", text: "Verify", level: 2 },
-  { id: "at-desk", text: "At the desk", level: 2 },
-];
-
-export const OOTP_PH_ENTRY_TOC: TocItem[] = [
+export const OP_PH_ENTRY_TOC: TocItem[] = [
   { id: "direction", text: "Direction", level: 2 },
   { id: "scenes", text: "Scenes", level: 2 },
   { id: "front-door", text: "Front door", level: 3 },
@@ -36,20 +19,8 @@ export const OOTP_PH_ENTRY_TOC: TocItem[] = [
   { id: "agent-brief", text: "Agent brief", level: 2 },
 ];
 
-export const LTO_ENTRY_TOC: TocItem[] = [
-  { id: "service-home", text: "Start here", level: 2 },
-  { id: "renewal-overview", text: "Renewal overview", level: 2 },
-  { id: "checklist", text: "Preparation checklist", level: 2 },
-  { id: "renewal-prototype", text: "Proposed flow", level: 2 },
-  { id: "completion", text: "Next step", level: 2 },
-  { id: "direction", text: "Direction", level: 2 },
-];
-
 export const ENTRY_TOC: Record<string, TocItem[]> = {
-  philsys: PHILSYS_ENTRY_TOC,
-  philhealth: PHILHEALTH_ENTRY_TOC,
-  "ootp-ph": OOTP_PH_ENTRY_TOC,
-  lto: LTO_ENTRY_TOC,
+  "op-ph": OP_PH_ENTRY_TOC,
 };
 
 export const FOUNDATION_TOC: TocItem[] = [
@@ -59,7 +30,7 @@ export const FOUNDATION_TOC: TocItem[] = [
   { id: "notes", text: "Notes", level: 2 },
 ];
 
-export const OOTP_PH_STUDY_TOC: TocItem[] = [
+export const OP_PH_STUDY_TOC: TocItem[] = [
   { id: "overview", text: "Overview", level: 2 },
   { id: "field-study", text: "Field study", level: 2 },
   { id: "opportunities", text: "Opportunities", level: 2 },

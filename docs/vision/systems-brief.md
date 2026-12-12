@@ -1,5 +1,10 @@
 # Systems brief — working spec
 
+> **Superseded 2026-12-13.** The governing Systems architecture now lives in
+> `docs/backlogs/systems-architecture.md` (definition, two-layer model, lifecycle,
+> OP PH flagship, salvage inventory). This brief is kept for history. Where the two
+> disagree, the backlog spec wins.
+
 Settled decisions for `/systems`. Enforced; not a wish list.
 
 ## Definition

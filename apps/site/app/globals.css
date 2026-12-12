@@ -349,7 +349,7 @@ html[data-type-set="geist"] {
 html[data-type-set="document"] {
   --font-sans: var(--font-allo), "Allo", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-redaction), "Redaction", ui-serif, serif;
-  --font-serif: var(--font-redaction), "Redaction", ui-serif, serif;
+  --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", ui-serif, serif;
   --font-mono: var(--font-paper-mono), "Paper Mono", ui-monospace, monospace;
 }
 /* The Editorial serif face is Timeless Serif Text (its STYL 100 style);
@@ -736,19 +736,6 @@ html[data-type-set="document"] {
   --system-card: var(--card);
 }
 
-.system-theme-philsys {
-  --system-accent: #c9a227;
-  --system-accent-ink: #1b3a5f;
-  --system-surface: #f7f6f2;
-  --system-card: #fbfaf6;
-}
-/* Follow the resolved appearance (the .dark class), not the raw OS setting,
-   so an explicit Light/Dark choice is honoured inside system scenes too. */
-.dark .system-theme-philsys {
-  --system-surface: #161c26;
-  --system-card: #1c2330;
-}
-
 /* Pilipinas declares a dark card-stock skin. It is used in both appearances:
    no light palette is invented for a concept that has none. */
 .system-theme-pilipinas-gov,
@@ -766,92 +753,83 @@ html[data-type-set="document"] {
   border-color: rgb(198 161 59 / 0.25) !important;
 }
 
-/* PhilHealth declares light values only. They are used in both appearances:
-   ward white is the declared ground, and no dark palette is invented. */
-.system-theme-philhealth {
-  --system-accent: #0e5a72;
-  --system-accent-ink: #d8eef2;
-  --system-surface: #f7fafa;
-}
-
-.system-theme-philhealth [data-scene-stage] {
-  background: var(--system-surface) !important;
-  border-color: #dfe9e9 !important;
-}
-
-/* OotP PH is monochrome and editorial. One light stage in both appearances.
+/* OP PH is monochrome and editorial. One light stage in both appearances.
    No paper texture and no dark palette are invented. */
-.system-theme-ootp-ph {
+.system-theme-op-ph {
   --system-accent: #8c2f2f;
   --system-accent-ink: #ffffff;
-  --system-surface: #fafaf8;
+  --system-surface: #edede7;
   --system-card: #ffffff;
 }
 
-.system-theme-ootp-ph [data-scene-stage] {
+.system-theme-op-ph [data-scene-stage] {
   --foreground: #151515;
-  --muted-foreground: #6b6b6b;
+  --muted-foreground: #55554e;
   --border: #e2e2de;
   --surface-1: #fafaf8;
   --surface-2: #ffffff;
   --card: #ffffff;
   --focus-ring: #8c2f2f;
-  background-color: #fafaf8 !important;
-  border: 1px solid #e2e2de !important;
+  background-color: #edede7 !important;
+  border: 1px solid #dddcd2 !important;
 }
 
 /* Remap the shared Scene's dark utilities inside the light-only stage only.
    The page outside the stage keeps the site's dark tokens so scene labels and
    captions stay legible in both appearances. */
-.system-theme-ootp-ph [data-scene-stage] .dark\:bg-neutral-900 { background: #ffffff !important; }
-.system-theme-ootp-ph [data-scene-stage] .dark\:border-neutral-600,
-.system-theme-ootp-ph [data-scene-stage] .dark\:border-neutral-700,
-.system-theme-ootp-ph [data-scene-stage] .dark\:border-neutral-800 { border-color: #e2e2de !important; }
-.system-theme-ootp-ph [data-scene-stage] .dark\:text-neutral-100 { color: #151515 !important; }
-.system-theme-ootp-ph [data-scene-stage] .dark\:text-neutral-300,
-.system-theme-ootp-ph [data-scene-stage] .dark\:text-neutral-400 { color: #6b6b6b !important; }
+.system-theme-op-ph [data-scene-stage] .dark\:bg-neutral-900 { background: #ffffff !important; }
+.system-theme-op-ph [data-scene-stage] .dark\:border-neutral-600,
+.system-theme-op-ph [data-scene-stage] .dark\:border-neutral-700,
+.system-theme-op-ph [data-scene-stage] .dark\:border-neutral-800 { border-color: #e2e2de !important; }
+.system-theme-op-ph [data-scene-stage] .dark\:text-neutral-100 { color: #151515 !important; }
+.system-theme-op-ph [data-scene-stage] .dark\:text-neutral-300,
+.system-theme-op-ph [data-scene-stage] .dark\:text-neutral-400 { color: #6b6b6b !important; }
 
-.ootp-ph-type { font-synthesis: none; }
-.ootp-ph-type [data-op-display] {
+.op-ph-type { font-synthesis: none; }
+.op-ph-type [data-op-display] {
   font-family: var(--font-redaction), ui-serif, serif;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-.ootp-ph-type [data-op-display] em { font-style: italic; }
-.ootp-ph-type [data-op-body] {
-  font-family: var(--font-newsreader), ui-serif, serif;
-  font-weight: 400;
+.op-ph-type [data-op-display] em { font-style: italic; }
+.op-ph-type [data-op-body] {
+  font-family: var(--font-cormorant-garamond), "Cormorant Garamond", ui-serif, serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+  /* Reading ink, not inherited muted: the stage stays light in both appearances. */
+  color: #24241f;
 }
-.ootp-ph-type [data-op-mono] {
+.op-ph-type [data-op-mono] {
   font-family: var(--font-paper-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
-.ootp-ph-type a {
+.op-ph-type a {
   text-decoration-thickness: from-font;
   text-underline-offset: 0.18em;
 }
-.ootp-ph-type [data-op-size="hero"] { font-size: 44px; line-height: 1.05; }
-.ootp-ph-type [data-op-size="article"] { font-size: 30px; line-height: 1.1; }
-.ootp-ph-type [data-op-size="document"] { font-size: 22px; line-height: 1.2; }
+.op-ph-type [data-op-size="hero"] { font-size: 44px; line-height: 1.05; }
+.op-ph-type [data-op-size="article"] { font-size: 30px; line-height: 1.1; }
+.op-ph-type [data-op-size="document"] { font-size: 22px; line-height: 1.2; }
 
-.ootp-ph-type [data-op-scene] section > header h2 {
+.op-ph-type [data-op-scene] section > header h2 {
   font-family: var(--font-redaction), ui-serif, serif;
   font-size: 15px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
-.ootp-ph-type [data-op-scene] section > header p {
+.op-ph-type [data-op-scene] section > header p {
   font-size: 13px;
   color: var(--muted-foreground);
 }
-.ootp-ph-type [data-op-scene] .font-mono.uppercase {
+.op-ph-type [data-op-scene] .font-mono.uppercase {
   font-size: 12px !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
 }
-.ootp-ph-type [data-op-scene] [data-scene-stage] { padding: 0; }
-.ootp-ph-type [data-op-scene] [data-scene-stage] > div {
+.op-ph-type [data-op-scene] [data-scene-stage] { padding: 0; }
+.op-ph-type [data-op-scene] [data-scene-stage] > div {
   border: 0 !important;
   border-radius: 0;
   background: transparent !important;
@@ -859,43 +837,78 @@ html[data-type-set="document"] {
   padding: 32px;
 }
 
-/* Buttons are quiet outlined controls. No hover floods to black. */
-.ootp-ph-type [data-op-scene] button {
+/* Buttons are quiet outlined controls. No hover floods to black.
+   Controls set in Allo. Press answers at scale(0.97), 160ms strong ease-out. */
+.op-ph-type [data-op-scene] button {
+  font-family: var(--font-allo), "Allo", ui-sans-serif, system-ui, sans-serif;
   border-color: #e2e2de !important;
   color: #151515 !important;
   background: transparent !important;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.ootp-ph-type [data-op-scene] button:hover {
+.op-ph-type [data-op-scene] button:hover {
   background: #ecece8 !important;
   border-color: #c9c9c3 !important;
 }
+.op-ph-type [data-op-scene] button:active {
+  transform: scale(0.97);
+}
+.op-ph-type [data-op-filters] button[aria-pressed="true"] {
+  background: #151515 !important;
+  border-color: #151515 !important;
+  color: #fafaf8 !important;
+}
 
-.ootp-ph-type [data-op-hero] {
+/* Archive tiles: quiet fields, press feedback, no lift-on-hover decoration. */
+.op-ph-tilefield {
+  transition: background-color 150ms ease;
+}
+.op-ph-tilefield:hover {
+  background-color: #d8d8ce;
+}
+.op-ph-press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.op-ph-press:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-ph-press {
+    transition: none;
+  }
+  .op-ph-press:active {
+    transform: none;
+  }
+  .op-ph-tilefield {
+    transition: none;
+  }
+}
+
+.op-ph-type [data-op-hero] {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   gap: 40px;
   align-items: end;
   min-height: 320px;
 }
-.ootp-ph-type [data-op-index] {
+.op-ph-type [data-op-index] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-.ootp-ph-type [data-op-index] > div { border-top: 1px solid var(--border); padding-top: 12px; }
-.ootp-ph-type [data-op-numeral] {
+.op-ph-type [data-op-index] > div { border-top: 1px solid var(--border); padding-top: 12px; }
+.op-ph-type [data-op-numeral] {
   font-family: var(--font-paper-mono), ui-monospace, monospace;
   font-size: 12px;
   color: #6b6b6b;
 }
-.ootp-ph-type [data-op-filters] { display: flex; gap: 8px; margin-bottom: 24px; }
-.ootp-ph-type [data-op-filters] button {
+.op-ph-type [data-op-filters] { display: flex; gap: 8px; margin-bottom: 24px; }
+.op-ph-type [data-op-filters] button {
   border-radius: 999px !important;
   padding: 6px 16px;
   font-size: 13px;
 }
-.ootp-ph-type [data-op-register] > div {
+.op-ph-type [data-op-register] > div {
   display: flex;
   align-items: start;
   justify-content: space-between;
@@ -903,18 +916,18 @@ html[data-type-set="document"] {
   border-top: 1px solid var(--border);
   padding: 14px 0;
 }
-.ootp-ph-type [data-op-article] {
+.op-ph-type [data-op-article] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 180px;
   gap: 32px;
   min-height: 340px;
 }
-.ootp-ph-type [data-op-article-body] { max-width: 68ch; }
-.ootp-ph-type [data-op-article-rail] {
+.op-ph-type [data-op-article-body] { max-width: 68ch; }
+.op-ph-type [data-op-article-rail] {
   border-inline-start: 1px solid var(--border);
   padding-inline-start: 16px;
 }
-.ootp-ph-type [data-op-document] {
+.op-ph-type [data-op-document] {
   max-width: 68ch;
   border-top: 2px solid var(--system-accent);
   padding-top: 16px;
@@ -922,15 +935,15 @@ html[data-type-set="document"] {
 }
 
 @media (max-width: 700px) {
-  .ootp-ph-type [data-op-hero],
-  .ootp-ph-type [data-op-article] { grid-template-columns: 1fr; gap: 20px; }
-  .ootp-ph-type [data-op-article-rail] {
+  .op-ph-type [data-op-hero],
+  .op-ph-type [data-op-article] { grid-template-columns: 1fr; gap: 20px; }
+  .op-ph-type [data-op-article-rail] {
     border-inline-start: 0;
     border-top: 1px solid var(--border);
     padding-inline-start: 0;
     padding-top: 12px;
   }
-  .ootp-ph-type [data-op-index] { grid-template-columns: 1fr; }
+  .op-ph-type [data-op-index] { grid-template-columns: 1fr; }
 }
 
 /* ── End system theme scopes ─────────────────────────────────────── */

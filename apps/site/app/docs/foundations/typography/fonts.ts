@@ -1,4 +1,4 @@
-// The Document trio. These definitions also back the Document type-set
+// The Document faces. These definitions also back the Document type-set
 // preference and the systems pages, so the root layout imports them from
 // here (preload off: they download only when Document is selected or a
 // specimen/system page renders them). Every other face on the typography
@@ -24,6 +24,16 @@ export const redaction = localFont({
   preload: false,
 });
 
+export const cormorantGaramond = localFont({
+  src: [
+    { path: "../../../../assets/fonts/cormorant-garamond/CormorantGaramond[wght].woff2", weight: "300 700", style: "normal" },
+    { path: "../../../../assets/fonts/cormorant-garamond/CormorantGaramond-Italic[wght].woff2", weight: "300 700", style: "italic" },
+  ],
+  variable: "--font-cormorant-garamond",
+  display: "swap",
+  preload: false,
+});
+
 export const paperMono = localFont({
   src: "../../../../assets/fonts/paper-mono/PaperMono[wght].woff2",
   variable: "--font-paper-mono",
@@ -35,5 +45,6 @@ export const paperMono = localFont({
 export const specimenFontVariables = [
   allo.variable,
   redaction.variable,
+  cormorantGaramond.variable,
   paperMono.variable,
 ].join(" ");

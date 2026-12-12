@@ -1,38 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SYSTEM_ORDER, SYSTEM_STATUS } from "@/lib/systems";
+import { SYSTEM_ORDER, SYSTEM_STATUS, isActiveSystem } from "@/lib/systems";
 import { EntryGrid, type EntryGridItem } from "@/components/systems/entry-grid";
 import { FauxWindow } from "@/components/systems/faux-windows";
 
 export const metadata: Metadata = {
   title: "Systems",
-  description: `Design directions for the front desk of the Republic: ${SYSTEM_ORDER.length} sector systems proposed on the open registry.`,
+  description:
+    "Contextual design systems built on shared Pilipinas Interface foundations. OP PH, the Office of the President flagship, is in active design; the remaining systems are planned.",
 };
 
 const DESCRIPTORS: Record<string, string> = {
+  "op-ph": "Office of the President",
   philsys: "PSA · RA 11055",
   philhealth: "Universal Health Care · RA 11223",
-  "ootp-ph": "Office of the President",
   pagibig: "Home Development Mutual Fund · RA 9679",
   lto: "Land Transportation Office · RA 4136",
   dfa: "Department of Foreign Affairs · RA 8239",
   dswd: "Department of Social Welfare and Development",
 };
 
-const entries: EntryGridItem[] = SYSTEM_ORDER.map((system) => ({
-  name: system.name,
-  descriptor: DESCRIPTORS[system.slug] ?? system.agency,
-  href: `/systems/${system.slug}`,
-  status: SYSTEM_STATUS[system.slug],
-  thumbnail: <FauxWindow slug={system.slug} />,
-  // Temporary until each sector supplies a background image. Derived from the
-  // system's own declared ground and accent, never a generic palette.
-  background: `linear-gradient(135deg, ${system.skin.panelBg} 30%, ${system.skin.accent}2E 100%)`,
-}));
+const entries: EntryGridItem[] = SYSTEM_ORDER.map((system) => {
+  const active = isActiveSystem(system.slug);
+  return {
+    name: system.name,
+    descriptor: DESCRIPTORS[system.slug] ?? system.agency,
+    // Coming-soon entries deliberately carry no href: there is no route.
+    href: active ? `/systems/${system.slug}` : undefined,
+    status: SYSTEM_STATUS[system.slug],
+    thumbnail: <FauxWindow slug={system.slug} />,
+    // Temporary until each sector supplies a background image. Derived from the
+    // system's own declared ground and accent, never a generic palette.
+    background: `linear-gradient(135deg, ${system.skin.panelBg} 30%, ${system.skin.accent}2E 100%)`,
+  };
+});
 
 /**
- * Systems gallery, editorial index — one entry per sector direction.
- * Meta on the left (name, agency), faux product shot on the right.
+ * Systems gallery, editorial index. One flagship System is active (OP PH);
+ * the rest are shown as disabled coming-soon cards so the roadmap is visible
+ * without exposing unfinished routes. See docs/backlogs/systems-architecture.md.
  */
 export default function SystemsIndexPage() {
   return (
@@ -43,10 +49,14 @@ export default function SystemsIndexPage() {
         </div>
         <div className="max-w-[58ch] md:justify-self-end">
           <p className="text-title leading-7 text-muted-foreground">
-            Distinct product expressions, shaped from a shared foundation. {SYSTEM_ORDER.length} studies across public life.
+            A System is a contextual design language for one institution or environment.
+            It starts from the shared Pilipinas Interface foundations and develops its own
+            identity, structure, and behavior. It is not a reskin.
           </p>
           <p className="mt-3 text-body leading-6 text-muted-foreground">
-            Looking for a real implementation?{" "}
+            OP PH, the Office of the President, is the first flagship and is in active
+            design. The other systems below are planned. They are shown as coming soon
+            until each one is ready. Looking for a real implementation?{" "}
             <Link href="/implementation" className="underline underline-offset-2">
               See what&rsquo;s being built with Pilipinas Interface
             </Link>

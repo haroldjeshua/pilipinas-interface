@@ -29,6 +29,7 @@ const FAMILIES: LabFamily[] = [
   { group: "Geist", value: "mono", label: "Geist Mono", css: "var(--font-geist-mono)", weights: [400, 500, 600] },
   { group: "Document", value: "allo", label: "Allo", css: "var(--font-allo)", weights: [400, 550, 700] },
   { group: "Document", value: "redaction", label: "Redaction", css: "var(--font-redaction)", weights: [400] },
+  { group: "Document", value: "cormorant", label: "Cormorant Garamond", css: "var(--font-cormorant-garamond)", weights: [400, 500, 600] },
   { group: "Document", value: "paper", label: "Paper Mono", css: "var(--font-paper-mono)", weights: [400, 500, 700] },
   // Timeless Sans VF: STYL 0 is Grotesk (display sans), 100 is Sans (text).
   { group: "Editorial", value: "timeless-grotesk", label: "Timeless Grotesk", css: "var(--font-timeless-sans-vf)", weights: [400, 500, 700], variation: "'STYL' 0" },

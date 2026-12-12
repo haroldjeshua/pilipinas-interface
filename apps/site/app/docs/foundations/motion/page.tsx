@@ -122,7 +122,7 @@ export default function MotionPage() {
         <a href="/docs/components/skeleton">Skeleton</a> and{" "}
         <a href="/docs/components/scroll-area">Scroll Area</a> for motion in components,{" "}
         <a href="/docs/foundations/states">States &amp; Feedback</a> for when a state should simply
-        appear, and the PhilSys <a href="/systems/philsys/foundations/motion">motion delta</a> for a
+        appear, and the OP PH <a href="/systems/op-ph/foundations/motion">motion delta</a> for a
         system that deliberately uses less of it.
       </p>
     </DocsArticle>
