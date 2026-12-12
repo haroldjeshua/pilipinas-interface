@@ -7,8 +7,16 @@ export interface TypeSetFace {
   role: string;
   name: string;
   css?: string;
+  /** Extra font-variation-settings pinning a variable font's default
+   *  instance (weight, a style axis) for the specimen only. */
+  settings?: string;
   classification: string;
   note: string;
+}
+
+export interface TypeSetLicense {
+  text: string;
+  links: { label: string; href: string }[];
 }
 
 export interface TypeSet {
@@ -16,10 +24,13 @@ export interface TypeSet {
   note: string;
   state: string;
   faces: TypeSetFace[];
+  license?: TypeSetLicense;
 }
 
 function FamilySpecimen({ face }: { face: TypeSetFace }) {
-  const fontStyle = face.css ? { fontFamily: face.css } : undefined;
+  const fontStyle = face.css
+    ? { fontFamily: face.css, ...(face.settings ? { fontVariationSettings: face.settings } : {}) }
+    : undefined;
   return (
     <div className="not-typeset my-4 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
       <div className="grid md:grid-cols-[minmax(0,1fr)_190px]">
@@ -75,6 +86,24 @@ export function TypeSetSwitcher({ sets }: { sets: TypeSet[] }) {
           {set.note} <span className="font-mono text-[10px] uppercase tracking-[0.12em]">{set.state}</span>
         </p>
         {set.faces.map((face) => <FamilySpecimen key={face.name} face={face} />)}
+        {set.license ? (
+          <p className="mt-3 max-w-[62ch] text-[11px] leading-5 text-neutral-500 dark:text-neutral-400">
+            {set.license.text}{" "}
+            {set.license.links.map((link, index) => (
+              <span key={link.href}>
+                {index > 0 ? " · " : ""}
+                <a
+                  href={link.href}
+                  rel="noreferrer"
+                  target="_blank"
+                  className="underline decoration-neutral-300 underline-offset-2 transition-colors hover:text-neutral-800 hover:decoration-neutral-500 dark:decoration-neutral-700 dark:hover:text-neutral-100"
+                >
+                  {link.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        ) : null}
       </div>
     </div>
   );

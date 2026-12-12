@@ -7,10 +7,21 @@ import { SegmentedControl } from "@/components/segmented-control";
 import { useIcons } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
 
-const FAMILY_GROUPS = ["Interface", "Geist", "Document"] as const;
+const FAMILY_GROUPS = ["Interface", "Geist", "Document", "Editorial"] as const;
 
-const FAMILIES = [
+interface LabFamily {
+  group: (typeof FAMILY_GROUPS)[number];
+  value: string;
+  label: string;
+  css: string;
+  weights: readonly number[];
+  /** Extra font-variation-settings always applied with the weight. */
+  variation?: string;
+}
+
+const FAMILIES: LabFamily[] = [
   { group: "Interface", value: "inter", label: "Inter", css: "var(--font-inter)", weights: [400, 500, 550, 700] },
+  { group: "Interface", value: "inter-display", label: "Inter Display", css: "var(--font-inter-display)", weights: [400, 500, 600, 700] },
   { group: "Interface", value: "newsreader", label: "Newsreader", css: "var(--font-newsreader)", weights: [400, 500, 700] },
   { group: "Interface", value: "jetbrains", label: "JetBrains Mono", css: "var(--font-jetbrains-mono)", weights: [400, 500, 700] },
   { group: "Geist", value: "geist", label: "Geist", css: "var(--font-geist)", weights: [400, 500, 700] },
@@ -19,7 +30,13 @@ const FAMILIES = [
   { group: "Document", value: "allo", label: "Allo", css: "var(--font-allo)", weights: [400, 550, 700] },
   { group: "Document", value: "redaction", label: "Redaction", css: "var(--font-redaction)", weights: [400] },
   { group: "Document", value: "paper", label: "Paper Mono", css: "var(--font-paper-mono)", weights: [400, 500, 700] },
-] as const;
+  // Timeless Sans VF: STYL 0 is Grotesk (display sans), 100 is Sans (text).
+  { group: "Editorial", value: "timeless-grotesk", label: "Timeless Grotesk", css: "var(--font-timeless-sans-vf)", weights: [400, 500, 700], variation: "'STYL' 0" },
+  { group: "Editorial", value: "timeless-serif", label: "Timeless Serif", css: "var(--font-timeless-serif)", weights: [400, 500, 700] },
+  { group: "Editorial", value: "timeless-sans", label: "Timeless Sans", css: "var(--font-timeless-sans-vf)", weights: [400, 500, 700], variation: "'STYL' 100" },
+  { group: "Editorial", value: "timeless-serif-text", label: "Timeless Serif Text", css: "var(--font-timeless-serif)", weights: [400, 500, 700], variation: "'STYL' 100" },
+  { group: "Editorial", value: "helix-mono", label: "Helix Mono", css: "var(--font-helix-mono)", weights: [400, 500, 700] },
+];
 
 const DEFAULT_SIZE = 32;
 const DEFAULT_TRACKING = 0;
@@ -45,12 +62,13 @@ const SENTENCES = {
 
 /** Hierarchy roles as lab presets: face, weight, size and leading from the tokens. */
 const HIERARCHY_PRESETS = [
-  { role: "Display", familyIndex: 4, weight: 700, size: 28, leading: 34 / 28 },
-  { role: "Title", familyIndex: 0, weight: 550, size: 16, leading: 22 / 16 },
-  { role: "Subtitle", familyIndex: 0, weight: 550, size: 14, leading: 20 / 14 },
-  { role: "Body", familyIndex: 0, weight: 400, size: 13, leading: 20 / 13 },
-  { role: "Caption", familyIndex: 0, weight: 400, size: 12, leading: 16 / 12 },
-  { role: "Micro", familyIndex: 5, weight: 500, size: 11, leading: 14 / 11 },
+  { role: "Display", familyIndex: 11, weight: 500, size: 52, leading: 1.06 },
+  { role: "Heading 1", familyIndex: 11, weight: 700, size: 28, leading: 34 / 28 },
+  { role: "Heading 2", familyIndex: 12, weight: 550, size: 16, leading: 22 / 16 },
+  { role: "Heading 3", familyIndex: 12, weight: 550, size: 14, leading: 20 / 14 },
+  { role: "Body", familyIndex: 12, weight: 400, size: 13, leading: 20 / 13 },
+  { role: "Caption", familyIndex: 12, weight: 400, size: 12, leading: 16 / 12 },
+  { role: "Code", familyIndex: 6, weight: 500, size: 11, leading: 14 / 11 },
 ] as const;
 
 export function TypeLab() {
@@ -154,8 +172,20 @@ export function TypeLab() {
               ))}
             </div>
           </div>
+          <Input
+            aria-label="Specimen text"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            placeholder="Type a specimen…"
+          />
+        </div>
+
+        <div className="flex flex-col gap-4 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
+            Specimen controls
+          </p>
           <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Weight</p>
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Weight</p>
             <SegmentedControl
               label="Specimen weight"
               options={family.weights.map((value) => ({ value: String(value), label: String(value) }))}
@@ -167,7 +197,7 @@ export function TypeLab() {
             />
           </div>
           <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Hierarchy</p>
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Hierarchy</p>
             <div className="flex flex-wrap gap-1.5">
               {HIERARCHY_PRESETS.map((preset) => (
                 <button
@@ -188,7 +218,7 @@ export function TypeLab() {
             </div>
           </div>
           <div>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
               Specimen language
             </p>
             <div className="flex flex-wrap items-center gap-2">
@@ -211,15 +241,7 @@ export function TypeLab() {
               </button>
             </div>
           </div>
-          <Input
-            aria-label="Specimen text"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            placeholder="Type a specimen…"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
+          <div className="border-t border-neutral-200 pt-3 dark:border-neutral-800">
           <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
             Size and spacing
           </p>
@@ -268,6 +290,7 @@ export function TypeLab() {
           <p className="mt-2 text-[10px] leading-4 text-neutral-400">
             Local to this specimen. The size ladder lives in Hierarchy below.
           </p>
+          </div>
         </div>
       </div>
 
@@ -280,7 +303,8 @@ export function TypeLab() {
             fontSize: `${size}px`,
             lineHeight: leading,
             letterSpacing: `${tracking}em`,
-            fontVariationSettings: `'wght' ${weight}`,
+            fontWeight: weight,
+            fontVariationSettings: `'wght' ${weight}${family.variation ? `, ${family.variation}` : ""}`,
           }}
         >
           {text || "Type a specimen above."}
