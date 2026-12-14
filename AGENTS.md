@@ -38,7 +38,7 @@ places.
    accessibility only with a test to back the change.
 8. After changes, regenerate the registry when source changed, then from
    `apps/site` run `npm run check:drift`, `npx tsc --noEmit`,
-   `npx eslint . --no-warn-ignored`, `npx vitest run` and `npx next build`.
+   `npx oxlint . --config ../../.oxlintrc.json`, `npx vitest run` and `npx next build`.
    Smoke-install any changed registry item. Design-rule lint warnings are
    advisory: fix the real ones, never disable a rule to silence a warning, and
    record exceptions and known findings in `docs/backlogs/lint-pilot.md`.

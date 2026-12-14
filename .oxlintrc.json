@@ -1,0 +1,146 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Mirrors the previous root eslint.config.mjs. The parity rule set below was
+  // generated from @next/next core-web-vitals, react-hooks recommended and
+  // typescript-eslint recommended, then mapped to Oxlint rule names.
+  "ignorePatterns": [
+    "**/.next/**",
+    "**/node_modules/**",
+    "**/.source/**",
+    "**/next-env.d.ts",
+    "packages/**"
+  ],
+  // `plugins` replaces the default set: list every native plugin in use.
+  "plugins": ["eslint", "typescript", "react", "nextjs"],
+  "categories": {
+    // Only the explicit parity rules are active. Broad categories would add
+    // checks this repository never opted into.
+    "correctness": "off",
+    "suspicious": "off",
+    "pedantic": "off",
+    "perf": "off",
+    "style": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "env": { "browser": true, "es2022": true, "node": true },
+  "settings": {
+    "next": { "rootDir": "apps/site/" },
+    "shadcn": {
+      "ui": "@/components/ui",
+      "componentImports": ["^@/components/"],
+      "note": "Use a semantic role from /docs/foundations/colors and a supported variant; see the component's Customization boundary."
+    }
+  },
+  "rules": {
+    "nextjs/google-font-display": "error",
+    "nextjs/google-font-preconnect": "error",
+    "nextjs/next-script-for-ga": "error",
+    "nextjs/no-async-client-component": "error",
+    "nextjs/no-before-interactive-script-outside-document": "error",
+    "nextjs/no-css-tags": "error",
+    "nextjs/no-head-element": "error",
+    "nextjs/no-html-link-for-pages": "off",
+    "nextjs/no-img-element": "error",
+    "nextjs/no-page-custom-font": "off",
+    "nextjs/no-styled-jsx-in-document": "error",
+    "nextjs/no-sync-scripts": "error",
+    "nextjs/no-title-in-document-head": "error",
+    "nextjs/no-typos": "error",
+    "nextjs/no-unwanted-polyfillio": "error",
+    "nextjs/inline-script-id": "error",
+    "nextjs/no-assign-module-variable": "error",
+    "nextjs/no-document-import-in-page": "error",
+    "nextjs/no-duplicate-head": "error",
+    "nextjs/no-head-import-in-document": "error",
+    "nextjs/no-script-component-in-head": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/static-components": "error",
+    "react/use-memo": "error",
+    "react/preserve-manual-memoization": "error",
+    "react/incompatible-library": "error",
+    "react/immutability": "error",
+    "react/globals": "error",
+    // Native React Compiler rules are stricter than eslint-plugin-react-hooks
+    // 7.1.1 under this repo's config. These two produce findings the old setup
+    // did not enforce; keep them advisory and record them in
+    // docs/backlogs/lint-pilot.md. Do not promote to error without fixing source.
+    "react/refs": "warn",
+    "react/set-state-in-effect": "error",
+    "react/error-boundaries": "error",
+    "react/purity": "warn",
+    "react/set-state-in-render": "error",
+    "react/unsupported-syntax": "error",
+    "constructor-super": "error",
+    "getter-return": "error",
+    "no-class-assign": "error",
+    "no-const-assign": "error",
+    "no-dupe-class-members": "error",
+    "no-dupe-keys": "error",
+    "no-func-assign": "error",
+    "no-import-assign": "error",
+    "no-new-native-nonconstructor": "error",
+    "no-obj-calls": "error",
+    "no-redeclare": "error",
+    "no-setter-return": "error",
+    "no-this-before-super": "error",
+    "no-undef": "error",
+    "no-unreachable": "error",
+    "no-unsafe-negation": "error",
+    "no-var": "error",
+    "no-with": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "typescript/ban-ts-comment": "error",
+    "no-array-constructor": "error",
+    "typescript/no-array-constructor": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-this-alias": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "no-unused-expressions": "error",
+    "typescript/no-unused-expressions": "error",
+    "no-unused-vars": "error",
+    "typescript/no-unused-vars": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error"
+  },
+  "overrides": [
+    {
+      "files": ["apps/site/**/*.{ts,tsx}"],
+      "jsPlugins": [{ "name": "shadcn", "specifier": "@shadcn/lint" }],
+      "rules": {
+        "shadcn/no-restyle": ["warn", { "allow": ["layout"] }],
+        "shadcn/no-unknown-classes": "warn"
+      }
+    },
+    {
+      "files": [
+        "apps/site/app/docs/components/{button,field,card}/**/*.{ts,tsx}",
+        "apps/site/components/ui/{button,field,input,textarea,card}.tsx"
+      ],
+      "jsPlugins": [{ "name": "shadcn", "specifier": "@shadcn/lint" }],
+      "rules": {
+        "shadcn/no-raw-colors": "warn",
+        "shadcn/no-arbitrary-values": "warn",
+        "shadcn/require-static-classes": "warn"
+      }
+    },
+    {
+      "files": ["apps/site/components/ui/**"],
+      "rules": { "shadcn/no-restyle": "off" }
+    }
+  ]
+}
