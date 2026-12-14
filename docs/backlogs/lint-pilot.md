@@ -6,20 +6,25 @@ before any adoption decision.
 
 ## Setup
 
-- Root dev dependencies: `@shadcn/lint@0.2.5`, `@typescript-eslint/parser@^8.61.1`.
-- Root `eslint.config.mjs`: plugin registered for `apps/site/**/*.{ts,tsx}`;
-  component recognition from `components.json` aliases plus an explicit
-  `componentImports` pattern; a shared `note` points agents at the Colors page
-  and each component's Customization boundary.
-- Rules on warning: `no-restyle` with `allow: ["layout"]`, `no-unknown-classes`
-  across the site; `no-raw-colors`, `no-arbitrary-values` and
-  `require-static-classes` only on Button, Text Field and Card pages and their
-  source files. `no-restyle` is off inside `components/ui/**`.
+- Root dev dependencies: `oxlint@1.98.0`, `@shadcn/lint@0.2.5`, `turbo`. ESLint,
+  `@next/eslint-plugin-next`, `eslint-plugin-react-hooks`,
+  `typescript-eslint` and `@typescript-eslint/parser` were removed.
+- Root `.oxlintrc.json`: native `eslint`/`typescript`/`react`/`nextjs` plugins
+  with an explicit parity rule set generated from the old ESLint presets; the
+  `@shadcn/lint` rules run through Oxlint's `jsPlugins` (alpha) with the same
+  scoping as before — `apps/site/**/*.{ts,tsx}` for `no-restyle` and
+  `no-unknown-classes`, the value rules only on Button/Field/Card pages and
+  source, and `no-restyle` off in `components/ui/**`.
+- `settings.shadcn` keeps the `ui` alias, `componentImports` pattern and the
+  shared `note` pointing at the Colors page and each Customization boundary.
 - `no-inline-styles` is deliberately not enabled. Motion, CSS-variable
   injection and font-variation settings need inline values here.
+- No formatter and no CSS linter have been added.
 
-Compatibility checked: Node 22, ESLint 10.5, TypeScript ESLint 8.61, Tailwind
-v4 with `components.json` pointing at `app/globals.css`. All resolved.
+Compatibility checked: Node 22, Oxlint 1.98, `@shadcn/lint` 0.2.5 as an Oxlint
+JS plugin, Tailwind v4 with `components.json` pointing at `app/globals.css`.
+All resolved. The `jsPlugins` path is alpha; if it regresses, the fallback is
+to restore a narrow ESLint run for the design rules rather than drop them.
 
 ## Findings
 
@@ -88,3 +93,31 @@ other Systems. The remaps are scoped to the stage only, so page-level chrome
 keeps the site's dark tokens and its contrast. No lint rule was disabled, and
 no new global token was added. The Stage E review confirmed the scope with
 Lighthouse accessibility 1.00 on both the entry and its Study page.
+
+## Migration to Oxlint (2026-12-14)
+
+The tool moved from ESLint 10 to Oxlint 1.98 with no loss of the advisory
+design checks. An ESLint JSON baseline taken before the change recorded
+**0 errors / 105 warnings**: `no-arbitrary-values` 73, `no-raw-colors` 13,
+`no-restyle` 14, `no-unknown-classes` 4, `require-static-classes` 1. The
+first Oxlint run reproduced each rule's warning count exactly.
+
+Two differences were found and handled:
+
+1. `apps/site/scripts/smoke-install.mjs` — `prefer-const` was newly reported
+   because the old TypeScript preset scoped that rule to `*.ts/tsx/mts/cts`
+   and never covered `.mjs`. The `fromIdx` binding is never reassigned, so it
+   was changed from `let` to `const` at source.
+2. Native React Compiler rules in Oxlint are stricter than
+   `eslint-plugin-react-hooks@7.1.1` under the old config. `react/purity` on
+   `components/ui/date-picker-core.tsx:1223` (`new Date()` during render) and
+   `react/refs` on `components/ui/button.tsx:362` (a forwarded `ref` passed to
+   `cloneElement`) produced findings the previous setup did not enforce.
+   Both rules are **advisory warnings**, not errors, with the rationale
+   recorded in `.oxlintrc.json`. They remain visible; promoting either to an
+   error requires fixing the source first, not silencing the rule.
+
+Known findings after migration: 107 warnings (the 105 design warnings above
+plus the two React Compiler findings). None fail CI; `--deny-warnings` and
+`--max-warnings` are deliberately not used. Verification: `pnpm lint` from the
+repo root, or `npx oxlint . --config ../../.oxlintrc.json` from `apps/site`.

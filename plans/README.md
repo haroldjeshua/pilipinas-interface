@@ -58,7 +58,7 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED 
 ## Verification baseline (for every executor)
 
 From `apps/site`: `npm run check:drift`, `npx tsc --noEmit`,
-`npx eslint . --no-warn-ignored` (0 errors; 127 pre-existing advisory warnings),
+`npx oxlint . --config ../../.oxlintrc.json` (0 errors; 107 advisory warnings),
 `npx vitest run` (3 files / 11 tests today), `npx next build`.
 Registry changes additionally require `node scripts/build-registry.mjs` and
 `node scripts/smoke-install.mjs <item> --from http://localhost:3001/r`.

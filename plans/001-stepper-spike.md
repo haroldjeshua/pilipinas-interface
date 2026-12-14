@@ -76,7 +76,7 @@ in public copy. Patterns remain deferred, so a new pattern page is out of scope.
 |---|---|---|
 | Drift guard | `npm run check:drift` | `drift guard OK — 36 registry items, 30 component pages, 36 skill names` |
 | Typecheck | `npx tsc --noEmit` | exit 0, no output |
-| Lint | `npx eslint . --no-warn-ignored` | 0 errors (127 pre-existing advisory warnings are acceptable) |
+| Lint | `npx oxlint . --config ../../.oxlintrc.json` | 0 errors (107 advisory warnings are acceptable) |
 | Tests | `npx vitest run` | 3 files, 11 tests passed |
 | Status | `git status --short` (repo root) | only `docs/backlogs/stepper-spike.md` is new |
 
