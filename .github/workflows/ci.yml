@@ -6,6 +6,11 @@ on:
     paths:
       - "apps/site/**"
       - ".github/workflows/ci.yml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".oxlintrc.json"
+      - "turbo.json"
+      - "pnpm-workspace.yaml"
   pull_request:
   workflow_dispatch:
 
@@ -25,7 +30,9 @@ jobs:
       - name: rebuild registry
         run: node apps/site/scripts/build-registry.mjs
       - name: committed artifacts match source
-        run: git diff --exit-code -- apps/site/public/r
+        run: |
+          git diff --exit-code -- apps/site/public/r
+          test -z "$(git status --porcelain -- apps/site/public/r)"
 
   site:
     name: lint, types, tests
@@ -41,9 +48,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: cd apps/site && npx tsc --noEmit
-      - run: cd apps/site && npx eslint . --no-warn-ignored
+      - run: pnpm lint
       - run: cd apps/site && npm run check:drift
       - run: cd apps/site && pnpm exec vitest run
+      - run: cd apps/site && npx next build
 
   smoke:
     name: fresh-project install smoke
@@ -64,7 +72,10 @@ jobs:
           cd apps/site
           SITE_URL=http://localhost:3100 node scripts/build-registry.mjs
           nohup node scripts/static-registry-server.mjs > static-registry.log 2>&1 &
-          npx --yes wait-on http://localhost:3100/r/registry.json
+          npx --yes wait-on@9.5.1 http://localhost:3100/r/registry.json
         shell: bash
-      - name: smoke install (location-selector)
-        run: node apps/site/scripts/smoke-install.mjs location-selector --from http://localhost:3100/r
+      - name: smoke install (all registry items)
+        shell: bash
+        run: |
+          ITEMS=$(node -e "console.log(require('./apps/site/public/r/registry.json').items.filter(i => i.name !== 'core').map(i => i.name).join(' '))")
+          node apps/site/scripts/smoke-install.mjs $ITEMS --from http://localhost:3100/r
