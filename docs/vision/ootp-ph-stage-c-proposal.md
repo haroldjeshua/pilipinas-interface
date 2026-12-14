@@ -210,7 +210,7 @@ The entry already uses a fixed hero at the route level, page-level left nav, pag
 
 **Accessibility:** native semantics, named links, status text plus dot, visible focus, no color-only signal.
 
-**Testing:** `check:drift`, `tsc`, `eslint`, `vitest`, `next build`, and browser review of the System in both appearances. Registry rebuild and smoke-install apply only if a registry item is later admitted.
+**Testing:** `check:drift`, `tsc`, `lint`, `vitest`, `next build`, and browser review of the System in both appearances. Registry rebuild and smoke-install apply only if a registry item is later admitted.
 
 **Documentation:** the Study records evidence and limitations; the shared component convention chain stays unchanged.
 
