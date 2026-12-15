@@ -14,7 +14,10 @@ type OnThisPageProps = ComponentProps<typeof OnThisPageBase>;
  */
 export function OnThisPage({ items, ...props }: OnThisPageProps) {
   const pathname = usePathname();
-  const allowed = items !== undefined || pathname.startsWith("/docs/components/");
+  const allowed =
+    items !== undefined ||
+    pathname.startsWith("/docs/components/") ||
+    pathname.startsWith("/docs/foundations/");
   if (!allowed) return null;
   // Remount per route so the rail rescans the new page's headings instead of
   // keeping a stale (or empty) scan from the previous docs page.

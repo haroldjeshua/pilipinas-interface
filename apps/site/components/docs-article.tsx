@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { DocPager } from "@/components/doc-pager";
 import { OnThisPage } from "@/components/on-this-page";
+import { PageContextFab } from "@/components/page-context-copy";
 
 
 export function DocsArticle({
@@ -21,10 +22,12 @@ export function DocsArticle({
   aside?: ReactNode;
   children: ReactNode;
 }) {
+  // pb-24 (not py-8) clears the fixed bottom-right context pill at max
+  // scroll, mirroring the top clearance under the fixed breadcrumb/Menu row.
   return (
     <div
       data-toc-scope
-      className="mx-auto flex w-full max-w-[1232px] items-start justify-center gap-10 px-6 py-8 md:px-10 lg:px-14"
+      className="mx-auto flex w-full max-w-[1232px] items-start justify-center gap-10 px-6 pb-24 pt-8 md:px-10 lg:px-14"
     >
       <article className="typeset min-w-0 w-full max-w-[880px]">
         {kicker ? (
@@ -32,6 +35,11 @@ export function DocsArticle({
         ) : null}
         <h1 className={`font-display ${titleClassName ?? ""}`.trim()}>{title}</h1>
         {lede ? <p>{lede}</p> : null}
+        {/* Rail actions have no rail to live in below xl, so the same aside
+            stack renders inline under the lede instead of vanishing. */}
+        {aside ? (
+          <div className="mt-6 flex flex-col gap-6 xl:hidden">{aside}</div>
+        ) : null}
         {children}
         <DocPager />
       </article>
@@ -46,6 +54,7 @@ export function DocsArticle({
           </div>
         </aside>
       ) : null}
+      <PageContextFab />
     </div>
   );
 }
