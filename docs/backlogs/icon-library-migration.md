@@ -45,7 +45,7 @@ were updated with the same value.
 
 ## Verification
 
-`pnpm install --frozen-lockfile`, `check:drift` (36/30/36), `tsc`, `eslint`
+`pnpm install --frozen-lockfile`, `check:drift` (36/30/36 at the time), `tsc`, `lint`
 (0 errors), `vitest` 11/11, `next build`, registry rebuild with production URLs,
 and a fresh smoke install of `button` and `card` all passed. Browser checks on
 the icons page and four other routes showed no console errors and no empty

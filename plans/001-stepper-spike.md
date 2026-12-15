@@ -43,8 +43,7 @@ spike forces the interface and boundary to be settled before code exists.
 
 Read these files yourself before writing. The relevant facts:
 
-- `C:\vaults\harv\proyekto_filipino\pilipinas-interface\pilipinas-interface master context and roadmap inventory.md:235`
-  — `- Stepper / multi-step form.` in the Forms and transactional UI inventory.
+- Private master context and roadmap inventory (`:235`) — `- Stepper / multi-step form.` in the Forms and transactional UI inventory.
 - `apps/site/app/research/05-service-flows/page.tsx:18` — "The flow must disclose
   scope first: requirements and a time estimate before input begins."
 - `apps/site/app/research/05-service-flows/page.tsx:21` — "Session interruption is
@@ -56,7 +55,7 @@ Read these files yourself before writing. The relevant facts:
   the start; emphasize the current one; completed steps navigable; future steps
   visible but dimmed." Rejects percentage bars without step labels and
   animation-heavy transitions.
-- `C:\vaults\harv\proyekto_filipino\pilipinas-interface\pilipinas-interface master context and roadmap inventory.md:307` — in the "Pilipinas Address / Location" entry: a hybrid stepper is appropriate only when staged input helps; simpler forms should also be supported. The stepper is not the pattern itself.
+- Private master context and roadmap inventory (`:307`) — in the "Pilipinas Address / Location" entry: a hybrid stepper is appropriate only when staged input helps; simpler forms should also be supported. The stepper is not the pattern itself.
 - `apps/site/app/patterns/ph-address-input/page.tsx:83` — related but narrower site copy: "Do not turn the cascade into a stepper by default. A staged wizard is justified only when the flow itself has distinct stages."
 - `CONTRIBUTING.md:5-11` — the one-sentence admission rule. Quote it verbatim in
   the spike document and answer it. "Fluid has it" is not an answer.

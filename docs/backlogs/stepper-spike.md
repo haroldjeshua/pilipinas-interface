@@ -10,7 +10,7 @@ A resident on a shared phone who has to step away for an ID partway through a 15
 
 ## Evidence
 
-**Inventory gap (roadmap intent).** The master context and roadmap inventory, `C:\vaults\harv\proyekto_filipino\pilipinas-interface\pilipinas-interface master context and roadmap inventory.md:235`, lists `- Stepper / multi-step form.` under "Forms and transactional UI" — a named catalog gap, not a design.
+**Inventory gap (roadmap intent).** The private master context and roadmap inventory (line 235) lists `- Stepper / multi-step form.` under "Forms and transactional UI" — a named catalog gap, not a design.
 
 **Settled decision (the stepper is not the pattern).** The same inventory `:307`, under "Pilipinas Address / Location" in §7 Patterns: "A hybrid stepper is appropriate only when staged input helps; simpler forms should also be supported. The pattern is context-aware address/location handling, not the stepper itself." This is the authoritative decision. `docs/vision/systems-brief.md` has 140 lines and contains no stepper decision, so it is deliberately not cited.
 
@@ -57,7 +57,7 @@ Deletion test: delete `Stepper` and every flow still has its steps, content and 
 - Live docs page with a specimen and demo; catalog entry, guidance entry and component contract.
 - `apps/site/lib/docs-nav.ts` item and a `SKILL.md` item line.
 - Registry generator entry in `apps/site/scripts/build-registry.mjs`; regenerated `apps/site/public/r/*.json` (never hand-edited); `smoke-install.mjs` passes for `stepper`.
-- Verification from `apps/site`: clean `npm run check:drift`, `npx tsc --noEmit`, `npx eslint . --no-warn-ignored`, `npx vitest run`, `npx next build`.
+- Verification from `apps/site`: clean `npm run check:drift`, `npx tsc --noEmit`, `npx oxlint . --config ../../.oxlintrc.json`, `npx vitest run`, `npx next build`.
 - Tests, modelled on `apps/site/components/systems/scene.test.tsx`: all steps render from the start; completed steps are navigable; future steps are visible but disabled; `aria-current` follows the active step; reduced motion removes movement.
 
 ## Open questions

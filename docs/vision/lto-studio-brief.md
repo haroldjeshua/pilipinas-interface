@@ -1,5 +1,9 @@
 # LTO — Systems Design Studio brief
 
+> **Historical, not implemented.** Only `op-ph` is active; LTO is a coming-soon
+> gallery entry with no route (`apps/site/lib/systems/index.ts`). See
+> `docs/backlogs/systems-architecture.md`.
+
 Status: Stage D implementation, 2026-12-01. Independent concept; not an official
 LTO product, redesign, endorsement, or affiliation.
 

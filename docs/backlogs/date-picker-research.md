@@ -1,6 +1,6 @@
 # Date Picker: research and decision
 
-Status: **decided, in build.** This note records why the component takes its current shape.
+Status: **decided, implemented.** This note records why the component takes its current shape.
 
 ## Question
 
@@ -26,4 +26,4 @@ The demo keeps the locale explicit (`fil-PH` or `en-PH`) and provides Filipino p
 - No time picker. A date picker must not imply a precise time.
 - Missing is not zero: an unselected date shows a prompt, never today's date.
 - The calendar keeps the base surface and focus ring. It does not introduce a new accent or status hue.
-- Keyboard and screen-reader behavior come from `react-day-picker`; do not add a second focus model.
+- Keyboard and screen-reader behavior come from `@daypicker/react`; do not add a second focus model.

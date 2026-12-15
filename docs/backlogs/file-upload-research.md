@@ -1,6 +1,6 @@
 # File Upload: research and decision
 
-Status: **decided, in build.**
+Status: **decided, implemented.**
 
 ## Question
 

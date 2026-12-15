@@ -1,6 +1,6 @@
 # Sheet: interaction and motion contract
 
-Status: **decided, in build.** This is the gate recorded in the master context before a Sheet component may ship.
+Status: **decided, implemented.** This was the gate recorded in the master context before a Sheet component could ship.
 
 ## Purpose
 
