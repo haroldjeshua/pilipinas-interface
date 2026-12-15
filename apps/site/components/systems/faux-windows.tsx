@@ -19,20 +19,23 @@ function Window({
   return (
     <div
       aria-hidden
-      className={`mx-auto flex w-64 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-surface-4 ${className ?? ""}`}
+      // Nudged down from center so the tile reads as a ground the panel sits
+      // on, heavier at the foot — the reference's bleed, without cropping
+      // panel content at small tile sizes.
+      className={`flex w-[76%] max-w-[340px] translate-y-[6%] flex-col overflow-hidden rounded-lg border border-border bg-card shadow-surface-4 ${className ?? ""}`}
     >
       {/* Title bar: three quiet dots + centered rounded title pill */}
-      <div className="flex h-6 shrink-0 items-center justify-between border-b border-border bg-surface-2 px-2">
+      <div className="flex h-7 shrink-0 items-center justify-between border-b border-border bg-surface-2 px-2.5">
         <div className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-muted-foreground" />
           <span className="size-2 rounded-full bg-muted-foreground" />
         </div>
-        <span className="rounded-full bg-active px-2 py-0.5 text-[9px] font-medium leading-3 text-muted-foreground">
+        <span className="rounded-full bg-active px-2 py-1 text-[10px] font-medium leading-3 text-muted-foreground">
           {title}
         </span>
         <span className="w-7" />
       </div>
-      <div className="flex flex-1 flex-col gap-1.5 p-3">{children}</div>
+      <div className="flex flex-1 flex-col gap-2 px-4 pt-4 pb-7">{children}</div>
     </div>
   );
 }
@@ -52,7 +55,7 @@ const WINDOWS: Record<string, ReactNode> = {
       ].map(([label, active]) => (
         <div
           key={label as string}
-          className={`-mx-1.5 flex items-center justify-between gap-2 rounded px-1.5 py-1 ${active ? "bg-active" : ""}`}
+          className={`-mx-2.5 flex items-center justify-between gap-2 rounded px-2.5 py-1 ${active ? "bg-active" : ""}`}
         >
           <span className={`text-[10px] leading-tight ${active ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
             {label as string}
@@ -120,7 +123,7 @@ const WINDOWS: Record<string, ReactNode> = {
         ["Announcements", "02"],
         ["Issuances", "03"],
       ].map(([label, n]) => (
-        <div key={n as string} className="-mx-1.5 flex items-center justify-between gap-2 border-t border-border px-1.5 py-1">
+        <div key={n as string} className="-mx-2.5 flex items-center justify-between gap-2 border-t border-border px-2.5 py-1">
           <span className="text-[9px] font-medium leading-tight text-foreground">{label as string}</span>
           <span className="font-mono text-[8px] text-muted-foreground">{n as string}</span>
         </div>
@@ -184,7 +187,7 @@ const WINDOWS: Record<string, ReactNode> = {
  */
 export function FauxWindow({ slug }: { slug: string }) {
   return (
-    <div className="relative flex h-full items-center justify-center overflow-hidden pb-6 pt-3">
+    <div className="relative flex h-full items-center justify-center overflow-hidden">
       {WINDOWS[slug] ?? WINDOWS["pilipinas-gov"]}
     </div>
   );
