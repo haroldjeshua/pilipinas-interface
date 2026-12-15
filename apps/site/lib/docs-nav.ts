@@ -27,6 +27,8 @@ export const FOUNDATION_ITEMS = [
   { label: "Typography", slug: "typography" },
   { label: "Icons", slug: "icons" },
   { label: "Layout & Spacing", slug: "layout" },
+  { label: "Radius", slug: "radius" },
+  { label: "Shadows", slug: "shadows" },
   { label: "States & Feedback", slug: "states" },
   { label: "Motion & Transitions", slug: "motion" },
   { label: "Expressions", slug: "expressions" },
@@ -98,6 +100,8 @@ export const DOCS_GROUPS: readonly NavGroup[] = [
     items: [
       { label: "Resources", href: "/docs/resources" },
       { label: "Registry", href: "/docs/registry" },
+      { label: "Skills", href: "/docs/resources/skills" },
+      { label: "MCP", href: "/docs/resources/mcp" },
     ],
   },
 ];
