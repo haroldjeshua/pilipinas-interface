@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Fragment, type CSSProperties } from "react";
 import { DocsArticle } from "@/components/docs-article";
-import { cn } from "@/lib/utils";
 import { TypeLab } from "./type-lab";
-import { TypeSetSwitcher, type TypeSet } from "./type-set-switcher";
+import { TypeSetProvider, TypeSetSwitcher, type TypeSet } from "./type-set-switcher";
+import { Hierarchy } from "./hierarchy";
 import { specimenFontVariables } from "./fonts";
 
 export const metadata: Metadata = {
@@ -64,129 +63,6 @@ const TYPE_SETS: TypeSet[] = [
   },
 ];
 
-interface HierarchyRow {
-  group: string;
-  role: string;
-  font: string;
-  css: string;
-  weight: number;
-  opsz: number;
-  token: string;
-  px: string;
-  sample: string;
-  /** Size/leading overrides for the hero Display step, which sits outside the token ladder. */
-  size?: string;
-  leading?: string;
-}
-
-const HIERARCHY: HierarchyRow[] = [
-  {
-    group: "Display",
-    role: "Display",
-    font: "Timeless Serif",
-    css: "var(--font-timeless-serif)",
-    weight: 500,
-    opsz: 25,
-    token: "font-display · hero step",
-    px: "40 / 42 · sm 52 / 55",
-    sample: "Pilipinas Interface",
-    size: "clamp(40px, 5vw, 52px)",
-    leading: "1.06",
-  },
-  {
-    group: "Headings",
-    role: "Heading 1",
-    font: "Timeless Serif",
-    css: "var(--font-timeless-serif)",
-    weight: 700,
-    opsz: 25,
-    token: "--fs-display / --lh-display",
-    px: "28 / 34 · compact 24 / 30",
-    sample: "Malinaw na serbisyo, para sa lahat",
-  },
-  {
-    group: "Headings",
-    role: "Heading 2",
-    font: "Timeless Sans",
-    css: "var(--font-timeless-sans)",
-    weight: 550,
-    opsz: 18,
-    token: "--fs-title / --lh-title",
-    px: "16 / 22 · compact 15 / 20",
-    sample: "Where to begin",
-  },
-  {
-    group: "Headings",
-    role: "Heading 3",
-    font: "Timeless Sans",
-    css: "var(--font-timeless-sans)",
-    weight: 550,
-    opsz: 18,
-    token: "--fs-subtitle / --lh-subtitle",
-    px: "14 / 20 · compact 13 / 18",
-    sample: "Choose a region to continue",
-  },
-  {
-    group: "Body and interface",
-    role: "Body",
-    font: "Timeless Sans",
-    css: "var(--font-timeless-sans)",
-    weight: 400,
-    opsz: 14,
-    token: "--fs-body / --lh-body",
-    px: "13 / 20 · compact 12 / 18",
-    sample: "Your reference number is valid for thirty days. Bring one valid ID when you claim it.",
-  },
-  {
-    group: "Body and interface",
-    role: "Caption",
-    font: "Timeless Sans",
-    css: "var(--font-timeless-sans)",
-    weight: 400,
-    opsz: 14,
-    token: "--fs-caption / --lh-caption",
-    px: "12 / 16 · compact 11 / 14",
-    sample: "Updated 19 Nov 2026 · PSA",
-  },
-  {
-    group: "Code",
-    role: "Code",
-    font: "Geist Mono",
-    css: "var(--font-geist-mono)",
-    weight: 500,
-    opsz: 14,
-    token: "--fs-micro / --lh-micro",
-    px: "11 / 14 · compact 10 / 12",
-    sample: "4821 0093 7716 2210",
-  },
-];
-
-function Sample({ row }: { row: HierarchyRow }) {
-  const style: CSSProperties = {
-    fontFamily: row.css,
-    fontSize: row.size ?? `var(${row.token.split(" / ")[0]})`,
-    lineHeight: row.leading ?? `var(${row.token.split(" / ")[1]})`,
-    fontWeight: row.weight,
-    fontVariationSettings: `'wght' ${row.weight}, 'opsz' ${row.opsz}`,
-  };
-  const className = "m-0 min-w-0 break-words text-neutral-900 dark:text-neutral-50";
-  switch (row.role) {
-    case "Display":
-    case "Heading 1":
-      return <h1 className={cn(className, "text-balance")} style={style}>{row.sample}</h1>;
-    case "Heading 2":
-      return <h2 className={cn(className, "text-balance")} style={style}>{row.sample}</h2>;
-    case "Heading 3":
-      return <h3 className={cn(className, "text-balance")} style={style}>{row.sample}</h3>;
-    case "Caption":
-      return <small className={className} style={style}>{row.sample}</small>;
-    case "Code":
-      return <code className={cn(className, "tabular-nums")} style={style}>{row.sample}</code>;
-    default:
-      return <p className={cn(className, "text-pretty")} style={style}>{row.sample}</p>;
-  }
-}
-
 export default function TypographyPage() {
   return (
     <div className={specimenFontVariables}>
@@ -202,51 +78,27 @@ export default function TypographyPage() {
           preferences. Each face can be copied into a project by its own
           license.
         </p>
-        <TypeSetSwitcher sets={TYPE_SETS} />
+        <TypeSetProvider sets={TYPE_SETS}>
+          <TypeSetSwitcher />
 
-        <h2 id="try-it">Try it</h2>
-        <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-          Switch face, size and weight, or type your own string. Sizes resolve through the live type
-          tokens, so the specimen follows the site-wide text-size preference.
-        </p>
-        <TypeLab />
+          <h2 id="try-it">Try it</h2>
+          <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+            Switch face, size and weight, or type your own string. Sizes resolve through the live type
+            tokens, so the specimen follows the site-wide text-size preference.
+          </p>
+          <TypeLab />
 
-        <h2 id="hierarchy">Hierarchy</h2>
-        <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
-          Seven roles cover the scale: a hero display step for index pages, three heading levels
-          mapped to <code>h1</code>–<code>h3</code>, body and caption, and a mono code role. Each
-          ladder role has a compact step for dense screens. The hero display uses{" "}
-          <code>font-display</code> at 40px, rising to 52px on larger screens, as a deliberate
-          step outside the ladder.
-        </p>
-        <div
-          data-toc-ignore
-          className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800"
-        >
-          {HIERARCHY.map((row, index) => {
-            const firstInGroup = index === 0 || HIERARCHY[index - 1].group !== row.group;
-            return (
-              <Fragment key={row.role}>
-                {firstInGroup ? (
-                  <div className="border-b border-neutral-200 bg-neutral-50 px-5 py-2 dark:border-neutral-800 dark:bg-neutral-900/40">
-                    <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">{row.group}</p>
-                  </div>
-                ) : null}
-                <div className="grid gap-3 border-b border-neutral-200 p-5 last:border-b-0 dark:border-neutral-800 md:grid-cols-[190px_1fr] md:items-center md:gap-8">
-                  <div>
-                    <p className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{row.role}</p>
-                    <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
-                      {row.font} · wght {row.weight}
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] leading-4 text-neutral-400">{row.px}</p>
-                    <p className="mt-1 font-mono text-[9px] leading-4 text-neutral-400">{row.token}</p>
-                  </div>
-                  <Sample row={row} />
-                </div>
-              </Fragment>
-            );
-          })}
-        </div>
+          <h2 id="hierarchy">Hierarchy</h2>
+          <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+            Seven roles cover the scale: a hero display step for index pages, three heading levels
+            mapped to <code>h1</code>–<code>h3</code>, body and caption, and a mono code role. Each
+            ladder role has a compact step for dense screens. The hero display uses{" "}
+            <code>font-display</code> at 40px, rising to 52px on larger screens, as a deliberate
+            step outside the ladder. Sizes, leading and weights stay on this ladder for every set.
+            Only the faces follow the type set selected above.
+          </p>
+          <Hierarchy />
+        </TypeSetProvider>
 
         <h2 id="in-code">In code</h2>
         <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
