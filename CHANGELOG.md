@@ -28,6 +28,10 @@ pages.
 
 ### Added
 
+- Interaction tests for Combobox, Select, Calendar, Date Picker and Command
+  Menu (keyboard navigation, filtering, selection and dismissal), plus jsdom
+  polyfills for pointer capture, `ResizeObserver`, `matchMedia` and scrolling.
+  The suite grew from 6 files / 21 tests to 11 files / 28 tests.
 - `SECURITY.md`, `CODE_OF_CONDUCT.md` and a pull-request checklist.
 - `docs/backlogs/tooling-enhancement/` records the Phase 01 tooling audit,
   migration decision, UI SDK assessment and deferred Color Picker pilot.
