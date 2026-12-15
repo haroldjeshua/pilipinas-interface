@@ -4,7 +4,7 @@
 // Keyline stroke glyphs for every slot the components look up (see icon-context).
 // `icon-context.tsx` imports this map as its default, so the slots always
 // resolve; the exported map can also be passed to IconProvider to swap slots.
-// All 71 slots are resolved. Names describe roles, not the set's own glyph
+// All 73 slots are resolved. Names describe roles, not the set's own glyph
 // names, so a missing brand mark never becomes a fabricated icon.
 // ---------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ import {
   Inbox, PenLine, Scale, SkipForward, CornerDownRight, CornerDownLeft,
   PanelLeft, PanelRight, ChevronsUpDown, MoreHorizontal, MoreVertical,
   Calendar, Folder, SlidersHorizontal, Info, CircleAlert, File, Minus,
-  Maximize, Minimize, GripVertical, Tag, Filter, GitBranch, ArrowUpRight,
+  Maximize, Minimize, GripVertical, Tag, Filter, GitBranch, ArrowUpRight, Eye, EyeOff,
   type IconProps,
 } from "@keyline-icons/react";
 import type { IconComponent, IconComponentProps, IconName } from "@/lib/icon-context";
@@ -75,6 +75,8 @@ export const keylineIcons: Record<IconName, IconComponent> = {
   check: keyline(Check),
   "rotate-ccw": keyline(RotateCcw),
   play: keyline(Play),
+  eye: keyline(Eye),
+  "eye-off": keyline(EyeOff),
   pause: keyline(Pause),
   pipette: keyline(Pipette),
   home: keyline(Home),
