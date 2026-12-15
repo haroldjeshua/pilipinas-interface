@@ -13,7 +13,7 @@
 Million.js (github.com/aidenybai/million) is the React optimizing compiler, not an audit
 skill. The installed skill is `millionco/react-doctor` from the same author's org, which
 is a diagnostics tool. Its findings are advisory here; every fix still goes through
-`tsc`, `eslint`, `check:drift`, `vitest` and `next build`.
+`tsc`, `lint`, `check:drift`, `vitest` and `next build`.
 
 ## Applied fixes
 

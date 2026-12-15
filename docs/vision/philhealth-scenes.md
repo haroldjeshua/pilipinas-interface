@@ -1,5 +1,9 @@
 # PhilHealth scene proposal: Phase 4
 
+> **Historical, not implemented.** Only `op-ph` is active; PhilHealth is a
+> coming-soon gallery entry with no route (`apps/site/lib/systems/index.ts`).
+> See `docs/backlogs/systems-architecture.md`.
+
 Status: **Built.** The five moments below ship on `/systems/philhealth`, adapted from the Pilipinas scene foundation. The scene scope uses only the light values declared in `lib/systems/philhealth.ts`, including ward white as the stage in both appearances. No dark palette is invented. The template was confirmed in `systems-brief.md` before the build.
 
 ## Source

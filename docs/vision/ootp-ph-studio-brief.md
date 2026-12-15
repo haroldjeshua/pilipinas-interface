@@ -1,5 +1,9 @@
 # Systems Design Studio — OotP PH studio brief
 
+> **Historical, superseded 2026-12-13.** The slug `ootp-ph` was renamed to
+> `op-ph`; no `ootp-ph-*` route, theme or entry files remain. Current direction
+> is `docs/backlogs/systems-architecture.md`.
+
 Status: Stage B field study, 2026-11-29. Independent design exploration. Not
 commissioned by, affiliated with, endorsed by or an official redesign of the
 Office of the President. All prototype data must be labelled; no real

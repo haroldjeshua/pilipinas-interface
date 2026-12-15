@@ -1,5 +1,10 @@
 # Stage C proposal — OotP PH Systems entry and editorial patterns
 
+> **Historical, superseded 2026-12-13.** The slug `ootp-ph` was renamed to
+> `op-ph`; `/systems/ootp-ph`, `.system-theme-ootp-ph` and `ootp-ph-*` files no
+> longer exist. Current direction is `docs/backlogs/systems-architecture.md`;
+> the active entry is `/systems/op-ph`.
+
 Date: 2026-12-01
 Status: Implementation reference, reconciled 2026-12-01
 Scope: `/systems/ootp-ph`, its nested Foundations and Study routes, and local editorial pattern compositions. Shared Editorial components, LTO and other Systems are out of scope.
@@ -10,7 +15,7 @@ This is the durable reference point for Stage C. Earlier work proceeded on conve
 
 **Foundations.** `apps/site/app/globals.css` holds the semantic tokens, type ladder, surface scale, appearance themes and system theme scopes. System deltas stay scoped under `.system-theme-<slug>`; the base tokens are untouched. `.system-theme-ootp-ph` declares a light stage in both appearances. The Stage E review scoped the OotP dark remaps to `[data-scene-stage]` and recorded the exception in `docs/backlogs/lint-pilot.md`.
 
-**Components.** `apps/site/components/ui/` holds 36 registry items. The generator is `apps/site/scripts/build-registry.mjs`; artifacts under `apps/site/public/r/` are generated only. `lib/component-contracts.ts`, `lib/component-guidance.ts`, `lib/component-catalog.ts`, `lib/docs-nav.ts` and root `SKILL.md` form the convention chain. `npm run check:drift` compares all five with `registry.json`.
+**Components.** `apps/site/components/ui/` held 36 registry items at the time of this proposal; the current count is 37. The generator is `apps/site/scripts/build-registry.mjs`; artifacts under `apps/site/public/r/` are generated only. `lib/component-contracts.ts`, `lib/component-guidance.ts`, `lib/component-catalog.ts`, `lib/docs-nav.ts` and root `SKILL.md` form the convention chain. `npm run check:drift` compares all five with `registry.json`.
 
 **Systems.** `lib/systems/` holds one profile per entry and `SYSTEM_ORDER` sets reading order. `app/systems/page.tsx` renders the gallery through `components/systems/entry-grid.tsx`. Each entry now uses nested layouts: `(entry)` owns the flagship hero through `components/systems/system-entry-hero.tsx`; `foundations` and `study` own their shells and right rails. Page titles follow `{Page} · {System} · Pilipinas Interface`.
 

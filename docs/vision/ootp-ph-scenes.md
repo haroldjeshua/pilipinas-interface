@@ -1,5 +1,9 @@
 # OotP PH — five scenes
 
+> **Historical, superseded 2026-12-13.** The slug `ootp-ph` was renamed to
+> `op-ph`; no `ootp-ph-*` route, theme or entry files remain. Current direction
+> is `docs/backlogs/systems-architecture.md`.
+
 Status: Stage D implementation, 2026-11-29, refined after review. Independent
 design exploration; not an official Office of the President redesign. Field
 evidence and premise are in `docs/vision/ootp-ph-studio-brief.md`.
