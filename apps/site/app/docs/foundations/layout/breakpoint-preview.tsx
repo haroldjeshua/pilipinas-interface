@@ -36,7 +36,7 @@ export function BreakpointPreview() {
           ))}
         </div>
         <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-          {current.px}px
+          {current.px}px · {current.aspect}
         </span>
       </LabToolbar>
 
