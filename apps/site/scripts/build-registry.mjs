@@ -48,6 +48,7 @@ const SHARED_FILES = [
   { target: "hooks/use-merge-split.tsx", deps: ["motion"] },
   { target: "hooks/use-touch-primary.tsx" },
   { target: "hooks/use-keyboard-nav-gate.ts" },
+  { target: "hooks/use-popup-exit.ts" },
   { target: "components/fluid-hover-highlight.tsx" },
 ];
 

@@ -81,8 +81,8 @@ an allow list, and decide whether marker classes should be declared with
 Distribution: the warning set is repository-local. Registry and copyable-source
 consumers own their code and their own lint config; contract boundaries travel
 as the component docs and the typed contract module, not as a hidden package
-configuration. No package consumer exists today because `packages/*` has no
-tracked source.
+configuration. No package consumer exists today: the retired `packages/*`
+workspace glob was removed from `pnpm-workspace.yaml` on 2026-12-15.
 
 ## Recorded exception: OotP PH light stage
 
@@ -118,6 +118,20 @@ Two differences were found and handled:
    error requires fixing the source first, not silencing the rule.
 
 Known findings after migration: 107 warnings (the 105 design warnings above
-plus the two React Compiler findings). None fail CI; `--deny-warnings` and
-`--max-warnings` are deliberately not used. Verification: `pnpm lint` from the
-repo root, or `npx oxlint . --config ../../.oxlintrc.json` from `apps/site`.
+plus the two React Compiler findings). On 2026-12-15 the unused site-only file
+`components/home-collage.tsx` was deleted, removing three `no-restyle`
+warnings; the current count is **104 warnings / 0 errors**. None fail CI;
+`--deny-warnings` and `--max-warnings` are deliberately not used. Verification:
+`pnpm lint` from the repo root, or `npx oxlint . --config ../../.oxlintrc.json`
+from `apps/site`.
+
+## Recorded exception: marker classes
+
+`shadcn/no-unknown-classes` reports `sh-theme`, `sh-numbered`,
+`table-row-highlight` and `is-active`. These are marker classes, not utilities:
+`is-active` is consumed by the arbitrary variant
+`group-[.is-active]/row:text-foreground` in `components/ui/table.tsx`;
+`sh-theme` scopes Shiki CSS variables; `sh-numbered` and
+`table-row-highlight` have no in-repo CSS and appear intended for registry
+consumers. They remain advisory warnings. No rule is disabled and no marker
+was silently removed.
