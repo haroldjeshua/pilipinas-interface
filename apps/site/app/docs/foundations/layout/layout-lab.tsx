@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { LabChip, LabField, LabFrame, LabReadout, LabToolbar } from "@/components/docs-lab";
 import { usePreferences } from "@/lib/preferences-context";
 import { TEXT_SIZES, type TextSize } from "@/lib/preferences";
@@ -18,6 +19,12 @@ const MEASURES = [
   { value: "prose", label: "Prose", width: "68ch" },
   { value: "full", label: "Full", width: "100%" },
 ] as const;
+
+const MEASURE_CHIP: Record<(typeof MEASURES)[number]["value"], string> = {
+  field: "Field · 20ch",
+  prose: "Prose · 68ch",
+  full: "Full · 100%",
+};
 
 const SIZES: readonly {
   label: string;
@@ -71,7 +78,7 @@ export function LayoutLab() {
               selected={measure === item.value}
               onClick={() => setMeasure(item.value)}
             >
-              {item.label}
+              {MEASURE_CHIP[item.value]}
             </LabChip>
           ))}
         </LabField>
@@ -85,13 +92,25 @@ export function LayoutLab() {
             </span>
             <Badge color="emerald" variant="dot">Verified</Badge>
           </div>
-          <p
-            className="m-0 text-[13px] leading-6 text-neutral-600 dark:text-neutral-400"
-            style={{ maxWidth: width }}
-          >
-            Reference 2026-0271-8891. We are checking the documents you uploaded. This usually
-            takes a few days; you can close this page and return with the same reference.
-          </p>
+          {measure === "field" ? (
+            <div className="flex flex-col gap-1.5" style={{ maxWidth: width }}>
+              <span className="text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                Reference number
+              </span>
+              <Input aria-label="Reference number" defaultValue="2026-0271-8891" />
+              <p className="m-0 text-[11px] leading-4 text-neutral-500">
+                Found on your receipt. Enter it exactly as printed.
+              </p>
+            </div>
+          ) : (
+            <p
+              className="m-0 text-[13px] leading-6 text-neutral-600 dark:text-neutral-400"
+              style={{ maxWidth: width }}
+            >
+              Reference 2026-0271-8891. We are checking the documents you uploaded. This usually
+              takes a few days; you can close this page and return with the same reference.
+            </p>
+          )}
           <div className="flex flex-wrap gap-2 border-t border-neutral-200 pt-3 dark:border-neutral-800">
             <Button size="compact">View reference</Button>
             <Button size="compact" variant="tertiary">Save for later</Button>
@@ -124,7 +143,9 @@ export function LayoutLab() {
       <LabReadout>
         <span>--spacing: 0.25rem × {preferences.density} × {preferences.textSize}</span>
         <span>control: {preferences.density === "compact" ? 28 : 36}px</span>
-        <span>prose measure: {width}</span>
+        <span>
+          measure: {MEASURES.find((item) => item.value === measure)?.label} · {width}
+        </span>
       </LabReadout>
     </LabFrame>
   );
