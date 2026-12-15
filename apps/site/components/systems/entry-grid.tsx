@@ -44,9 +44,9 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
       animate="visible"
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } },
+        visible: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } },
       }}
-      className={cn("grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3", className)}
+      className={cn("grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3", className)}
     >
       {items.map((item) => {
         const status = item.status ? STATUS[item.status] : undefined;
@@ -56,7 +56,7 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
             <div
               aria-hidden
               style={item.background ? { background: item.background } : undefined}
-              className="relative aspect-[1.12] overflow-hidden rounded-2xl bg-surface-2 transition-transform duration-300 group-hover:scale-[1.01] group-focus-visible:scale-[1.01]"
+              className="relative aspect-[7/5] overflow-hidden rounded-2xl bg-surface-2 transition-transform duration-200 motion-safe:group-hover:scale-[1.01] motion-safe:group-focus-visible:scale-[1.01]"
             >
               {/* Disabled previews sit behind glass: blurred and muted, while
                   the status badge below stays crisp. Scale hides the blur fringe. */}
@@ -80,10 +80,12 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
                 </Badge>
               ) : null}
             </div>
-            <div className="mt-4 border-t border-border pt-3">
-              <p className="text-title font-medium text-foreground">{item.name}</p>
+            {/* Caption sits below the tile, outside any box: plain title and a
+                muted descriptor line, structured by whitespace alone. */}
+            <div className="mt-5">
+              <p className="text-title font-semibold text-foreground">{item.name}</p>
               {item.descriptor ? (
-                <p className="mt-1 font-mono text-caption text-muted-foreground">{item.descriptor}</p>
+                <p className="mt-1 text-body text-muted-foreground">{item.descriptor}</p>
               ) : null}
             </div>
           </>
@@ -92,7 +94,7 @@ export function EntryGrid({ items, className }: { items: EntryGridItem[]; classN
           <motion.li
             key={item.name}
             variants={{
-              hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+              hidden: { opacity: 0, y: reduceMotion ? 0 : 8 },
               visible: {
                 opacity: 1,
                 y: 0,
