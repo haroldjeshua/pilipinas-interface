@@ -135,8 +135,34 @@ export function TypeLab() {
         </span>
       </div>
 
+      <div className="border-b border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900/30 sm:p-7">
+        <p
+          lang="fil"
+          className="m-0 break-words text-neutral-900 transition-[font-size,letter-spacing,line-height] duration-150 ease-out dark:text-neutral-50"
+          style={{
+            fontFamily: family.css,
+            fontSize: `${size}px`,
+            lineHeight: leading,
+            letterSpacing: `${tracking}em`,
+            fontWeight: weight,
+            fontVariationSettings: `'wght' ${weight}${family.variation ? `, ${family.variation}` : ""}`,
+          }}
+        >
+          {text || "Type a specimen below."}
+        </p>
+      </div>
+
       <div className="grid gap-5 border-b border-neutral-200 p-4 dark:border-neutral-800 sm:p-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="flex flex-col gap-4">
+          <div>
+            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Specimen text</p>
+            <Input
+              aria-label="Specimen text"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              placeholder="Type a specimen…"
+            />
+          </div>
           <div>
             <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Face</p>
             <div className="flex flex-col gap-3">
@@ -173,12 +199,6 @@ export function TypeLab() {
               ))}
             </div>
           </div>
-          <Input
-            aria-label="Specimen text"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            placeholder="Type a specimen…"
-          />
         </div>
 
         <div className="flex flex-col gap-4 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
@@ -293,23 +313,6 @@ export function TypeLab() {
           </p>
           </div>
         </div>
-      </div>
-
-      <div className="bg-neutral-50 p-5 dark:bg-neutral-900/30 sm:p-7">
-        <p
-          lang="fil"
-          className="m-0 break-words text-neutral-900 transition-[font-size,letter-spacing,line-height] duration-150 ease-out dark:text-neutral-50"
-          style={{
-            fontFamily: family.css,
-            fontSize: `${size}px`,
-            lineHeight: leading,
-            letterSpacing: `${tracking}em`,
-            fontWeight: weight,
-            fontVariationSettings: `'wght' ${weight}${family.variation ? `, ${family.variation}` : ""}`,
-          }}
-        >
-          {text || "Type a specimen above."}
-        </p>
       </div>
     </div>
   );
