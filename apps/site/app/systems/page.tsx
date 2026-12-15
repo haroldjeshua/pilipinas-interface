@@ -30,8 +30,9 @@ const entries: EntryGridItem[] = SYSTEM_ORDER.map((system) => {
     status: SYSTEM_STATUS[system.slug],
     thumbnail: <FauxWindow slug={system.slug} />,
     // Temporary until each sector supplies a background image. Derived from the
-    // system's own declared ground and accent, never a generic palette.
-    background: `linear-gradient(135deg, ${system.skin.panelBg} 30%, ${system.skin.accent}2E 100%)`,
+    // system's own declared ground and accent, never a generic palette: the
+    // accent tints the top of the tile and settles to the panel ground below.
+    background: `linear-gradient(180deg, ${system.skin.accent}40 0%, ${system.skin.panelBg} 88%)`,
   };
 });
 
