@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
 
@@ -6,8 +7,162 @@ export const metadata: Metadata = {
   title: "Patterns",
 };
 
-const tileClass =
-  "group flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-700";
+/**
+ * Isometric document stages (layout test).
+ *
+ * Each pattern is a slanted interface sheet on its own tinted ground, cropped by
+ * the stage and fading at the foot like a screenshot pulled forward in space.
+ * The sheet is decorative dressing; the caption below carries the meaning.
+ *
+ * Hover is a pure screen-space lift: the sheet's tilt never changes, so its
+ * projected size stays identical at every frame and nothing reads as resizing
+ * or squishing. The floor shadow stays put and diffuses (lighter, softer) as
+ * the sheet rises off it.
+ */
+
+const SHEET =
+  "relative flex h-[460px] w-[340px] shrink-0 flex-col overflow-hidden rounded-[3px] bg-white text-neutral-900 ring-1 ring-black/[0.06] [translate:4%_7%] [transform:rotateX(54deg)_rotateZ(-38deg)] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_1px_2px_rgb(0_0_0/0.10),0_24px_48px_rgb(0_0_0/0.20),0_60px_120px_rgb(0_0_0/0.10)] motion-safe:group-hover:[transform:translateY(-8px)_rotateX(54deg)_rotateZ(-38deg)] motion-safe:group-focus-visible:[transform:translateY(-8px)_rotateX(54deg)_rotateZ(-38deg)]";
+
+const SHEET_INK =
+  "relative flex h-[460px] w-[340px] shrink-0 flex-col overflow-hidden rounded-[3px] bg-[#141414] text-[#F2F0EA] ring-1 ring-white/[0.08] [translate:4%_7%] [transform:rotateX(54deg)_rotateZ(-38deg)] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_1px_2px_rgb(0_0_0/0.20),0_24px_48px_rgb(0_0_0/0.35),0_60px_120px_rgb(0_0_0/0.18)] motion-safe:group-hover:[transform:translateY(-8px)_rotateX(54deg)_rotateZ(-38deg)] motion-safe:group-focus-visible:[transform:translateY(-8px)_rotateX(54deg)_rotateZ(-38deg)]";
+
+function Stage({ tint, children }: { tint: string; children: ReactNode }) {
+  return (
+    <div
+      aria-hidden
+      className={`relative h-72 overflow-hidden rounded-xl ring-1 ring-black/[0.04] sm:h-80 dark:ring-white/[0.06] ${tint}`}
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgb(255_255_255/0.55),transparent_62%)] dark:bg-[radial-gradient(120%_90%_at_50%_0%,rgb(255_255_255/0.06),transparent_62%)]" />
+      <div className="absolute inset-0 flex items-center justify-center [perspective:1400px] [perspective-origin:50%_38%]">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FloorShadow() {
+  return (
+    <div
+      aria-hidden
+      className="absolute left-1/2 top-[58%] h-24 w-[58%] -translate-x-1/2 rotate-[-38deg] rounded-[50%] bg-black/20 blur-2xl transition-[opacity,filter] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-70 group-focus-visible:opacity-70 motion-safe:group-hover:blur-3xl motion-safe:group-focus-visible:blur-3xl dark:bg-black/50"
+    />
+  );
+}
+
+function AddressSheet() {
+  const rows: [string, string, string][] = [
+    ["Rehiyon", "04", "CALABARZON"],
+    ["Lalawigan", "0412", "LAGUNA"],
+    ["Lungsod / Bayan", "041201", "SANTA CRUZ"],
+    ["Barangay", "041201012", "POBLACION II"],
+  ];
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Address record</p>
+        </div>
+        <span className="rounded-full bg-neutral-900 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-white">
+          PSGC
+        </span>
+      </header>
+
+      <div className="px-6 py-5">
+        <p className="m-0 font-mono text-[8px] leading-4 text-neutral-500">
+          Stored codes and read labels stay in separate columns.
+        </p>
+        <div className="mt-4 flex flex-col gap-3">
+          {rows.map(([label, code, value], i) => (
+            <div key={label} className={i === 2 ? "-mx-2 rounded-md bg-[#F2EEE3] p-2" : ""}>
+              <div className="flex items-baseline justify-between">
+                <span className="text-[8px] uppercase tracking-[0.12em] text-neutral-500">{label}</span>
+                <span className="font-mono text-[8px] tabular-nums text-neutral-500">{code}</span>
+              </div>
+              <p className="m-0 mt-0.5 text-[11px] font-medium text-neutral-800">{value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-auto border-t border-neutral-200 px-6 py-4">
+        <div className="flex justify-between font-mono text-[8px] text-neutral-500">
+          <span>RESOLVED</span>
+          <span>04 OF 04</span>
+        </div>
+        <p className="m-0 mt-1 font-mono text-[9px] tabular-nums text-neutral-700">041201012 · SANTA CRUZ</p>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
+
+function IdSheet() {
+  const rows: [string, string, "ok" | "check" | "muted"][] = [
+    ["SSS ID", "34-•••••••-•", "ok"],
+    ["Passport", "P••••••••", "ok"],
+    ["Driver's license", "N••-••-••••••", "check"],
+    ["UMID", "••••-••••••••-•", "muted"],
+  ];
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-white/10 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-white/50">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-[#F2F0EA]">Government ID</p>
+        </div>
+        <span className="rounded-full border border-white/15 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-white/60">
+          9 types
+        </span>
+      </header>
+
+      <div className="px-6 py-5">
+        <p className="m-0 font-mono text-[8px] leading-4 text-white/50">
+          Per-type inline validation, never a shared guess.
+        </p>
+        <div className="mt-4 flex flex-col gap-3">
+          {rows.map(([type, value, state]) => (
+            <div key={type} className="border-b border-white/10 pb-2.5 last:border-b-0">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[10px] font-medium text-white/75">{type}</span>
+                <span
+                  className={
+                    state === "check"
+                      ? "font-mono text-[8px] text-[#E8B34B]"
+                      : state === "ok"
+                        ? "font-mono text-[8px] text-[#8FC7A2]"
+                        : "font-mono text-[8px] text-white/50"
+                  }
+                >
+                  {state === "check" ? "CHECK DIGIT" : state === "ok" ? "VALID" : "EMPTY"}
+                </span>
+              </div>
+              <p className="m-0 mt-1 font-mono text-[10px] tracking-[0.04em] text-white/60">{value}</p>
+            </div>
+          ))}
+        </div>
+        <p className="m-0 mt-3 text-[8px] leading-[14px] text-[#E8B34B]/80">
+          Driver&rsquo;s license: 12 characters expected, 11 entered.
+        </p>
+      </div>
+
+      <div className="mt-auto flex items-end justify-between gap-4 border-t border-white/10 px-6 py-4">
+        <div>
+          <p className="m-0 font-mono text-[7px] uppercase tracking-[0.14em] text-white/50">Selected</p>
+          <p className="m-0 mt-1 font-mono text-[9px] tracking-[0.08em] text-white/70">N••-••-••••••</p>
+        </div>
+        <div className="flex h-8 items-end gap-[2px]">
+          {[4, 7, 3, 8, 5, 2, 7, 4, 6, 3, 8, 2, 5, 7, 3, 6].map((h, i) => (
+            <span key={i} className="w-[2px] bg-white/45" style={{ height: `${h * 10}%` }} />
+          ))}
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#141414] via-[#141414]/80 to-transparent" />
+    </>
+  );
+}
 
 export default function PatternsIndexPage() {
   return (
@@ -15,65 +170,71 @@ export default function PatternsIndexPage() {
       title="Patterns"
       lede="Components for problems Filipino interfaces keep re-solving. Research first, then a registry item, then these docs."
     >
-      <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2">
-        <Link href="/patterns/ph-address-input" className={tileClass} aria-label="Address and Location">
-          <div className="flex h-28 flex-col items-center justify-center gap-1">
-            {["Rehiyon", "Lalawigan", "Lungsod/Bayan", "Barangay"].map((label) => (
-              <div
-                key={label}
-                className="w-36 rounded-md border border-neutral-200 px-2 py-0.5 text-[10px] text-neutral-500 dark:border-neutral-700 dark:text-neutral-400"
-              >
-                {label}
-              </div>
-            ))}
+      <div className="not-typeset mt-8 flex items-baseline justify-between border-t border-border pt-3">
+        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Registry</p>
+        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">02 patterns</p>
+      </div>
+
+      <div className="not-typeset my-6 grid gap-10 sm:grid-cols-2">
+        <Link
+          href="/patterns/ph-address-input"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Address and Location"
+        >
+          <Stage tint="bg-[#EDE9E1] dark:bg-[#181715]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <AddressSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Address &amp; Location</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">01</span>
           </div>
-          <p className="mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
-            Address &amp; Location
-          </p>
-          <p className="mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
             PSGC cascade, optional local detail, and a clear split between stored codes and read labels.
           </p>
-          <p className="mt-3 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
-            @pilipinas/location-selector
-          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">@pilipinas/location-selector</p>
         </Link>
 
-        <Link href="/patterns/government-id-input" className={tileClass} aria-label="Government ID Input">
-          <div className="flex h-28 flex-col items-center justify-center gap-2 px-4">
-            {[
-              { t: "SSS ID", d: "●●-●●●●●●●-●" },
-              { t: "Passport", d: "P●●●●●●●●●" },
-              { t: "Driver's License", d: "●●●●-●●-●●●●●●" },
-            ].map(({ t, d }) => (
-              <div key={t} className="flex w-40 items-center justify-between gap-2 border-b border-neutral-200 pb-1 last:border-b-0 dark:border-neutral-800">
-                <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-300">{t}</span>
-                <span className="font-mono text-[10px] text-neutral-400">{d}</span>
-              </div>
-            ))}
+        <Link
+          href="/patterns/government-id-input"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Government ID Input"
+        >
+          <Stage tint="bg-[#E5E6E8] dark:bg-[#141414]">
+            <FloorShadow />
+            <div className={SHEET_INK}>
+              <IdSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Government ID Input</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">02</span>
           </div>
-          <p className="mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
-            Government ID Input
-          </p>
-          <p className="mt-0.5 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
             Nine PH IDs with per-type inline validation. UMID, PhilHealth, DFA, LTO and more.
           </p>
-          <p className="mt-3 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
-            @pilipinas/government-id-input
-          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">@pilipinas/government-id-input</p>
         </Link>
       </div>
 
       <h2>Next up</h2>
-      <div className="not-typeset my-4 grid gap-2 sm:grid-cols-2">
+      <div className="not-typeset my-4 divide-y divide-border border-y border-border">
         {[
           { title: "Multilingual Tagalog / English labels", note: "Parallel labels without doubling cognitive load." },
           { title: "Multi-step service flow", note: "Application wizard with resume, draft and a review gate." },
           { title: "Offline capture and resume", note: "Saving a resolved cascade on low-bandwidth or shared devices." },
           { title: "Receipt with reference number", note: "A confirmation number sized for reading aloud at a counter." },
-        ].map(({ title, note }) => (
-          <div key={title} className="rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900/30">
-            <p className="text-[12px] font-semibold text-neutral-700 dark:text-neutral-200">{title}</p>
-            <p className="mt-1 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">{note}</p>
+        ].map(({ title, note }, i) => (
+          <div key={title} className="flex gap-4 py-3">
+            <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+              {String(i + 3).padStart(2, "0")}
+            </span>
+            <div className="min-w-0">
+              <p className="m-0 text-[12px] font-semibold text-foreground">{title}</p>
+              <p className="m-0 mt-0.5 text-[11px] leading-4 text-muted-foreground">{note}</p>
+            </div>
           </div>
         ))}
       </div>
