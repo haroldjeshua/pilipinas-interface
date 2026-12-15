@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DocsArticle } from "@/components/docs-article";
+import { CurveLab } from "./curve-lab";
 import { MotionTokens } from "./motion-tokens";
 import { MotionBehaviors } from "./motion-behaviors";
 import { MotionLab } from "./motion-lab";
@@ -31,6 +32,15 @@ export default function MotionPage() {
           </div>
         ))}
       </div>
+
+      <h2 id="curves">Curves</h2>
+      <p>
+        Three springs cover almost everything. Hover or focus a curve and its dot travels the
+        response. Select one to see its token values and a position preview on the same clock.
+        Curves are traced from each tier&apos;s duration and bounce using Motion&apos;s own spring
+        resolution, so the shape on screen is the shape components ship.
+      </p>
+      <CurveLab />
 
       <h2 id="tokens">Timing tokens</h2>
       <p>
