@@ -1,10 +1,12 @@
 import { Children, type ReactNode } from "react";
 import { DocsArticle } from "@/components/docs-article";
 import { CopyBlock, InstallCommand } from "@/components/copy-button";
+import { PageContextCopy } from "@/components/page-context-copy";
 import { CodeBlock } from "@/components/ui/code-block";
 import { COMPONENT_DOCS } from "@/lib/component-catalog";
 import { COMPONENT_GUIDANCE } from "@/lib/component-guidance";
 import { COMPONENT_CONTRACTS } from "@/lib/component-contracts";
+import { componentContextPayload } from "@/lib/page-context";
 
 /** The first child of a component page is its live preview. Everything after
  *  it stays as the written documentation. Keeping this split here means each
@@ -81,6 +83,19 @@ export function ComponentArticle({
   const contract = COMPONENT_CONTRACTS[slug];
   const [preview, ...rest] = Children.toArray(children);
 
+  const componentContext = componentContextPayload({
+    title: entry.title,
+    install: entry.install,
+    code: entry.code,
+    usage: guidance?.usage,
+    doText: guidance?.do,
+    dontText: guidance?.dont,
+    mayChange: contract?.consumerMayOverride,
+    componentOwns: contract?.controlled,
+    contractNote: contract?.note,
+    docsPath: `/docs/components/${slug}`,
+  });
+
   return (
     <DocsArticle
       kicker="Components"
@@ -102,8 +117,12 @@ export function ComponentArticle({
             <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
               For your coding agent
             </p>
-            <div className="mt-2">
-              <CopyBlock text={entry.brief} label="Copy prompt" />
+            <p className="mt-1.5 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
+              Copy page or component context for a builder agent.
+            </p>
+            <div className="mt-2 flex flex-col gap-2">
+              <PageContextCopy extra={componentContext} />
+              <CopyBlock text={componentContext} label="Copy component context" className="w-full" />
             </div>
           </div>
         </>

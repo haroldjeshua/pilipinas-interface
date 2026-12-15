@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { SegmentedControl } from "@/components/segmented-control";
 
 export interface TypeSetFace {
@@ -69,9 +69,39 @@ function FamilySpecimen({ face }: { face: TypeSetFace }) {
   );
 }
 
-export function TypeSetSwitcher({ sets }: { sets: TypeSet[] }) {
-  const [active, setActive] = useState(0);
-  const set = sets[active];
+interface TypeSetContextValue {
+  sets: TypeSet[];
+  set: TypeSet;
+  setActiveByName: (name: string) => void;
+}
+
+const TypeSetContext = createContext<TypeSetContextValue | null>(null);
+
+export function useTypeSet(): TypeSetContextValue {
+  const ctx = useContext(TypeSetContext);
+  if (!ctx) throw new Error("useTypeSet must be inside <TypeSetProvider>");
+  return ctx;
+}
+
+/** Owns the page's type-set selection so the switcher above and the
+ *  Hierarchy below it always render the same set. Defaults to Editorial,
+ *  the site default. */
+export function TypeSetProvider({ sets, children }: { sets: TypeSet[]; children: ReactNode }) {
+  const [active, setActive] = useState(() => {
+    const editorial = sets.findIndex((item) => item.name === "Editorial");
+    return editorial >= 0 ? editorial : 0;
+  });
+  const value: TypeSetContextValue = {
+    sets,
+    set: sets[active],
+    setActiveByName: (name) =>
+      setActive(Math.max(0, sets.findIndex((item) => item.name === name))),
+  };
+  return <TypeSetContext.Provider value={value}>{children}</TypeSetContext.Provider>;
+}
+
+export function TypeSetSwitcher() {
+  const { sets, set, setActiveByName } = useTypeSet();
 
   return (
     <div className="not-typeset my-5">
@@ -79,7 +109,7 @@ export function TypeSetSwitcher({ sets }: { sets: TypeSet[] }) {
         label="Type sets"
         options={sets.map((item) => ({ value: item.name, label: item.name }))}
         value={set.name}
-        onChange={(value) => setActive(Math.max(0, sets.findIndex((item) => item.name === value)))}
+        onChange={setActiveByName}
       />
       <div className="mt-4">
         <p className="mb-3 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">

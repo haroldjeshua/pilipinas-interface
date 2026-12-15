@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CopyButton } from "@/components/copy-button";
+import { installPayload } from "@/lib/page-context";
 import { SystemTheme } from "@/components/systems/system-theme";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -120,7 +121,7 @@ export function HowItWorks() {
                 <code className="min-w-0 flex-1 whitespace-normal break-all font-mono text-[10px] leading-4 text-muted-foreground">
                   {INSTALL}
                 </code>
-                <CopyButton value={INSTALL} label="Copy install command" />
+                <CopyButton value={installPayload(INSTALL)} label="Copy install instructions" />
               </div>
             </div>
           </div>

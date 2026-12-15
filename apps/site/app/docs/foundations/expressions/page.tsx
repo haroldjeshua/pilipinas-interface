@@ -41,7 +41,7 @@ export default function ExpressionsPage() {
       <p>
         Twelve studies read their own ground, ink and accent; nine sector overlays re-file brand
         and status while leaving surfaces, type and motion alone. Filter the studies, copy a swatch,
-        or switch one specimen variant across every sector card at once. Every preview scopes
+        or select a sector to dress one working surface in its tokens. Every preview scopes
         variables to its own subtree, the same contract a System would use.
       </p>
       <ExpressionGallery />
@@ -93,10 +93,10 @@ export default function ExpressionsPage() {
       <h2 id="sector-themes">Sector studies</h2>
       <p>
         Healthcare, agriculture and education were the first overlays. The master context also named
-        disaster response, tourism, transportation, culture and social protection; the gallery now
-        shows those alongside tourism, an LTO renewal direction and a DOST research direction. Each
-        re-files brand, status and focus tokens and leaves surfaces, type and motion alone. Switch
-        the specimen variant to see one empty condition across every domain; all are reference only.
+        disaster response, tourism, transportation, culture and social protection. Select a sector
+        to see one working surface dressed in its tokens: a clinic visit, a harvest delivery, a
+        renewal checklist. Each overlay re-files brand, status and focus tokens and leaves surfaces,
+        type and motion alone. All are reference only; none ships as tokens.
       </p>
 
       <h2 id="custom-themes">Building one</h2>

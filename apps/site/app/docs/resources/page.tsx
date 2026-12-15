@@ -19,6 +19,12 @@ export default function ResourcesPage() {
         <li><Link href="/docs/foundations/get-started">Get started</Link>: register the namespace, install your first component.</li>
       </ul>
 
+      <h2>For agents</h2>
+      <ul>
+        <li><Link href="/docs/resources/skills">Skills</Link>: the <code>SKILL.md</code> in the repo root that teaches builder agents the install pattern, the item map and the fixed rules.</li>
+        <li><Link href="/docs/resources/mcp">MCP</Link>: under evaluation. No first-party server exists, and the standing decision is behavioral reference over runtime dependency.</li>
+      </ul>
+
       <h2>Project</h2>
       <ul>
         <li>
