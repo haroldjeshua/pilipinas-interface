@@ -3,13 +3,13 @@
 import { useState, type CSSProperties } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EmptyState, type EmptyStateVariant } from "@/components/ui/empty-state";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { SegmentedControl } from "@/components/segmented-control";
+import { spring } from "@/lib/springs";
 import { LabChip, LabFrame, LabReadout, LabToolbar } from "@/components/docs-lab";
 import { contrastRatio, formatRatio, inkOn } from "@/lib/color-contrast";
-import type { IconName } from "@/lib/icon-context";
+import { useIcons, type IconName } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
 
 type View = "themes" | "sector" | "guide";
@@ -114,7 +114,7 @@ interface SectorStudy {
   fill: string;
   roles: readonly string[];
   icon: IconName;
-  empty: { title: string; description: string; action: string };
+  scene: { status: string; title: string; rows: readonly { label: string; value: string }[]; action: string; foot: string };
 }
 
 // The sectors already named in the theme phase notes and system briefs, plus
@@ -124,59 +124,57 @@ export const SECTORS: SectorStudy[] = [
     name: "Healthcare", descriptor: "Clinics & records", note: "Clinical calm, high legibility.",
     brand: "oklch(0.55 0.10 185)", ink: "oklch(0.50 0.12 200)", fill: "oklch(0.953 0.050 181)",
     roles: ["Info status", "Official trust", "Focus ring"], icon: "heart",
-    empty: { title: "No appointments today", description: "Book a check-up and it will appear here.", action: "Find a clinic" },
+    scene: { status: "Booked", title: "Next appointment", rows: [{ label: "Clinic", value: "Rizal Provincial Clinic" }, { label: "When", value: "Fri, Dec 18 · 9:40 AM" }, { label: "Reference", value: "HC-2026-1187" }], action: "Confirm visit", foot: "Bring PhilHealth ID" },
   },
   {
     name: "Agriculture", descriptor: "Farm & harvest", note: "Warm earth, harvest green.",
     brand: "oklch(0.54 0.19 150)", ink: "oklch(0.45 0.12 150)", fill: "oklch(0.982 0.018 156)",
     roles: ["Success status", "Gold ramp"], icon: "folder",
-    empty: { title: "No harvest records yet", description: "Log a delivery and the lot will show here.", action: "Record delivery" },
+    scene: { status: "Delivered", title: "Copra delivery · Lot 44", rows: [{ label: "Buyer", value: "Lucena Coconut Traders" }, { label: "Weight", value: "1,240 kg" }, { label: "Amount", value: "₱18,600.00" }], action: "Record delivery", foot: "Paid · Dec 12" },
   },
   {
     name: "Education", descriptor: "Schools & enrollment", note: "Warm amber, energetic but readable.",
     brand: "oklch(0.58 0.16 58)", ink: "oklch(0.50 0.14 70)", fill: "oklch(0.987 0.021 95)",
     roles: ["Info status", "Official trust", "Focus ring"], icon: "users",
-    empty: { title: "No enrollees yet", description: "Open enrollment to start accepting applications.", action: "Open enrollment" },
+    scene: { status: "Enrolled", title: "Enrollment · Grade 7", rows: [{ label: "School", value: "San Roque National High School" }, { label: "Section", value: "Section B" }, { label: "Learner ref", value: "LRN 1042-2210-5518" }], action: "View requirements", foot: "Classes open Jun 15" },
   },
   {
     name: "Tourism", descriptor: "Places & travel", note: "Coastal blue, wayfinding clarity.",
     brand: "oklch(0.55 0.12 230)", ink: "oklch(0.32 0.08 250)", fill: "oklch(0.975 0.020 225)",
     roles: ["Info status", "Place accents", "Focus ring"], icon: "globe",
-    empty: { title: "No destinations saved", description: "Save a place and it will appear in your list.", action: "Explore places" },
+    scene: { status: "Open", title: "Coron island hopping", rows: [{ label: "Departs", value: "Bancuang wharf · 7:30 AM" }, { label: "Duration", value: "Full day · 5 stops" }, { label: "Coast guard", value: "Clear to sail" }], action: "Save place", foot: "4.9 · 2,318 reviews" },
   },
   {
     name: "Transport · LTO", descriptor: "Road & renewal", note: "Signal amber on a calm working ground.",
     brand: "oklch(0.57 0.14 80)", ink: "oklch(0.32 0.05 250)", fill: "oklch(0.975 0.015 90)",
     roles: ["Step marker", "Checklist trust", "Focus ring"], icon: "file",
-    empty: { title: "No renewals due", description: "Requirements appear here when a renewal is near.", action: "Check requirements" },
+    scene: { status: "Due soon", title: "Vehicle registration", rows: [{ label: "Plate", value: "NBA 2041" }, { label: "Due", value: "Jul 31, 2026" }, { label: "Amount", value: "₱390.00" }], action: "Renew online", foot: "Surcharge ₱500 after deadline" },
   },
   {
     name: "Science · DOST", descriptor: "Research & grants", note: "Focused indigo for evidence-heavy work.",
     brand: "oklch(0.55 0.14 265)", ink: "oklch(0.30 0.08 270)", fill: "oklch(0.970 0.015 265)",
     roles: ["Info status", "Verified trust", "Focus ring"], icon: "lightbulb",
-    empty: { title: "No proposals yet", description: "Start a proposal to see it in your workspace.", action: "New proposal" },
+    scene: { status: "In review", title: "Proposal · Flood sensor array", rows: [{ label: "Track", value: "Engineering research" }, { label: "Budget", value: "₱1.2M requested" }, { label: "Submitted", value: "Nov 28, 2026" }], action: "Track proposal", foot: "Ref DOST-2026-0441" },
   },
   {
     name: "Disaster response", descriptor: "Advisories & alerts", note: "Urgent red held to a short signal.",
     brand: "oklch(0.58 0.18 30)", ink: "oklch(0.35 0.10 25)", fill: "oklch(0.975 0.015 40)",
     roles: ["Advisory scale", "Warning status", "Focus ring"], icon: "bell",
-    empty: { title: "No active advisories", description: "Set up alerts and we will notify you here.", action: "Set up alerts" },
+    scene: { status: "Advisory", title: "Typhoon signal advisory", rows: [{ label: "Area", value: "Quezon Province" }, { label: "Wind", value: "85 km/h gusts" }, { label: "Issued", value: "Dec 16 · 6:00 AM" }], action: "Set up alerts", foot: "PAGASA bulletin 7" },
   },
   {
     name: "Culture & heritage", descriptor: "Archives & records", note: "Ochre, paper, a quiet curatorial voice.",
     brand: "oklch(0.55 0.12 60)", ink: "oklch(0.32 0.06 55)", fill: "oklch(0.975 0.018 85)",
     roles: ["Reference ink", "Trust marker", "Focus ring"], icon: "palette",
-    empty: { title: "No archive records", description: "Contribute a record to start this collection.", action: "Add a record" },
+    scene: { status: "Archived", title: "Archive record · Kudyapi", rows: [{ label: "Type", value: "Instrument · Maguindanaon" }, { label: "Donor", value: "Cultural Center collection" }, { label: "ID", value: "NCCA-2026-0093" }], action: "Add a record", foot: "Digitized · 4K scan" },
   },
   {
     name: "Social protection", descriptor: "Programs & claims", note: "Marigold dignity, harvest-sage confirmation.",
     brand: "oklch(0.58 0.17 45)", ink: "oklch(0.30 0.05 80)", fill: "oklch(0.980 0.010 85)",
     roles: ["Entitlement trust", "Confirmed state", "Focus ring"], icon: "users",
-    empty: { title: "No applications yet", description: "Start a claim and it will appear here.", action: "Start application" },
+    scene: { status: "Scheduled", title: "4Ps health grant", rows: [{ label: "Amount", value: "₱750.00" }, { label: "Release", value: "Dec 8 · week 1" }, { label: "Venue", value: "Barangay Rizal hall, Quezon City" }], action: "See schedule", foot: "Bring 4Ps ID" },
   },
 ] as const;
-
-const VARIANTS: EmptyStateVariant[] = ["illustration", "spot", "tiles", "badge", "preview", "icon", "text"];
 
 function copy(text: string) {
   try {
@@ -281,109 +279,155 @@ function sectorScope(area: SectorStudy): CSSProperties {
   } as CSSProperties;
 }
 
-function sectorSpecimen(area: SectorStudy, variant: EmptyStateVariant, size: "page" | "card") {
-  const contrast = formatRatio(contrastRatio(area.ink, area.fill));
-  return { area, variant, size, contrast };
+/** One staged working surface per sector: a believable slice of the real
+ *  product (a clinic visit, a harvest delivery, a renewal) dressed only in
+ *  the sector's scoped tokens. Real words on the subject, hairlines between
+ *  data rows, one brand action. Selection crossfades on the shared spring. */
+function SectorScene({ sector }: { sector: SectorStudy }) {
+  const icons = useIcons();
+  const Icon = icons[sector.icon];
+  const { scene } = sector;
+  const line = `color-mix(in oklab, ${sector.ink} 14%, transparent)`;
+  return (
+    <div
+      className="rounded-xl border p-4 shadow-[var(--shadow-2)] sm:p-5"
+      style={{ ...sectorScope(sector), borderColor: `color-mix(in oklab, ${sector.ink} 18%, transparent)` }}
+    >
+      <div
+        className="rounded-lg border bg-white/70 p-4 shadow-[var(--shadow-1)]"
+        style={{ borderColor: line }}
+      >
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg"
+            style={{ background: `color-mix(in oklab, ${sector.brand} 16%, transparent)`, color: sector.ink }}
+          >
+            <Icon size={18} strokeWidth={2} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="m-0 truncate text-[13px] font-semibold">{sector.name}</p>
+            <p className="m-0 text-[10px] uppercase tracking-[0.1em] opacity-60">{sector.descriptor}</p>
+          </div>
+          <span
+            className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium"
+            style={{ background: `color-mix(in oklab, ${sector.brand} 16%, transparent)`, color: sector.ink }}
+          >
+            {scene.status}
+          </span>
+        </div>
+
+        <p className="m-0 mt-4 text-[15px] font-semibold">{scene.title}</p>
+        <div className="mt-1">
+          {scene.rows.map((row) => (
+            <div
+              key={row.label}
+              className="flex items-baseline justify-between gap-4 border-b py-2 last:border-b-0"
+              style={{ borderColor: line }}
+            >
+              <span className="text-[11px] opacity-60">{row.label}</span>
+              <span className="text-right text-[12px] font-medium tabular-nums">{row.value}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <Button size="compact" variant="brand">
+            {scene.action}
+          </Button>
+          <span className="font-mono text-[9px] opacity-60">{scene.foot}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-/** The sector gallery follows the Empty State demo: one shared variant
- *  switched at the top, then real specimens across several domains that all
- *  change together. Each card is a concrete empty condition, not a swatch. */
-function SectorSpecimens() {
-  const [variant, setVariant] = useState<EmptyStateVariant>("illustration");
+/** Sector stills follow the Themes lab pattern above: a list on the left,
+ *  one staged surface on the right. The list item carries the sector's own
+ *  three colours so the choice reads before anything is selected. */
+function SectorStage() {
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
-  const area = SECTORS[selected];
-  const specimens = SECTORS.map((item) => sectorSpecimen(item, variant, "card"));
+  const reduce = useReducedMotion() ?? false;
+  const sector = SECTORS[selected];
 
   return (
-    <div className="p-4 sm:p-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <SegmentedControl
-          label="Specimen variant"
-          options={VARIANTS.map((item) => ({ value: item, label: item }))}
-          value={variant}
-          onChange={(value) => setVariant(value as EmptyStateVariant)}
-        />
-        <span className="font-mono text-[11px] text-neutral-400">one variant · {SECTORS.length} domains</span>
-      </div>
-
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {specimens.map((specimen, index) => (
-          <div
-            key={specimen.area.name}
-            className={cn(
-              "overflow-hidden rounded-xl border transition-[border-color] duration-150",
-              index === selected
-                ? "border-neutral-900 dark:border-neutral-100"
-                : "border-neutral-200 dark:border-neutral-800"
-            )}
-          >
-            <div className="flex items-center justify-between gap-2 border-b border-neutral-200 px-3 py-2 dark:border-neutral-800">
+    <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-[220px_1fr]">
+      <div className="scroll-fade min-h-0 [&_[data-slot=scroll-area-scrollbar]]:opacity-40">
+        <ScrollArea className="h-full max-h-[540px]">
+          <div className="flex flex-col gap-2 py-1 pr-3">
+            {SECTORS.map((item, index) => (
               <button
+                key={item.name}
                 type="button"
                 aria-pressed={index === selected}
                 onClick={() => setSelected(index)}
-                className="flex min-w-0 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                className={cn(
+                  "w-full rounded-xl border p-3 text-left transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+                  index === selected
+                    ? "border-neutral-900 bg-neutral-50 dark:border-neutral-100 dark:bg-neutral-900/40"
+                    : "border-neutral-200 hover:bg-[var(--hover)] dark:border-neutral-800"
+                )}
               >
-                <span className="size-3 shrink-0 rounded-full" style={{ background: specimen.area.brand }} aria-hidden />
-                <span className="truncate text-[12px] font-semibold text-neutral-900 dark:text-neutral-100">
-                  {specimen.area.name}
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{item.name}</span>
+                  <span className="font-mono text-[9px] tabular-nums text-neutral-400">
+                    {formatRatio(contrastRatio(item.ink, item.fill))}
+                  </span>
+                </span>
+                <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">
+                  {item.descriptor}
+                </span>
+                <span className="mt-2 flex h-3 w-full overflow-hidden rounded-sm" aria-hidden>
+                  <span className="flex-1" style={{ background: item.fill }} />
+                  <span className="flex-1" style={{ background: item.brand }} />
+                  <span className="flex-1" style={{ background: item.ink }} />
                 </span>
               </button>
-              <span className="font-mono text-[9px] tabular-nums text-neutral-400">{specimen.contrast}</span>
-            </div>
-            {/* Inset on the sector fill: EmptyState owns its own border and
-                rounded container, so it needs breathing room from the card
-                edge instead of stacking flush against it. */}
-            <div style={sectorScope(specimen.area)} className="p-3 sm:p-4">
-              <EmptyState
-                variant={specimen.variant}
-                size="card"
-                icon={specimen.area.icon}
-                title={specimen.area.empty.title}
-                description={specimen.area.empty.description}
-                action={<Button size="compact" variant="brand">{specimen.area.empty.action}</Button>}
-              />
-            </div>
+            ))}
           </div>
-        ))}
+        </ScrollArea>
       </div>
 
-      <div className="mt-4 grid gap-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800 md:grid-cols-[1fr_220px]">
-        <div style={sectorScope(area)}>
-          <p className="m-0 mb-2 font-mono text-[9px] uppercase tracking-[0.12em] opacity-60">
-            Selected · {area.descriptor}
-          </p>
-          <EmptyState
-            variant={variant}
-            size="page"
-            icon={area.icon}
-            title={area.empty.title}
-            description={area.empty.description}
-            action={<Button variant="brand">{area.empty.action}</Button>}
-          />
-        </div>
-        <div>
-          <p className="m-0 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100">{area.name}</p>
-          <p className="m-0 mt-1 text-[11px] leading-4 text-neutral-500">{area.note}</p>
+      <div>
+        <AnimatePresence initial={false} mode="wait">
+          <motion.div
+            key={sector.name}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={reduce ? { duration: 0.12 } : spring.moderate}
+          >
+            <SectorScene sector={sector} />
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           <button
             type="button"
-            onClick={() => { copy(area.brand); setCopied(area.brand); }}
-            className="mt-3 flex items-center gap-2 font-mono text-[10px] underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            onClick={() => {
+              copy(sector.brand);
+              setCopied(sector.brand);
+            }}
+            className="flex items-center gap-2 font-mono text-[10px] underline decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            <span className="size-3 rounded-full" style={{ background: area.brand }} aria-hidden />
-            {copied === area.brand ? "Copied" : area.brand}
+            <span className="size-3 rounded-full" style={{ background: sector.brand }} aria-hidden />
+            {copied === sector.brand ? "Copied" : sector.brand}
           </button>
-          <p className="m-0 mt-2 font-mono text-[10px] text-neutral-400" aria-live="polite">
-            {formatRatio(contrastRatio(area.ink, area.fill))} ink on fill
-          </p>
-          <p className="m-0 mt-4 font-mono text-[9px] uppercase tracking-[0.1em] text-neutral-400">Re-filed roles</p>
-          <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
-            {area.roles.map((role) => (
-              <li key={role} className="rounded-full border border-neutral-200 px-2 py-1 text-[10px] text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">{role}</li>
+          <span className="font-mono text-[10px] text-neutral-400" aria-live="polite">
+            {formatRatio(contrastRatio(sector.ink, sector.fill))} ink on fill
+          </span>
+          <span className="flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-neutral-400">Re-filed</span>
+            {sector.roles.map((role) => (
+              <span
+                key={role}
+                className="rounded-full border border-neutral-200 px-2 py-0.5 text-[10px] text-neutral-600 dark:border-neutral-700 dark:text-neutral-300"
+              >
+                {role}
+              </span>
             ))}
-          </ul>
+          </span>
         </div>
       </div>
     </div>
@@ -479,7 +523,7 @@ export function ExpressionGallery() {
         </div>
       ) : null}
 
-      {view === "sector" ? <SectorSpecimens /> : null}
+      {view === "sector" ? <SectorStage /> : null}
 
       {view === "guide" ? (
         <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-2">
@@ -516,7 +560,10 @@ export function ExpressionGallery() {
 
       <LabReadout>
         <span>view: {view}</span>
-        <span>scoped variables: --system-accent · --foreground · --border</span>
+        <span>
+          scoped variables:{" "}
+          {view === "sector" ? "--fluid-accent · --foreground · --focus-ring" : "--system-accent · --foreground · --border"}
+        </span>
         <span>registry tokens untouched</span>
       </LabReadout>
     </LabFrame>
