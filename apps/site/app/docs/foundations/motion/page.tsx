@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DocsArticle } from "@/components/docs-article";
+import { MotionTokens } from "./motion-tokens";
+import { MotionBehaviors } from "./motion-behaviors";
 import { MotionLab } from "./motion-lab";
 
 export const metadata: Metadata = {
@@ -14,103 +16,86 @@ export default function MotionPage() {
       lede="Motion confirms, locates and explains. It never asks for attention on behalf of a form, and it is never the only way to understand a state."
     >
       <h2 id="principles">Principles</h2>
-      <ul>
-        <li>Give motion a job: feedback, spatial continuity, or explaining a change.</li>
-        <li>Restraint is the default. A public-service form should feel certain, not playful.</li>
-        <li>Fast and interruptible beats smooth and staged for anything used repeatedly.</li>
-        <li>Do not animate a status change. A confirmation should read as final the moment it appears.</li>
-        <li>Reduced motion removes movement, not meaning: opacity and color cues remain.</li>
-      </ul>
+      <div className="not-typeset my-4 grid gap-2 rounded-xl border border-neutral-200 p-4 sm:grid-cols-2 dark:border-neutral-800">
+        {[
+          ["Give it a job", "Feedback, spatial continuity, or an explanation of change."],
+          ["Restraint is the default", "A public-service form feels certain, not playful."],
+          ["Fast and interruptible", "Beats smooth and staged for anything used repeatedly."],
+          ["No status animation", "A confirmation reads as final the moment it appears."],
+          ["Reduced motion keeps meaning", "Movement drops out; opacity and color stay."],
+          ["Under 300ms", "Keep UI motion inside the shared tier scale."],
+        ].map(([title, detail]) => (
+          <div key={title} className="rounded-lg bg-neutral-50 p-3 dark:bg-neutral-900/40">
+            <p className="m-0 text-[12px] font-semibold text-neutral-900 dark:text-neutral-100">{title}</p>
+            <p className="m-0 mt-1 text-[11px] leading-4 text-neutral-600 dark:text-neutral-400">{detail}</p>
+          </div>
+        ))}
+      </div>
 
       <h2 id="tokens">Timing tokens</h2>
       <p>
-        The shared <code>spring</code> object is the source for Motion components. Each tier carries
-        its own exit duration so deferred unmounts stay in step with the animation.
+        The shared <code>spring</code> object is the source for every Motion component. Each tier
+        carries its own exit duration so deferred unmounts stay in step with the animation. Hover
+        and press feedback stay in the 100&ndash;160ms range; CSS shape transitions use an explicit
+        180ms guard.
       </p>
-      <div className="not-typeset my-4 scroll-fade-x overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
-        <table className="w-full text-left text-[12px]">
-          <thead>
-            <tr className="text-neutral-500">
-              <th className="px-3 py-2 font-medium">Tier</th>
-              <th className="px-3 py-2 font-medium">Enter</th>
-              <th className="px-3 py-2 font-medium">Exit</th>
-              <th className="px-3 py-2 font-medium">Bounce</th>
-              <th className="px-3 py-2 font-medium">Typical use</th>
-            </tr>
-          </thead>
-          <tbody className="align-top">
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">fast</td><td className="px-3 py-2 tabular-nums">80ms</td><td className="px-3 py-2 tabular-nums">60ms</td><td className="px-3 py-2 tabular-nums">0</td><td className="px-3 py-2">Highlights, selection fills, active pills</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">moderate</td><td className="px-3 py-2 tabular-nums">160ms</td><td className="px-3 py-2 tabular-nums">120ms</td><td className="px-3 py-2 tabular-nums">0</td><td className="px-3 py-2">Popovers, panels, small reveals</td></tr>
-            <tr className="border-t border-neutral-200 dark:border-neutral-800"><td className="px-3 py-2 font-mono">slow</td><td className="px-3 py-2 tabular-nums">240ms</td><td className="px-3 py-2 tabular-nums">160ms</td><td className="px-3 py-2 tabular-nums">0.12</td><td className="px-3 py-2">Rare, deliberate accents such as a drag settle</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        CSS transitions use an explicit 180ms guard on <code>border-radius</code>,{" "}
-        <code>background-color</code>, <code>color</code>, <code>border-color</code>,{" "}
-        <code>fill</code> and <code>stroke</code> when the shape or appearance changes. Hover and
-        press feedback stay in the 100&ndash;160ms range. Keep UI motion under 300ms.
-      </p>
+      <MotionTokens />
 
       <h2 id="behaviors">Behaviors</h2>
-      <ul>
-        <li><strong>Enter and exit</strong> use <code>AnimatePresence</code>. Entrances are slightly stronger than exits; neither starts from zero scale.</li>
-        <li><strong>Continuity</strong> uses shared layout IDs, such as the sliding pill in the navigation, so the same object appears to move between places.</li>
-        <li><strong>Press feedback</strong> compresses a button by one pixel or scales it to 0.96. It never shifts surrounding layout.</li>
-        <li><strong>Reveal</strong> animates height or opacity in <code>Accordion</code>; a <code>Banner</code> collapses its height on dismiss instead of unmounting abruptly.</li>
-        <li><strong>Crossfades</strong> between two strings can use a 2px blur so the eye reads one change rather than two objects.</li>
-        <li><strong>Stagger</strong> is 30&ndash;80ms between related rows when several enter together.</li>
-      </ul>
+      <p>
+        Six jobs, six small demos. Entrances are slightly stronger than exits and neither starts
+        from zero scale. Shared layout IDs make one object appear to move; stagger stays between
+        30 and 80ms between related rows. Replay them together, or drive each demo with its own toggle.
+      </p>
+      <MotionBehaviors />
 
       <h2 id="composition">Overlays and loading</h2>
       <p>
-        Overlays and loading states compose the tiers above; they do not invent a new timing
-        language. <code>Dialog</code> enters and exits its backdrop and panel with{" "}
-        <code>spring.slow</code>. A close holds the portal mounted until the exit finishes, with a
-        fallback timer derived from the tier's exit duration. That is why a dialog never snaps shut
-        when the tab is throttled.
+        Overlays and loading compose the tiers above; they do not invent a new timing language.{" "}
+        <code>Dialog</code> enters and exits its backdrop and panel with <code>spring.slow</code>,
+        holding the portal until the exit finishes. <code>spring.moderate</code> is critically
+        damped: it lands without overshoot. <code>Popover</code> and <code>Sheet</code> stay lighter,
+        with CSS opacity and transform transitions; reduced motion removes both.
       </p>
       <p>
-        <code>spring.moderate</code> is critically damped: it lands without overshoot. The tier is
-        intended for short travel and panels that must settle precisely. <code>Popover</code> stays
-        lighter, using a short CSS opacity and transform transition rather than a spring.
-        <code>Sheet</code> follows the same CSS route: its panel transitions with a 240ms eased
-        transform and a 160ms backdrop fade, and the transform tracks the drag through the
-        primitive&apos;s swipe variables. Reduced motion removes both transitions. It shares the
-        overlay vocabulary with Dialog but renders its own backdrop, so no second motion primitive
-        is needed.
-      </p>
-      <p>
-        Loading motion describes real state. <code>Skeleton</code> pulses while the shape is known
-        and stops under reduced motion. <code>Progress</code> moves its fill with a 300ms width
-        transition, the upper bound of the UI range; an indeterminate bar pulses and stops under
-        reduced motion. <code>Banner</code> composes tiers for its height collapse instead of
-        adding a separate timing value. None of these states should be faked to imply speed, and a
-        loading delay is not a reason to add a splash screen to an informational page.
+        Loading motion describes real state. <code>Skeleton</code> pulses while the shape is known,
+        <code>Progress</code> moves its fill with a 300ms width transition, and an indeterminate bar
+        pulses. None should be faked to imply speed.
       </p>
 
       <h2 id="appropriateness">Appropriate and inappropriate</h2>
-      <ul>
-        <li>Animate a panel opening from its trigger; do not scale a popover from the viewport center.</li>
-        <li>Animate a list reflow after a sort; do not animate every row of a table during scroll.</li>
-        <li>Animate a confirmation of a rare, significant action; do not celebrate a routine submission.</li>
-        <li>Do not animate command palette open or close, keyboard shortcuts, or anything used hundreds of times a day.</li>
-        <li>Do not use a spring for a status that must read as committed.</li>
-      </ul>
+      <div className="not-typeset my-4 grid gap-2 sm:grid-cols-2">
+        <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+          <p className="m-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--success)]">Animate</p>
+          <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0 text-[12px] leading-5 text-neutral-600 dark:text-neutral-400">
+            <li>A panel opening from its trigger.</li>
+            <li>A list reflow after a sort.</li>
+            <li>A confirmation of a rare, significant action.</li>
+          </ul>
+        </div>
+        <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+          <p className="m-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--destructive)]">Do not animate</p>
+          <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0 text-[12px] leading-5 text-neutral-600 dark:text-neutral-400">
+            <li>A popover scaled from the viewport center.</li>
+            <li>Every row of a table during scroll.</li>
+            <li>A routine submission, a palette, or a shortcut used hundreds of times.</li>
+          </ul>
+        </div>
+      </div>
 
       <h2 id="reduced-motion">Reduced motion</h2>
       <p>
         The root <code>MotionConfig</code> is set to <code>reducedMotion=&quot;user&quot;</code>, so
         transform and layout animations drop out when the operating system asks for less motion.
         CSS keeps opacity and color transitions and removes movement from the marquee. A component
-        that starts a transform animation must check <code>useReducedMotion()</code> itself and keep
+        that starts a transform animation checks <code>useReducedMotion()</code> itself and keeps
         only the fade.
       </p>
 
       <h2 id="try-it">Try it</h2>
       <p>
-        Replay a reveal or a text swap. The demo uses the moderate spring and reads the reduced
-        motion setting from your device.
+        Choose a behavior and a tier, then replay. The timeline reads the same spring the components
+        read, and the demo follows your device&apos;s reduced-motion setting.
       </p>
       <MotionLab />
 
