@@ -661,7 +661,7 @@ function useBreadcrumbCollapse({ count, enabled = true }: UseBreadcrumbCollapseO
 
   // Every render, on purpose: any step's label can change its width. The
   // `next !== hidden` guard settles it in one extra pass at most.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps
   useLayoutEffect(() => {
     const list = listNode.current;
     const nav = list?.parentElement;

@@ -976,7 +976,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
                   groupCtx?.remeasure();
                   if (!isOpen) setExitComplete(true);
                 }}
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                // oxlint-disable-next-line typescript/no-explicit-any
                 {...(props as any)}
               >
                 <div

@@ -25,6 +25,7 @@ import { spring, exitFallbackMs } from "@/lib/springs";
 import { omit } from "@/lib/omit";
 import { fontWeights } from "@/lib/font-weight";
 import { useShape } from "@/lib/shape-context";
+import { usePopupExit } from "@/hooks/use-popup-exit";
 
 // ---------------------------------------------------------------------------
 // Portal container context
@@ -531,37 +532,6 @@ function TooltipGroup({
 // Tooltip
 // ---------------------------------------------------------------------------
 
-// Base UI unmounts a closing popup once the animations it can detect on the
-// popup element end. It misses the Motion exit spring, which it cuts.
-// A close that calls preventUnmountOnClose() in onOpenChange stays mounted
-// until the content calls actionsRef.unmount(). A close made by setting
-// `open` never reaches onOpenChange, so the root stays open until that close
-// is replayed through actionsRef.close(), which does.
-function usePopupExit(open: boolean, setOpen: (open: boolean) => void) {
-  const actionsRef = useRef<TooltipPrimitive.Root.Actions | null>(null);
-  const [rootOpen, setRootOpen] = useState(open);
-  if (open && !rootOpen) setRootOpen(true);
-  useLayoutEffect(() => {
-    if (open || !rootOpen) return;
-    // The root fills actionsRef before this effect runs; without it, close
-    // straight away rather than stay open.
-    if (actionsRef.current) actionsRef.current.close();
-    else setRootOpen(false);
-  }, [open, rootOpen]);
-  const onOpenChange = (
-    next: boolean,
-    details: { preventUnmountOnClose: () => void }
-  ) => {
-    if (!next) {
-      details.preventUnmountOnClose();
-      setRootOpen(false);
-    }
-    // A replayed close finds `open` already false: nothing to report.
-    if (next !== open) setOpen(next);
-  };
-  return { actionsRef, rootOpen: open || rootOpen, onOpenChange };
-}
-
 function Tooltip({
   content: label,
   shortcut,
@@ -578,7 +548,7 @@ function Tooltip({
 }: TooltipProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const open = forceOpen !== undefined ? forceOpen : internalOpen;
-  const { actionsRef, rootOpen, onOpenChange } = usePopupExit(open, (v) => {
+  const { actionsRef, rootOpen, onOpenChange } = usePopupExit<TooltipPrimitive.Root.Actions>(open, (v) => {
     setInternalOpen(v);
     onOpenChangeProp?.(v);
   });

@@ -125,7 +125,7 @@ const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
   ({ className, alt = "", onLoad, onError, ...props }, ref) => {
     const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
     return (
-      // eslint-disable-next-line @next/next/no-img-element
+      // oxlint-disable-next-line nextjs/no-img-element
       <img
         ref={ref}
         data-slot="avatar-image"

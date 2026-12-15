@@ -20,6 +20,11 @@ pages.
   it; unused `@testing-library/user-event` and the unused local `shadcn` CLI
   devDependency were removed.
 - The retired `packages/*` workspace glob was removed from `pnpm-workspace.yaml`.
+- The triplicated popup-exit unmount bridge is now a shared `usePopupExit` hook
+  shipped by the `core` registry item; stale ESLint suppression comments were
+  renamed to their Oxlint equivalents.
+- Two unused site-only components (`icons-tile.tsx`, `home-collage.tsx`) were
+  deleted.
 
 ### Added
 
