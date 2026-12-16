@@ -268,6 +268,15 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
+        // Enter activates like a native button. Space is left to the
+        // primitive, which toggles on keyup and prevents the default.
+        onKeyDown={(e) => {
+          if (disabled || e.defaultPrevented) return;
+          if (e.key === "Enter") {
+            e.preventDefault();
+            onToggle();
+          }
+        }}
         // A click anywhere on the row, label included, toggles, unless it is
         // the click that ends a drag.
         onClick={() => {
