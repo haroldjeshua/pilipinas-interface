@@ -131,7 +131,7 @@ export function OnThisPage({
                     ?.scrollIntoView({ behavior, block: "start" });
                   history.replaceState(null, "", `#${item.id}`);
                 }}
-                className={`-ml-px block border-l-2 py-1 text-[12px] leading-5 transition-colors ${
+                className={`-ml-px block border-l-2 py-1 text-[12px] leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                   item.level === 3 ? "pl-6" : "pl-4"
                 } ${
                   isActive
