@@ -29,6 +29,7 @@ export const FOUNDATION_ITEMS = [
   { label: "Layout & Spacing", slug: "layout" },
   { label: "Radius", slug: "radius" },
   { label: "Shadows", slug: "shadows" },
+  { label: "Accessibility", slug: "accessibility" },
   { label: "States & Feedback", slug: "states" },
   { label: "Motion & Transitions", slug: "motion" },
   { label: "Expressions", slug: "expressions" },
