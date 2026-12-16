@@ -160,6 +160,10 @@ function FileUpload({
       disabled={disabled}
       onChange={handleChange}
       className={variant === "dropzone" ? "sr-only" : undefined}
+      // The dropzone's sr-only input would otherwise be an invisible tab
+      // stop. Browse is the keyboard path; the input still opens from the
+      // label and from Browse clicks.
+      tabIndex={variant === "dropzone" ? -1 : undefined}
     />
   );
 
