@@ -65,12 +65,46 @@ export default function DocsIndexPage() {
           <DocsIconsTile />
         </Tile>
 
-        <Tile href="/docs/foundations/layout" label="Layout & Spacing" note="One spacing base, size ladder and content boundaries.">
+        <Tile href="/docs/foundations/spacing" label="Spacing" note="One spacing base, density-scaled, with a job for every value.">
           <div className="flex flex-col gap-1.5">
             <div className="h-2 w-32 rounded bg-neutral-300 dark:bg-neutral-600" />
             <div className="h-2 w-24 rounded bg-neutral-300 dark:bg-neutral-600" />
             <div className="h-2 w-16 rounded bg-neutral-300 dark:bg-neutral-600" />
           </div>
+        </Tile>
+
+        <Tile href="/docs/foundations/layout" label="Layout" note="Flow, flex and grid. Containers, breakpoints and composition.">
+          <div className="grid grid-cols-3 gap-1.5">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span key={i} className="h-4 w-8 rounded-sm bg-neutral-300 dark:bg-neutral-600" />
+            ))}
+          </div>
+        </Tile>
+
+        <Tile href="/docs/foundations/radius" label="Radius" note="Sharp, Rounded and Pill. Corners by role, nested by formula.">
+          <div className="flex items-center gap-2">
+            <span className="size-6 rounded-[1px] bg-neutral-400 dark:bg-neutral-500" />
+            <span className="size-6 rounded-lg bg-neutral-500 dark:bg-neutral-400" />
+            <span className="size-6 rounded-full bg-neutral-700 dark:bg-neutral-300" />
+          </div>
+        </Tile>
+
+        <Tile href="/docs/foundations/shadows" label="Shadows" note="Eight levels above the substrate. Ring first, drops after.">
+          <div className="flex items-center gap-2">
+            {[1, 3, 6].map((level) => (
+              <span
+                key={level}
+                className="size-6 rounded-md bg-white dark:bg-neutral-800"
+                style={{ boxShadow: `var(--shadow-${level})`, outline: "1px solid var(--border)" }}
+              />
+            ))}
+          </div>
+        </Tile>
+
+        <Tile href="/docs/foundations/accessibility" label="Accessibility" note="Focus you can see, contrast you can measure, motion you can refuse.">
+          <span className="rounded-md px-2 py-1 text-[11px] font-medium text-neutral-800 ring-2 ring-(--focus-ring) ring-offset-2 ring-offset-neutral-100 dark:text-neutral-100 dark:ring-offset-neutral-800">
+            Focused
+          </span>
         </Tile>
 
         <Tile href="/docs/foundations/states" label="States & Feedback" note="Loading, empty, error, recovery and offline.">

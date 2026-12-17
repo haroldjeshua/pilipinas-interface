@@ -133,6 +133,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Keep a heading or status line so the region still makes sense.",
     dont: "Show it for instant responses or leave it in place permanently.",
   },
+  stepper: {
+    usage: "A multi-stage application the reader may have to leave and resume, where remaining stages must stay visible from the start.",
+    do: "Supply plain stage names as data, keep completed stages navigable, turn on showControls for back/continue movement, and own validation, autosave and resume in the consumer.",
+    dont: "Reduce progress to a percentage bar or current-step-only indicator, invent agency stage vocabulary in the component, or stage a form whose steps have no real order.",
+  },
   "on-this-page": {
     usage: "A right-rail contents list for a long page whose headings name its sections.",
     do: "Pass explicit items when the sections are known on the server, and let scanned headings carry stable ids.",

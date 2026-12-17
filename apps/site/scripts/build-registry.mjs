@@ -59,7 +59,7 @@ const UI_ITEMS = [
   "button", "input", "textarea", "field", "combobox",
   "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "on-this-page", "code-block",
   "location-selector", "accordion", "badge", "banner",
-  "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker",
+  "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker", "stepper",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
   "government-id-input",
   "ph-gov-theme",
@@ -304,6 +304,19 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "stepper",
+    title: "Stepper",
+    description:
+      "Labelled progress for a multi-stage flow. All steps render from the start; completed steps are navigable, the current step carries aria-current, and future steps stay visible but disabled. Optional back/continue controls move through the same controlled callback. The consumer owns stage content, validation and resume.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core"), self("button")],
+    files: [
+      { path: "registry/default/ui/stepper.tsx", content: src("components/ui/stepper.tsx"), type: "registry:ui", target: "components/ui/stepper.tsx" },
     ],
     categories: ["components"],
   },
