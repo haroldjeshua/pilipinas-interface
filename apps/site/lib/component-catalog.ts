@@ -303,6 +303,20 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 <SkeletonText lines={3} />`,
     brief: brief("skeleton"),
   },
+  stepper: {
+    title: "Stepper",
+    install: install("stepper"),
+    code: `<Stepper
+  steps={[
+    { id: "eligibility", label: "Eligibility" },
+    { id: "documents", label: "Documents" },
+    { id: "confirmation", label: "Confirmation" },
+  ]}
+  currentStep="documents"
+  onStepChange={setCurrent}
+/>`,
+    brief: brief("stepper"),
+  },
   "on-this-page": {
     title: "On this page",
     install: install("on-this-page"),

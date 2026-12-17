@@ -75,6 +75,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/table`; applicant ledger rhythm; fluid-hover rows; portals for overflow.
 - `@pilipinas/progress`; determinate and indeterminate progress.
 - `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
+- `@pilipinas/stepper`; labelled multi-stage progress for resumable service flows; completed steps navigable, future steps disabled, optional back/continue controls, consumer owns content, validation and resume.
 - `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
