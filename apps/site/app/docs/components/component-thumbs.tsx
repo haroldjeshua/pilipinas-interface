@@ -451,6 +451,35 @@ export function ComponentThumb({ slug }: { slug: string }) {
           </div>
         </ThumbShell>
       );
+    case "stepper":
+      return (
+        <ThumbShell>
+          <div className="flex flex-col">
+            {[
+              { n: "✓", state: "done" },
+              { n: "2", state: "current" },
+              { n: "3", state: "todo" },
+            ].map((step, i) => (
+              <div key={step.n} className="flex gap-2">
+                <span className="flex flex-col items-center">
+                  <span
+                    className={cn(
+                      "flex size-5 items-center justify-center rounded-full text-[10px] font-semibold",
+                      step.state === "done" && "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900",
+                      step.state === "current" && "border-2 border-neutral-900 dark:border-neutral-100",
+                      step.state === "todo" && "border border-neutral-300 text-neutral-400 dark:border-neutral-700"
+                    )}
+                  >
+                    {step.n}
+                  </span>
+                  {i < 2 ? <span className={cn("my-0.5 h-3 w-px", step.state === "done" ? "bg-neutral-400" : "bg-neutral-300 dark:bg-neutral-700")} /> : null}
+                </span>
+                <span className={cn("h-1.5 w-20 self-center rounded-full", step.state === "todo" ? "bg-neutral-200 dark:bg-neutral-800" : "bg-neutral-300 dark:bg-neutral-600")} />
+              </div>
+            ))}
+          </div>
+        </ThumbShell>
+      );
     default:
       return (
         <ThumbShell>
