@@ -9,7 +9,7 @@ import { AdmissionChecks } from "./admission-checks";
 export const metadata: Metadata = { title: "Expressions" };
 
 const LAYERS = [
-  { name: "Primitives", detail: "Raw ramps, spacing, type, radii, motion.", now: "Colors · Typography · Layout & Spacing", tone: "var(--ph-cobalt-600)" },
+  { name: "Primitives", detail: "Raw ramps, spacing, type, radii, motion.", now: "Colors · Typography · Spacing · Layout", tone: "var(--ph-cobalt-600)" },
   { name: "Semantic", detail: "Roles mapped from primitives.", now: "The tokens components read today", tone: "var(--ph-crimson-600)" },
   { name: "Mode override", detail: "Dark remaps roles, not primitives.", now: "The .dark block and appearance preference", tone: "var(--ph-sun-500)" },
 ] as const;

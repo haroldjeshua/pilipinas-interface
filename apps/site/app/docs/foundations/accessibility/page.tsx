@@ -102,7 +102,7 @@ export default function AccessibilityPage() {
       <p>
         WCAG 2.2 sets a 24px minimum target. Compact controls at 28px clear it on dense surfaces
         and stay mouse-first. Touch layouts use the default 36px step or the 44px touch step from{" "}
-        <a href="/docs/foundations/layout">Layout &amp; Spacing</a>. Text size scales the ladder
+        <a href="/docs/foundations/spacing">Spacing</a>. Text size scales the ladder
         by 1.15 or 1.3 through the site-wide preference and scales spacing with it, so larger text
         grows rows instead of clipping them. Browser zoom stays independent and components reflow
         rather than clip.

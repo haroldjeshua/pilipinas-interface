@@ -1,47 +1,46 @@
 import type { Metadata } from "next";
 import { DocsArticle } from "@/components/docs-article";
 import { Badge } from "@/components/ui/badge";
-import { SpacingScale } from "./spacing-scale";
 import { LayoutPatterns } from "./layout-patterns";
 import { BreakpointPreview } from "./breakpoint-preview";
-import { LayoutLab } from "./layout-lab";
 
 export const metadata: Metadata = {
-  title: "Layout & Spacing",
+  title: "Layout",
 };
+
+const PAGE_WIDTHS = [
+  { surface: "Docs shell", width: "1232px", use: "The widest container on documentation pages." },
+  { surface: "Reading column", width: "880px", use: "Article measure inside the shell. Prose still wraps near 68ch." },
+  { surface: "Systems index", width: "1920px", use: "Gallery pages that trade measure for tiles." },
+  { surface: "Sidebar rails", width: "240px · 224px", use: "Docs sidebar, then the right rail. Fixed so label columns align." },
+  { surface: "Form field", width: "20ch", use: "Sized to the information, not the container. See the LayoutLab specimen on Spacing." },
+];
+
+const COMPOSITION = [
+  {
+    group: "Space",
+    do: "Keep related things closer than unrelated ones. Group gaps at least double the gaps inside them.",
+    dont: "Float controls in dead space, or separate by a border what spacing already separates.",
+  },
+  {
+    group: "Alignment",
+    do: "One axis per surface. Align to the same margin line as the type; right-align number columns in tables.",
+    dont: "Center a panel against left-set text, or start every row at a different edge.",
+  },
+  {
+    group: "Hierarchy",
+    do: "One primary action per screen. Squint at the page: the first thing you notice should be the important thing.",
+    dont: "Nest a card in a card in a card, or add in-between sizes that compete with the headline.",
+  },
+];
 
 export default function LayoutPage() {
   return (
     <DocsArticle
       kicker="Foundation"
-      title="Layout & Spacing"
-      lede="Space is a system, not a collection of magic numbers. One spacing base, one size ladder for controls, and a small set of layout relationships that hold from phone to ledger."
+      title="Layout"
+      lede="Arrangement before decoration. Flow, flex and grid carry the page; spacing separates first, backgrounds second, borders last."
     >
-      <h2 id="spacing-scale">Spacing scale</h2>
-      <p>
-        Tailwind&apos;s <code>--spacing</code> base is the whole scale: <code>0.25rem</code> (4px at
-        the default text step). <code>gap-2</code>, <code>p-4</code> and <code>mt-6</code> are
-        multiples of it. Density and text size scale the base together, so a row grows with larger
-        type instead of clipping it.
-      </p>
-      <SpacingScale />
-      <p>
-        Use one unit for icon gaps, two for control clusters, three to four for form blocks. Keep
-        related things closer than unrelated ones: grouping is the job of space, not of borders.
-        Do not invent per-component spacing constants; a one-off value will not follow density.
-      </p>
-
-      <h2 id="sizing">Sizing</h2>
-      <p>
-        Controls follow one size ladder from the shared size context: <code>default</code> is 36px
-        tall, <code>compact</code> is 28px. Default icons are 16px and compact icons 14px. Type
-        roles are 13/20px body and 12/18px compact, with the full ladder in{" "}
-        <a href="/docs/foundations/typography">Typography</a>. Compact suits dense panels and
-        toolbars, not touch-first screens: WCAG 2.2 sets a 24px minimum target and iOS guidance
-        asks for 44px. Size the glyph to the text beside it and give the control, not the icon,
-        the hit area.
-      </p>
-
       <h2 id="primitives">Layout primitives</h2>
       <p>
         No layout grid component ships here. Use the platform: normal flow for reading, flex for
@@ -90,6 +89,30 @@ export default function LayoutPage() {
         <a href="/research/03-typography">multilingual typography research</a>.
       </p>
 
+      <div className="not-typeset my-5 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
+        <div className="border-b border-neutral-200 bg-neutral-50 px-5 py-2 dark:border-neutral-800 dark:bg-neutral-900/40">
+          <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">
+            page widths in this app
+          </p>
+        </div>
+        {PAGE_WIDTHS.map((row) => (
+          <div
+            key={row.surface}
+            className="grid gap-1 border-b border-neutral-200 px-5 py-3 last:border-b-0 md:grid-cols-[170px_130px_1fr] md:items-baseline md:gap-6 dark:border-neutral-800"
+          >
+            <p className="m-0 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{row.surface}</p>
+            <p className="m-0 font-mono text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">{row.width}</p>
+            <p className="m-0 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">{row.use}</p>
+          </div>
+        ))}
+      </div>
+      <p>
+        Not everything stretches to fill the screen. Give each surface a limit and centre it, then
+        let the platform grid divide what remains: twelve columns on desktop, eight on tablet,
+        four on mobile, with gutters that grow with the breakpoint. These are starting points for
+        page grids, not a shipped grid component.
+      </p>
+
       <h2 id="responsive">Responsive behavior</h2>
       <p>
         Tailwind&apos;s default breakpoints apply: <code>sm</code> 40rem, <code>md</code> 48rem,{" "}
@@ -100,6 +123,13 @@ export default function LayoutPage() {
       </p>
       <BreakpointPreview />
       <p>Prefer wrapping and stacking to horizontal scroll, except for tables and code.</p>
+      <p>
+        Mobile is not a shrunk desktop. Below about 600px, move to one column, keep 16px side
+        margins, make the primary action full width and cut section spacing roughly in half.
+        Inside a component that lives in a rail or panel, respond to its own width with container
+        queries (<code>@container</code>) instead of viewport breakpoints; Banner and FieldSet
+        already do.
+      </p>
 
       <h2 id="overflow">Overflow, wrapping and truncation</h2>
       <p>
@@ -132,26 +162,40 @@ export default function LayoutPage() {
           </p>
         </div>
       </div>
-
-      <h2 id="density">Density and preferences</h2>
       <p>
-        Density scales <code>--spacing</code> by 0.875, 1 or 1.125 and switches controls to 28px
-        at Compact. Text size scales the same base by 1.15 or 1.3. Browser zoom stays independent.
-        Values live in <a href="/docs/foundations/colors">Colors</a> and{" "}
-        <a href="/docs/foundations/typography">Typography</a>.
+        Test with real content at its extremes: a very long name, a one-word title, a missing
+        photo, zero items and a thousand. Decide what each extreme does (titles clamp at two
+        lines, images hold a fixed ratio) before it ships, because placeholder text is always the
+        perfect length and real content never is.
       </p>
 
-      <h2 id="try-it">Try it</h2>
+      <h2 id="composition">Composition rules</h2>
       <p>
-        Change density and text size to see the base update across the sample, or narrow the
-        measure to see why prose stops before the container edge. These two controls write the
-        real site-wide preferences.
+        The rules that keep a surface calm. They hold from a form field to a full page, and they
+        apply before any component styling starts.
       </p>
-      <LayoutLab />
+      <div className="not-typeset my-5 flex flex-col gap-6">
+        {COMPOSITION.map((row) => (
+          <div key={row.group}>
+            <p className="m-0 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">{row.group}</p>
+            <div className="mt-2 border-l-2 border-neutral-900 py-0.5 pl-3 dark:border-neutral-100">
+              <p className="m-0 font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-400">Do</p>
+              <p className="m-0 mt-0.5 text-[13px] leading-5 text-neutral-800 dark:text-neutral-200">{row.do}</p>
+            </div>
+            <div className="mt-2 border-l-2 border-neutral-200 py-0.5 pl-3 dark:border-neutral-800">
+              <p className="m-0 font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-400">Don&apos;t</p>
+              <p className="m-0 mt-0.5 text-[13px] leading-5 text-neutral-400 line-through">{row.dont}</p>
+            </div>
+          </div>
+        ))}
+      </div>
 
       <h2 id="related">Related</h2>
       <p>
-        See <a href="/docs/components/card">Card</a>, <a href="/docs/components/table">Table</a> and{" "}
+        <a href="/docs/foundations/spacing">Spacing</a> owns the scale these arrangements use.{" "}
+        <a href="/docs/foundations/radius">Radius</a> covers nested corners: inner radius equals
+        outer radius minus the gap. See <a href="/docs/components/card">Card</a>,{" "}
+        <a href="/docs/components/table">Table</a> and{" "}
         <a href="/docs/components/scroll-area">Scroll Area</a> for the components that implement
         these rules, and <a href="/research/01-context">Filipino Digital Context</a> for the device
         and connectivity constraints behind them.
