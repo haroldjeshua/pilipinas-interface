@@ -285,6 +285,29 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </ScrollArea>`,
     brief: brief("scroll-area"),
   },
+  "input-otp": {
+    title: "Input OTP",
+    install: install("input-otp"),
+    code: `const [code, setCode] = useState("");
+
+<InputOTP value={code} onChange={setCode} />`,
+    brief: brief("input-otp"),
+  },
+  "segmented-control": {
+    title: "Segmented Control",
+    install: install("segmented-control"),
+    code: `<SegmentedControl
+  label="Density"
+  options={[
+    { value: "compact", label: "Compact" },
+    { value: "default", label: "Default" },
+    { value: "spacious", label: "Spacious" },
+  ]}
+  value={density}
+  onChange={setDensity}
+/>`,
+    brief: brief("segmented-control"),
+  },
   select: {
     title: "Select",
     install: install("select"),
@@ -302,6 +325,19 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     code: `<Skeleton className="h-4 w-40" />
 <SkeletonText lines={3} />`,
     brief: brief("skeleton"),
+  },
+  "status-tracker": {
+    title: "Status Tracker",
+    install: install("status-tracker"),
+    code: `<StatusTracker
+  steps={[
+    { id: "submitted", label: "Application submitted", timestamp: "Nov 28, 2026" },
+    { id: "documents", label: "Documents verified", timestamp: "Dec 2, 2026" },
+    { id: "decision", label: "Decision", timestamp: "To be announced" },
+  ]}
+  currentStep="documents"
+/>`,
+    brief: brief("status-tracker"),
   },
   stepper: {
     title: "Stepper",

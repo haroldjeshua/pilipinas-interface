@@ -265,6 +265,25 @@ export function ComponentThumb({ slug }: { slug: string }) {
           </div>
         </ThumbShell>
       );
+    case "input-otp":
+      return (
+        <ThumbShell>
+          <div className="flex gap-1">
+            {["4", "8", "2", "9", "", ""].map((digit, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "flex h-8 w-7 items-center justify-center rounded-md border bg-white font-mono text-[12px] font-medium dark:bg-neutral-900",
+                  digit ? "border-neutral-400 dark:border-neutral-500" : "border-neutral-300 dark:border-neutral-700",
+                  i === 3 && "mr-2"
+                )}
+              >
+                {digit}
+              </span>
+            ))}
+          </div>
+        </ThumbShell>
+      );
     case "input":
       return (
         <ThumbShell>
@@ -344,6 +363,18 @@ export function ComponentThumb({ slug }: { slug: string }) {
               <p key={label} className="m-0 py-0.5 text-[11px]">{label}</p>
             ))}
             <span className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-white to-transparent dark:from-neutral-900" />
+          </div>
+        </ThumbShell>
+      );
+    case "segmented-control":
+      return (
+        <ThumbShell>
+          <div className="flex rounded-lg border border-neutral-300 bg-white p-1 dark:border-neutral-700 dark:bg-neutral-900">
+            <span className="rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white dark:bg-neutral-100 dark:text-neutral-900">
+              Default
+            </span>
+            <span className="px-2.5 py-1 text-[11px] text-neutral-500">Compact</span>
+            <span className="px-2.5 py-1 text-[11px] text-neutral-500">Spacious</span>
           </div>
         </ThumbShell>
       );
@@ -448,6 +479,31 @@ export function ComponentThumb({ slug }: { slug: string }) {
               Copy reference
             </div>
             <span className="border-b border-dotted border-neutral-400 text-[12px]">Hover me</span>
+          </div>
+        </ThumbShell>
+      );
+    case "status-tracker":
+      return (
+        <ThumbShell>
+          <div className="flex flex-col">
+            {["done", "attention", "todo"].map((state, i) => (
+              <div key={state} className="flex gap-2">
+                <span className="flex flex-col items-center">
+                  <span
+                    className={cn(
+                      "flex size-5 items-center justify-center rounded-full text-[10px] font-semibold",
+                      state === "done" && "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900",
+                      state === "attention" && "border-2 border-destructive text-destructive",
+                      state === "todo" && "border border-neutral-300 text-neutral-400 dark:border-neutral-700"
+                    )}
+                  >
+                    {state === "done" ? "✓" : i + 1}
+                  </span>
+                  {i < 2 ? <span className={cn("my-0.5 h-3 w-px", state === "done" ? "bg-neutral-400" : "bg-neutral-300 dark:bg-neutral-700")} /> : null}
+                </span>
+                <span className={cn("h-1.5 w-20 self-center rounded-full", state === "todo" ? "bg-neutral-200 dark:bg-neutral-800" : "bg-neutral-300 dark:bg-neutral-600")} />
+              </div>
+            ))}
           </div>
         </ThumbShell>
       );

@@ -56,10 +56,10 @@ const SHARED_FILES = [
 // in both repo and target, so cross-component `@/components/ui/<name>`
 // imports keep resolving for the consumer.
 const UI_ITEMS = [
-  "button", "input", "textarea", "field", "combobox",
-  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "on-this-page", "code-block",
+  "button", "input", "input-otp", "textarea", "field", "combobox",
+  "scroll-area", "tooltip", "tabs", "dialog", "select", "popover", "progress", "skeleton", "on-this-page", "code-block", "segmented-control",
   "location-selector", "accordion", "badge", "banner",
-  "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker", "stepper",
+  "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker", "stepper", "status-tracker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
   "government-id-input",
   "ph-gov-theme",
@@ -107,6 +107,19 @@ const ITEMS = [
         "50%": { "stroke-dasharray": "26 24", "stroke-dashoffset": "-12" },
       },
     },
+    categories: ["components"],
+  },
+  {
+    name: "input-otp",
+    title: "Input OTP",
+    description:
+      "One-time code entry as discrete boxes over one controlled string. Typing advances, Backspace retreats, paste distributes, and the first box carries one-time-code autocomplete. The consuming service owns issuance, expiry and resend.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/input-otp.tsx", content: src("components/ui/input-otp.tsx"), type: "registry:ui", target: "components/ui/input-otp.tsx" },
+    ],
     categories: ["components"],
   },
   {
@@ -256,6 +269,19 @@ const ITEMS = [
     categories: ["components"],
   },
   {
+    name: "segmented-control",
+    title: "Segmented Control",
+    description:
+      "A small set of mutually exclusive choices as one strip, with a travelling selected fill and radiogroup keyboard behaviour (roving tabindex, arrow keys select).",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/segmented-control.tsx", content: src("components/ui/segmented-control.tsx"), type: "registry:ui", target: "components/ui/segmented-control.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
     name: "select",
     title: "Select",
     description:
@@ -304,6 +330,19 @@ const ITEMS = [
     registryDependencies: [self("core")],
     files: [
       { path: "registry/default/ui/skeleton.tsx", content: src("components/ui/skeleton.tsx"), type: "registry:ui", target: "components/ui/skeleton.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "status-tracker",
+    title: "Status Tracker",
+    description:
+      "A dated, read-only timeline for a submitted application or transaction. Recorded stages render in order with the latest marked current by aria-current; an attention step carries what needs action. The consumer owns stage vocabulary, timestamps and next-step copy.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/status-tracker.tsx", content: src("components/ui/status-tracker.tsx"), type: "registry:ui", target: "components/ui/status-tracker.tsx" },
     ],
     categories: ["components"],
   },
