@@ -217,6 +217,20 @@
       ]
     },
     {
+      "name": "stepper",
+      "title": "Stepper",
+      "description": "Labelled progress for a multi-stage flow. All steps render from the start; completed steps are navigable, the current step carries aria-current, and future steps stay visible but disabled. Optional back/continue controls move through the same controlled callback. The consumer owns stage content, validation and resume.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json",
+        "https://pilipinas-interface.vercel.app/r/button.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "on-this-page",
       "title": "On this page",
       "description": "Right-rail contents list for long-form pages. Scans h2 and h3 headings in a scope or renders server-known items, with a scroll spy and reduced-motion scrolling.",
