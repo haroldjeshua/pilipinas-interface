@@ -164,6 +164,59 @@ function IdSheet() {
   );
 }
 
+function ReceiptSheet() {
+  const items: [string, string][] = [
+    ["Barangay clearance", "120.00"],
+    ["Business permit fee", "850.00"],
+    ["Documentary stamp", "30.00"],
+  ];
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Barangay San Roque</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Official Receipt</p>
+        </div>
+        <span aria-hidden className="rounded-full bg-emerald-600 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-white">
+          Paid
+        </span>
+      </header>
+
+      <div className="flex flex-1 flex-col px-6 py-5">
+        <p className="m-0 font-mono text-[9px] tabular-nums text-neutral-400">OR No. 2026-08415 · Dec 16, 2026</p>
+        <p className="m-0 mt-4 text-[11px] text-neutral-500">Received from</p>
+        <p className="m-0 mt-0.5 text-[14px] font-medium text-neutral-900">Juan Dela Cruz</p>
+        <div className="mt-5 flex flex-col">
+          {items.map(([label, amount]) => (
+            <div key={label} className="flex items-baseline justify-between gap-4 border-b border-neutral-100 py-3 text-[13px]">
+              <span className="text-neutral-600">{label}</span>
+              <span className="font-mono tabular-nums text-neutral-900">{amount}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex items-baseline justify-between border-t-2 border-neutral-900 pt-3">
+          <span className="text-[13px] font-semibold text-neutral-900">Total paid</span>
+          <span className="font-mono text-[15px] font-semibold tabular-nums text-neutral-900">₱1,000.00</span>
+        </div>
+        <div className="mt-3 flex items-baseline justify-between text-[11px]">
+          <span className="text-neutral-500">Cash tendered</span>
+          <span className="font-mono tabular-nums text-neutral-500">₱1,000.00 · Change ₱0.00</span>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-4 border-t border-dashed border-neutral-200 pt-4">
+          <div>
+            <p className="m-0 font-mono text-[8px] uppercase tracking-[0.14em] text-neutral-400">Received by</p>
+            <p className="m-0 mt-1 text-[12px] font-medium text-neutral-900">M. Santos, Treasurer</p>
+          </div>
+          <p className="m-0 font-mono text-[9px] tabular-nums text-neutral-400">BRGY-2026-08415</p>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
+
 export default function PatternsIndexPage() {
   return (
     <DocsArticle
@@ -172,7 +225,7 @@ export default function PatternsIndexPage() {
     >
       <div className="not-typeset mt-8 flex items-baseline justify-between border-t border-border pt-3">
         <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Registry</p>
-        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">02 patterns</p>
+        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">03 patterns</p>
       </div>
 
       <div className="not-typeset my-6 grid gap-10 sm:grid-cols-2">
@@ -217,6 +270,28 @@ export default function PatternsIndexPage() {
           </p>
           <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">@pilipinas/government-id-input</p>
         </Link>
+
+        <Link
+          href="/patterns/official-receipt"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Official Receipt"
+        >
+          <Stage tint="bg-[#EFE9DC] dark:bg-[#171512]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <ReceiptSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Official Receipt</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">03</span>
+          </div>
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
+            Itemized fees, tendered amount and a verifiable reference. A record the payer can
+            check, not a screenshot of success.
+          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Card + Table + Badge</p>
+        </Link>
       </div>
 
       <h2>Next up</h2>
@@ -225,11 +300,10 @@ export default function PatternsIndexPage() {
           { title: "Multilingual Tagalog / English labels", note: "Parallel labels without doubling cognitive load." },
           { title: "Multi-step service flow", note: "Application wizard with resume, draft and a review gate." },
           { title: "Offline capture and resume", note: "Saving a resolved cascade on low-bandwidth or shared devices." },
-          { title: "Receipt with reference number", note: "A confirmation number sized for reading aloud at a counter." },
         ].map(({ title, note }, i) => (
           <div key={title} className="flex gap-4 py-3">
             <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-              {String(i + 3).padStart(2, "0")}
+              {String(i + 4).padStart(2, "0")}
             </span>
             <div className="min-w-0">
               <p className="m-0 text-[12px] font-semibold text-foreground">{title}</p>
