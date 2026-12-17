@@ -123,6 +123,16 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Constrain the outer box and put scroll-fade on the viewport.",
     dont: "Wrap short content or hide scrollable content without an affordance.",
   },
+  "input-otp": {
+    usage: "A one-time code sent to the reader's phone or email, entered to confirm identity or a transaction.",
+    do: "Keep one code per session, ship the error sentence beside the boxes, and let SMS autofill do the typing.",
+    dont: "Use it for general numeric entry (use Input or Slider), or signal a wrong code with tint alone.",
+  },
+  "segmented-control": {
+    usage: "A small set of mutually exclusive view choices that sit beside the content they affect, like density or section switches.",
+    do: "Keep labels short and the set to five options or fewer; let the selection follow the arrows.",
+    dont: "Use it for form choices with labels that need a field row (use Radio Group), for switching whole views (use Tabs), or let it wrap onto a second row.",
+  },
   select: {
     usage: "A closed set where one value stays visible on the trigger.",
     do: "Label it with FieldLabel and keep option values stable.",
@@ -132,6 +142,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     usage: "A loading placeholder where the layout is already known.",
     do: "Keep a heading or status line so the region still makes sense.",
     dont: "Show it for instant responses or leave it in place permanently.",
+  },
+  "status-tracker": {
+    usage: "The recorded stages of a submitted application or transaction the reader returns to check.",
+    do: "Supply dated events in order, mark the step that needs action with attention, and write what happens next in its description.",
+    dont: "Use it for in-flow navigation (use Stepper), invent office processes or dates, or imply a decision before one exists.",
   },
   stepper: {
     usage: "A multi-stage application the reader may have to leave and resume, where remaining stages must stay visible from the start.",

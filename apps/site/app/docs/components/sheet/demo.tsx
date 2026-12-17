@@ -12,7 +12,7 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { SegmentedControl } from "@/components/segmented-control";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 
 type Side = "bottom" | "top" | "left" | "right";
 

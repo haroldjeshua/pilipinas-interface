@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/lib/preferences-context";
 import { useIcons } from "@/lib/icon-context";
-import { SegmentedControl } from "@/components/segmented-control";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/lib/utils";
 
 type Swatch = {

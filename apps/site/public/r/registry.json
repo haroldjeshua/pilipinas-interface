@@ -37,6 +37,19 @@
       ]
     },
     {
+      "name": "input-otp",
+      "title": "Input OTP",
+      "description": "One-time code entry as discrete boxes over one controlled string. Typing advances, Backspace retreats, paste distributes, and the first box carries one-time-code autocomplete. The consuming service owns issuance, expiry and resend.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "input",
       "title": "Input",
       "description": "Text input with hover-fill focus state. Use <Field> for label / description / error wiring.",
@@ -158,6 +171,19 @@
       ]
     },
     {
+      "name": "segmented-control",
+      "title": "Segmented Control",
+      "description": "A small set of mutually exclusive choices as one strip, with a travelling selected fill and radiogroup keyboard behaviour (roving tabindex, arrow keys select).",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "select",
       "title": "Select",
       "description": "Single-select field with typeahead, spring popup, animated checkmark acknowledgment and consumer-injected options.",
@@ -207,6 +233,19 @@
       "name": "skeleton",
       "title": "Skeleton",
       "description": "Non-announced loading placeholders for known layouts, including a text-line composition. Uses the shared surface and shape tokens.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas-interface.vercel.app/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "status-tracker",
+      "title": "Status Tracker",
+      "description": "A dated, read-only timeline for a submitted application or transaction. Recorded stages render in order with the latest marked current by aria-current; an attention step carries what needs action. The consumer owns stage vocabulary, timestamps and next-step copy.",
       "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [

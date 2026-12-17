@@ -47,6 +47,7 @@ A component is not done when it renders on your machine. It is done when a clean
 
 - `@pilipinas/button`; variants primary/brand/secondary/outline/tertiary/ghost/link/destructive, sizes, loading, icon slots. `brand` fills from the scope accent pair (`--system-accent`/`-ink`, else `--fluid-accent`/`-ink`). `tertiary` stays as a compatibility alias.
 - `@pilipinas/input`, `@pilipinas/textarea`; text fields; wrap in `@pilipinas/field` for label/description/error wiring.
+- `@pilipinas/input-otp`; one-time code boxes with type-advance, paste distribution and SMS autofill; the service owns issuance, expiry and resend.
 - `@pilipinas/field`; form row; aria-describedby wired for you.
 - `@pilipinas/combobox`; type-to-filter with keyboard highlight; consumer-injected options.
 - `@pilipinas/select`; single-select, spring popup, animated check acknowledgment.
@@ -59,6 +60,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/tabs`; sliding pill tabs.
 - `@pilipinas/tooltip`; hover/focus popup with optional key-caps.
 - `@pilipinas/scroll-area`; overlay scrollbar, touch-native physics, `scroll-fade` edge utilities.
+- `@pilipinas/segmented-control`; mutually exclusive choices as one strip, radiogroup arrows with roving tabindex, travelling selected fill.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
 - `@pilipinas/badge`; 18 colors solid/dot/ghost, optional tinted leading icon; status columns.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
@@ -76,6 +78,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/progress`; determinate and indeterminate progress.
 - `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
 - `@pilipinas/stepper`; labelled multi-stage progress for resumable service flows; completed steps navigable, future steps disabled, optional back/continue controls, consumer owns content, validation and resume.
+- `@pilipinas/status-tracker`; dated read-only timeline for a submitted application; consumer supplies stages, timestamps and next-step copy.
 - `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
