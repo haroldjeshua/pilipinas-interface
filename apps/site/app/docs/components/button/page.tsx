@@ -49,7 +49,7 @@ export default function ButtonPage() {
       <ul>
         <li>
           <strong>Expressions and the preference accent.</strong> The interface accent switcher
-          sets <code>--fluid-accent</code> and its ink on the root — neutral, pilipinas, cobalt
+          sets <code>--fluid-accent</code> and its ink on the root — neutral, kahel, cobalt
           and crimson scopes. See <a href="/docs/foundations/expressions">Expressions</a> for how
           an accent becomes a reusable colour language.
         </li>
