@@ -1482,11 +1482,49 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
       (p) => `calc(${p * 100}% + ${11 - 24 * p}px)`
     );
     // Hides pips under the fill with a 2px feather, tracking the fill edge.
+    // Text zones measured from the ghost copies below, in row px: the pips
+    // layer masks around the label and value instead of hiding under a
+    // solid backdrop, which showed as tinted rectangles on any surface
+    // that was not --background. Stored in a motion value so the mask
+    // recomputes with the fill springs.
+    const textZones = useMotionValue<[number, number]>([0, 99999]);
+    const labelGhostRef = useRef<HTMLSpanElement>(null);
+    const valueGhostRef = useRef<HTMLSpanElement>(null);
+    const measureTextZones = useCallback(() => {
+      const row = containerRef.current;
+      if (!row) return;
+      const rowRect = row.getBoundingClientRect();
+      const labelRect = labelGhostRef.current?.getBoundingClientRect();
+      const valueRect = valueGhostRef.current?.getBoundingClientRect();
+      const labelRight =
+        label && labelRect ? Math.max(0, labelRect.right - rowRect.left) : 0;
+      const valueLeft = valueRect
+        ? Math.max(0, valueRect.left - rowRect.left)
+        : 99999;
+      const [prevLabel, prevValue] = textZones.get();
+      if (prevLabel !== labelRight || prevValue !== valueLeft) {
+        textZones.set([labelRight, valueLeft]);
+      }
+    }, [label, textZones]);
+    useLayoutEffect(() => {
+      measureTextZones();
+    }, [measureTextZones, valueCh]);
+    useEffect(() => {
+      const row = containerRef.current;
+      if (!row) return;
+      const ro = new ResizeObserver(() => measureTextZones());
+      ro.observe(row);
+      return () => ro.disconnect();
+    }, [measureTextZones]);
+
     const pipsMaskStyle = useTransform(
-      [fillPercent, zeroOffset] as MotionValue<number>[],
-      ([p, zo]) => {
+      [fillPercent, zeroOffset, textZones] as unknown as MotionValue<number>[],
+      ([p, zo, zones]) => {
         const offset = 20 - 20 * (p as number) - (zo as number) * 2.5;
-        return `linear-gradient(to right, transparent calc(${(p as number) * 100}% + ${offset}px), black calc(${(p as number) * 100}% + ${offset + 2}px))`;
+        const [labelRight, valueLeft] = zones as unknown as [number, number];
+        const fillEdge = `calc(${(p as number) * 100}% + ${offset}px)`;
+        const start = `max(${labelRight}px, ${fillEdge})`;
+        return `linear-gradient(to right, transparent 0px, transparent ${start}, black calc(${start} + 2px), black ${Math.max(labelRight + 2, valueLeft - 2)}px, transparent ${valueLeft}px, transparent 100%)`;
       }
     );
 
@@ -1823,18 +1861,23 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
           </motion.div>
         )}
 
-        {/* Pips: label + value BG layer — z-[2] (occludes dots behind text) */}
-        {/* Transparent-text copies of the label and value on bg-background,
-            sized like the visible text so pips never cross the words. */}
+        {/* Pips: label + value measure layer — z-[2] */}
+        {/* Transparent-text copies of the label and value, sized like the
+            visible text. They exist so the pips mask can clear the words
+            without painting a solid backdrop behind them. */}
         {variant === "pips" && (
           <div className="absolute inset-0 flex items-center px-2 z-[2] pointer-events-none" aria-hidden>
             {label && (
-              <span className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] px-2 bg-background text-transparent select-none">
+              <span
+                ref={labelGhostRef}
+                className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] px-2 text-transparent select-none"
+              >
                 {label}
               </span>
             )}
             <span
-              className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] tabular-nums ml-auto px-2 bg-background text-transparent select-none"
+              ref={valueGhostRef}
+              className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] tabular-nums ml-auto px-2 text-transparent select-none"
               style={{ minWidth: `${valueCh}ch` }}
             >
               {formatValue(value)}
