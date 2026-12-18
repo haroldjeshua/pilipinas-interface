@@ -160,7 +160,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   },
   slider: {
     usage: "A bounded numeric choice where a number has a known range and an exact step.",
-    do: "Name the quantity, keep the step meaningful, and use a discrete steps list for bands.",
+    do: "Name the quantity, keep the step meaningful, use a discrete steps list for bands, and pick the bar track when the stops must read at a glance.",
     dont: "Use it for free-form numbers or as a progress indicator; use Text Field and Progress.",
   },
   switch: {

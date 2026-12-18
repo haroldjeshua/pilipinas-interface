@@ -265,7 +265,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   max={10}
   step={1}
 />
-<Slider size="compact" label="Age range" value={[20, 70]} onChange={setRange} />`,
+<Slider size="compact" track="bar" label="Age range" value={[20, 70]} onChange={setRange} />`,
     brief: brief("slider"),
   },
   "radio-group": {
