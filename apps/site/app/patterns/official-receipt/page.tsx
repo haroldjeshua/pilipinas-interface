@@ -13,6 +13,7 @@ const CHEATSHEET = [
   "Tendered, change and payment method each get their own row.",
   "Status in words beside its colour. Paid is a sentence, not a dot colour.",
   "Received-by name and verification reference close the receipt.",
+  "Edges follow the medium: straight in-app, torn zigzag on paper.",
   "Samples say they are samples. Summaries never dress as official text.",
 ];
 
@@ -49,6 +50,14 @@ export default function OfficialReceiptPage() {
         A dashed perforation between the total block and the footer borrows the paper receipt
         convention: it marks where the record of payment ends and the accountability details
         begin. Space separates first; the dash is a reminder, not decoration.
+      </p>
+      <p>
+        <strong>Edge treatment follows the medium.</strong> Straight is the in-app record: a
+        bordered card that belongs to the product. A torn zigzag across the top and bottom
+        borrows the paper stub, which reads correctly when the receipt is printed or shared as an
+        image of a document. A diagonal cut is the quieter version of the same cue. The live
+        example carries all three. None of them changes the anatomy; they change what the surface
+        claims to be, so pick by where the receipt will live, not by taste.
       </p>
 
       <h2 id="rules">

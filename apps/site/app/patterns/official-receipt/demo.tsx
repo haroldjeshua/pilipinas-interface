@@ -26,6 +26,37 @@ const RECEIPT_TEXT = [
 
 type PartId = "identity" | "payer" | "fees" | "total" | "footer";
 
+type EdgeVariant = "straight" | "zigzag" | "diagonal";
+
+const EDGE_OPTIONS: { id: EdgeVariant; label: string }[] = [
+  { id: "straight", label: "Straight" },
+  { id: "zigzag", label: "Zigzag" },
+  { id: "diagonal", label: "Diagonal" },
+];
+
+/** Torn-paper top and bottom edges: a sawtooth of `teeth` points along
+ *  both horizontal edges, cut `depth`px deep. */
+function zigzagClip(teeth = 28, depth = 6): string {
+  const points: string[] = [`0 ${depth}px`];
+  for (let i = 0; i < teeth; i++) {
+    points.push(`${(((i + 0.5) / teeth) * 100).toFixed(2)}% 0`);
+    points.push(`${(((i + 1) / teeth) * 100).toFixed(2)}% ${depth}px`);
+  }
+  points.push(`100% calc(100% - ${depth}px)`);
+  for (let i = teeth - 1; i >= 0; i--) {
+    points.push(`${(((i + 0.5) / teeth) * 100).toFixed(2)}% 100%`);
+    if (i > 0) points.push(`${((i / teeth) * 100).toFixed(2)}% calc(100% - ${depth}px)`);
+  }
+  points.push(`0 calc(100% - ${depth}px)`);
+  return `polygon(${points.join(", ")})`;
+}
+
+function edgeClip(edge: EdgeVariant): string | undefined {
+  if (edge === "zigzag") return zigzagClip();
+  if (edge === "diagonal") return "polygon(0 14px, 100% 0, 100% calc(100% - 12px), 0 100%)";
+  return undefined;
+}
+
 const PARTS: { id: PartId; label: string; rule: string; specs: string[] }[] = [
   {
     id: "identity",
@@ -59,7 +90,8 @@ const PARTS: { id: PartId; label: string; rule: string; specs: string[] }[] = [
   },
 ];
 
-function ReceiptCard({ highlight }: { highlight?: PartId | null }) {
+function ReceiptCard({ highlight, edge = "straight" }: { highlight?: PartId | null; edge?: EdgeVariant }) {
+  const clipped = edge !== "straight";
   const partClass = (id: PartId) =>
     cn(
       "transition-opacity duration-200",
@@ -68,75 +100,84 @@ function ReceiptCard({ highlight }: { highlight?: PartId | null }) {
     );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[var(--shadow-2)] dark:border-neutral-800 dark:bg-[var(--surface-1)]">
-      <div className={cn("border-b border-neutral-200 px-5 pt-5 dark:border-neutral-800", partClass("identity"))}>
-        <p className="m-0 font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-400">
-          Barangay San Roque · Quezon City
-        </p>
-        <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="m-0 font-display text-[20px] font-medium leading-none text-neutral-900 dark:text-neutral-100">
-            Official Receipt
+    <div style={clipped ? { filter: "drop-shadow(0 2px 6px rgb(0 0 0 / 0.10))" } : undefined}>
+      <div
+        style={clipped ? { clipPath: edgeClip(edge) } : undefined}
+        className={
+          clipped
+            ? "overflow-hidden bg-white dark:bg-[var(--surface-1)]"
+            : "overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[var(--shadow-2)] dark:border-neutral-800 dark:bg-[var(--surface-1)]"
+        }
+      >
+        <div className={cn("border-b border-neutral-200 px-5 pt-5 dark:border-neutral-800", partClass("identity"))}>
+          <p className="m-0 font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-400">
+            Barangay San Roque · Quezon City
           </p>
-          <Badge color="emerald" variant="dot">
-            Paid
-          </Badge>
-        </div>
-        <p className="m-0 mb-4 mt-2 font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
-          OR No. 2026-08415 · Dec 16, 2026
-        </p>
-      </div>
-
-      <div className="p-5">
-        <div className={partClass("payer")}>
-          <p className="m-0 text-[12px] text-neutral-500 dark:text-neutral-400">Received from</p>
-          <p className="m-0 mt-0.5 text-[14px] font-medium text-neutral-900 dark:text-neutral-100">
-            Juan Dela Cruz
-          </p>
-        </div>
-
-        <div className={cn("mt-4", partClass("fees"))}>
-          {ITEMS.map((item) => (
-            <div
-              key={item.label}
-              className="flex items-baseline justify-between gap-4 border-b border-neutral-100 py-2.5 text-[13px] last:border-b-0 dark:border-neutral-800"
-            >
-              <span className="text-neutral-600 dark:text-neutral-300">{item.label}</span>
-              <span className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">{item.amount}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className={cn("mt-2", partClass("total"))}>
-          <div className="flex items-baseline justify-between border-t-2 border-neutral-900 pt-3 dark:border-neutral-100">
-            <span className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">Total paid</span>
-            <span className="font-mono text-[17px] font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
-              ₱1,000.00
-            </span>
+          <div className="mt-1.5 flex items-center justify-between gap-3">
+            <p className="m-0 font-display text-[20px] font-medium leading-none text-neutral-900 dark:text-neutral-100">
+              Official Receipt
+            </p>
+            <Badge color="emerald" variant="dot">
+              Paid
+            </Badge>
           </div>
-          <div className="mt-3 flex flex-col gap-1.5 border-t border-dashed border-neutral-300 pt-3 text-[12px] dark:border-neutral-700">
-            {[
-              ["Amount paid", "₱1,000.00"],
-              ["Change", "₱0.00"],
-              ["Payment method", "Cash"],
-            ].map(([label, value]) => (
-              <div key={label} className="flex items-baseline justify-between gap-4">
-                <span className="text-neutral-500 dark:text-neutral-400">{label}</span>
-                <span className="font-mono tabular-nums text-neutral-800 dark:text-neutral-200">{value}</span>
+          <p className="m-0 mb-4 mt-2 font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
+            OR No. 2026-08415 · Dec 16, 2026
+          </p>
+        </div>
+
+        <div className="p-5">
+          <div className={partClass("payer")}>
+            <p className="m-0 text-[12px] text-neutral-500 dark:text-neutral-400">Received from</p>
+            <p className="m-0 mt-0.5 text-[14px] font-medium text-neutral-900 dark:text-neutral-100">
+              Juan Dela Cruz
+            </p>
+          </div>
+
+          <div className={cn("mt-4", partClass("fees"))}>
+            {ITEMS.map((item) => (
+              <div
+                key={item.label}
+                className="flex items-baseline justify-between gap-4 border-b border-neutral-100 py-2.5 text-[13px] last:border-b-0 dark:border-neutral-800"
+              >
+                <span className="text-neutral-600 dark:text-neutral-300">{item.label}</span>
+                <span className="font-mono tabular-nums text-neutral-900 dark:text-neutral-100">{item.amount}</span>
               </div>
             ))}
           </div>
-        </div>
 
-        <div
-          className={cn("mt-4 flex items-end justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-800", partClass("footer"))}
-        >
-          <div>
-            <p className="m-0 text-[11px] text-neutral-500 dark:text-neutral-400">Received by</p>
-            <p className="m-0 mt-0.5 text-[12px] font-medium text-neutral-900 dark:text-neutral-100">
-              M. Santos, Treasurer
-            </p>
+          <div className={cn("mt-2", partClass("total"))}>
+            <div className="flex items-baseline justify-between border-t-2 border-neutral-900 pt-3 dark:border-neutral-100">
+              <span className="text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">Total paid</span>
+              <span className="font-mono text-[17px] font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
+                ₱1,000.00
+              </span>
+            </div>
+            <div className="mt-3 flex flex-col gap-1.5 border-t border-dashed border-neutral-300 pt-3 text-[12px] dark:border-neutral-700">
+              {[
+                ["Amount paid", "₱1,000.00"],
+                ["Change", "₱0.00"],
+                ["Payment method", "Cash"],
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-baseline justify-between gap-4">
+                  <span className="text-neutral-500 dark:text-neutral-400">{label}</span>
+                  <span className="font-mono tabular-nums text-neutral-800 dark:text-neutral-200">{value}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="m-0 font-mono text-[10px] text-neutral-400">BRGY-2026-08415</p>
+
+          <div
+            className={cn("mt-4 flex items-end justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-800", partClass("footer"))}
+          >
+            <div>
+              <p className="m-0 text-[11px] text-neutral-500 dark:text-neutral-400">Received by</p>
+              <p className="m-0 mt-0.5 text-[12px] font-medium text-neutral-900 dark:text-neutral-100">
+                M. Santos, Treasurer
+              </p>
+            </div>
+            <p className="m-0 font-mono text-[10px] text-neutral-400">BRGY-2026-08415</p>
+          </div>
         </div>
       </div>
     </div>
@@ -148,10 +189,34 @@ export function OfficialReceiptDemo() {
   const CopyIcon = icons.copy;
   const CheckIcon = icons.check;
   const [copied, setCopied] = useState(false);
+  const [edge, setEdge] = useState<EdgeVariant>("straight");
 
   return (
     <div className="mx-auto w-full max-w-sm">
-      <ReceiptCard />
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Edge treatment</p>
+        <div className="flex gap-1.5" role="group" aria-label="Receipt edge treatment">
+          {EDGE_OPTIONS.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={edge === option.id}
+              onClick={() => setEdge(option.id)}
+              className={cn(
+                "inline-flex h-8 items-center rounded-md border px-2.5 text-[11px] font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)",
+                edge === option.id
+                  ? "border-neutral-900 bg-neutral-900 text-neutral-50 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
+                  : "border-neutral-200 text-neutral-600 hover:bg-[var(--hover)] dark:border-neutral-700 dark:text-neutral-400"
+              )}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ReceiptCard edge={edge} />
+
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="m-0 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
           Sample receipt for pattern demonstration. Not a legal document.
