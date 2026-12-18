@@ -26,12 +26,12 @@ const RECEIPT_TEXT = [
 
 type PartId = "identity" | "payer" | "fees" | "total" | "footer";
 
-type EdgeVariant = "straight" | "zigzag" | "diagonal";
+type EdgeVariant = "straight" | "zigzag" | "curved";
 
 const EDGE_OPTIONS: { id: EdgeVariant; label: string }[] = [
   { id: "straight", label: "Straight" },
   { id: "zigzag", label: "Zigzag" },
-  { id: "diagonal", label: "Diagonal" },
+  { id: "curved", label: "Curved" },
 ];
 
 /** Torn-paper top and bottom edges: a sawtooth of `teeth` points along
@@ -51,9 +51,26 @@ function zigzagClip(teeth = 28, depth = 6): string {
   return `polygon(${points.join(", ")})`;
 }
 
+/** Scalloped top and bottom edges: a sine sampled into polygon points,
+ *  `waves` full curves across the width, `depth`px from peak to trough. */
+function waveClip(waves = 7, depth = 7, samples = 84): string {
+  const topY = (x: number) => (depth / 2) * (1 - Math.sin(2 * Math.PI * waves * x));
+  const points: string[] = [];
+  for (let i = 0; i <= samples; i++) {
+    const x = i / samples;
+    points.push(`${(x * 100).toFixed(2)}% ${topY(x).toFixed(2)}px`);
+  }
+  points.push(`100% calc(100% - ${topY(1).toFixed(2)}px)`);
+  for (let i = samples - 1; i >= 0; i--) {
+    const x = i / samples;
+    points.push(`${(x * 100).toFixed(2)}% calc(100% - ${topY(x).toFixed(2)}px)`);
+  }
+  return `polygon(${points.join(", ")})`;
+}
+
 function edgeClip(edge: EdgeVariant): string | undefined {
   if (edge === "zigzag") return zigzagClip();
-  if (edge === "diagonal") return "polygon(0 14px, 100% 0, 100% calc(100% - 12px), 0 100%)";
+  if (edge === "curved") return waveClip();
   return undefined;
 }
 

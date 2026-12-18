@@ -55,7 +55,8 @@ export default function OfficialReceiptPage() {
         <strong>Edge treatment follows the medium.</strong> Straight is the in-app record: a
         bordered card that belongs to the product. A torn zigzag across the top and bottom
         borrows the paper stub, which reads correctly when the receipt is printed or shared as an
-        image of a document. A diagonal cut is the quieter version of the same cue. The live
+        image of a document. Curved waves soften the tear into a scalloped edge, closer to a
+        ticket stub than a torn pad. The live
         example carries all three. None of them changes the anatomy; they change what the surface
         claims to be, so pick by where the receipt will live, not by taste.
       </p>
