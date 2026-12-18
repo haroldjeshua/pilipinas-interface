@@ -25,7 +25,7 @@ import { useSizeVariant, fieldTouchClass, type SizeVariant } from "@/lib/size-co
 import { spring } from "@/lib/springs";
 import { omit } from "@/lib/omit";
 import { fontWeights } from "@/lib/font-weight";
-import { useShape } from "@/lib/shape-context";
+import { nestedRadius, useShape } from "@/lib/shape-context";
 
 // ---------------------------------------------------------------------------
 // One Slider, two engines picked by the size ladder. The default step renders
@@ -101,9 +101,10 @@ const THUMB_SIZE_REST = 16;
 // 2px shorter than the thumb box, so the 16px knob fits inside the pill with
 // 1px to spare above and below.
 const TRACK_BG_HEIGHT = 18;
-// The bar track: a thick fused pill the grip thumb sits inside. Taller than
+// The bar track: a thick fused track the grip thumb sits inside. Taller than
 // the thumb box, so its inset goes negative and the end caps extend past
-// the thumb centers — the same center alignment the pill keeps.
+// the thumb centers — the same center alignment the pill keeps. Its end
+// radius comes from the shape's container role, not a full pill.
 const BAR_TRACK_HEIGHT = 28;
 // Step dots grow 1.25x (4px → 5px) while the slider is hovered.
 const DOT_SIZE = 4;
@@ -458,6 +459,18 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
     const bar = track === "bar";
     const trackBgHeight = bar ? BAR_TRACK_HEIGHT : TRACK_BG_HEIGHT;
     const trackInset = (THUMB_SIZE - trackBgHeight) / 2;
+    // Bar radii follow the nesting law (see Radius foundation): the track
+    // takes the container role's radius for the active shape, and the thumb
+    // takes that minus its 3px inset gap and the track's 1px border, so the
+    // end arcs stay parallel at every shape instead of pill-inside-pill.
+    const trackRadius = shape.containerRadius;
+    const barThumbHeight = trackBgHeight - 6;
+    const barThumbRadius = nestedRadius(
+      trackRadius,
+      (trackBgHeight - barThumbHeight) / 2,
+      1
+    );
+    const hoverEndRadius = bar ? `${trackRadius}px` : "9999px";
 
     // Non-uniform step mode: sorted, deduped list of allowed values. Keyed on
     // the joined string so inline array literals don't recompute every render.
@@ -971,7 +984,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
           <motion.span
             className={cn(
               bar ? "flex items-center justify-center" : "block",
-              sharp ? "rounded-none" : bar ? "rounded-md" : "rounded-full"
+              bar ? "" : sharp ? "rounded-none" : "rounded-full"
             )}
             initial={false}
             animate={{
@@ -983,6 +996,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               backgroundColor: thumbColor ?? "white",
               boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
               border: thumbBorderColor ? `1px solid ${thumbBorderColor}` : undefined,
+              borderRadius: bar ? barThumbRadius : undefined,
             }}
           >
             {bar && (
@@ -998,7 +1012,8 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               hidden thumb matches :focus-visible, so a pointer press never
               shows it. */}
           <motion.span
-            className={cn("absolute border border-[color:var(--focus-ring,#6B97FF)] pointer-events-none", sharp ? "rounded-none" : bar ? "rounded-md" : "rounded-full")}
+            style={{ borderRadius: bar ? barThumbRadius + 2 : undefined }}
+            className={cn("absolute border border-[color:var(--focus-ring,#6B97FF)] pointer-events-none", bar ? "" : sharp ? "rounded-none" : "rounded-full")}
             initial={false}
             animate={{
               opacity: focusedThumb === index ? 1 : 0,
@@ -1187,7 +1202,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                 they inherit its rounded ends. top: py-2's 8px plus 1px to
                 center the 18px pill on the 20px thumb row. */}
             <motion.div
-              className={cn("absolute border border-border overflow-hidden", sharp ? "rounded-none" : "rounded-full", trackClassName)}
+              className={cn("absolute border border-border overflow-hidden", bar ? "" : sharp ? "rounded-none" : "rounded-full", trackClassName)}
               initial={false}
               animate={{
                 height: trackBgHeight,
@@ -1198,6 +1213,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                 left: trackInset,
                 right: trackInset,
                 backgroundColor: bar ? "var(--surface-0)" : "transparent",
+                borderRadius: bar ? trackRadius : undefined,
                 ...trackStyle,
               }}
             >
@@ -1235,8 +1251,8 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                   left: hoverPreview ? hoverPreview.left - trackInset : 0,
                   width: hoverPreview ? hoverPreview.width : 0,
                   borderRadius: sharp ? 0 : hoverPreview && hoverPreview.cursorX > hoverPreview.left
-                    ? "0 9999px 9999px 0"
-                    : "9999px 0 0 9999px",
+                    ? `0 ${hoverEndRadius} ${hoverEndRadius} 0`
+                    : `${hoverEndRadius} 0 0 ${hoverEndRadius}`,
                   backgroundColor: "color-mix(in srgb, var(--color-accent) 40%, transparent)",
                 }}
               />
