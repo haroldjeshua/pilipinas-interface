@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const ACCENTS = [
   { value: "neutral", label: "Neutral", fill: "#6B97FF", ink: "#141310" },
-  { value: "pilipinas", label: "Pilipinas", fill: "#ff5800", ink: "#141310" },
+  { value: "kahel", label: "Kahel", fill: "#ff5800", ink: "#141310" },
   { value: "cobalt", label: "Cobalt", fill: "var(--ph-cobalt-500)", ink: "#FFFFFF" },
   { value: "crimson", label: "Crimson", fill: "var(--ph-crimson-500)", ink: "#FFFFFF" },
 ] as const;
