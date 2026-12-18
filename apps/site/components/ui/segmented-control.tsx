@@ -41,6 +41,7 @@ function SegmentButton({
       ref={(el) => { ref.current = el; setRef(el); }}
       type="button"
       role="radio"
+      tabIndex={selected ? 0 : -1}
       aria-checked={selected}
       aria-label={option.icon ? option.label : undefined}
       title={option.icon ? option.label : undefined}
@@ -69,10 +70,12 @@ function SegmentButton({
   );
 }
 
-/** One segmented control for docs chrome. The selected fill is a single
- *  absolutely positioned element, so it travels across the whole strip
- *  instead of being clipped inside one button. Hover uses the shared fluid
- *  hover highlight, which glides from item to item with the pointer. */
+/** A small set of mutually exclusive choices as one strip. The selected
+ *  fill is a single absolutely positioned element, so it travels across
+ *  the whole strip instead of being clipped inside one button. Hover uses
+ *  the shared fluid hover highlight, which glides from item to item with
+ *  the pointer. Arrow keys move and select, following the radiogroup
+ *  pattern with roving tabindex: only the selected segment is a tab stop. */
 export function SegmentedControl({
   options,
   value,

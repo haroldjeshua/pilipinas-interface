@@ -1487,11 +1487,11 @@ html[data-type-set="document"] {
 
 /* Accents change interaction ink only — semantic success/warning/error/info
    tokens stay untouched, so an accent never redefines meaning. */
-[data-accent="pilipinas"] { --fluid-accent: #ff5800; --fluid-accent-ink: #141310; }
+[data-accent="kahel"] { --fluid-accent: #ff5800; --fluid-accent-ink: #141310; }
 [data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-500); --fluid-accent-ink: #ffffff; }
 [data-accent="crimson"] { --fluid-accent: var(--ph-crimson-500); --fluid-accent-ink: #ffffff; }
 .dark[data-accent="neutral"] { --fluid-accent: #8FAEFF; --fluid-accent-ink: #141310; }
-.dark[data-accent="pilipinas"] { --fluid-accent: #E08A6B; --fluid-accent-ink: #141310; }
+.dark[data-accent="kahel"] { --fluid-accent: #E08A6B; --fluid-accent-ink: #141310; }
 .dark[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-300); --fluid-accent-ink: #141310; }
 .dark[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-300); --fluid-accent-ink: #141310; }
 

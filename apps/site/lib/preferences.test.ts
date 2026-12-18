@@ -22,7 +22,7 @@ describe("parsePreferences", () => {
         appearance: "dark",
         shape: "pill",
         density: "huge",
-        accent: "pilipinas",
+        accent: "kahel",
         textSize: 4,
         direction: "civic",
       })
@@ -31,7 +31,7 @@ describe("parsePreferences", () => {
       ...DEFAULT_PREFERENCES,
       appearance: "dark",
       shape: "pill",
-      accent: "pilipinas",
+      accent: "kahel",
       direction: "civic",
     });
   });
@@ -63,7 +63,7 @@ describe("storage", () => {
     const prefs = {
       ...DEFAULT_PREFERENCES,
       appearance: "dark" as const,
-      accent: "pilipinas" as const,
+      accent: "kahel" as const,
     };
     writePreferences(prefs);
     expect(JSON.parse(window.localStorage.getItem(PREFS_KEY)!)).toEqual(prefs);
@@ -75,7 +75,7 @@ describe("storage", () => {
     applyPreferences({
       ...DEFAULT_PREFERENCES,
       appearance: "dark",
-      accent: "pilipinas",
+      accent: "kahel",
       textSize: "largest",
       direction: "civic",
       density: "compact",
@@ -83,7 +83,7 @@ describe("storage", () => {
     const root = document.documentElement;
     expect(root.classList.contains("dark")).toBe(true);
     expect(root.style.colorScheme).toBe("dark");
-    expect(root.getAttribute("data-accent")).toBe("pilipinas");
+    expect(root.getAttribute("data-accent")).toBe("kahel");
     expect(root.getAttribute("data-text-size")).toBe("largest");
     expect(root.getAttribute("data-direction")).toBe("civic");
     expect(root.getAttribute("data-density")).toBe("compact");

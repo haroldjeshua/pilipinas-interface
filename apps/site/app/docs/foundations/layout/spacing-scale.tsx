@@ -5,7 +5,7 @@ import { LabFrame, LabReadout } from "@/components/docs-lab";
 import { usePreferences } from "@/lib/preferences-context";
 import { cn } from "@/lib/utils";
 
-const STEPS = [1, 2, 3, 4, 6, 8, 12] as const;
+const STEPS = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32] as const;
 
 const DENSITY_BASE = [
   { value: "compact", label: "Compact", base: 3.5, factor: "0.875" },
@@ -59,7 +59,7 @@ export function SpacingScale() {
       </div>
 
       <div className="p-4 sm:p-5">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
           {STEPS.map((step) => (
             <button
               key={step}
@@ -74,7 +74,7 @@ export function SpacingScale() {
               <span className="flex h-6 w-full items-end">
                 <span
                   aria-hidden
-                  className="block h-3 rounded-sm bg-neutral-900 transition-[width] duration-150 ease-out dark:bg-neutral-100"
+                  className="block h-3 max-w-full rounded-sm bg-neutral-900 transition-[width] duration-150 ease-out dark:bg-neutral-100"
                   style={{ width: `calc(var(--spacing) * ${step})` }}
                 />
               </span>

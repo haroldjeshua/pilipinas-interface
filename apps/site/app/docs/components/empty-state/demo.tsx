@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { EmptyState, type EmptyStateVariant } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { SegmentedControl } from "@/components/segmented-control";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 
 const VARIANTS: EmptyStateVariant[] = [
   "illustration",

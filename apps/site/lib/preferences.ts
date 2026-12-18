@@ -21,7 +21,7 @@ export const LEGACY_THEME_KEY = "theme";
 export const APPEARANCES = ["light", "dark", "system"] as const;
 export const DENSITIES = ["compact", "default", "spacious"] as const;
 export const SHAPES = ["sharp", "rounded", "pill"] as const;
-export const ACCENTS = ["neutral", "pilipinas", "cobalt", "crimson"] as const;
+export const ACCENTS = ["neutral", "kahel", "cobalt", "crimson"] as const;
 export const TEXT_SIZES = ["default", "larger", "largest"] as const;
 export const DIRECTIONS = ["default", "civic"] as const;
 export const TYPE_SET_PREFERENCES = ["editorial", "interface", "geist", "document"] as const;
@@ -78,7 +78,13 @@ export function parsePreferences(raw: string | null): Preferences {
     appearance: pick(value.appearance, APPEARANCES, DEFAULT_PREFERENCES.appearance),
     density: pick(value.density, DENSITIES, DEFAULT_PREFERENCES.density),
     shape: pick(value.shape, SHAPES, DEFAULT_PREFERENCES.shape),
-    accent: pick(value.accent, ACCENTS, DEFAULT_PREFERENCES.accent),
+    // "pilipinas" was the orange accent's old name; migrate it to "kahel"
+    // instead of resetting a stored preference to the default.
+    accent: pick(
+      (value.accent as string | undefined) === "pilipinas" ? "kahel" : value.accent,
+      ACCENTS,
+      DEFAULT_PREFERENCES.accent
+    ),
     textSize: pick(value.textSize, TEXT_SIZES, DEFAULT_PREFERENCES.textSize),
     direction: pick(value.direction, DIRECTIONS, DEFAULT_PREFERENCES.direction),
     typeSet: pick(value.typeSet, TYPE_SET_PREFERENCES, DEFAULT_PREFERENCES.typeSet),

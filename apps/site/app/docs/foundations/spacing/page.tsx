@@ -36,7 +36,7 @@ export default function SpacingPage() {
         related things closer than unrelated ones: grouping is the job of space, not of borders.
         The space between groups should be at least double the space inside them. Padding around a
         component starts at the largest gap inside it: cards with 16px internal gaps take at least
-        16px of padding, usually 24px on desktop. Do not invent per-component spacing constants;
+        16px of padding, 16 to 24px on mobile and 24px and up on desktop. Do not invent per-component spacing constants;
         a one-off value will not follow density.
       </p>
 
@@ -64,10 +64,11 @@ export default function SpacingPage() {
         tall, <code>compact</code> is 28px. Default icons are 16px and compact icons 14px. Type
         roles are 13/20px body and 12/18px compact, with the full ladder in{" "}
         <a href="/docs/foundations/typography">Typography</a>. Compact suits dense panels and
-        toolbars, not touch-first screens: WCAG 2.2 sets a 24px minimum target and iOS guidance
-        asks for 44px. Size the glyph to the text beside it and give the control, not the icon,
-        the hit area. Buttons take more padding on the sides than top and bottom, and buttons
-        beside inputs share their height.
+        toolbars, not touch-first screens. WCAG 2.2 sets a 24px floor; on touch surfaces follow
+        the stricter platform guidance, 44px on iOS and 48px on Android, and keep at least 8px
+        between targets. Size the glyph to the text beside it and give the control, not the icon,
+        the hit area. Buttons take roughly twice the padding on the sides as top and bottom, and
+        buttons beside inputs share their height.
       </p>
       <p>
         Forms stay in one column. Labels sit 4 to 8px above their fields, fields sit 16 to 24px

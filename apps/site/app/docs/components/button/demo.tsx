@@ -37,8 +37,8 @@ export function ButtonBrandDemo() {
       <span data-accent="crimson" className="inline-flex">
         <Button variant="brand">National · Crimson</Button>
       </span>
-      <span data-accent="pilipinas" className="inline-flex">
-        <Button variant="brand">Pilipinas accent</Button>
+      <span data-accent="kahel" className="inline-flex">
+        <Button variant="brand">Kahel accent</Button>
       </span>
       <SystemTheme slug="op-ph">
         <Button variant="brand">Sector · OP PH</Button>
