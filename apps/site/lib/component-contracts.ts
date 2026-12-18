@@ -147,7 +147,7 @@ export const COMPONENT_CONTRACTS: Readonly<Record<string, ComponentContract>> = 
     variants: ["pips", "scrubber", "compact", "single", "range", "discrete steps"],
     sizes: ["compact", "inherited from the surrounding size context"],
     states: ["hover preview", "pressed drag", "settled on a step", "disabled", "range thumbs held apart"],
-    composition: ["Slider", "label", "value display", "track and fill", "step pips", "one or two thumbs"],
+    composition: ["Slider", "label", "value display", "track and fill", "step pips or ticks", "one or two thumbs"],
     consumerMayOverride: ["value and onChange", "min, max, step and steps", "formatValue and valuePosition", "layout with className"],
     controlled: ["thumb hit area", "step snapping and range ordering", "aria-valuenow wiring", "spring tiers and the reduced-motion fallback", "hover preview timing"],
     accessibility: ["label names the quantity", "arrow keys operate the real input", "formatValue supplies the spoken discrete value", "disabled blocks interaction"],

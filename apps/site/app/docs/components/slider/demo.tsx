@@ -48,6 +48,7 @@ export function SliderDemo() {
           onChange={(value) => setBand(value as number)}
           steps={[0, 1, 2, 4, 6]}
           showSteps
+          track="bar"
           formatValue={(value) => `${value}`}
           valuePosition="right"
         />
@@ -62,6 +63,7 @@ export function SliderDemo() {
           min={0}
           max={100}
           step={1}
+          track="bar"
           valuePosition="right"
         />
       </div>

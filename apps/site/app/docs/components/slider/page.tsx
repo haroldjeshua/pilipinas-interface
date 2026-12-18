@@ -29,6 +29,7 @@ export default function SliderPage() {
         <li><code>showSteps</code>, <code>showValue</code>, <code>formatValue</code>: step dots and value display options.</li>
         <li><code>valuePosition="left" | "right" | "top" | "bottom" | "tooltip"</code>: where the value label sits. Default <code>left</code>.</li>
         <li><code>variant="pips" | "scrubber"</code>: the default-step layout. Default <code>pips</code>; ignored by the compact design.</li>
+        <li><code>track="pill" | "bar"</code>: the compact track treatment. Default <code>pill</code>, a thin bordered pill with a round knob. <code>bar</code> is the thick fused track with a solid fill and a pill thumb; with <code>showSteps</code> it draws tick marks instead of dots. Setting it routes to the compact design.</li>
         <li><code>size="compact"</code>: the dense scrubber with a pill track; otherwise the slider follows the surrounding size context.</li>
         <li><code>disabled</code>: blocks all interaction.</li>
       </ul>
@@ -37,8 +38,9 @@ export default function SliderPage() {
       <p>
         A press springs the thumb to the nearest step, a drag follows the pointer, and release settles
         on the emitted value. Hover shows a preview after a short delay. The thumb stops half a thumb
-        short of its neighbour in range mode so the two never swap sides. Motion follows the shared
-        spring tiers and drops movement under reduced motion.
+        short of its neighbour in range mode so the two never swap sides. On the bar track, step
+        ticks sit on the track itself, so stepped choices read at a glance without hunting for
+        dots. Motion follows the shared spring tiers and drops movement under reduced motion.
       </p>
 
       <h2>Accessibility</h2>
