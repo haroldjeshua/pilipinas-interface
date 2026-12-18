@@ -60,4 +60,20 @@ describe("Slider track variants", () => {
     expect((grip?.parentElement as HTMLElement)?.style.borderRadius).toBe("8px");
     expect(container.querySelector('[style*="border-radius: 12px"]')).not.toBeNull();
   });
+
+  it("never paints a backdrop behind the pips label and value", () => {
+    const { container } = render(
+      <Slider
+        variant="pips"
+        label="Household size"
+        value={3}
+        onChange={noop}
+        min={1}
+        max={10}
+      />
+    );
+    // The ghost copies that measure the text zones must stay transparent;
+    // a solid bg showed as rectangles on non-background surfaces.
+    expect(container.querySelectorAll('[class*="bg-background"]')).toHaveLength(0);
+  });
 });
