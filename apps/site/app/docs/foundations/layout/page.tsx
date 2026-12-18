@@ -19,12 +19,12 @@ const PAGE_WIDTHS = [
 const COMPOSITION = [
   {
     group: "Space",
-    do: "Keep related things closer than unrelated ones. Group gaps at least double the gaps inside them.",
+    do: "Keep related things closer than unrelated ones. Group gaps at least double the gaps inside them; Spacing owns the scale.",
     dont: "Float controls in dead space, or separate by a border what spacing already separates.",
   },
   {
     group: "Alignment",
-    do: "One axis per surface. Align to the same margin line as the type; right-align number columns in tables.",
+    do: "Align to the reading start by default; centre only short standalone text. Fewer edges, calmer screen: headings and their content share one margin line. Right-align number columns in tables, headers following their column.",
     dont: "Center a panel against left-set text, or start every row at a different edge.",
   },
   {
@@ -58,8 +58,8 @@ export default function LayoutPage() {
       <h2 id="boundaries">Containers and content boundaries</h2>
       <p>
         The docs shell bounds the page at <code>1232px</code> and the reading column at{" "}
-        <code>880px</code>; the systems shell uses <code>1440px</code>. These are layout constants
-        in the app, not exported tokens. Fixed rails, such as the 224px sidebar and right rail,
+        <code>880px</code>; the systems index opens to <code>1920px</code>. These are layout constants
+        in the app, not exported tokens. Fixed rails, a 240px sidebar and a 224px right rail,
         keep label columns aligned across rows; a trailing action must not change the width of the
         column it sits in.
       </p>
@@ -109,8 +109,16 @@ export default function LayoutPage() {
       <p>
         Not everything stretches to fill the screen. Give each surface a limit and centre it, then
         let the platform grid divide what remains: twelve columns on desktop, eight on tablet,
-        four on mobile, with gutters that grow with the breakpoint. These are starting points for
-        page grids, not a shipped grid component.
+        four on mobile, with gutters that grow with the breakpoint. Starting points: 16px side
+        margins on phones, 24px gutters on desktop. This shell runs 24px of margin, growing to
+        40px at <code>md</code> and 56px at <code>lg</code>. These are starting points for page
+        grids, not a shipped grid component.
+      </p>
+      <p>
+        Single-column forms cap near their longest field. 400 to 560px is the working range, and{" "}
+        <a href="/docs/components/dialog">Dialog</a> starts narrow at 400px for a confirmation,
+        widening only when the content needs it, to 540px and then 880px. State the width and its
+        reason so the next person can change it deliberately.
       </p>
 
       <h2 id="responsive">Responsive behavior</h2>
@@ -118,8 +126,9 @@ export default function LayoutPage() {
         Tailwind&apos;s default breakpoints apply: <code>sm</code> 40rem, <code>md</code> 48rem,{" "}
         <code>lg</code> 64rem and <code>xl</code> 80rem. Sidebars appear at <code>lg</code>, the
         secondary rail at <code>xl</code>, and the floating menu takes over below <code>md</code>.
-        These are content decisions, not device names. Step through the frame to see when each
-        rail arrives.
+        These are content decisions, not device names: a breakpoint belongs where the content
+        stops fitting, and it should be tested on both sides. Step through the frame to see when
+        each rail arrives.
       </p>
       <BreakpointPreview />
       <p>Prefer wrapping and stacking to horizontal scroll, except for tables and code.</p>

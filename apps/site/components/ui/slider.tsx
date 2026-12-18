@@ -25,7 +25,7 @@ import { useSizeVariant, fieldTouchClass, type SizeVariant } from "@/lib/size-co
 import { spring } from "@/lib/springs";
 import { omit } from "@/lib/omit";
 import { fontWeights } from "@/lib/font-weight";
-import { useShape } from "@/lib/shape-context";
+import { nestedRadius, useShape } from "@/lib/shape-context";
 
 // ---------------------------------------------------------------------------
 // One Slider, two engines picked by the size ladder. The default step renders
@@ -83,6 +83,11 @@ interface SliderEngineProps
   hideFill?: boolean;
   thumbColor?: string;
   thumbBorderColor?: string;
+  /** Track treatment. "pill" (default) is the thin bordered pill with a
+   *  round knob. "bar" is the thick fused track: solid fill, a pill thumb
+   *  with a grip line, and step ticks instead of dots when `showSteps`
+   *  is set, so stepped choices read at a glance. */
+  track?: "pill" | "bar";
 }
 
 // ---------------------------------------------------------------------------
@@ -96,11 +101,16 @@ const THUMB_SIZE_REST = 16;
 // 2px shorter than the thumb box, so the 16px knob fits inside the pill with
 // 1px to spare above and below.
 const TRACK_BG_HEIGHT = 18;
+// The bar track: a thick fused track the grip thumb sits inside. Taller than
+// the thumb box, so its inset goes negative and the end caps extend past
+// the thumb centers — the same center alignment the pill keeps. Its end
+// radius comes from the shape's container role, not a full pill.
+const BAR_TRACK_HEIGHT = 28;
 // Step dots grow 1.25x (4px → 5px) while the slider is hovered.
 const DOT_SIZE = 4;
 const PIP_SIZE = 5;
-// Inset track BG so its rounded-end centers align with thumb centers at min/max
-const TRACK_INSET = (THUMB_SIZE - TRACK_BG_HEIGHT) / 2;
+// The track BG is inset by (THUMB_SIZE - height) / 2 in the engine, so its
+// rounded-end centers align with thumb centers at min/max.
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -430,6 +440,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
       fillClassName,
       fillStyle,
       hideFill = false,
+      track = "pill",
       thumbColor,
       thumbBorderColor,
       className,
@@ -442,6 +453,24 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
     const shape = useShape();
     // Sharp squares the whole control; rounded and pill keep the pill track.
     const sharp = shape.variant === "sharp";
+    // Bar mode swaps the thin pill for the thick fused track: taller pill,
+    // solid fill, pill thumb, step ticks. The inset formula is shared, so
+    // thumb centers and pill end caps stay aligned at both heights.
+    const bar = track === "bar";
+    const trackBgHeight = bar ? BAR_TRACK_HEIGHT : TRACK_BG_HEIGHT;
+    const trackInset = (THUMB_SIZE - trackBgHeight) / 2;
+    // Bar radii follow the nesting law (see Radius foundation): the track
+    // takes the container role's radius for the active shape, and the thumb
+    // takes that minus its 3px inset gap and the track's 1px border, so the
+    // end arcs stay parallel at every shape instead of pill-inside-pill.
+    const trackRadius = shape.containerRadius;
+    const barThumbHeight = trackBgHeight - 6;
+    const barThumbRadius = nestedRadius(
+      trackRadius,
+      (trackBgHeight - barThumbHeight) / 2,
+      1
+    );
+    const hoverEndRadius = bar ? `${trackRadius}px` : "9999px";
 
     // Non-uniform step mode: sorted, deduped list of allowed values. Keyed on
     // the joined string so inline array literals don't recompute every render.
@@ -518,11 +547,11 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
     // --- Derived motion values for fill ---
     // Transforms of the thumb positions, so the fill stays glued to the thumbs
     // through springs and drags. Single: pill start → thumb center. Range:
-    // center → center. `- TRACK_INSET` converts to the inset pill's own px.
+    // center → center. `- trackInset` converts to the inset pill's own px.
     const fillLeft = useTransform(motionX0, (x) =>
-      isRange ? x + THUMB_SIZE / 2 - TRACK_INSET : 0
+      isRange ? x + THUMB_SIZE / 2 - trackInset : 0
     );
-    const fillWidthSingle = useTransform(motionX0, (x) => x + THUMB_SIZE / 2 - TRACK_INSET);
+    const fillWidthSingle = useTransform(motionX0, (x) => x + THUMB_SIZE / 2 - trackInset);
     const fillWidthRange = useTransform(
       [motionX0, motionX1] as MotionValue<number>[],
       ([x0, x1]) => (x1 as number) - (x0 as number)
@@ -556,7 +585,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
     const computeHoverPreview = useCallback(
       (cursorX: number, trackWidth: number) => {
         // cursorX and trackWidth are in layout space (offsetWidth-relative),
-        // unaffected by ancestor CSS transforms. THUMB_SIZE / TRACK_INSET are
+        // unaffected by ancestor CSS transforms. THUMB_SIZE and the track inset are
         // also layout-space, so the math below is consistent end-to-end.
         const usable = trackWidth - THUMB_SIZE;
         const rawPx = cursorX - THUMB_SIZE / 2;
@@ -953,30 +982,43 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
           initial={false}
         >
           <motion.span
-            className={cn("block", sharp ? "rounded-none" : "rounded-full")}
+            className={cn(
+              bar ? "flex items-center justify-center" : "block",
+              bar ? "" : sharp ? "rounded-none" : "rounded-full"
+            )}
             initial={false}
             animate={{
-              width: THUMB_SIZE_REST,
-              height: THUMB_SIZE_REST,
+              width: bar ? 26 : THUMB_SIZE_REST,
+              height: bar ? trackBgHeight - 6 : THUMB_SIZE_REST,
             }}
             transition={spring.fast}
             style={{
               backgroundColor: thumbColor ?? "white",
               boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
               border: thumbBorderColor ? `1px solid ${thumbBorderColor}` : undefined,
+              borderRadius: bar ? barThumbRadius : undefined,
             }}
-          />
+          >
+            {bar && (
+              <span
+                aria-hidden="true"
+                data-thumb-grip
+                className="block h-[10px] w-[2px] rounded-full bg-muted-foreground/50"
+              />
+            )}
+          </motion.span>
           {/* Focus ring */}
           {/* 24px, 4px outside the knob. focusedThumb is set only when the
               hidden thumb matches :focus-visible, so a pointer press never
               shows it. */}
           <motion.span
-            className={cn("absolute border border-[color:var(--focus-ring,#6B97FF)] pointer-events-none", sharp ? "rounded-none" : "rounded-full")}
+            style={{ borderRadius: bar ? barThumbRadius + 2 : undefined }}
+            className={cn("absolute border border-[color:var(--focus-ring,#6B97FF)] pointer-events-none", bar ? "" : sharp ? "rounded-none" : "rounded-full")}
             initial={false}
             animate={{
               opacity: focusedThumb === index ? 1 : 0,
-              width: THUMB_SIZE + 4,
-              height: THUMB_SIZE + 4,
+              width: bar ? 30 : THUMB_SIZE + 4,
+              height: bar ? trackBgHeight - 2 : THUMB_SIZE + 4,
             }}
             transition={spring.fast}
           />
@@ -1024,8 +1066,8 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
             const trackRect = trackEl.getBoundingClientRect();
             const layoutWidth = trackEl.offsetWidth;
             if (layoutWidth <= 0 || trackRect.width <= 0) return;
-            // Normalize to layout space so the formula's THUMB_SIZE / TRACK_INSET
-            // constants (layout px) match the cursor's coordinate space, even
+            // Normalize to layout space so THUMB_SIZE and the track inset
+            // (layout px) match the cursor's coordinate space, even
             // when an ancestor applies a CSS scale transform.
             const scale = trackRect.width / layoutWidth;
             const layoutX = (e.clientX - trackRect.left) / scale;
@@ -1160,24 +1202,29 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                 they inherit its rounded ends. top: py-2's 8px plus 1px to
                 center the 18px pill on the 20px thumb row. */}
             <motion.div
-              className={cn("absolute border border-border overflow-hidden", sharp ? "rounded-none" : "rounded-full", trackClassName)}
+              className={cn("absolute border border-border overflow-hidden", bar ? "" : sharp ? "rounded-none" : "rounded-full", trackClassName)}
               initial={false}
               animate={{
-                height: TRACK_BG_HEIGHT,
-                top: 8 + (THUMB_SIZE - TRACK_BG_HEIGHT) / 2,
+                height: trackBgHeight,
+                top: 8 + (THUMB_SIZE - trackBgHeight) / 2,
               }}
               transition={spring.fast}
               style={{
-                left: TRACK_INSET,
-                right: TRACK_INSET,
-                backgroundColor: "transparent",
+                left: trackInset,
+                right: trackInset,
+                backgroundColor: bar ? "var(--surface-0)" : "transparent",
+                borderRadius: bar ? trackRadius : undefined,
                 ...trackStyle,
               }}
             >
               {/* Filled range */}
               {!hideFill && (
               <motion.div
-                className={cn("absolute h-full bg-selected/50 dark:bg-accent/40", fillClassName)}
+                className={cn(
+                  "absolute h-full",
+                  bar ? "bg-selected" : "bg-selected/50 dark:bg-accent/40",
+                  fillClassName
+                )}
                 style={{
                   left: fillLeft,
                   width: fillWidth,
@@ -1189,7 +1236,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               {/* Hover preview */}
               {/* 40% accent, fading over 0.15s and hidden while pressed. The
                   thumb end hides under the knob; the leading end is rounded
-                  (at min, by the pill's clip). Track px minus TRACK_INSET, as
+                  (at min, by the pill's clip). Track px minus the track inset, as
                   this lives in the pill. */}
               <motion.div
                 className="absolute h-full pointer-events-none z-[2]"
@@ -1201,25 +1248,61 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                   opacity: { duration: 0.15 },
                 }}
                 style={{
-                  left: hoverPreview ? hoverPreview.left - TRACK_INSET : 0,
+                  left: hoverPreview ? hoverPreview.left - trackInset : 0,
                   width: hoverPreview ? hoverPreview.width : 0,
                   borderRadius: sharp ? 0 : hoverPreview && hoverPreview.cursorX > hoverPreview.left
-                    ? "0 9999px 9999px 0"
-                    : "9999px 0 0 9999px",
+                    ? `0 ${hoverEndRadius} ${hoverEndRadius} 0`
+                    : `${hoverEndRadius} 0 0 ${hoverEndRadius}`,
                   backgroundColor: "color-mix(in srgb, var(--color-accent) 40%, transparent)",
                 }}
               />
 
             </motion.div>
 
-            {/* Step dots — masked so filled side is hidden */}
-            {/* Muted at 30% and grown 1.25x on hover (spring.moderate). */}
-            {stepDots.length > 0 && (
+            {/* Step marks — masked dots on the pill, ticks on the bar */}
+            {/* Pill dots hide under the fill with a 2px feather, stay muted
+                at 30%, and grow 1.25x on hover (spring.moderate). Bar ticks
+                stay visible on both sides of the thumb, dark enough to read
+                on the solid fill and on the empty track alike. */}
+            {stepDots.length > 0 &&
+              (bar ? (
+                <div
+                  data-step-ticks
+                  className="absolute left-0 right-0 pointer-events-none"
+                  style={{
+                    top: 8 + (THUMB_SIZE - trackBgHeight) / 2,
+                    height: trackBgHeight,
+                  }}
+                >
+                  {stepDots.map(({ value: v, percent }) => (
+                    <div
+                      key={v}
+                      className="absolute pointer-events-none flex items-center justify-center"
+                      style={{
+                        left: `calc(${THUMB_SIZE / 2}px + ${percent} * (100% - ${THUMB_SIZE}px))`,
+                        top: "50%",
+                        width: 0,
+                        height: 0,
+                      }}
+                    >
+                      <span
+                        data-step-tick={v}
+                        className="block w-[2px] h-[10px] shrink-0 rounded-full"
+                        style={{
+                          backgroundColor:
+                            "color-mix(in srgb, var(--foreground) 38%, transparent)",
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
               <motion.div
+                data-step-dots
                 className="absolute left-0 right-0 pointer-events-none"
                 style={{
-                  top: 8 + (THUMB_SIZE - TRACK_BG_HEIGHT) / 2,
-                  height: TRACK_BG_HEIGHT,
+                  top: 8 + (THUMB_SIZE - trackBgHeight) / 2,
+                  height: trackBgHeight,
                   WebkitMaskImage: stepDotsMask,
                   maskImage: stepDotsMask,
                 }}
@@ -1251,7 +1334,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                   </div>
                 ))}
               </motion.div>
-            )}
+              ))}
 
             {/* Visual thumbs */}
             {renderVisualThumb(0)}
@@ -1399,11 +1482,49 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
       (p) => `calc(${p * 100}% + ${11 - 24 * p}px)`
     );
     // Hides pips under the fill with a 2px feather, tracking the fill edge.
+    // Text zones measured from the ghost copies below, in row px: the pips
+    // layer masks around the label and value instead of hiding under a
+    // solid backdrop, which showed as tinted rectangles on any surface
+    // that was not --background. Stored in a motion value so the mask
+    // recomputes with the fill springs.
+    const textZones = useMotionValue<[number, number]>([0, 99999]);
+    const labelGhostRef = useRef<HTMLSpanElement>(null);
+    const valueGhostRef = useRef<HTMLSpanElement>(null);
+    const measureTextZones = useCallback(() => {
+      const row = containerRef.current;
+      if (!row) return;
+      const rowRect = row.getBoundingClientRect();
+      const labelRect = labelGhostRef.current?.getBoundingClientRect();
+      const valueRect = valueGhostRef.current?.getBoundingClientRect();
+      const labelRight =
+        label && labelRect ? Math.max(0, labelRect.right - rowRect.left) : 0;
+      const valueLeft = valueRect
+        ? Math.max(0, valueRect.left - rowRect.left)
+        : 99999;
+      const [prevLabel, prevValue] = textZones.get();
+      if (prevLabel !== labelRight || prevValue !== valueLeft) {
+        textZones.set([labelRight, valueLeft]);
+      }
+    }, [label, textZones]);
+    useLayoutEffect(() => {
+      measureTextZones();
+    }, [measureTextZones, valueCh]);
+    useEffect(() => {
+      const row = containerRef.current;
+      if (!row) return;
+      const ro = new ResizeObserver(() => measureTextZones());
+      ro.observe(row);
+      return () => ro.disconnect();
+    }, [measureTextZones]);
+
     const pipsMaskStyle = useTransform(
-      [fillPercent, zeroOffset] as MotionValue<number>[],
-      ([p, zo]) => {
+      [fillPercent, zeroOffset, textZones] as unknown as MotionValue<number>[],
+      ([p, zo, zones]) => {
         const offset = 20 - 20 * (p as number) - (zo as number) * 2.5;
-        return `linear-gradient(to right, transparent calc(${(p as number) * 100}% + ${offset}px), black calc(${(p as number) * 100}% + ${offset + 2}px))`;
+        const [labelRight, valueLeft] = zones as unknown as [number, number];
+        const fillEdge = `calc(${(p as number) * 100}% + ${offset}px)`;
+        const start = `max(${labelRight}px, ${fillEdge})`;
+        return `linear-gradient(to right, transparent 0px, transparent ${start}, black calc(${start} + 2px), black ${Math.max(labelRight + 2, valueLeft - 2)}px, transparent ${valueLeft}px, transparent 100%)`;
       }
     );
 
@@ -1740,18 +1861,23 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
           </motion.div>
         )}
 
-        {/* Pips: label + value BG layer — z-[2] (occludes dots behind text) */}
-        {/* Transparent-text copies of the label and value on bg-background,
-            sized like the visible text so pips never cross the words. */}
+        {/* Pips: label + value measure layer — z-[2] */}
+        {/* Transparent-text copies of the label and value, sized like the
+            visible text. They exist so the pips mask can clear the words
+            without painting a solid backdrop behind them. */}
         {variant === "pips" && (
           <div className="absolute inset-0 flex items-center px-2 z-[2] pointer-events-none" aria-hidden>
             {label && (
-              <span className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] px-2 bg-background text-transparent select-none">
+              <span
+                ref={labelGhostRef}
+                className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] px-2 text-transparent select-none"
+              >
                 {label}
               </span>
             )}
             <span
-              className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] tabular-nums ml-auto px-2 bg-background text-transparent select-none"
+              ref={valueGhostRef}
+              className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] tabular-nums ml-auto px-2 text-transparent select-none"
               style={{ minWidth: `${valueCh}ch` }}
             >
               {formatValue(value)}
@@ -1927,6 +2053,7 @@ const COMPACT_ENGINE_PROPS = [
   "fillClassName",
   "fillStyle",
   "hideFill",
+  "track",
   "thumbColor",
   "thumbBorderColor",
 ] as const;

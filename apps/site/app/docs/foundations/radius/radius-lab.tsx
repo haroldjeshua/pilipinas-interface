@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SegmentedControl } from "@/components/segmented-control";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { LabChip, LabFrame, LabReadout, LabToolbar } from "@/components/docs-lab";
 import { Slider } from "@/components/ui/slider";
 import { nestedRadius, shapeMap, type ShapeVariant } from "@/lib/shape-context";

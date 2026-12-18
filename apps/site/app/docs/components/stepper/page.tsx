@@ -100,7 +100,8 @@ export default function StepperPage() {
 
       <h2>Related</h2>
       <p>
-        The five-stage shape in the demo comes from{" "}
+        After submission, <a href="/docs/components/status-tracker">Status Tracker</a> shows the
+        recorded stages as a dated timeline. The five-stage shape in the demo comes from{" "}
         <a href="/research/05-service-flows">Research 05</a>: disclose scope first, expect
         interruption, resume at the last incomplete step. A staged wizard is justified only when
         the flow itself has distinct stages; the{" "}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { SegmentedControl } from "@/components/segmented-control";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { LabChip, LabFrame, LabReadout, LabToolbar } from "@/components/docs-lab";
 import { surfaceClasses, SURFACE_BG } from "@/lib/surface-classes";
 import { cn } from "@/lib/utils";

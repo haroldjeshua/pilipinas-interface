@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
-import { SegmentedControl } from "@/components/segmented-control";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 
 const frame = "rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900";
