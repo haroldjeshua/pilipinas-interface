@@ -50,4 +50,14 @@ describe("Slider track variants", () => {
     );
     expect(container.querySelectorAll("[data-thumb-grip]")).toHaveLength(2);
   });
+
+  it("nests the bar thumb radius inside the track radius", () => {
+    const { container } = render(
+      <Slider size="compact" track="bar" label="Volume" value={40} onChange={noop} />
+    );
+    const grip = container.querySelector("[data-thumb-grip]");
+    // Rounded shape by default: container 12px − 3px inset − 1px border = 8px.
+    expect((grip?.parentElement as HTMLElement)?.style.borderRadius).toBe("8px");
+    expect(container.querySelector('[style*="border-radius: 12px"]')).not.toBeNull();
+  });
 });

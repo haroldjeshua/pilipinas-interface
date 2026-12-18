@@ -33,7 +33,9 @@ export default function SliderPage() {
         a translucent fill. <code>bar</code> is the thick fused track from settings-style
         controls: a solid fill, a pill thumb with a grip line, and step ticks in place of dots.
         Setting <code>track</code> routes to the compact design, like the other compact-only
-        props.
+        props. Its corners follow the shape system rather than a full pill: the track takes the
+        container radius and the thumb the nested radius, so the ends stay parallel in every
+        shape. See <a href="/docs/foundations/radius">Radius</a>.
       </p>
 
       <h2 id="steps">Step stops</h2>
