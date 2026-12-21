@@ -22,6 +22,19 @@ export default function GetStartedPage() {
         them. Components build on Base UI primitives and one slot-based icon set.
       </p>
 
+      <h2 id="components-patterns">Components and patterns</h2>
+      <p>
+        Components own behaviour: one reusable block, its variants, states and accessibility
+        contract. Patterns own problems: they compose components (and foundations) into a
+        solution for a recurring interface situation, and they carry the parts a component
+        cannot — the decision rationale, the failure modes, and the output contract your data
+        must satisfy. If you are reaching for a component to solve a situation ("a PSGC
+        address", "a resumable application"), start from the pattern; if you already know the
+        block you need, install the component. A pattern never reinvents a component, and a
+        system never reinvents either — systems express the same blocks and patterns in one
+        institution&apos;s voice (see the OP PH inheritance table in the repo docs).
+      </p>
+
       <h2 id="how-it-works">How it works</h2>
       <p>
         Four layers, in the order you meet them. Most screens need the first two. Patterns and
@@ -31,9 +44,14 @@ export default function GetStartedPage() {
 
       <h2 id="register">Register the registry</h2>
       <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json" />
+        <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json" />
       </div>
-      <p>Once per repository. You can pin the production URL or a local registry while iterating.</p>
+      <p>
+        Once per repository, in a project already initialized with shadcn (
+        <code>components.json</code> present). The <code>{"{name}"}</code> is a literal
+        template — paste verbatim; the CLI expands it to each item on{" "}
+        <code>add</code>. You can pin the production URL or a local registry while iterating.
+      </p>
 
       <h2 id="install">Install a component</h2>
       <div className="not-typeset my-4">

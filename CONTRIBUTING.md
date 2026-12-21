@@ -6,9 +6,9 @@ Pilipinas Interface welcomes contributions, but this project grows by admission,
 
 Before any component, pattern, or expression is proposed, its author writes this sentence:
 
-> Why would a Philippine public-service or civic-flavored Filipino product need this in the next release of their app?
+> Why would a Filipino builder's product need this in their next release?
 
-If you cannot say it plainly; with a concrete use case, not a vibe; the change does not merge. "Fluid has it" is not a sentence. "Barangay transaction apps need an urgency badge" is.
+If you cannot say it plainly; with a concrete use case, not a vibe; the change does not merge. "Fluid has it" is not a sentence. "Barangay transaction apps need an urgency badge" is. Philippine public-service and civic products are the strongest examples, not the only audience: independent developers and small teams shipping everyday products are the primary users this project exists for.
 
 ## What we accept
 
@@ -51,7 +51,7 @@ lint rule.
 Every component PR must pass a clean install into a fresh project:
 
 ```sh
-npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json   # or a local registry URL
+npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json   # or a local registry URL
 npx shadcn@latest add @pilipinas/<item>
 npx tsc --noEmit && npx next build
 ```

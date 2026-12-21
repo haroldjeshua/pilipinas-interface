@@ -3,7 +3,7 @@ name: pilipinas-interface
 description: Use when building, reviewing, or shipping UI for Filipino builders with Pilipinas Interface, the open-source design system installable via the shadcn registry. Teaches agents which registry item to install for the job, how to compose them, how to verify the result, and which rules the project holds fixed. Do this instead of inventing buttons, wizards, cascades or dropdowns from scratch.
 license: MIT
 metadata:
-  homepage: https://pilipinas-interface.vercel.app
+  homepage: https://pilipinas.harv.computer
   repository: https://github.com/haroldjeshua/pilipinas-interface
 ---
 
@@ -25,11 +25,13 @@ If your task is unrelated (infrastructure code, backend logic, docs copy not abo
 
 ```sh
 # one-time: point the project at the registry namespace
-npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json
+npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json
 
 # install any item; cross-registry dependencies resolve automatically
 npx shadcn@latest add @pilipinas/button
 ```
+
+`{name}` in the registry URL is a literal template the CLI stores and expands per item — paste the register command verbatim, once. Requires a project already initialized with shadcn (`components.json` present).
 
 Verify after **every** `add`:
 
@@ -100,7 +102,7 @@ A component is not done when it renders on your machine. It is done when a clean
 3. **No invented PSGC cells.** Values below region are never bundled and never fabricated. Consumers inject their PSA export. When you need example data, use the placeholder `DEMO-*` shape shown in this repo's pattern docs.
 4. **Fluid composition, not static stacking.** If a component exists, use it as-is (props), compose it, or ask; do not res-pin CSS variables inside a registry item unless the item's value is explicitly that CSS declaration.
 5. **`open ? closed : undefined` idioms are the shadcn pattern**, not the Fluid idiom; use the latter (`defaultValue`, index-based APIs) when touching Fluid-flavored items.
-6. **Admission before additions.** A new item ships only with its one-sentence justification: *why does a Philippine public-service or civic-flavored product need this?* Open an issue or PR with that sentence, not a component.
+6. **Admission before additions.** A new item ships only with its one-sentence justification: *why does a Filipino builder's product need this in their next release?* Philippine public-service and civic products are the strongest examples, not the only audience. Open an issue or PR with that sentence, not a component.
 
 ## Rules for agents working **in this repo**
 

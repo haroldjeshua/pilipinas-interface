@@ -20,7 +20,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const PUBLIC = resolve(ROOT, "public", "r");
 mkdirSync(PUBLIC, { recursive: true });
 
-const SITE_URL = (process.env.SITE_URL ?? "https://pilipinas-interface.vercel.app").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL ?? "https://pilipinas.harv.computer").replace(/\/$/, "");
 const self = (name) => `${SITE_URL}/r/${name}.json`;
 
 function src(rel) { return readFileSync(resolve(ROOT, rel), "utf-8").replace(/\r\n?/g, "\n"); }
@@ -754,7 +754,7 @@ for (const item of ITEMS) {
 const index = {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   name: "pilipinas-interface",
-  homepage: "https://pilipinas-interface.vercel.app",
+  homepage: "https://pilipinas.harv.computer",
   items: ITEMS.map(({ name, title, description, type, dependencies, registryDependencies, categories }) => ({
     name, title, description, type, dependencies, registryDependencies, categories,
   })),

@@ -15,9 +15,15 @@ export default function RegistryPage() {
       </p>
 
       <h2>Register the namespace</h2>
-      <p>Point your project at the Pilipinas Interface registry:</p>
+      <p>
+        Point your project at the Pilipinas Interface registry. The{" "}
+        <code>{"{name}"}</code> in the URL is a literal template: paste the command
+        verbatim, and the CLI expands <code>{"{name}"}</code> to each item you add
+        afterwards. Start from a project already initialized with shadcn
+        (a <code>components.json</code> exists).
+      </p>
       <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json" />
+        <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json" />
       </div>
 
       <h2>Install components</h2>
@@ -49,6 +55,18 @@ export default function RegistryPage() {
         <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/government-id-input" />
         <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/calendar" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/date-picker" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/empty-state" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/file-upload" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/input-otp" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/on-this-page" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/pagination" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/segmented-control" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/sheet" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/slider" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/status-tracker" />
+        <InstallCommand command="npx shadcn@latest add @pilipinas/stepper" />
       </div>
 
       <h2>Expressions</h2>
@@ -73,7 +91,7 @@ export default function RegistryPage() {
       <h2>What the install does</h2>
       <ul>
         <li>
-          Writes <code>components/ui/{`{accordion,alert,avatar,badge,banner,breadcrumb,button,card,checkbox,code-block,combobox,dialog,field,government-id-input,input,location-selector,popover,progress,radio-group,scroll-area,select,skeleton,switch,table,tabs,textarea,tooltip}`}.tsx</code> into your project
+          Writes <code>components/ui/&lt;item&gt;.tsx</code> for each item above into your project
         </li>
         <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
         <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>

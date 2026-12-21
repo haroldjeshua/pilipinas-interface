@@ -9,7 +9,7 @@ export default function SkillsPage() {
     <DocsArticle
       kicker="Resources"
       title="Skills"
-      lede="Pilipinas Interface is agent-native by design. The registry is the foundation, and the skill is how a builder agent learns to use it without being told twice."
+      lede="Pilipinas Interface structures its knowledge for agents: the registry is the foundation, and the skill — kept in drift-check sync with it — is how a builder agent learns to use the system without being told twice. What that measurably improves is still being tested; the structure itself is the shipped part."
     >
       <p>
         <Badge color="emerald" variant="dot">
@@ -46,8 +46,9 @@ export default function SkillsPage() {
 
       <h2>What comes next</h2>
       <p>
-        Custom skills and MCP servers are the distribution layer planned on top of the registry
-        and its smoke-install harness (milestone M5 in the project vision). The registry contract
+        Custom skills and MCP servers are a possible distribution layer on top of the registry
+        and its smoke-install harness — only if a concrete need appears; see the{" "}
+        <a href="/docs/resources/mcp">MCP page</a> for the standing decision. The registry contract
         came first on purpose: an agent should only ever be taught to install things that are
         proven to install cleanly. Skills distribution through skills tooling and marketplaces
         follows once that contract is boring.
