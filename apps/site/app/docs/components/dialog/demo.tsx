@@ -47,7 +47,7 @@ export function DialogDemo() {
             Bring one valid ID when you claim it at the office.
           </p>
           <DialogFooter>
-            <DialogClose render={<Button variant="tertiary" size="compact">Cancel</Button>} />
+            <DialogClose render={<Button variant="outline" size="compact">Cancel</Button>} />
             <DialogClose render={<Button size="compact">Continue</Button>} />
           </DialogFooter>
         </DialogContent>

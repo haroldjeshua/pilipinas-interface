@@ -34,8 +34,18 @@ export default function ComboboxPage() {
 
       <h2>For Philippine locations</h2>
       <p>
-        Region, province, city and barangay selection from the PSGC hierarchy. Values come from a
-        verified PSA export (quarterly, no official API) and are never bundled by the registry.
+        Region, province, city and barangay selection from the PSGC hierarchy. For real
+        addresses use <code>@pilipinas/location-selector</code> — the cascading component
+        whose API is <code>data</code> (consumer-injected provinces/cities/barangays),
+        <code> value</code>, <code>onChange</code>, <code>legend</code>, <code>lang</code> and{" "}
+        <code>dataCurrency</code>; see{" "}
+        <a href="/patterns/ph-address-input">Address &amp; Location</a> for the worked pattern.
+        Below-region values come from the PSA&apos;s published PSGC masterlist ({" "}
+        <a href="https://psa.gov.ph/classification/psgc" rel="noreferrer" target="_blank">
+          psa.gov.ph/classification/psgc
+        </a>
+        ) — regions (published 10-digit codes) are bundled, everything below region is
+        consumer-injected and never bundled or invented by the registry.
       </p>
       <div className="not-typeset my-4 w-72">
         <LocationDemo />

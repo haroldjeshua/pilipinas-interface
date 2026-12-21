@@ -17,7 +17,7 @@ export default function ImplementationPage() {
     >
       <h2>The flow</h2>
       <p>
-        About you, Location, Eligibility, Review and submit. Every control below is a real component from <code>@pilipinas/*</code>, composed the same way it composes in your codebase. Nothing here is a prototype mock.
+        About you, Location, Eligibility, Review and submit. Every control below is a real component from <code>@pilipinas/*</code>, composed the same way it composes in your codebase — the one deliberate seam is the submit itself, which is illustrative only (see “How this would ship to production”).
       </p>
       <div className="not-typeset my-6">
         <ApplicationDemo />

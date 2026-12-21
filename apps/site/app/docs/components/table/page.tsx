@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ComponentArticle } from "@/components/component-article";
+import { CodeBlock } from "@/components/ui/code-block";
 import { TableDemo } from "./demo";
 
 export const metadata: Metadata = {
@@ -21,6 +22,27 @@ export default function TablePage() {
         <code>TableHead</code>, <code>TableCell</code> and <code>TableEmpty</code> are all exported.
         Give each row an <code>index</code> so hover and reorder animation track the right row.
       </p>
+      <div className="not-typeset my-4">
+        <CodeBlock
+          language="tsx"
+          code={`<Table>
+  <TableHeader>…</TableHeader>
+  <TableBody>
+    {rows.map((row, index) => (
+      <TableRow key={row.id} index={index}>…</TableRow>
+    ))}
+    {rows.length === 0 && (
+      <TableEmpty
+        columns={4}
+        title="No applications yet"
+        description="Submitted applications will appear here."
+        action={<Button>Start an application</Button>}
+      />
+    )}
+  </TableBody>
+</Table>`}
+        />
+      </div>
 
       <h2>Props</h2>
       <ul>
