@@ -19,7 +19,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     dont: "Use it for a logo or decorative art; let the global shape preference decide person vs organization; put actions inside the avatar.",
   },
   accordion: {
-    usage: "Long, scannable policy text where most readers need one section.",
+    usage: "FAQs, requirements and schedules where most readers need one section at a time.",
     do: "Keep triggers as short questions or noun phrases.",
     dont: "Hide a required step or a download behind an accordion.",
   },
@@ -66,7 +66,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   button: {
     usage: "The one clear action in a region.",
     do: "Use a specific label and pick one modifier per role; keep one contained action per region.",
-    dont: "Put two contained buttons (primary or brand) in one section, recolour a brand button without declaring its ink pair, or use active for selection.",
+    dont: "Put two contained buttons (primary or brand) in one section, recolour a brand button without declaring its ink pair, use active for selection, or pass a plain host element (<a>) as an asChild child from a Server Component — it can fail the element check at hydration and flip to a <button>; pass a component element (next/link Link) instead.",
   },
   card: {
     usage: "One record, tile or summary with a clear next step.",
@@ -102,6 +102,21 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     usage: "Every text control that needs a label, help and an error.",
     do: "Link the label and error to the control with htmlFor and aria-describedby.",
     dont: "Use the placeholder as a label or show help and error together.",
+  },
+  input: {
+    usage: "Single-line text entry inside a Field.",
+    do: "Give it an id the FieldLabel points at, and aria-invalid when its FieldError shows.",
+    dont: "Ship it bare without Field, or use the placeholder as the only instruction.",
+  },
+  "government-id-input": {
+    usage: "A Philippine government ID type plus number, with per-type format hints.",
+    do: "Inject or accept the default type list, validate format on blur, and keep the hint visible beside the number field.",
+    dont: "Assume one uniform ID format, invent document numbers, or claim format checks prove authenticity.",
+  },
+  "location-selector": {
+    usage: "The PSGC cascade: region, province, city/municipality, barangay.",
+    do: "Inject provinces/cities/barangays from a verified PSA export whose parentCodes match the bundled 10-digit region codes exactly; show your export's dataCurrency.",
+    dont: "Bundle, invent, or mix code shapes (short '04' vs published 10-digit) — a stale or mismatched cascade is worse than none.",
   },
   popover: {
     usage: "Compact contextual content anchored to one control.",
