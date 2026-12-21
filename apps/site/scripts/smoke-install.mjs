@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 
 const raw = process.argv.slice(2);
 const fromIdx = raw.indexOf("--from");
-const from = fromIdx >= 0 ? raw[fromIdx + 1] : "https://pilipinas-interface.vercel.app/r";
+const from = fromIdx >= 0 ? raw[fromIdx + 1] : "https://pilipinas.harv.computer/r";
 const keep = raw.includes("--keep");
 const positional = raw.filter((a, i) => !["--from", "--keep"].includes(a) && !(fromIdx >= 0 && i === fromIdx + 1));
 // Drop empty-string artifacts from flag parsing.

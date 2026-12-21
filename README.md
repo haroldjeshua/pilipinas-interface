@@ -1,17 +1,28 @@
 # Pilipinas Interface
 
-An open-source design system for Filipino builders: accessible React components, shared tokens and docs, installed with the shadcn CLI and yours to own.
+A Philippines-first design and implementation system for Filipino builders and small teams: shared foundations, accessible React components, patterns and contextual systems, installed with the shadcn CLI and yours to own. It is an independent project — not an official government design system — and experimental work is labelled as such.
 
 ```sh
-npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json
+npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json
 npx shadcn@latest add @pilipinas/button
 ```
 
-That is it. The source lands in your repo and stays there.
+That is it. The source lands in your repo and stays there. (`{name}` is a literal template the CLI expands per item — paste verbatim. Start from a project already initialized with shadcn.)
 
 ## Status
 
-Early. `@pilipinas/*` ships registry items (components + `core` runtime) including a PSGC cascading address input at `@pilipinas/location-selector`. Usage and install instructions live at [pilipinas-interface.vercel.app](https://pilipinas-interface.vercel.app).
+Early and independent. `@pilipinas/*` ships registry items (components + `core` runtime) including a PSGC cascading address input at `@pilipinas/location-selector`. Usage and install instructions live at [pilipinas.harv.computer](https://pilipinas.harv.computer).
+
+## Architecture
+
+- **Foundations** — semantic tokens, type, spacing, motion and accessibility rules (`apps/site/app/globals.css`, documented under `/docs/foundations`).
+- **Components** — 41 registry items under `apps/site/components/ui/`, each documented with variants, states and an agent-readable brief.
+- **Patterns** — researched compositions for recurring Filipino interface problems (PSGC address, government ID, official receipt) under `/patterns`.
+- **Systems** — contextual expressions of the same foundations; OP PH (Office of the President, independent exploration) is the first, under `/systems`.
+- **Implementation** — worked flows built only from the registry under `/implementation`; every item is smoke-installed in a fresh project by CI before it ships.
+- **Agent context** — [`SKILL.md`](./SKILL.md) teaches coding agents the item map and fixed rules, and is drift-checked against the registry it describes.
+
+Research notes behind the Philippine-context decisions live under `/research`.
 
 ## Principles
 
@@ -21,7 +32,7 @@ Early. `@pilipinas/*` ships registry items (components + `core` runtime) includi
 
 ## Development
 
-Requires Node `>=22` and pnpm `10.33.4` (see `package.json`).
+Maintainers, in this repo (consumers only need the acceptance check in `CONTRIBUTING.md`). Requires Node `>=22` and pnpm `10.33.4` (see `package.json`).
 
 ```sh
 pnpm install

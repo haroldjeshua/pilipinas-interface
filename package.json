@@ -7,7 +7,7 @@
     "type": "git",
     "url": "https://github.com/haroldjeshua/pilipinas-interface.git"
   },
-  "homepage": "https://pilipinas-interface.vercel.app",
+  "homepage": "https://pilipinas.harv.computer",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
