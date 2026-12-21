@@ -217,6 +217,78 @@ function ReceiptSheet() {
   );
 }
 
+function BilingualSheet() {
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Application form</p>
+        </div>
+        <span className="rounded-full bg-neutral-900 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-[#F2F0EA]">
+          fil · en
+        </span>
+      </header>
+      <div className="flex flex-col gap-5 px-6 py-5">
+        <div>
+          <p className="m-0 text-[8px] uppercase tracking-[0.12em] text-neutral-500">
+            Buong Pangalan <span className="normal-case text-neutral-400">(Full name)</span>
+          </p>
+          <div className="mt-1.5 h-6 rounded border border-neutral-300 bg-white" />
+          <p className="m-0 mt-1 text-[8px] text-neutral-400">Tulad ng nakasulat sa iyong ID</p>
+        </div>
+        <div>
+          <p className="m-0 text-[8px] uppercase tracking-[0.12em] text-neutral-500">
+            Numero ng Telepono <span className="normal-case text-neutral-400">(Phone number)</span>
+          </p>
+          <div className="mt-1.5 h-6 rounded border border-neutral-300 bg-white" />
+          <p className="m-0 mt-1 text-[8px] text-neutral-400">Halimbawa: 09171234567</p>
+        </div>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
+
+function MultiStepSheet() {
+  const steps = ["Eligibility", "Information", "Documents", "Review", "Confirmation"];
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Scholarship application</p>
+        </div>
+        <span className="rounded-full bg-emerald-600 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-white">
+          Saved
+        </span>
+      </header>
+      <div className="flex flex-col gap-3 px-6 py-5">
+        {steps.map((label, i) => (
+          <div key={label} className="flex items-center gap-2.5">
+            <span
+              className={
+                i === 0
+                  ? "flex size-4 items-center justify-center rounded-full bg-emerald-600 text-[8px] text-white"
+                  : "flex size-4 items-center justify-center rounded-full border border-neutral-300 text-[8px] text-neutral-500"
+              }
+            >
+              {i === 0 ? "✓" : i + 1}
+            </span>
+            <span className={i === 0 ? "text-[10px] font-medium text-neutral-400 line-through" : "text-[10px] font-medium text-neutral-800"}>
+              {label}
+            </span>
+          </div>
+        ))}
+        <p className="m-0 mt-2 text-[8px] leading-[14px] text-neutral-400">
+          Progress is kept on this device. Close it and come back — you resume here.
+        </p>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
+
 export default function PatternsIndexPage() {
   return (
     <DocsArticle
@@ -225,7 +297,7 @@ export default function PatternsIndexPage() {
     >
       <div className="not-typeset mt-8 flex items-baseline justify-between border-t border-border pt-3">
         <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Registry</p>
-        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">03 patterns</p>
+        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">05 patterns</p>
       </div>
 
       <div className="not-typeset my-6 grid gap-10 sm:grid-cols-2">
@@ -292,18 +364,60 @@ export default function PatternsIndexPage() {
           </p>
           <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Card + Table + Badge</p>
         </Link>
+
+        <Link
+          href="/patterns/bilingual-field-labels"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Bilingual Field Labels"
+        >
+          <Stage tint="bg-[#EDE9E1] dark:bg-[#181715]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <BilingualSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Bilingual Field Labels</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">04</span>
+          </div>
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
+            Filipino primary, English one glance away, errors in the language the applicant
+            chose. One switch for the whole form.
+          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Field + Input + SegmentedControl</p>
+        </Link>
+
+        <Link
+          href="/patterns/multi-step-service-flow"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Multi-Step Service Flow"
+        >
+          <Stage tint="bg-[#E5E6E8] dark:bg-[#141414]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <MultiStepSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Multi-Step Service Flow</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">05</span>
+          </div>
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
+            Eligibility first, progress saved as you go, review before submit — then a
+            read-only tracker instead of a reopened wizard.
+          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Stepper + StatusTracker</p>
+        </Link>
       </div>
 
       <h2>Next up</h2>
       <div className="not-typeset my-4 divide-y divide-border border-y border-border">
         {[
-          { title: "Multilingual Tagalog / English labels", note: "Parallel labels without doubling cognitive load." },
-          { title: "Multi-step service flow", note: "Application wizard with resume, draft and a review gate." },
           { title: "Offline capture and resume", note: "Saving a resolved cascade on low-bandwidth or shared devices." },
         ].map(({ title, note }, i) => (
           <div key={title} className="flex gap-4 py-3">
             <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-              {String(i + 4).padStart(2, "0")}
+              {String(i + 6).padStart(2, "0")}
             </span>
             <div className="min-w-0">
               <p className="m-0 text-[12px] font-semibold text-foreground">{title}</p>
