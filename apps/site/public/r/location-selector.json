@@ -5,8 +5,8 @@
   "type": "registry:ui",
   "dependencies": [],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json",
-    "https://pilipinas-interface.vercel.app/r/combobox.json"
+    "https://pilipinas.harv.computer/r/core.json",
+    "https://pilipinas.harv.computer/r/combobox.json"
   ],
   "files": [
     {
