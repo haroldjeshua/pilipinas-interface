@@ -8,11 +8,11 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json",
-    "https://pilipinas-interface.vercel.app/r/button.json",
-    "https://pilipinas-interface.vercel.app/r/popover.json",
-    "https://pilipinas-interface.vercel.app/r/calendar.json",
-    "https://pilipinas-interface.vercel.app/r/scroll-area.json"
+    "https://pilipinas.harv.computer/r/core.json",
+    "https://pilipinas.harv.computer/r/button.json",
+    "https://pilipinas.harv.computer/r/popover.json",
+    "https://pilipinas.harv.computer/r/calendar.json",
+    "https://pilipinas.harv.computer/r/scroll-area.json"
   ],
   "files": [
     {

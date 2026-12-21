@@ -7,7 +7,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json"
+    "https://pilipinas.harv.computer/r/core.json"
   ],
   "files": [
     {

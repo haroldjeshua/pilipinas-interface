@@ -5,10 +5,10 @@
   "type": "registry:ui",
   "dependencies": [],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json",
-    "https://pilipinas-interface.vercel.app/r/select.json",
-    "https://pilipinas-interface.vercel.app/r/input.json",
-    "https://pilipinas-interface.vercel.app/r/field.json"
+    "https://pilipinas.harv.computer/r/core.json",
+    "https://pilipinas.harv.computer/r/select.json",
+    "https://pilipinas.harv.computer/r/input.json",
+    "https://pilipinas.harv.computer/r/field.json"
   ],
   "files": [
     {
