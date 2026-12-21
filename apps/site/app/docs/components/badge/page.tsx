@@ -59,7 +59,9 @@ export default function BadgePage() {
         <BadgeIconsDemo />
       </ComponentSpecimen>
       <p>
-        <code>leadingIcon</code> takes a glyph from the slot map. It is tinted to the badge
+        <code>leadingIcon</code> takes a glyph from the slot map — in code, a value from{" "}
+        <code>useIcons()</code> (the snippets above abbreviate them as{" "}
+        <code>Check</code>/<code>Clock</code>/<code>CircleAlert</code>). It is tinted to the badge
         color (muted text for gray) and is decorative — the label carries the meaning, so the
         icon never stands in for words. In the dot and ghost variants the icon takes the dot's
         place. When a badge needs explanation on hover, wrap it in a{" "}
