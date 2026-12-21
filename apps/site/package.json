@@ -8,7 +8,7 @@
     "url": "https://github.com/haroldjeshua/pilipinas-interface.git",
     "directory": "apps/site"
   },
-  "homepage": "https://pilipinas-interface.vercel.app",
+  "homepage": "https://pilipinas.harv.computer",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

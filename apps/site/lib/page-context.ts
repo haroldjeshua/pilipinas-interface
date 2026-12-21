@@ -5,14 +5,14 @@
 
 import { COMPONENT_ITEMS } from "@/lib/docs-nav";
 
-export const SITE_ORIGIN = "https://pilipinas-interface.vercel.app";
+export const SITE_ORIGIN = "https://pilipinas.harv.computer";
 
 /** Fixed project conventions, condensed from AGENTS.md and SKILL.md. Appended
  *  to page context so an agent receiving a page also receives the rules that
  *  govern every other page. */
 export const PROJECT_CONVENTIONS = [
   "Pilipinas Interface is an MIT, shadcn-compatible registry. Install items with the shadcn CLI; never vendor a hand-written equivalent of a shipped component.",
-  "Register the namespace once per project: npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json",
+  "Register the namespace once per project: npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json",
   "After every add, verify: npx tsc --noEmit && npx next build. A component is done when a clean project installs, type-checks and builds it.",
   "Use semantic tokens (--background, --foreground, --surface-*, --fs-*). The --ph-* national scales are reference values, never direct component colours.",
   "Use existing variants and supported props. Layout utilities are the consumer's job; colour, radius, padding and states belong to the component.",
@@ -57,7 +57,7 @@ export function installPayload(command: string, opts?: { docsPath?: string }): s
       `Install @pilipinas/${name} (Pilipinas Interface, shadcn registry):`,
       "",
       "1. Register the namespace once per project (skip if already registered):",
-      "npx shadcn@latest registry add @pilipinas https://pilipinas-interface.vercel.app/r/{name}.json",
+      "npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json",
       "",
       "2. Add the component:",
       command,

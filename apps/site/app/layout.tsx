@@ -12,8 +12,8 @@ import { GlobalCommandMenu } from "@/components/global-command-menu";
 // preferences): Timeless Sans static text cuts (Sans style, STYL 100
 // instances as statics so no axis pinning is needed where components set
 // their own font-variation-settings) and Timeless Serif variable fonts.
-// Timeless Free Font License; the bundled LICENSE.pdf sits in
-// assets/fonts/timeless/.
+// Timeless Free Font License v1.3 (elected per §8.4); the bundled
+// LICENSE.txt sits in assets/fonts/timeless/ and travels with the files.
 const timelessSans = localFont({
   src: [
     { path: "../assets/fonts/timeless/TimelessSans-SansLight.woff2", weight: "300", style: "normal" },
@@ -137,12 +137,21 @@ const geistSerif = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pilipinas.harv.computer"),
   title: {
     default: "Pilipinas Interface",
     template: "%s · Pilipinas Interface",
   },
   description:
-    "Foundations, components, and patterns for the Philippines, installed with the shadcn CLI.",
+    "A Philippines-first design and implementation system for Filipino builders: foundations, components, patterns and systems — installed with the shadcn CLI.",
+  openGraph: {
+    title: "Pilipinas Interface",
+    description:
+      "A Philippines-first design and implementation system for Filipino builders: foundations, components, patterns and systems — installed with the shadcn CLI.",
+    url: "https://pilipinas.harv.computer",
+    siteName: "Pilipinas Interface",
+    type: "website",
+  },
   icons: {
     icon: "/favicon.svg",
     apple: "/apple-touch-icon.png",
