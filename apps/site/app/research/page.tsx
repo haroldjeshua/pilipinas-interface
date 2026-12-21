@@ -19,6 +19,13 @@ export default function ResearchIndexPage() {
       title="Research"
       lede="The assumptions behind this registry, written down before they became components. Internal field notes, not community consensus. They just happened to be true of the audience."
     >
+      <p>
+        How to read the numbers here: device, connectivity and screen-size figures are planning
+        estimates synthesized from public PSA, DICT and DataReportal reporting plus field
+        observation — baselines to design against and re-measure, not census values. Each note
+        credits its draft source (`content/research/`) at the foot of the page. Contradictions
+        with better data are welcome as issues; that is what the notes are for.
+      </p>
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {/* 01 — Filipino Digital Context (spans two columns) */}
         <Link href="/research/01-context" className={`${tile} sm:col-span-2 lg:col-span-3`} aria-label="Filipino Digital Context">
