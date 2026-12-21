@@ -52,6 +52,11 @@ jobs:
       - run: cd apps/site && npm run check:drift
       - run: cd apps/site && pnpm exec vitest run
       - run: cd apps/site && npx next build
+      - name: op-ph consumer guard + build
+        shell: bash
+        run: |
+          test -z "$(grep -rn 'apps/site' apps/op-ph/app apps/op-ph/components apps/op-ph/lib apps/op-ph/hooks)"
+          pnpm --filter op-ph build
 
   smoke:
     name: fresh-project install smoke

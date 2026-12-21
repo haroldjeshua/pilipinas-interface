@@ -1,0 +1,39 @@
+{
+  "name": "op-ph",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OP PH — independent Office of the President design exploration, built as a registry consumer of Pilipinas Interface.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haroldjeshua/pilipinas-interface.git",
+    "directory": "apps/op-ph"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@vercel/analytics": "^2.0.1",
+    "agentation": "^3.1.2",
+    "@keyline-icons/react": "3.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "motion": "^14.14.0",
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "postcss": "^8",
+    "typescript": "^5"
+  }
+}
