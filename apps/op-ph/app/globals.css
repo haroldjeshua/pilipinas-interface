@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+ * OP PH skin — app-owned Layer B expression (see
+ * docs/systems/op-ph/INHERITANCE.md in the Pilipinas Interface repo).
+ * Semantic tokens below map the shared foundation roles onto OP values:
+ * paper ground, archive stage, ink text, one oxide marker. No dark
+ * palette is invented; both appearances keep the light paper values.
+ */
+:root {
+  --op-archive: #edede7;
+  --op-paper: #fafaf8;
+  --op-tile: #e1e1d9;
+  --op-ink: #151515;
+  --op-graphite: #6b6b6b;
+  --op-line: #e2e2de;
+  --op-oxide: #8c2f2f;
+
+  --background: var(--op-paper);
+  --foreground: var(--op-ink);
+  --surface-0: var(--op-paper);
+  --surface-1: var(--op-archive);
+  --surface-2: var(--op-tile);
+  --surface-3: var(--op-ink);
+  --card: var(--op-paper);
+  --card-foreground: var(--op-ink);
+  --popover: var(--op-paper);
+  --popover-foreground: var(--op-ink);
+  --primary: var(--op-ink);
+  --primary-foreground: var(--op-paper);
+  --secondary: var(--op-archive);
+  --secondary-foreground: var(--op-ink);
+  --muted: var(--op-archive);
+  --muted-foreground: var(--op-graphite);
+  --accent: var(--op-archive);
+  --accent-foreground: var(--op-ink);
+  --border: var(--op-line);
+  --input: #cfcfc4;
+  --ring: var(--op-oxide);
+  --focus-ring: var(--op-oxide);
+  --hover: #e7e7df;
+  --active: #dddcd2;
+  --selected: var(--op-tile);
+  --destructive: var(--op-oxide);
+  --destructive-foreground: #ffffff;
+  --fluid-accent: var(--op-oxide);
+  --fluid-accent-ink: #ffffff;
+  --system-accent: var(--op-oxide);
+  --system-accent-ink: #ffffff;
+  --radius: 2px;
+}
+
+@theme inline {
+  --font-sans: var(--font-op-controls), "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-op-reading), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: var(--font-op-mono), "Paper Mono", ui-monospace, monospace;
+  --font-display: var(--font-op-display), "Redaction", ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  @keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+    }
+  }
+  @keyframes spinner-breathe {
+  0%, 100% {
+    stroke-dasharray: 0.01 49.99;
+    stroke-dashoffset: -25;
+    }
+  50% {
+    stroke-dasharray: 26 24;
+    stroke-dashoffset: -12;
+    }
+  }
+}
+
+body {
+  background: var(--op-archive);
+  color: var(--op-ink);
+}
+
+/* OP type voices (DESIGN.md): Redaction display only, Cormorant reading
+   at a 17px floor, Paper Mono references, Allo controls. */
+.op-ph-type {
+  font-synthesis: none;
+}
+.op-ph-type [data-op-display] {
+  font-family: var(--font-op-display), "Redaction", ui-serif, Georgia, serif;
+  font-weight: 400;
+}
+.op-ph-type [data-op-reading] {
+  font-family: var(--font-op-reading), "Cormorant Garamond", ui-serif, Georgia, serif;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+.op-ph-type [data-op-mono] {
+  font-family: var(--font-op-mono), "Paper Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
