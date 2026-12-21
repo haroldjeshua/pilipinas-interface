@@ -120,6 +120,8 @@ export const DOCS_PAGER: readonly { readonly href: string; readonly title: strin
   ...COMPONENT_ITEMS.map((item) => ({ href: componentHref(item.slug), title: item.label })),
   { href: "/docs/resources", title: "Resources" },
   { href: "/docs/registry", title: "Registry" },
+  { href: "/docs/resources/skills", title: "Skills" },
+  { href: "/docs/resources/mcp", title: "MCP" },
 ];
 
 /** Cached lookup for the breadcrumb and mobile sheet title. */
@@ -130,4 +132,6 @@ export const DOCS_TITLES: Readonly<Record<string, string>> = Object.fromEntries(
   ...COMPONENT_ITEMS.map((item) => [componentHref(item.slug), item.label]),
   ["/docs/resources", "Resources"],
   ["/docs/registry", "Registry"],
+  ["/docs/resources/skills", "Skills"],
+  ["/docs/resources/mcp", "MCP"],
 ]);
