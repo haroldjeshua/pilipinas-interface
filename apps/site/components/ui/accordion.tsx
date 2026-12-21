@@ -20,7 +20,7 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { cn } from "@/lib/utils";
-import { useIcons } from "@/lib/icon-context";
+import { useIcons, type IconComponent } from "@/lib/icon-context";
 import { spring } from "@/lib/springs";
 import { omit } from "@/lib/omit";
 import { fontWeights } from "@/lib/font-weight";
@@ -64,6 +64,7 @@ interface AccordionItemContextValue {
   index?: number;
   value: string;
   isOpen: boolean;
+  disabled?: boolean;
   triggerRef: React.MutableRefObject<HTMLDivElement | null>;
   /** Standalone items carry the group's choice themselves. */
   highlight: "trigger" | "item";
@@ -80,6 +81,13 @@ function useAccordionItemContext() {
     );
   return ctx;
 }
+
+/** "plain" is the hairline row list (the default); "filled" separates each
+ *  item into a surface block with a gap between blocks. Declared on the root
+ *  (Accordion / AccordionGroup) and read by every item. */
+type AccordionVariant = "plain" | "filled";
+
+const AccordionVariantContext = createContext<AccordionVariant>("plain");
 
 // ─── AccordionGroup ──────────────────────────────────────────────────────────
 
@@ -110,6 +118,10 @@ type AccordionGroupProps = HTMLAttributes<HTMLDivElement> & {
    *  surface — the way a sidebar row highlights without colouring its
    *  sub-tree. @default "item" */
   highlight?: "trigger" | "item";
+  /** "plain" (default) rows on the page surface; "filled" puts each item on
+   *  a surface block (surface-3, stepping to surface-4 + shadow when open)
+   *  with an 8px gap between blocks. */
+  variant?: AccordionVariant;
 } & (AccordionGroupSingleProps | AccordionGroupMultipleProps);
 
 const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
@@ -117,6 +129,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
     const {
       children,
       highlight = "item",
+      variant = "plain",
       type = "single",
       size,
       className,
@@ -406,6 +419,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
                 }}
                 className={cn(
                   "relative flex flex-col w-72 max-w-full",
+                  variant === "filled" && "gap-2",
                   className
                 )}
                 {...(htmlProps as HTMLAttributes<HTMLDivElement>)}
@@ -415,7 +429,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
                   {[...expandedRects.entries()].map(([idx, rect]) => (
                     <motion.div
                       key={`expanded-${idx}`}
-                      className={`absolute ${shape.bg} bg-accent/20 dark:bg-accent/12 pointer-events-none`}
+                      className={`absolute ${shape.bg} bg-active pointer-events-none`}
                       // Fade in from the item's current rect: with initial={false}
                       // a newly-opened item's background would pop in at full
                       // opacity mid-layout-shift while the previous item's bg is
@@ -483,8 +497,13 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
       </AccordionGroupContext.Provider>
     );
 
+    const withVariant = (
+      <AccordionVariantContext.Provider value={variant}>
+        {group}
+      </AccordionVariantContext.Provider>
+    );
     // A size prop pins every row in the group to one ladder step.
-    return size ? <SizeProvider size={size}>{group}</SizeProvider> : group;
+    return size ? <SizeProvider size={size}>{withVariant}</SizeProvider> : withVariant;
   }
 );
 
@@ -503,6 +522,10 @@ interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
    *  compact 28px — see /docs/sizes). Omitted, they follow the surrounding
    *  SizeProvider. */
   size?: SizeVariant;
+  /** "plain" (default) rows on the page surface; "filled" puts each item on
+   *  a surface block (surface-3, stepping to surface-4 + shadow when open)
+   *  with an 8px gap between blocks. */
+  variant?: AccordionVariant;
 }
 
 const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
@@ -515,6 +538,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       value,
       onValueChange,
       size,
+      variant = "plain",
       className,
       ...props
     },
@@ -593,6 +617,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
               ref={ref}
               className={cn(
                 "w-72 max-w-full flex flex-col",
+                variant === "filled" && "gap-2",
                 className
               )}
               {...props}
@@ -606,8 +631,13 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       />
     );
 
+    const withVariant = (
+      <AccordionVariantContext.Provider value={variant}>
+        {root}
+      </AccordionVariantContext.Provider>
+    );
     // A size prop pins every row to one ladder step.
-    return size ? <SizeProvider size={size}>{root}</SizeProvider> : root;
+    return size ? <SizeProvider size={size}>{withVariant}</SizeProvider> : withVariant;
   }
 );
 
@@ -633,6 +663,8 @@ const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
     const internalRef = useRef<HTMLDivElement>(null);
     const groupCtx = useAccordionGroup();
     const standaloneOpen = useContext(StandaloneOpenContext);
+    const variant = useContext(AccordionVariantContext);
+    const filled = variant === "filled";
     const shape = useShape();
 
     const isOpen = groupCtx?.grouped
@@ -659,7 +691,7 @@ const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
     }, [index, groupCtx, isOpen]);
 
     return (
-      <AccordionItemContext.Provider value={{ index, value, isOpen, triggerRef, highlight }}>
+      <AccordionItemContext.Provider value={{ index, value, isOpen, disabled, triggerRef, highlight }}>
         <AccordionPrimitive.Item
           value={value}
           disabled={disabled}
@@ -682,7 +714,18 @@ const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
                     ).current = node;
                 }}
                 data-fluid-hover-index={index}
-                className={cn(!groupCtx?.grouped && "relative", className)}
+                className={cn(
+                  !groupCtx?.grouped && "relative",
+                  // Filled blocks sit on the surface ladder: surface-3 with a
+                  // hairline at rest, one step up (surface-4 + shadow-2, whose
+                  // ring replaces the border) while open. In dark mode the
+                  // surface step is the visible change; in light mode the
+                  // shadow ring is.
+                  filled && shape.bg,
+                  filled && "border border-border bg-surface-3",
+                  filled && isOpen && "border-transparent bg-surface-4 shadow-[var(--shadow-2)]",
+                  className
+                )}
                 {...props}
               >
                 {/* Standalone expanded background. Under the default
@@ -692,7 +735,7 @@ const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
                   <AnimatePresence>
                     {isOpen && (
                       <motion.div
-                        className={`absolute inset-0 ${shape.bg} bg-accent/20 dark:bg-accent/12 pointer-events-none`}
+                        className={`absolute inset-0 ${shape.bg} bg-active pointer-events-none`}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0, transition: spring.moderate.exit }}
@@ -718,14 +761,35 @@ AccordionItem.displayName = "AccordionItem";
 interface AccordionTriggerProps
   extends HTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
+  /** Icon from the slot map, shown at the left of the label. The right side
+   *  stays reserved for the indicator. */
+  leadingIcon?: IconComponent;
+  /** Toggle glyph: "chevron" rotates 90° when open; "plus-minus" swaps
+   *  plus for minus. @default "chevron" */
+  indicator?: "chevron" | "plus-minus";
+  /** Which edge the indicator sits on. "left" stacks it before the leading
+   *  icon; use it when the left slot is otherwise unused. @default "right" */
+  indicatorPosition?: "left" | "right";
 }
 
 const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
-  ({ children, className, ...props }, ref) => {
+  (
+    {
+      children,
+      className,
+      leadingIcon: LeadingIcon,
+      indicator = "chevron",
+      indicatorPosition = "right",
+      ...props
+    },
+    ref
+  ) => {
     const icons = useIcons();
     const ChevronRight = icons["chevron-right"];
+    const PlusIcon = icons.plus;
+    const MinusIcon = icons.minus;
     const groupCtx = useAccordionGroup();
-    const { index, isOpen, triggerRef, highlight } = useAccordionItemContext();
+    const { index, isOpen, disabled, triggerRef, highlight } = useAccordionItemContext();
     const shape = useShape();
     const sizeClasses = useSize();
     const [isHovered, setIsHovered] = useState(false);
@@ -735,6 +799,45 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
       (active) => active !== null && active === index
     );
     const isActive = groupCtx?.grouped ? groupHover : isHovered;
+
+    const glyphClass = cn(
+      "transition-[color,stroke-width] duration-80",
+      isOpen || isActive ? "text-foreground" : "text-muted-foreground"
+    );
+
+    const leadingEl = LeadingIcon ? (
+      <LeadingIcon
+        size={sizeClasses.icon}
+        strokeWidth={isOpen || isActive ? 2 : 1.5}
+        className={glyphClass}
+        aria-hidden
+      />
+    ) : null;
+
+    const indicatorEl =
+      indicator === "plus-minus" ? (
+        <motion.span
+          key={isOpen ? "minus" : "plus"}
+          className="shrink-0 inline-flex items-center justify-center"
+          initial={{ rotate: -45, opacity: 0 }}
+          animate={{ rotate: 0, opacity: 1 }}
+          transition={spring.fast}
+        >
+          {isOpen ? (
+            <MinusIcon size={sizeClasses.icon} strokeWidth={isOpen || isActive ? 2 : 1.5} className={glyphClass} aria-hidden />
+          ) : (
+            <PlusIcon size={sizeClasses.icon} strokeWidth={isOpen || isActive ? 2 : 1.5} className={glyphClass} aria-hidden />
+          )}
+        </motion.span>
+      ) : (
+        <motion.span
+          className="shrink-0 inline-flex items-center justify-center"
+          animate={{ rotate: isOpen ? 90 : 0 }}
+          transition={spring.fast}
+        >
+          <ChevronRight size={sizeClasses.icon} strokeWidth={isOpen || isActive ? 2 : 1.5} className={glyphClass} aria-hidden />
+        </motion.span>
+      );
 
     const triggerContent = (
       // Render Header as a <div>. Base UI's Header defaults to <h3>, which
@@ -747,10 +850,14 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
             `relative z-10 flex items-center ${sizeClasses.gap} ${shape.item} ${sizeClasses.px} ${sizeClasses.variant === "compact" ? "py-1" : "py-2"} w-full cursor-pointer outline-none select-none`,
             !groupCtx?.grouped &&
               "focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)] focus-visible:ring-offset-0",
+            disabled && "cursor-not-allowed opacity-50",
             className
           )}
           {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
         >
+          {indicatorPosition === "left" && indicatorEl}
+          {leadingEl}
+
           {/* Label with dual-layer text */}
           <span className={cn("inline-grid flex-1 text-left", sizeClasses.text)}>
             <span
@@ -776,23 +883,9 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
             </span>
           </span>
 
-          {/* Chevron */}
-          <motion.span
-            className="shrink-0 inline-flex items-center justify-center"
-            animate={{ rotate: isOpen ? 90 : 0 }}
-            transition={spring.fast}
-          >
-            <ChevronRight
-              size={sizeClasses.icon}
-              strokeWidth={isOpen || isActive ? 2 : 1.5}
-              className={cn(
-                "transition-[color,stroke-width] duration-80",
-                isOpen || isActive
-                  ? "text-foreground"
-                  : "text-muted-foreground"
-              )}
-            />
-          </motion.span>
+          {/* Indicator. The right edge is reserved for it; the left edge is
+              the item's own icon slot, unless indicatorPosition moves it. */}
+          {indicatorPosition === "right" && indicatorEl}
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
     );
@@ -804,16 +897,16 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
     return (
       <div
         className="relative"
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => !disabled && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         {/* Open tint, scoped to this row: the panel below keeps the page's
             own surface, the way a sidebar row highlights without colouring
             its sub-tree. */}
         <AnimatePresence>
-          {isOpen && highlight === "trigger" && isHovered && (
+          {isOpen && highlight === "trigger" && isHovered && !disabled && (
             <motion.div
-              className={`absolute inset-0 ${shape.bg} bg-accent/20 dark:bg-accent/12 pointer-events-none`}
+              className={`absolute inset-0 ${shape.bg} bg-active pointer-events-none`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               // The expanded tint rides the moderate tier, like the grouped
@@ -825,7 +918,7 @@ const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
           )}
         </AnimatePresence>
         <AnimatePresence>
-          {isHovered && (
+          {isHovered && !disabled && (
             <motion.div
               className={`absolute inset-0 ${shape.bg} bg-hover pointer-events-none`}
               initial={{ opacity: 0 }}
