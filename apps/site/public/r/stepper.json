@@ -5,8 +5,8 @@
   "type": "registry:ui",
   "dependencies": [],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json",
-    "https://pilipinas-interface.vercel.app/r/button.json"
+    "https://pilipinas.harv.computer/r/core.json",
+    "https://pilipinas.harv.computer/r/button.json"
   ],
   "files": [
     {

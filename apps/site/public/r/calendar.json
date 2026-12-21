@@ -8,9 +8,9 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://pilipinas-interface.vercel.app/r/core.json",
-    "https://pilipinas-interface.vercel.app/r/button.json",
-    "https://pilipinas-interface.vercel.app/r/tooltip.json"
+    "https://pilipinas.harv.computer/r/core.json",
+    "https://pilipinas.harv.computer/r/button.json",
+    "https://pilipinas.harv.computer/r/tooltip.json"
   ],
   "files": [
     {
