@@ -4,7 +4,9 @@ Independent design exploration by Pilipinas Interface. Not commissioned by,
 affiliated with, endorsed by, or an official redesign of the Office of the
 President of the Philippines.
 
-Parent spec: `docs/backlogs/systems-architecture.md`. Implementation:
+Parent spec: `docs/backlogs/systems-architecture.md`. Inheritance table +
+Paper-direction decision + agent-readable spec: `INHERITANCE.md` (same
+folder), approved 2026-12-19. Implementation:
 `apps/site/lib/systems/op-ph.ts` (profile), `apps/site/components/systems/op-ph-entry.tsx`,
 `apps/site/components/systems/op-ph-register.tsx`, scope `.system-theme-op-ph` and
 `.op-ph-type` in `apps/site/app/globals.css`.
