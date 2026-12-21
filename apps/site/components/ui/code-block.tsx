@@ -50,6 +50,10 @@ interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   maxHeight?: number;
   /** Hide the header. The copy button then floats over the top right corner. */
   hideHeader?: boolean;
+  /** Square off the top corners. For a block attached flush under a rounded
+   *  shell's header edge, so the bottom corners keep the container curve
+   *  while the attached edge stays straight. */
+  flushTop?: boolean;
   /** Called after a successful copy. */
   onCopy?: () => void;
   /** Step on the size ladder. Wins over the surrounding SizeProvider. */
@@ -216,6 +220,7 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
       wrap = false,
       maxHeight,
       hideHeader = false,
+      flushTop = false,
       onCopy,
       size,
       className,
@@ -243,8 +248,14 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
           // a fenced block in a reply and a CodeBlock beside it are one
           // design: a 7% tint of the text color and no border. The tint is
           // see-through, so it holds on the page and inside a dialog alike.
+          // Corners take the container role, one step outside item radii:
+          // a block nested flush in a rounded shell (inset 0) then shares
+          // the shell's curve exactly (R = r + d at d = 0) instead of
+          // bulging along the diagonal. A shell that attaches to the top
+          // edge sets flushTop to square that edge off.
           "relative w-full min-w-0 overflow-hidden bg-[color-mix(in_oklab,currentColor_7%,transparent)] text-foreground",
-          shape.bg,
+          shape.container,
+          flushTop && "rounded-t-none",
           className
         )}
         {...props}
