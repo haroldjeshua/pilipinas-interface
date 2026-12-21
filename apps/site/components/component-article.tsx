@@ -18,10 +18,10 @@ function Specimen({ label, children, code }: { label: string; children: ReactNod
         {label}
       </header>
       <div className="flex min-h-44 items-center justify-center bg-[var(--surface-2)] p-6 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]">
-        <div className="w-full [&>div]:!m-0">{children}</div>
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 [&>div]:!m-0">{children}</div>
       </div>
       <div className="border-t border-border">
-        <CodeBlock language="tsx" code={code} hideHeader />
+        <CodeBlock language="tsx" code={code} hideHeader flushTop />
       </div>
     </section>
   );
@@ -32,12 +32,38 @@ function Specimen({ label, children, code }: { label: string; children: ReactNod
  * controls on the dotted ground, source behind a Show code disclosure. The
  * disclosure is a native details element, so it needs no client state and
  * stays keyboard-operable. Use one per section so a reader can skim the page
- * by interactable examples instead of reading prose about controls.
+ * by interactable examples instead of reading prose about controls. One
+ * component per canvas, centered: split variants into separate specimens
+ * instead of grouping them in one container.
  */
-export function ComponentSpecimen({ children, code }: { children: ReactNode; code: string }) {
+export function ComponentSpecimen({
+  children,
+  code,
+  title,
+}: {
+  children: ReactNode;
+  code: string;
+  /** Inset label floating at the canvas's top-left, naming the variant on
+   *  the specimen itself instead of a caption under it. */
+  title?: string;
+}) {
   return (
     <section className="not-typeset my-4 overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex flex-wrap items-center gap-2 bg-[var(--surface-2)] p-5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]">
+      <div className="relative flex flex-wrap items-center justify-center gap-2 bg-[var(--surface-2)] p-5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]">
+        {title ? (
+          <span
+            className="pointer-events-none absolute left-1 top-1 z-10 rounded-lg border border-border bg-surface-3 px-2.5 py-1 text-caption font-medium text-muted-foreground shadow-[var(--shadow-1)]"
+            // Nesting law (docs/foundations/radius): at a 4px inset the
+            // facing corner takes nestedRadius(shell 12, inset 4, 1px
+            // border) = 7px — inlined because shape-context is a client
+            // module and this shell renders on the server. The remaining
+            // corners keep the item role (rounded-lg, 8px), concentric
+            // with the shell instead of a pill bulging on the diagonal.
+            style={{ borderTopLeftRadius: Math.max(0, 12 - 4 - 1) }}
+          >
+            {title}
+          </span>
+        ) : null}
         {children}
       </div>
       <details className="border-t border-border">
@@ -57,7 +83,7 @@ export function ComponentSpecimen({ children, code }: { children: ReactNode; cod
           Show code
         </summary>
         <div className="border-t border-border">
-          <CodeBlock language="tsx" code={code} hideHeader />
+          <CodeBlock language="tsx" code={code} hideHeader flushTop />
         </div>
       </details>
     </section>
