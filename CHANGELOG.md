@@ -31,7 +31,91 @@ pages.
 - Interaction tests for Combobox, Select, Calendar, Date Picker and Command
   Menu (keyboard navigation, filtering, selection and dismissal), plus jsdom
   polyfills for pointer capture, `ResizeObserver`, `matchMedia` and scrolling.
-  The suite grew from 6 files / 21 tests to 11 files / 28 tests.
+  The suite grew from 6 files / 21 tests to 19 files / 68 tests.
+
+### Component docs and polish (2026-12-21)
+
+- Accordion: `variant="filled"` (surface blocks with an 8px gap, stepping
+  up a surface level when open), `leadingIcon`, `indicator` (chevron or
+  plus/minus), `indicatorPosition`, a visible disabled state, and open tints
+  moved from the near-white `--accent` to the interaction token `--active`.
+- Alert: size-ladder participation (`size`), fills moved to the
+  `--surface-3` card step with a full hairline, foreground descriptions,
+  `variant="accent"` (the surrounding scope's accent pair: preference,
+  national `data-accent`, or a sector `SystemTheme`), `loading` (spinner,
+  `aria-busy`, polite role) and `AlertClose` (the consumer owns dismissal).
+- Code Block: corners take the container role so a flush-nested block shares
+  its shell's curve (`R = r + d` at zero inset), and `flushTop` squares the
+  attached edge. New Code Block page demonstrates every variant.
+- Banner docs: the announcement bar above the nav is now demonstrated
+  (`variant="fixed"`), all statuses/contrasts/actions/sizes are separated
+  specimens, and the Alert-vs-Banner split is stated as a comparison table.
+- Docs shell: one component per specimen canvas (centered), inset titles
+  replacing captions, and one shared `ApiReference` (Prop · Type · Default ·
+  Description) used by Accordion, Alert, Banner and Code Block. Part headings
+  are kept out of the On-this-page rail.
+
+### Public-release preparation (2026-12-19)
+
+- Canonical site domain is now `pilipinas.harv.computer` everywhere (README,
+  SKILL.md, package homepages, docs, registry generator defaults);
+  `public/r/*.json` regenerated accordingly — never hand-edited.
+- Timeless fonts: elected Timeless Free Font License v1.3 per §8.4
+  (`apps/site/assets/fonts/timeless/LICENSE.txt` replaces the v1.2 PDF);
+  v1.3 expressly permits distribution in a public repository as part of a
+  work. See `docs/audits/TIMELESS-FONT-LICENSING-AUDIT.md`.
+- Font license texts added for Geist Mono, Geist Serif and Inter, plus a
+  font inventory in `ATTRIBUTION.md`.
+- Admission rule reworded builder-first in `CONTRIBUTING.md` and `SKILL.md`;
+  Skills page lede corrected to the structured-context claim; homepage and
+  README now state audience, architecture and maturity.
+- `docs/audits/` records the pre-release audit set (repository, positioning,
+  open-source readiness, article brief, roadmap, Timeless licensing).
+
+### Internal readiness phases I0–I3 (2026-12-19)
+
+Public release is deferred until internal gates pass
+(`docs/audits/INTERNAL-READINESS-REASSESSMENT.md`); the public-prep diff
+above stays uncommitted until then.
+
+- OP PH inheritance/adaptation/exception table + Paper-direction decision
+  (`docs/systems/op-ph/INHERITANCE.md`); Components↔Patterns rule stated in
+  Get Started; consolidated limitations register
+  (`docs/backlogs/known-limitations.md`).
+- Tests for `field` (aria wiring), `government-id-input` (format
+  validation), `location-selector` (cascade gating): suite now
+  22 files / 78 tests.
+- Patterns shipped: `/patterns/bilingual-field-labels` and
+  `/patterns/multi-step-service-flow` (from `content/patterns/forms/`
+  drafts); patterns index now lists five.
+- Demo 4 controlled agent experiment run and scored
+  (`docs/audits/DEMO4-AGENT-EXPERIMENT.md`, artifacts in
+  `docs/audits/demo4/`); guidance entries added for `input`,
+  `location-selector`, `government-id-input` from its findings.
+- OP PH hands-on build started: `apps/op-ph` scaffolded as a true
+  registry consumer (button/badge/field/input installed from the local
+  registry, OP skin + OFL fonts app-owned, front door v0). CI gains a
+  consumer guard (no `apps/site` references) + op-ph build. See
+  `apps/op-ph/README.md`.
+- OP PH remaining scenes built in `apps/op-ph`: institution,
+  announcements + mandate article, issuances register (real filters),
+  MC 141 document page. Front door index now links internally. Fixed a
+  hydration mismatch: `Button asChild` children from Server Components
+  must be component elements (next/link), not plain `<a>` — guidance
+  updated in `component-guidance.ts`.
+- OP Proper site crawled and consolidated (`docs/systems/op-ph/SITE-MAP.md`:
+  full IA, route inventory, redesign disposition). `apps/op-ph` gained a
+  `/procurement` page (17 notice categories in lifecycle stages, duplicate
+  routes merged), expanded institution index (full About-OP shelf),
+  Gazette issuance-type index, and a latest-notices section on
+  Announcements. Agentation + Vercel Analytics added to `apps/op-ph`
+  (dev-only annotation overlay, mirroring the site).
+- I4–I5 validation round (`docs/audits/I4-I5-VALIDATION.md`): Demo 4
+  re-run passes with corrected PSGC data and compile-verification;
+  fresh-eyes + two simulated external builders surfaced doc friction,
+  fixed same-day (`{name}` template explained, registry page completed
+  to all 39 items, PSA masterlist linked, TableEmpty snippet, badge icon
+  note). Real human-builder validation remains open (owner-recruited).
 - `SECURITY.md`, `CODE_OF_CONDUCT.md` and a pull-request checklist.
 - `docs/backlogs/tooling-enhancement/` records the Phase 01 tooling audit,
   migration decision, UI SDK assessment and deferred Color Picker pilot.
