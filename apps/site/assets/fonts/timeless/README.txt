@@ -55,7 +55,7 @@ Timeless Serif — Serif-Text/ (22 fonts)
 
 Install the static/otf/ or static/ttf/ fonts on desktop; serve the static/woff2/ fonts or the variable WOFF2s on the web.
 
-Licensed under the Timeless Free Font License 1.2 — see LICENSE.pdf.
+Licensed under the Timeless Free Font License 1.3 — see LICENSE.txt.
 
 Make your own cut, with the alternates you choose baked in:
 https://timeless.co/type/playground

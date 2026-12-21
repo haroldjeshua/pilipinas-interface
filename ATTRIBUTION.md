@@ -16,6 +16,18 @@ npx shadcn@latest add https://www.fluidfunctionalism.com/r/<name>.json
 
 The Calendar and Date Picker additionally compose the MIT-licensed `@daypicker/react` package. Its notice ships with the installed package.
 
+## Fonts
+
+The docs site bundles these typefaces under `apps/site/assets/fonts/`; each directory carries its license text. They ship only as part of this site — registry installs do not include them.
+
+| Family | License |
+|---|---|
+| Geist, Geist Mono, Geist Serif | SIL OFL 1.1 (see each directory's `OFL.txt`) |
+| Inter, Inter Display | SIL OFL 1.1 (see each directory's `LICENSE.txt` / `OFL.txt`) |
+| Allo, Cormorant Garamond, Helix Mono, Paper Mono, Redaction | SIL OFL 1.1 (per-directory `OFL.txt`) |
+| Timeless Sans / Serif | Timeless Free Font License **v1.3** (elected per §8.4; see `apps/site/assets/fonts/timeless/LICENSE.txt`, which travels with the files per §5.5). Get the fonts from [timeless.co](https://timeless.co) |
+| Newsreader, JetBrains Mono | SIL OFL 1.1, loaded from Google Fonts at build time (not vendored) |
+
 ## What is ours
 
 - The `@pilipinas/*` registry names, the Pilipinas Interface docs site and its copy, and the PSGC-aware patterns (`location-selector`) layered on top.
