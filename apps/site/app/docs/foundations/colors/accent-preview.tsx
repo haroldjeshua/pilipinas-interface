@@ -10,6 +10,7 @@ const ACCENTS = [
   { value: "kahel", label: "Kahel", fill: "#ff5800", ink: "#141310" },
   { value: "cobalt", label: "Cobalt", fill: "var(--ph-cobalt-500)", ink: "#FFFFFF" },
   { value: "crimson", label: "Crimson", fill: "var(--ph-crimson-500)", ink: "#FFFFFF" },
+  { value: "sun", label: "Sun", fill: "var(--ph-sun-500)", ink: "#141310" },
 ] as const;
 
 type AccentValue = (typeof ACCENTS)[number]["value"];

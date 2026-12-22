@@ -8,12 +8,13 @@ import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { PreferencesIconButton } from "@/components/preferences-menu";
 import { useIcons } from "@/lib/icon-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
+import { GithubMark } from "@/components/github-mark";
 import { spring } from "@/lib/springs";
 import { DOCS_GROUPS } from "@/lib/docs-nav";
 
 export function DocsSidebar({ onHide }: { onHide?: () => void }) {
   const icons = useIcons();
-  const GithubIcon = icons.github;
   const PanelLeftIcon = icons["panel-left"];
   const pathname = usePathname();
 
@@ -64,9 +65,14 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className="relative block rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 aria-[current=page]:text-neutral-900 dark:aria-[current=page]:text-neutral-50"
+                      className="relative flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 aria-[current=page]:text-neutral-900 dark:aria-[current=page]:text-neutral-50"
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      {item.status ? (
+                        <Badge size="compact" color="amber" variant="dot">
+                          {item.status}
+                        </Badge>
+                      ) : null}
                     </Link>
                   </li>
                 );
@@ -85,7 +91,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
           aria-label="GitHub repository"
           className="flex size-7 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         >
-          <GithubIcon size={15} strokeWidth={2} aria-hidden />
+          <GithubMark size={15} />
         </a>
       </div>
     </nav>

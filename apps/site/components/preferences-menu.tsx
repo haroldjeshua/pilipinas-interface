@@ -81,6 +81,7 @@ const ACCENT: { value: AccentPreference; label: string; swatch: string }[] = [
   { value: "kahel", label: "Kahel", swatch: "#ff5800" },
   { value: "cobalt", label: "Cobalt", swatch: "#1746C7" },
   { value: "crimson", label: "Crimson", swatch: "#B91F45" },
+  { value: "sun", label: "Sun", swatch: "oklch(0.859 0.153 92.4)" },
 ];
 
 const DIRECTION: { value: DirectionPreference; label: string; hint: string }[] = [
