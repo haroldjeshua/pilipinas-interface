@@ -46,14 +46,6 @@ export default function DocsIndexPage() {
           </span>
         </Tile>
 
-        <Tile href="/docs/foundations/get-started" label="Get Started" note="Register the registry and install your first component.">
-          <div className="flex flex-col gap-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-            <span><span className="text-neutral-900 dark:text-neutral-100">$</span> add @pilipinas/button</span>
-            <span className="h-1 w-24 rounded bg-neutral-300 dark:bg-neutral-600" />
-            <span className="h-1 w-16 rounded bg-neutral-200 dark:bg-neutral-700" />
-          </div>
-        </Tile>
-
         <Tile href="/docs/foundations/installation" label="Installation" note="Existing project, new project, or manual copy. Three ways in.">
           <div className="flex flex-col gap-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
             <span><span className="text-neutral-900 dark:text-neutral-100">$</span> registry add @pilipinas</span>
@@ -232,7 +224,7 @@ export default function DocsIndexPage() {
         </li>
       </ul>
       <p>
-        Start with <Link href="/docs/foundations/get-started">Get Started</Link>. Register the
+        Start with <Link href="/docs/foundations/installation">Installation</Link>. Register the
         registry once, add one component, and read the file you now own.
       </p>
     </DocsArticle>

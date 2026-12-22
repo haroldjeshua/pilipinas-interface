@@ -16,7 +16,7 @@ export default function ResourcesPage() {
       <h2>For installs</h2>
       <ul>
         <li><Link href="/docs/registry">Registry</Link>: the install contract. What installing <code>@pilipinas/*</code> does to your project, plus the upstream fallback when something we ship is missing.</li>
-        <li><Link href="/docs/foundations/get-started">Get started</Link>: register the namespace, install your first component.</li>
+        <li><Link href="/docs/foundations/installation">Installation</Link>: three starting points, from an existing project to a manual copy.</li>
       </ul>
 
       <h2>For agents</h2>

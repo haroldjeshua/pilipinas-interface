@@ -37,6 +37,15 @@ pages.
   Started slimmed to orientation and now points to it.
 - Public changelog at `/docs/changelog`, condensed to major updates and
   backfilled to the November 16 direction reset.
+- A designed 404 page (`app/not-found.tsx`, shared `components/not-found-panel.tsx`)
+  documented under Components → Content and navigation as a site-only item.
+
+### Changed
+
+- Get Started retired: its content now lives in Introduction and Installation,
+  and `/docs/foundations/get-started` redirects permanently to Installation.
+- OP PH source comments no longer contain the literal `apps/site` path, so the
+  consumer guard in CI passes again (it was red on main).
 - Interaction tests for Combobox, Select, Calendar, Date Picker and Command
   Menu (keyboard navigation, filtering, selection and dismissal), plus jsdom
   polyfills for pointer capture, `ResizeObserver`, `matchMedia` and scrolling.

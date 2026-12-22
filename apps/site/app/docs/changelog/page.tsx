@@ -30,6 +30,11 @@ const ENTRIES: ChangelogEntry[] = [
             Foundation, with three starting points: existing project, new project, manual copy.
           </>,
           <>Introduction pages gained a live components canvas and an interactive balance figure on Design Philosophy.</>,
+          <>
+            A designed 404 page, documented under{" "}
+            <Link href="/docs/components/not-found">Components</Link>. Get Started retired, with
+            its old URLs redirecting to Installation.
+          </>,
         ],
       },
     ],
