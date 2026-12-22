@@ -299,7 +299,11 @@ export default function ColorsPage() {
           <div style={{ width: "12%", background: "var(--selected)" }} />
           <div style={{ width: "8%", background: "var(--fluid-accent)" }} />
         </div>
-        <div className="mt-2 grid grid-cols-4 gap-2 text-micro" style={tokenLabel}>
+        {/* Same 55/25/12/8 track as the bar, so each label starts under its segment. */}
+        <div
+          className="mt-2 grid pl-px text-micro"
+          style={{ ...tokenLabel, gridTemplateColumns: "55fr 25fr 12fr 8fr" }}
+        >
           <span>Page ground · 55%</span>
           <span>Cards · 25%</span>
           <span>Washes · 12%</span>
