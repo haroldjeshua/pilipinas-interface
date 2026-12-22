@@ -44,6 +44,20 @@ export default function IconsPage() {
         <code>Banner</code>. Their sizes follow the shared size context; see{" "}
         <a href="/docs/foundations/typography">Typography</a> for the type roles those controls pair with.
       </p>
+
+      <h2 id="credit">Source and credit</h2>
+      <p>
+        The default drawings come from <a href="https://keylineicons.com/">Keyline Icons</a>, used
+        under the MIT license. The slot map in this repository is our own: it names roles, not the
+        set&rsquo;s glyph names, so a different icon set can be swapped in without editing any
+        component. Brand marks are the exception and stay brand marks. The GitHub logo is drawn as
+        its own filled SVG rather than borrowed from the icon set.
+      </p>
+      <p>
+        The full license and attribution inventory for every font, icon and upstream component
+        lives in <code>ATTRIBUTION.md</code> at the repository root. That file is the canonical
+        record, kept accurate as dependencies change; this page is the reader-friendly pointer to it.
+      </p>
     </DocsArticle>
   );
 }
