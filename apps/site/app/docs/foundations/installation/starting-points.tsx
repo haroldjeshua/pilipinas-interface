@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 
 const OPTIONS = [
-  { id: "existing", label: "Existing project", note: "shadcn already set up" },
-  { id: "new", label: "New project", note: "start from zero" },
-  { id: "manual", label: "Manual copy", note: "files by hand" },
+  { value: "existing", label: "Existing project" },
+  { value: "new", label: "New project" },
+  { value: "manual", label: "Manual copy" },
 ] as const;
 
-type OptionId = (typeof OPTIONS)[number]["id"];
+type OptionId = (typeof OPTIONS)[number]["value"];
 
 /** Switchable starting points for installation. Panels are server-rendered children. */
 export function StartingPoints({
@@ -26,33 +26,16 @@ export function StartingPoints({
 
   return (
     <div className="not-typeset">
-      <div role="group" aria-label="Choose your starting point" className="flex flex-wrap gap-2">
-        {OPTIONS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={active === option.id}
-            onClick={() => setActive(option.id)}
-            className={cn(
-              "min-h-11 rounded-xl px-4 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:min-h-0",
-              active === option.id
-                ? "bg-neutral-900 text-neutral-50 dark:bg-neutral-100 dark:text-neutral-900"
-                : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:hover:text-neutral-50"
-            )}
-          >
-            <span className="block text-[13px] font-semibold">{option.label}</span>
-            <span
-              className={cn(
-                "block text-[11px]",
-                active === option.id ? "opacity-70" : "text-neutral-400 dark:text-neutral-500"
-              )}
-            >
-              {option.note}
-            </span>
-          </button>
-        ))}
+      {/* mt-3 matches the typeset h2-to-content rhythm; the panel clears the control by one step. */}
+      <div className="mt-3">
+        <SegmentedControl
+          label="Starting point"
+          options={[...OPTIONS]}
+          value={active}
+          onChange={(next) => setActive(next as OptionId)}
+        />
       </div>
-      <div key={active} className="pt-2">
+      <div key={active} className="pt-5">
         {panels[active]}
       </div>
     </div>
