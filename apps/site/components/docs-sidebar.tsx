@@ -8,12 +8,12 @@ import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { PreferencesIconButton } from "@/components/preferences-menu";
 import { useIcons } from "@/lib/icon-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { GithubMark } from "@/components/github-mark";
 import { spring } from "@/lib/springs";
 import { DOCS_GROUPS } from "@/lib/docs-nav";
 
 export function DocsSidebar({ onHide }: { onHide?: () => void }) {
   const icons = useIcons();
-  const GithubIcon = icons.github;
   const PanelLeftIcon = icons["panel-left"];
   const pathname = usePathname();
 
@@ -85,7 +85,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
           aria-label="GitHub repository"
           className="flex size-7 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         >
-          <GithubIcon size={15} strokeWidth={2} aria-hidden />
+          <GithubMark size={15} />
         </a>
       </div>
     </nav>

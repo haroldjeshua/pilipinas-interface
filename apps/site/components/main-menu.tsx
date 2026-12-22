@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LogoMark } from "@/components/site-header";
+import { GithubMark } from "@/components/github-mark";
 import {
   PreferencesIconButton,
   usePreferencesUI,
@@ -42,7 +43,6 @@ export function MainMenu({
   const MenuIcon = icons["menu-09"];
   const XIcon = icons.x;
   const ArrowRightIcon = icons["arrow-right"];
-  const GithubIcon = icons.github;
   const reduceMotion = useReducedMotion() ?? false;
   const { open: preferencesOpen } = usePreferencesUI();
   // Read the nested state without re-running the focus effect: returning focus
@@ -207,7 +207,7 @@ export function MainMenu({
                     aria-label="GitHub repository"
                     className="flex size-9 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                   >
-                    <GithubIcon size={17} strokeWidth={2} aria-hidden />
+                    <GithubMark size={17} />
                   </a>
                 </div>
                 <p className="mt-3 px-1 text-[11px] leading-4 text-neutral-400 dark:text-neutral-500">
