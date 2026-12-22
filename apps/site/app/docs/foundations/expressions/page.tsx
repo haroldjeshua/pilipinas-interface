@@ -5,6 +5,8 @@ import { ExpressionGallery } from "./gallery";
 import { CategoryMap } from "./category-map";
 import { ContrastLab } from "./contrast-lab";
 import { AdmissionChecks } from "./admission-checks";
+import { NationalPairs } from "./national-pairs";
+import { ExpressionPipeline } from "./pipeline";
 
 export const metadata: Metadata = { title: "Expressions" };
 
@@ -12,13 +14,6 @@ const LAYERS = [
   { name: "Primitives", detail: "Raw ramps, spacing, type, radii, motion.", now: "Colors · Typography · Spacing · Layout", tone: "var(--ph-cobalt-600)" },
   { name: "Semantic", detail: "Roles mapped from primitives.", now: "The tokens components read today", tone: "var(--ph-crimson-600)" },
   { name: "Mode override", detail: "Dark remaps roles, not primitives.", now: "The .dark block and appearance preference", tone: "var(--ph-sun-500)" },
-] as const;
-
-const PIPELINE = [
-  { label: "Theme studies", role: "Colour and token research", state: "Retired · the three-layer rule remains" },
-  { label: "Cultural", role: "Nature and heritage palettes", state: "Reference · no shipped tokens" },
-  { label: "Sector", role: "Domain brand and status re-filing", state: "Reference · no registry items" },
-  { label: "Systems", role: "Tokens, tone, rules and scenes", state: "Six proposed directions" },
 ] as const;
 
 export default function ExpressionsPage() {
@@ -99,6 +94,15 @@ export default function ExpressionsPage() {
         type and motion alone. All are reference only; none ships as tokens.
       </p>
 
+      <h2 id="national-pairs">National color pairs, in use</h2>
+      <p>
+        Combinations documents which national pairs pass on <Link href="/docs/foundations/colors">Colors</Link>.
+        Here they are carrying real interface fragments, so the difference between an accent and a
+        ground is visible rather than described. An expression stays opt-in: none of this is the
+        default skin, and small text still needs its own contrast check inside any pair.
+      </p>
+      <NationalPairs />
+
       <h2 id="custom-themes">Building one</h2>
       <p>
         There is no theme engine on main. A future one must keep the three layers and scope its
@@ -110,21 +114,12 @@ export default function ExpressionsPage() {
       <AdmissionChecks />
 
       <h2 id="systems">From expression to System</h2>
-      <div className="not-typeset my-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {PIPELINE.map((stage, index) => (
-          <div
-            key={stage.label}
-            className="relative flex flex-col gap-2 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800"
-          >
-            <span className="font-mono text-[10px] text-neutral-400">0{index + 1}</span>
-            <p className="m-0 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">{stage.label}</p>
-            <p className="m-0 text-[11px] leading-4 text-neutral-500">{stage.role}</p>
-            <p className="m-0 mt-auto border-t border-neutral-200 pt-2 font-mono text-[10px] leading-4 text-neutral-400 dark:border-neutral-800">
-              {stage.state}
-            </p>
-          </div>
-        ))}
-      </div>
+      <p>
+        Four stages, each carried by a real study so the direction is visible, not just named.
+        Amihan, Narra, the Healthcare overlay and the national reference. The plate is the study,
+        the caption is the stage, and the state under each is the honest one.
+      </p>
+      <ExpressionPipeline />
       <p>
         OP PH shows the handoff. It declares its own token deltas, then composes registry components
         inside them. See its <Link href="/systems/op-ph/foundations/color">color delta</Link> and{" "}
