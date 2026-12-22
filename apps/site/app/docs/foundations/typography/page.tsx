@@ -9,7 +9,28 @@ export const metadata: Metadata = {
   title: "Typography",
 };
 
+// Editorial leads the list: it is the site default, and the switcher should
+// match the interface preferences order (editorial, interface, geist, document).
 const TYPE_SETS: TypeSet[] = [
+  {
+    name: "Editorial",
+    note: "A coordinated type family for expressive headlines, editorial reading and supporting text.",
+    state: "Site default",
+    faces: [
+      { role: "Display", name: "Timeless Serif", css: "var(--font-timeless-serif)", settings: "'wght' 500", classification: "Display serif", note: "Large editorial headlines. The serif display option — choose it or the Grotesk display sans per surface." },
+      { role: "Display", name: "Timeless Grotesk", css: "var(--font-timeless-sans-vf)", settings: "'wght' 500, 'STYL' 0", classification: "Display sans", note: "Large sans headlines and heroes. The sans display option, with a stronger typographic personality." },
+      { role: "Sans", name: "Timeless Sans", css: "var(--font-timeless-sans-vf)", settings: "'wght' 420, 'STYL' 100", classification: "Text sans", note: "Supporting text and general reading. The Sans style of Timeless Sans (STYL 100), not the Grotesk style." },
+      { role: "Serif", name: "Timeless Serif Text", css: "var(--font-timeless-serif)", settings: "'wght' 400, 'STYL' 100", classification: "Text serif", note: "Editorial reading and long-form text at smaller sizes." },
+      { role: "Mono", name: "Helix Mono", css: "var(--font-helix-mono)", classification: "Fixed-width", note: "Technical information, references and numerical values." },
+    ],
+    license: {
+      text: "Free for personal and commercial use. Font files may be embedded and distributed as part of a work under the Timeless Free Font License. Independent redistribution is not permitted.",
+      links: [
+        { label: "Timeless typeface", href: "https://www.timeless.co/type" },
+        { label: "Free Font License", href: "https://www.timeless.co/type/license" },
+      ],
+    },
+  },
   {
     name: "Interface",
     note: "A neutral grotesque trio for controls, forms and reading.",
@@ -41,25 +62,6 @@ const TYPE_SETS: TypeSet[] = [
       { role: "Serif", name: "Cormorant Garamond", css: "var(--font-cormorant-garamond)", classification: "Reading serif", note: "Long-form reading in documents and archives." },
       { role: "Mono", name: "Paper Mono", css: "var(--font-paper-mono)", classification: "Fixed-width", note: "Document references and metadata." },
     ],
-  },
-  {
-    name: "Editorial",
-    note: "A coordinated type family for expressive headlines, editorial reading and supporting text.",
-    state: "Site default",
-    faces: [
-      { role: "Display", name: "Timeless Serif", css: "var(--font-timeless-serif)", settings: "'wght' 500", classification: "Display serif", note: "Large editorial headlines. The serif display option — choose it or the Grotesk display sans per surface." },
-      { role: "Display", name: "Timeless Grotesk", css: "var(--font-timeless-sans-vf)", settings: "'wght' 500, 'STYL' 0", classification: "Display sans", note: "Large sans headlines and heroes. The sans display option, with a stronger typographic personality." },
-      { role: "Sans", name: "Timeless Sans", css: "var(--font-timeless-sans-vf)", settings: "'wght' 420, 'STYL' 100", classification: "Text sans", note: "Supporting text and general reading. The Sans style of Timeless Sans (STYL 100), not the Grotesk style." },
-      { role: "Serif", name: "Timeless Serif Text", css: "var(--font-timeless-serif)", settings: "'wght' 400, 'STYL' 100", classification: "Text serif", note: "Editorial reading and long-form text at smaller sizes." },
-      { role: "Mono", name: "Helix Mono", css: "var(--font-helix-mono)", classification: "Fixed-width", note: "Technical information, references and numerical values." },
-    ],
-    license: {
-      text: "Free for personal and commercial use. Font files may be embedded and distributed as part of a work under the Timeless Free Font License. Independent redistribution is not permitted.",
-      links: [
-        { label: "Timeless typeface", href: "https://www.timeless.co/type" },
-        { label: "Free Font License", href: "https://www.timeless.co/type/license" },
-      ],
-    },
   },
 ];
 
@@ -99,6 +101,47 @@ export default function TypographyPage() {
           </p>
           <Hierarchy />
         </TypeSetProvider>
+
+        <h2 id="choosing-type">Choosing and grouping type</h2>
+        <p>
+          You are not limited to the sets this site ships. But the choices below are the ones the
+          foundations can actually back, so start here before reaching for a new family.
+        </p>
+        <ul>
+          <li>
+            <strong>Pick by role, not by font.</strong> Decide what you need three faces to do:
+            display for headings, text for reading, mono for code and references. Then choose faces
+            for those jobs. Most projects need two families plus a mono, not four.
+          </li>
+          <li>
+            <strong>Try the shipped sets first.</strong> Four type sets are installed and can be
+            previewed from the interface preferences: Editorial (the default), Interface, Geist, and
+            Document. Switch between them above and watch the same content change. If one already
+            fits, changing families buys you little.
+          </li>
+          <li>
+            <strong>Group for contrast in structure, not mood.</strong> Pair a text face with a
+            display face that shares its construction (same skeleton, different weight or width)
+            rather than two near-identical sans faces. Hierarchy comes from size and weight on the
+            ladder before it comes from a second family.
+          </li>
+          <li>
+            <strong>Test in Filipino.</strong> Longer words, Spanish-derived spellings and
+            diacritics change how a line wraps. Check your longest labels, not just English
+            placeholders, and keep the measure around 60 to 75 characters.
+          </li>
+          <li>
+            <strong>Keep the contract.</strong> Components read the token ladder, not family names.
+            Whatever you choose, keep sizes, leading and weights on the scale described above so
+            every copied component still behaves. The design-rule lint flags off-scale values.
+          </li>
+          <li>
+            <strong>Verify contrast and fallbacks.</strong> A new face must clear the same contrast
+            floors as the default, with a sensible fallback stack while it loads. Check{" "}
+            <a href="/docs/foundations/accessibility">Accessibility</a> before shipping a family
+            change.
+          </li>
+        </ul>
 
         <h2 id="in-code">In code</h2>
         <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
