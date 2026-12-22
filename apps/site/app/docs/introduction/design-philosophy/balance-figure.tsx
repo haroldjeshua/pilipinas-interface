@@ -45,44 +45,34 @@ export function BalanceFigure() {
           aria-label="Venn diagram of three overlapping circles named Useful, Refined, and Accessible. Their center overlap is marked as the standard."
           className="mx-auto h-auto w-full max-w-[560px]"
         >
-          {CIRCLES.map((circle) => {
-            const active = region === circle.id || region === "overlap";
-            return (
-              <g
-                key={circle.id}
-                opacity={active ? 1 : 0.45}
-                className="cursor-pointer transition-opacity duration-200"
-                onMouseEnter={() => setRegion(circle.id)}
-                onPointerDown={() => setRegion(circle.id)}
+          {CIRCLES.map((circle) => (
+            // Pointer affordance only: the pills below are the accessible
+            // controls, so hovering here never changes state and the
+            // overlapping hit areas cannot flicker between circles.
+            <g key={circle.id} className="cursor-pointer" onClick={() => setRegion(circle.id)}>
+              <circle
+                cx={circle.cx}
+                cy={circle.cy}
+                r={RADIUS}
+                fill={circle.fill}
+                fillOpacity={region === circle.id ? 0.32 : 0.18}
+                stroke={circle.fill}
+                strokeOpacity={region === circle.id ? 0.95 : 0.55}
+                strokeWidth={region === circle.id ? 2 : 1.25}
+                className="transition-[fill-opacity,stroke-opacity,stroke-width] duration-150 ease-out"
+              />
+              <text
+                x={circle.lx}
+                y={circle.ly}
+                textAnchor="middle"
+                className="pointer-events-none fill-neutral-900 text-[19px] font-semibold dark:fill-neutral-100"
+                style={{ fontFamily: "var(--font-sans)" }}
               >
-                <circle
-                  cx={circle.cx}
-                  cy={circle.cy}
-                  r={RADIUS}
-                  fill={circle.fill}
-                  fillOpacity={region === circle.id ? 0.32 : 0.18}
-                  stroke={circle.fill}
-                  strokeOpacity={region === circle.id ? 0.95 : 0.55}
-                  strokeWidth={region === circle.id ? 2 : 1.25}
-                  className="transition-[fill-opacity,stroke-opacity] duration-200"
-                />
-                <text
-                  x={circle.lx}
-                  y={circle.ly}
-                  textAnchor="middle"
-                  className="fill-neutral-900 text-[19px] font-semibold dark:fill-neutral-100"
-                  style={{ fontFamily: "var(--font-sans)" }}
-                >
-                  {circle.label}
-                </text>
-              </g>
-            );
-          })}
-          <g
-            className="cursor-pointer"
-            onMouseEnter={() => setRegion("overlap")}
-            onPointerDown={() => setRegion("overlap")}
-          >
+                {circle.label}
+              </text>
+            </g>
+          ))}
+          <g className="cursor-pointer" onClick={() => setRegion("overlap")}>
             <circle cx={300} cy={204} r={13} fill="var(--foreground)" className="dark:fill-neutral-100" />
             <text
               x={300}
@@ -121,7 +111,7 @@ export function BalanceFigure() {
                   : undefined
               }
               className={cn(
-                "min-h-11 rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:min-h-10",
+                "min-h-11 rounded-full px-4 text-[13px] font-medium transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] motion-reduce:active:scale-100 sm:min-h-10",
                 color
                   ? active
                     ? ""
@@ -139,7 +129,9 @@ export function BalanceFigure() {
 
       <div aria-live="polite" className="px-5 pb-5 pt-3">
         <p className="m-0 text-[14px] font-semibold text-neutral-900 dark:text-neutral-100">{READOUT[region].title}</p>
-        <p className="m-0 mt-1 max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
+        {/* Reserved height for the tallest readout at each width band, so
+            switching regions never shifts the layout below the figure. */}
+        <p className="m-0 mt-1 min-h-[12rem] max-w-[62ch] text-[13px] leading-6 text-neutral-600 sm:min-h-[7.5rem] dark:text-neutral-400">
           {READOUT[region].body}
         </p>
       </div>
