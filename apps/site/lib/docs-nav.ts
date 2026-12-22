@@ -15,7 +15,12 @@ export interface DocsNavItem {
 
 export interface NavGroup {
   readonly title: string;
-  readonly items: readonly { readonly label: string; readonly href: string }[];
+  readonly items: readonly {
+    readonly label: string;
+    readonly href: string;
+    /** Short maturity marker rendered beside the label in the sidebar. */
+    readonly status?: string;
+  }[];
 }
 
 export const foundationHref = (slug: string) => `/docs/foundations/${slug}`;
@@ -124,8 +129,8 @@ export const DOCS_GROUPS: readonly NavGroup[] = [
       { label: "Resources", href: "/docs/resources" },
       { label: "Registry", href: "/docs/registry" },
       { label: "Skills", href: "/docs/resources/skills" },
-      { label: "MCP", href: "/docs/resources/mcp" },
-      { label: "CLI Tooling", href: "/docs/resources/cli" },
+      { label: "MCP", href: "/docs/resources/mcp", status: "Soon" },
+      { label: "CLI Tooling", href: "/docs/resources/cli", status: "Soon" },
       { label: "Changelog", href: "/docs/changelog" },
     ],
   },
