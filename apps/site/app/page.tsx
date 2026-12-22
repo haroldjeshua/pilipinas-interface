@@ -20,12 +20,13 @@ export default function Home() {
           Pilipinas Interface
         </h1>
         <p className="mt-4 max-w-lg text-[15px] leading-6 text-neutral-600 dark:text-neutral-400">
-          Pilipinas Interface is an open-source design system for Filipino builders: accessible
-          React components, shared tokens and docs, installed with the shadcn CLI and yours to own.
+          A Philippines-first design and implementation system for Filipino builders and small
+          teams: foundations, components, patterns, and systems, installed with the shadcn CLI
+          and yours to own.
         </p>
         <div className="mt-6 flex items-center gap-2">
           <Button variant="brand" asChild>
-            <Link href="/docs/foundations/get-started">Get started</Link>
+            <Link href="/docs/introduction">Get started</Link>
           </Button>
           <Button variant="secondary" asChild>
             <Link href="/docs/components/button">Browse components</Link>

@@ -200,6 +200,14 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </CommandMenuDialog>`,
     brief: brief("command-menu"),
   },
+  "not-found": {
+    title: "Not Found",
+    code: `<main className="flex min-h-svh items-center justify-center">
+  <NotFoundPanel />
+</main>`,
+    brief:
+      "Read components/not-found-panel.tsx and app/not-found.tsx and explain the composition, copy rules, accessibility, and the Foundations it depends on. It is site-only, not a registry item. Do not invent variants.",
+  },
   dialog: {
     title: "Dialog",
     install: install("dialog"),

@@ -9,7 +9,7 @@ import "./globals.css";
  * OP PH faces, app-owned copies (SIL OFL 1.1 — see the OFL.txt in each
  * assets/fonts directory).
  * These are the Document-set voices from docs/systems/op-ph/DESIGN.md;
- * no files are imported from apps/site.
+ * no files are imported from the docs site app.
  */
 const redaction = localFont({
   src: [
