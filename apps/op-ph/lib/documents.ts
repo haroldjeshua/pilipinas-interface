@@ -1,6 +1,6 @@
 /*
  * OP PH content data — copied facts only. Every entry traces to the
- * Pilipinas Interface OP PH study (apps/site op-ph-entry/register):
+ * Pilipinas Interface OP PH study (docs site op-ph entry/register):
  * nothing here invents a document number, date, or office.
  */
 
