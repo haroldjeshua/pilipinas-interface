@@ -10,13 +10,13 @@ const PRINCIPLES: { id: string; title: string; lead: string; body: React.ReactNo
     id: "purposeful-by-default",
     title: "Purposeful by default",
     lead: "State the job before you add the thing.",
-    body: "A variant, a token, a section of prose. Name what it does for the reader in one sentence. The project applies the same test to new registry items. An addition with no sentence attached is decoration looking for a reason.",
+    body: "A variant, a token, a paragraph: one sentence on what it does for the reader. The same test gates every new registry item.",
   },
   {
     id: "refined-not-excessive",
     title: "Refined, not excessive",
     lead: "Refinement lives in alignment, rhythm, and hierarchy.",
-    body: "A hover fill that travels across a calendar month. A press state that answers the finger. That is enough. Gradients earning nothing, shadows stacked three deep, animation on every scroll trigger. Cut the layer. If nothing breaks, it was never carrying weight.",
+    body: "A hover fill travelling across a calendar month. A press state that answers the finger. That is the level. Gradients earning nothing, shadows stacked three deep, motion on every scroll: cut the layer, and if nothing breaks it was never carrying weight.",
   },
   {
     id: "modern-not-overcomplicated",
@@ -25,10 +25,10 @@ const PRINCIPLES: { id: string; title: string; lead: string; body: React.ReactNo
     body: (
       <>
         Refuse them where they add ceremony. Touch, keyboard, and reduced motion are baseline
-        requirements, not enhancements. They are written down on the{" "}
+        requirements, written down on the{" "}
         <Link href="/docs/foundations/accessibility">Accessibility</Link> and{" "}
-        <Link href="/docs/foundations/motion">Motion</Link> pages so nobody has to re-litigate them
-        per component.
+        <Link href="/docs/foundations/motion">Motion</Link> pages so nobody re-litigates them per
+        component.
       </>
     ),
   },
@@ -36,13 +36,13 @@ const PRINCIPLES: { id: string; title: string; lead: string; body: React.ReactNo
     id: "familiar-not-generic",
     title: "Familiar, not generic",
     lead: "Keep the skeleton people already know. Fill it with the specifics of the place.",
-    body: "A form row should look like a form row. Then the labels switch language correctly, the address cascade respects its structure, and the ID field validates per document instead of forcing one mask on nine formats. Generic is familiar with the context stripped out. That trade loses readers and gains nothing.",
+    body: "A form row should read as a form row. Then labels switch language correctly, the address cascade respects its structure, and the ID field validates per document instead of forcing one mask on nine formats. Generic is familiar with the context stripped out.",
   },
   {
     id: "accessible-and-considered",
     title: "Accessible and considered",
     lead: "Accessibility is a foundation decision, made once, measured in numbers.",
-    body: "Contrast floors. Visible focus. Targets and motion that respect the person holding the phone. Considered goes one step past the checklist. Error copy in the language the user chose. An empty state that says why, and offers one next action. Progress saved on a shared device, so closing the tab does not restart a government form.",
+    body: "Contrast floors, visible focus, targets and motion that respect the person holding the phone. Considered goes past the checklist: error copy in the reader's language, an empty state that says why and offers one next action, progress saved on a shared device so a closed tab does not restart a government form.",
   },
   {
     id: "human-directed-agent-assisted",
@@ -50,20 +50,20 @@ const PRINCIPLES: { id: string; title: string; lead: string; body: React.ReactNo
     lead: "People set the conventions. Agents work inside them.",
     body: (
       <>
-        An agent is a fast pair of hands with no memory between sessions. Give it a drift-checked{" "}
-        <Link href="/docs/resources/skills">skill</Link>, typed component APIs, and written rules,
-        and it produces work a reviewer can actually check. Leave it to invent conventions and the
-        review cost eats the speed gain. Nothing here is agent-authored by default, and claimed
-        capabilities stay behind shipped code. The{" "}
-        <Link href="/docs/resources/mcp">MCP page</Link> is the standing example of that discipline.
+        An agent is a fast pair of hands with no memory between sessions. Given a drift-checked{" "}
+        <Link href="/docs/resources/skills">skill</Link>, typed APIs, and written rules, it
+        produces work a reviewer can check. Left to invent conventions, the review cost eats the
+        speed gain. Nothing here is agent-authored by default, and claimed capabilities stay behind
+        shipped code. The <Link href="/docs/resources/mcp">MCP page</Link> is the standing example
+        of that discipline.
       </>
     ),
   },
   {
     id: "quality-over-quantity",
     title: "Quality over quantity",
-    lead: "Forty-one items that install cleanly beat two hundred that merely render.",
-    body: "The catalog grows by admission, not by completeness targets. Gaps get labeled as gaps. Proposed systems stay proposals. A Coming soon card links nowhere, on purpose. And an item counts as done only when a clean project installs, type-checks, and builds it.",
+    lead: "Fewer items that install cleanly beat many that merely render.",
+    body: "The catalog grows by admission, not completeness. Gaps stay labeled, proposals stay proposals, and a Coming soon card links nowhere on purpose. An item is done only when a clean project installs, type-checks, and builds it.",
   },
 ];
 
@@ -75,21 +75,19 @@ export default function DesignPhilosophyPage() {
       lede="Useful by nature. Considered by design."
     >
       <p>
-        Practical, but never careless. Refined, but never decorative for its own sake. Modern, but
-        never needlessly complicated. Familiar, but never generic. Expressive, but always usable.
+        Practical, never careless. Refined, never ornamental. Modern, never complicated. Familiar,
+        never generic. Expressive, always usable.
       </p>
       <p>
-        Those five balances reduce to three competing concerns. Useful. Refined. Accessible. In
-        plain terms: practical, aesthetics, accessible. Most design arguments are really arguments
-        between them, and the overlap is where a decision has to live. This project takes a side in
-        that argument. Against zombie UI. Hover or tap a circle to see what it guards.
+        Those balances come down to three concerns pulling against each other: useful, refined,
+        accessible. Most design arguments are really arguments between them, and the overlap is
+        where a decision has to live. This project takes a side in that argument, against zombie
+        UI. Hover or tap a circle to see what each one guards.
       </p>
 
       <BalanceFigure />
 
-      <p>
-        Seven principles hold the balance in daily work. Each one ends in a decision you can check.
-      </p>
+      <p>Seven principles settle what the figure cannot. Each ends in a decision you can check.</p>
 
       <div className="mt-4">
         {PRINCIPLES.map((principle, index) => (
@@ -114,10 +112,10 @@ export default function DesignPhilosophyPage() {
 
       <h2 id="when-principles-conflict">When principles conflict</h2>
       <p>
-        They do. Practicality and refinement argue daily, and nobody wins permanently. The resolution
-        gets written down as a decision with its reasoning, in{" "}
-        <Link href="/research">Research</Link> or in the component's own guidance. A future builder
-        can read it, disagree, and change it in the open. Taste alone settles nothing here.
+        They do. Practicality and refinement argue daily, and neither wins for good. The resolution
+        is written down, with its reasoning, in <Link href="/research">Research</Link> or in the
+        component&apos;s own guidance, so the next builder can read it, disagree, and change it in
+        the open.
       </p>
     </DocsArticle>
   );

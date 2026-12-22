@@ -40,12 +40,6 @@ export default function DocsIndexPage() {
       lede="Foundations, components and shared guidance for builders working in a Philippine context. Source installs with the shadcn CLI and stays yours."
     >
       <div className="my-8 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
-        <Tile href="/docs/introduction" label="Introduction" note="What Pilipinas Interface is, why it exists, and how its layers fit.">
-          <span className="font-display text-[26px] font-medium leading-tight text-neutral-900 dark:text-neutral-100">
-            Building better digital interfaces, with intention.
-          </span>
-        </Tile>
-
         <Tile href="/docs/foundations/installation" label="Installation" note="Existing project, new project, or manual copy. Three ways in.">
           <div className="flex flex-col gap-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
             <span><span className="text-neutral-900 dark:text-neutral-100">$</span> registry add @pilipinas</span>

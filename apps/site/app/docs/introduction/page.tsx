@@ -5,14 +5,32 @@ import { LogoMark } from "@/components/site-header";
 import { SiteByline } from "@/components/site-byline";
 import { Diagram } from "./diagram";
 import { ComponentsCanvas } from "./canvas";
+import {
+  ACTIVE_SYSTEM_COUNT,
+  COMPONENT_PAGE_COUNT,
+  PATTERN_COUNT,
+  REGISTRY_ITEM_COUNT,
+} from "@/lib/project-stats";
 
 export const metadata: Metadata = { title: "Introduction" };
 
 const EVIDENCE = [
-  { value: "41", label: "registry items, every one smoke-installed into a fresh project in CI" },
-  { value: "35", label: "components with a live specimen, variants, and an agent brief" },
-  { value: "78", label: "tests across 22 files, run on every push" },
-  { value: "5", label: "patterns for problems Filipino interfaces keep re-solving" },
+  {
+    value: String(REGISTRY_ITEM_COUNT),
+    label: "registry items, every one smoke-installed into a fresh project in CI",
+  },
+  {
+    value: String(COMPONENT_PAGE_COUNT),
+    label: "documented components, each with a live specimen and an agent brief",
+  },
+  {
+    value: String(PATTERN_COUNT),
+    label: "patterns for problems Filipino interfaces keep re-solving",
+  },
+  {
+    value: String(ACTIVE_SYSTEM_COUNT),
+    label: `${ACTIVE_SYSTEM_COUNT === 1 ? "system" : "systems"} in progress, the rest labeled proposals`,
+  },
 ] as const;
 
 export default function IntroductionOverviewPage() {
@@ -34,8 +52,8 @@ export default function IntroductionOverviewPage() {
 
       <p>
         Pilipinas Interface is an independent, Philippines-first design and implementation system
-        for digital builders. It is not an official government design system. Forty-one components
-        are the visible part, and the count is still growing. Underneath them sits what makes them
+        for digital builders. It is not an official government design system. {REGISTRY_ITEM_COUNT}{" "}
+        components are the visible part, and the count is still growing. Underneath them sits what makes them
         behave the same way everywhere they are copied. Tokens, type, and spacing. Accessibility
         rules stated as numbers. Patterns for the situations a component alone cannot settle.
       </p>
@@ -56,7 +74,7 @@ export default function IntroductionOverviewPage() {
           for the docs sidebar at lg so the canvas never pushes past the viewport. */}
       <div className="not-typeset relative left-1/2 my-8 w-[min(1120px,calc(100vw-2rem))] -translate-x-1/2 lg:w-[min(1120px,calc(100vw-19rem))]">
         <div className="rounded-3xl bg-[var(--surface-2)] p-5 ring-1 ring-black/[0.04] sm:p-8 dark:ring-white/[0.06]">
-          <ComponentsCanvas />
+          <ComponentsCanvas registryCount={REGISTRY_ITEM_COUNT} />
         </div>
         <p className="m-0 mt-3 px-1 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
           Live registry components on one ground. The calendar, one-time code boxes, and accordion
@@ -67,28 +85,32 @@ export default function IntroductionOverviewPage() {
 
       <Diagram
         idPrefix="intro-system"
-        label="Diagram: Foundations flow into Components, then Patterns, then Systems. Implementation and Agent integration support the chain."
-        caption="The layer chain. Each layer translates the one before it into something more concrete. How It Works states what each layer owns and refuses."
+        label="Diagram: solid arrows run Foundations to Components to Patterns to Systems to Implementation. Dashed arrows return from Patterns, Systems, and Implementation to Components, and from Components to Foundations. Agent readiness reads the whole chain."
+        caption="Solid edges are the build order. Dashed edges are the return trip, and they are the honest part: a pattern, a system, or a worked flow that cannot be built from what exists is how the next component gets admitted, and a component that needs an unstated rule sends work back to Foundations. Agent readiness reads the whole chain as structured context."
         source={`flowchart LR
-  F[Foundations] --> C[Components]
-  C --> P[Patterns]
-  P --> S[Systems]
-  subgraph support ["Supported by"]
-    I[Implementation]
-    A[Agent integration]
+  subgraph chain ["Build order"]
+    F[Foundations] --> C[Components]
+    C --> P[Patterns]
+    P --> S[Systems]
+    S --> I[Implementation]
+    P -.-> C
+    S -.-> C
+    I -.-> C
+    C -.-> F
   end
-  I -.-> C
-  A -.-> C`}
+  chain -.-> A[Agent readiness]`}
         narrowSource={`flowchart TB
-  F[Foundations] --> C[Components]
-  C --> P[Patterns]
-  P --> S[Systems]
-  subgraph support ["Supported by"]
-    I[Implementation]
-    A[Agent integration]
+  subgraph chain ["Build order"]
+    F[Foundations] --> C[Components]
+    C --> P[Patterns]
+    P --> S[Systems]
+    S --> I[Implementation]
+    P -.-> C
+    S -.-> C
+    I -.-> C
+    C -.-> F
   end
-  I -.-> C
-  A -.-> C`}
+  chain -.-> A[Agent readiness]`}
       />
 
       <div className="not-typeset my-6 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-neutral-200 py-5 lg:grid-cols-4 dark:border-neutral-800">
