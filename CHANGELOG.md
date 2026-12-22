@@ -28,10 +28,19 @@ pages.
 
 ### Added
 
+- Introduction section in the docs sidebar (`/docs/introduction`), four pages
+  ahead of Foundations: Overview, Why It Exists, How It Works, and Design
+  Philosophy, with Pele-rendered diagrams, a live components canvas, and an
+  interactive balance figure. The layer specimens moved here from Get Started.
+- Installation page under Foundation (`/docs/foundations/installation`) with
+  three starting points (existing project, new project, manual copy); Get
+  Started slimmed to orientation and now points to it.
+- Public changelog at `/docs/changelog`, condensed to major updates and
+  backfilled to the November 16 direction reset.
 - Interaction tests for Combobox, Select, Calendar, Date Picker and Command
   Menu (keyboard navigation, filtering, selection and dismissal), plus jsdom
   polyfills for pointer capture, `ResizeObserver`, `matchMedia` and scrolling.
-  The suite grew from 6 files / 21 tests to 19 files / 68 tests.
+  The suite grew from 6 files / 21 tests to 22 files / 78 tests.
 
 ### Component docs and polish (2026-12-21)
 
