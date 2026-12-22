@@ -25,9 +25,17 @@ export const pages: readonly SearchPage[] = [
   { value: "/research", label: "Research", description: "Notes on the Filipino context", group: "Navigate", keywords: ["research", "evidence"], iconKey: "lightbulb" },
   { value: "/docs/resources", label: "Resources", description: "Distribution, upstream, where the project is headed", group: "Resources", keywords: ["resources", "upstream", "roadmap"], iconKey: "folder" },
   { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"], iconKey: "file" },
+  { value: "/docs/changelog", label: "Changelog", description: "Major updates to the registry and docs, newest first", group: "Resources", keywords: ["changelog", "updates", "releases", "history"] },
+
+  // — Introduction —
+  { value: "/docs/introduction", label: "Introduction", description: "What Pilipinas Interface is and who it is for", group: "Introduction", keywords: ["introduction", "overview", "philippines-first", "positioning"] },
+  { value: "/docs/introduction/why-it-exists", label: "Why It Exists", description: "Why components alone are not a system", group: "Introduction", keywords: ["why", "purpose", "problem", "ai", "agents"] },
+  { value: "/docs/introduction/how-it-works", label: "How It Works", description: "Foundations → Components → Patterns → Systems", group: "Introduction", keywords: ["architecture", "layers", "foundations", "systems", "implementation", "agent"] },
+  { value: "/docs/introduction/design-philosophy", label: "Design Philosophy", description: "Principles: useful by nature, considered by design", group: "Introduction", keywords: ["philosophy", "principles", "human-directed", "quality"] },
 
   // — Foundation —
-  { value: "/docs/foundations/get-started", label: "Get Started", description: "Install the CLI and your first component", group: "Foundation", keywords: ["install", "shadcn", "setup"] },
+  { value: "/docs/foundations/get-started", label: "Get Started", description: "What this is and what it asks of your project", group: "Foundation", keywords: ["start", "overview", "setup"] },
+  { value: "/docs/foundations/installation", label: "Installation", description: "Three starting points: existing project, new project, manual copy", group: "Foundation", keywords: ["install", "shadcn", "setup", "registry add", "starting point"] },
   { value: "/docs/foundations/colors", label: "Colors", description: "Surface and interaction palette", group: "Foundation", keywords: ["color", "palette", "surfaces"] },
   { value: "/docs/foundations/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
   { value: "/docs/foundations/icons", label: "Icons", description: "Role-based icon slots", group: "Foundation", keywords: ["icons", "glyphs"] },

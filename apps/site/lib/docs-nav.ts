@@ -20,9 +20,19 @@ export interface NavGroup {
 
 export const foundationHref = (slug: string) => `/docs/foundations/${slug}`;
 export const componentHref = (slug: string) => `/docs/components/${slug}`;
+export const introductionHref = (slug: string) => `/docs/introduction/${slug}`;
+
+/** The Introduction section: why the project exists and how its layers fit, read before Foundations. */
+export const INTRODUCTION_ITEMS = [
+  { label: "Overview", slug: "overview" },
+  { label: "Why It Exists", slug: "why-it-exists" },
+  { label: "How It Works", slug: "how-it-works" },
+  { label: "Design Philosophy", slug: "design-philosophy" },
+] as const satisfies readonly DocsNavItem[];
 
 export const FOUNDATION_ITEMS = [
   { label: "Get Started", slug: "get-started" },
+  { label: "Installation", slug: "installation" },
   { label: "Colors", slug: "colors" },
   { label: "Typography", slug: "typography" },
   { label: "Icons", slug: "icons" },
@@ -88,6 +98,13 @@ export const COMPONENT_OVERVIEW_GROUPS = CATEGORY_ORDER.map((title) => ({
 
 export const DOCS_GROUPS: readonly NavGroup[] = [
   {
+    title: "Introduction",
+    items: INTRODUCTION_ITEMS.map((item) => ({
+      label: item.label,
+      href: item.slug === "overview" ? "/docs/introduction" : introductionHref(item.slug),
+    })),
+  },
+  {
     title: "Foundation",
     items: [
       { label: "Overview", href: "/docs" },
@@ -108,13 +125,16 @@ export const DOCS_GROUPS: readonly NavGroup[] = [
       { label: "Registry", href: "/docs/registry" },
       { label: "Skills", href: "/docs/resources/skills" },
       { label: "MCP", href: "/docs/resources/mcp" },
+      { label: "Changelog", href: "/docs/changelog" },
     ],
   },
 ];
 
 /** Flat reading order for the docs-only previous/next pager. */
 export const DOCS_PAGER: readonly { readonly href: string; readonly title: string }[] = [
-  { href: "/docs", title: "Overview" },
+  { href: "/docs/introduction", title: "Introduction" },
+  ...INTRODUCTION_ITEMS.slice(1).map((item) => ({ href: introductionHref(item.slug), title: item.label })),
+  { href: "/docs", title: "Foundation Overview" },
   ...FOUNDATION_ITEMS.map((item) => ({ href: foundationHref(item.slug), title: item.label })),
   { href: "/docs/components", title: "Components Overview" },
   ...COMPONENT_ITEMS.map((item) => ({ href: componentHref(item.slug), title: item.label })),
@@ -122,10 +142,13 @@ export const DOCS_PAGER: readonly { readonly href: string; readonly title: strin
   { href: "/docs/registry", title: "Registry" },
   { href: "/docs/resources/skills", title: "Skills" },
   { href: "/docs/resources/mcp", title: "MCP" },
+  { href: "/docs/changelog", title: "Changelog" },
 ];
 
 /** Cached lookup for the breadcrumb and mobile sheet title. */
 export const DOCS_TITLES: Readonly<Record<string, string>> = Object.fromEntries([
+  ["/docs/introduction", "Introduction"],
+  ...INTRODUCTION_ITEMS.slice(1).map((item) => [introductionHref(item.slug), item.label]),
   ["/docs", "Documentation"],
   ["/docs/components", "Components"],
   ...FOUNDATION_ITEMS.map((item) => [foundationHref(item.slug), item.label]),
@@ -134,4 +157,5 @@ export const DOCS_TITLES: Readonly<Record<string, string>> = Object.fromEntries(
   ["/docs/registry", "Registry"],
   ["/docs/resources/skills", "Skills"],
   ["/docs/resources/mcp", "MCP"],
+  ["/docs/changelog", "Changelog"],
 ]);

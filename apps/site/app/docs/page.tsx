@@ -40,11 +40,25 @@ export default function DocsIndexPage() {
       lede="Foundations, components and shared guidance for builders working in a Philippine context. Source installs with the shadcn CLI and stays yours."
     >
       <div className="my-8 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
+        <Tile href="/docs/introduction" label="Introduction" note="What Pilipinas Interface is, why it exists, and how its layers fit.">
+          <span className="font-display text-[26px] font-medium leading-tight text-neutral-900 dark:text-neutral-100">
+            Building better digital interfaces, with intention.
+          </span>
+        </Tile>
+
         <Tile href="/docs/foundations/get-started" label="Get Started" note="Register the registry and install your first component.">
           <div className="flex flex-col gap-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
             <span><span className="text-neutral-900 dark:text-neutral-100">$</span> add @pilipinas/button</span>
             <span className="h-1 w-24 rounded bg-neutral-300 dark:bg-neutral-600" />
             <span className="h-1 w-16 rounded bg-neutral-200 dark:bg-neutral-700" />
+          </div>
+        </Tile>
+
+        <Tile href="/docs/foundations/installation" label="Installation" note="Existing project, new project, or manual copy. Three ways in.">
+          <div className="flex flex-col gap-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+            <span><span className="text-neutral-900 dark:text-neutral-100">$</span> registry add @pilipinas</span>
+            <span><span className="text-neutral-900 dark:text-neutral-100">$</span> add @pilipinas/button</span>
+            <span className="h-1 w-20 rounded bg-emerald-500" />
           </div>
         </Tile>
 
@@ -170,6 +184,16 @@ export default function DocsIndexPage() {
                 ✓
               </span>
             ))}
+          </div>
+        </Tile>
+
+        <Tile href="/docs/changelog" label="Changelog" note="Major updates to the registry and docs, newest first.">
+          <div className="flex flex-col items-start gap-1">
+            <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">2026-12-22</span>
+            <span className="text-[12px] font-medium leading-5 text-neutral-700 dark:text-neutral-300">
+              Introduction section ships
+            </span>
+            <span className="h-1 w-20 rounded bg-neutral-300 dark:bg-neutral-700" />
           </div>
         </Tile>
 
