@@ -219,6 +219,10 @@ export function MainMenu({
                   <Link href="/docs/registry" className="underline underline-offset-2 hover:text-neutral-700 dark:hover:text-neutral-300">
                     Registry
                   </Link>{" "}
+                  ·{" "}
+                  <Link href="/docs/changelog" className="underline underline-offset-2 hover:text-neutral-700 dark:hover:text-neutral-300">
+                    Changelog
+                  </Link>{" "}
                   · MIT
                 </p>
               </div>
