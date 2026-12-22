@@ -37,6 +37,20 @@ const ENTRIES: ChangelogEntry[] = [
           </>,
         ],
       },
+      {
+        heading: "Interface",
+        lines: [
+          <>
+            Sun joined the accent choices, next to Neutral, Kahel, Cobalt, and Crimson. The
+            orange accent is now named Kahel.
+          </>,
+          <>
+            The <Link href="/docs/registry">Registry</Link> and{" "}
+            <Link href="/docs/resources">Resources</Link> indexes were refreshed against what
+            actually ships, including Coming soon pages for MCP and CLI Tooling.
+          </>,
+        ],
+      },
     ],
   },
   {

@@ -39,11 +39,24 @@ pages.
   backfilled to the November 16 direction reset.
 - A designed 404 page (`app/not-found.tsx`, shared `components/not-found-panel.tsx`)
   documented under Components → Content and navigation as a site-only item.
+- Sun accent (`data-accent="sun"`) in the preferences, with a focus-ring
+  override to a darker ochre step so the indicator keeps its 3:1 floor; the
+  orange accent is now named Kahel everywhere.
+- GitHub brand mark (`components/github-mark.tsx`) where the icon set has no
+  GitHub drawing; the misleading git-branch slot is removed.
+- Skills page now documents its three layers (canonical skill, consumer
+  install, working skills) and its WIP status; MCP and the new CLI Tooling
+  page state Coming soon with what exists today.
+- Registry page item list is generated from `public/r/registry.json`, so it
+  cannot list an item that stopped shipping.
 
 ### Changed
 
 - Get Started retired: its content now lives in Introduction and Installation,
   and `/docs/foundations/get-started` redirects permanently to Installation.
+- Introduction counts (registry items, documented components, patterns, active
+  systems) derive from source through `lib/project-stats.ts` instead of
+  hand-written numbers, and the 404 page is counted automatically.
 - OP PH source comments no longer contain the literal `apps/site` path, so the
   consumer guard in CI passes again (it was red on main).
 - Interaction tests for Combobox, Select, Calendar, Date Picker and Command
