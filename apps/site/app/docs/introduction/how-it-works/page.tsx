@@ -19,6 +19,15 @@ export default function HowItWorksPage() {
         everything badly.
       </p>
 
+      <h2 id="specimens">The four layers, specimen by specimen</h2>
+      <p>
+        Each preview below is the real layer doing its one job. Switch the foundation preview
+        between light and dark, press the component to see its loading state, fill the pattern
+        with your own address data, and watch the system redress the same card without touching
+        the component underneath.
+      </p>
+      <HowItWorks />
+
       <h2 id="foundations">Foundations decide once</h2>
       <p>
         Foundations are the shared decisions. <Link href="/docs/foundations/colors">Colors</Link>{" "}
@@ -74,15 +83,6 @@ export default function HowItWorksPage() {
         they earn a route. Read <Link href="/systems">Systems</Link> for what is live and what is
         not. The distinction is labeled on the page, not buried in a footnote.
       </p>
-
-      <h2 id="specimens">The four layers, specimen by specimen</h2>
-      <p>
-        Each preview below is the real layer doing its one job. Switch the foundation preview
-        between light and dark, press the component to see its loading state, fill the pattern
-        with your own address data, and watch the system redress the same card without touching
-        the component underneath.
-      </p>
-      <HowItWorks />
 
       <h2 id="the-stack">What actually runs under a screen</h2>
       <p>

@@ -32,15 +32,15 @@ const CALENDAR_OFFSET = 1; // Dec 1, 2026 is a Tuesday
 const CALENDAR_DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 
 /** Live components canvas: real registry pieces on one ground, plus static faux specimens. */
-export function ComponentsCanvas() {
+export function ComponentsCanvas({ registryCount }: { registryCount: number }) {
   const [receipts, setReceipts] = useState(true);
   const [remember, setRemember] = useState(false);
 
   return (
     <div className="columns-1 gap-4 min-[560px]:columns-2 lg:columns-3" aria-label="Canvas of live Pilipinas Interface components">
-      <Item tag="41 registry items, still growing" bare>
+      <Item tag={`${registryCount} registry items, still growing`} bare>
         <p className="m-0 font-display text-[64px] font-medium leading-none tabular-nums text-neutral-900 dark:text-neutral-50">
-          41
+          {registryCount}
         </p>
         <p className="m-0 mt-2 max-w-[26ch] text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
           Components, patterns, and themes. One registry, source you own.

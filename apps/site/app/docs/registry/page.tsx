@@ -1,114 +1,84 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
 import { InstallCommand } from "@/components/copy-button";
+import { REGISTRY_ITEMS } from "@/lib/project-stats";
 
 export const metadata: Metadata = {
   title: "Registry",
 };
 
+const REGISTER =
+  "npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json";
+
+/** Grouped from the generated index, so this page cannot list an item that stopped shipping. */
+const GROUPS = [
+  { type: "registry:ui", title: "Components and patterns", note: "Copy-in source, one install each. Cross-registry dependencies resolve automatically." },
+  { type: "registry:theme", title: "Expressions", note: "Opt-in layers for civic and sector contexts. The default skin stays unchanged." },
+  { type: "registry:lib", title: "Shared runtime", note: "Installed automatically when an item needs it. Not useful on its own." },
+] as const;
+
 export default function RegistryPage() {
   return (
-    <DocsArticle kicker="Resources" title="Registry" lede="The Pilipinas Interface registry is a shadcn-compatible registry, served over HTTP.">
+    <DocsArticle
+      kicker="Resources"
+      title="Registry"
+      lede="The Pilipinas Interface registry is a shadcn-compatible registry, served over HTTP."
+    >
       <p>
-        Every item below is a standard <code>registry:item</code> JSON document. Install one with the
-        shadcn CLI and it drops source into your project at the given path.
+        Every item is a standard <code>registry:item</code> JSON document at{" "}
+        <code>/r/&lt;name&gt;.json</code>. The shadcn CLI reads it and writes source into your
+        project at the declared paths. For requirements and starting points, read{" "}
+        <Link href="/docs/foundations/installation">Installation</Link> first.
       </p>
 
-      <h2>Register the namespace</h2>
+      <h2 id="register">Register the namespace</h2>
       <p>
-        Point your project at the Pilipinas Interface registry. The{" "}
-        <code>{"{name}"}</code> in the URL is a literal template: paste the command
-        verbatim, and the CLI expands <code>{"{name}"}</code> to each item you add
-        afterwards. Start from a project already initialized with shadcn
-        (a <code>components.json</code> exists).
+        Once per repository, in a project already initialized with shadcn (a{" "}
+        <code>components.json</code> exists). <code>{"{name}"}</code> is a literal template: paste
+        the command verbatim and the CLI expands it per item afterwards.
       </p>
       <div className="not-typeset my-4">
-        <InstallCommand command="npx shadcn@latest registry add @pilipinas https://pilipinas.harv.computer/r/{name}.json" />
+        <InstallCommand command={REGISTER} />
       </div>
 
-      <h2>Install components</h2>
-      <div className="not-typeset my-4 flex flex-col gap-2">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/accordion" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/alert" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/avatar" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/badge" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/banner" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/button" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/input" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/textarea" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/field" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/combobox" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/breadcrumb" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/card" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/checkbox" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/radio-group" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/switch" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/table" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/scroll-area" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/tooltip" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/tabs" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/dialog" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/popover" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/select" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/progress" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/skeleton" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/code-block" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/government-id-input" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/calendar" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/date-picker" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/empty-state" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/file-upload" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/input-otp" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/on-this-page" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/pagination" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/segmented-control" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/sheet" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/slider" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/status-tracker" />
-        <InstallCommand command="npx shadcn@latest add @pilipinas/stepper" />
-      </div>
+      {GROUPS.map((group) => {
+        const items = REGISTRY_ITEMS.filter((item) => item.type === group.type);
+        if (items.length === 0) return null;
+        return (
+          <section key={group.type}>
+            <h2 id={group.type.replace(":", "-")}>{group.title}</h2>
+            <p>{group.note}</p>
+            <div className="not-typeset my-4 flex flex-col gap-2">
+              {items.map((item) => (
+                <InstallCommand key={item.name} command={`npx shadcn@latest add @pilipinas/${item.name}`} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
-      <h2>Expressions</h2>
-      <p>
-        Opt-in layers for civic and sector-style audiences. The default skin stays unchanged;
-        expressions add civic semantics through <code>:root</code> and <code>.dark</code> blocks
-        without touching surfaces, typography or motion.
-      </p>
-      <div className="not-typeset my-4 flex flex-col gap-2">
-        <InstallCommand command="npx shadcn@latest add @pilipinas/ph-gov-theme" />
-      </div>
-
-      <h2>The core item</h2>
-      <p>
-        Every component pulls in <code>@pilipinas/core</code> automatically: the shared lib and
-        hooks (<code>utils</code>, <code>springs</code>, shape and size contexts, the
-        <code>icon-context</code> slot map, <code>fluid-provider</code>, <code>popup</code>, elevation,
-        surface classes, the type scale). Nothing reaches out to a third-party registry, so what
-        you install is exactly what ships in this repo.
-      </p>
-
-      <h2>What the install does</h2>
+      <h2 id="what-the-install-does">What the install does</h2>
       <ul>
-        <li>
-          Writes <code>components/ui/&lt;item&gt;.tsx</code> for each item above into your project
-        </li>
-        <li>During install, also writes the shared runtime to <code>lib/</code> and <code>hooks/</code></li>
-        <li>Adds Button&apos;s spinner keyframes to your <code>globals.css</code> (as <code>@theme inline</code>)</li>
-        <li>Cross-component imports resolve inside your project after the first install; no registry round-trip on subsequent components</li>
-        <li>Targets the <code>@/</code> alias from your <code>components.json</code></li>
+        <li>Writes <code>components/ui/&lt;item&gt;.tsx</code> for each item into your project.</li>
+        <li>Writes the shared runtime to <code>lib/</code> and <code>hooks/</code> when the item needs it.</li>
+        <li>Adds any keyframes the item uses to your stylesheet. Your token scale is left alone.</li>
+        <li>Cross-component imports resolve inside your project after the first install. No registry round-trip for the next component.</li>
+        <li>Targets the <code>@/</code> alias from your <code>components.json</code>.</li>
       </ul>
+      <p>
+        After every <code>add</code>, verify: <code>npx tsc --noEmit &amp;&amp; npx next build</code>.
+        A component is done when a clean project installs, type-checks, and builds it. Every item
+        here is smoke-installed into a fresh project in CI before it ships.
+      </p>
 
-      <h2>Why a registry, not packages</h2>
+      <h2 id="why-a-registry">Why a registry, not packages</h2>
       <p>
         Foundations, tokens, and components are copied into your project on install. You own the
-        source, you pick when to rebase to upstream Fluid <em>or</em> to Pilipinas Interface before
-        the next release ships; the same way you rebase shadcn primitives.
-      </p>
-      <p className="text-[12px] text-neutral-500">
-        Registry items are generated from the source under
-        <code>apps/site/components</code> and <code>apps/site/lib</code> by{" "}
-        <code>apps/site/scripts/build-registry.mjs</code>. Nothing is hand-edited after generation.
+        source and decide when to take upstream changes, the same way you manage shadcn
+        primitives. A package would hide that code behind a version number; a registry puts it in
+        your repository where you can read and change it. The upstream attribution and licenses
+        live in <code>ATTRIBUTION.md</code>.
       </p>
     </DocsArticle>
   );

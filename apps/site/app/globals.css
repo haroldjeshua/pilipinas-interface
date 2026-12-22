@@ -1490,10 +1490,14 @@ html[data-type-set="document"] {
 [data-accent="kahel"] { --fluid-accent: #ff5800; --fluid-accent-ink: #141310; }
 [data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-500); --fluid-accent-ink: #ffffff; }
 [data-accent="crimson"] { --fluid-accent: var(--ph-crimson-500); --fluid-accent-ink: #ffffff; }
+/* Sun is a light accent, so the focus ring takes a darker ochre step: a yellow
+   ring on the near-white ground would not clear the 3:1 indicator floor. */
+[data-accent="sun"] { --fluid-accent: var(--ph-sun-500); --fluid-accent-ink: #141310; --focus-ring: var(--ph-sun-900); }
 .dark[data-accent="neutral"] { --fluid-accent: #8FAEFF; --fluid-accent-ink: #141310; }
 .dark[data-accent="kahel"] { --fluid-accent: #E08A6B; --fluid-accent-ink: #141310; }
 .dark[data-accent="cobalt"] { --fluid-accent: var(--ph-cobalt-300); --fluid-accent-ink: #141310; }
 .dark[data-accent="crimson"] { --fluid-accent: var(--ph-crimson-300); --fluid-accent-ink: #141310; }
+.dark[data-accent="sun"] { --fluid-accent: var(--ph-sun-400); --fluid-accent-ink: #141310; --focus-ring: var(--ph-sun-400); }
 
 /* Civic: a restrained institutional expression — warm paper, ink-forward
    actions and a hairline rule on the nav. Not a filter over the baseline. */
