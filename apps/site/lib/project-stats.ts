@@ -21,6 +21,9 @@ function registryIndex(): RegistryIndex {
 
 const registry = registryIndex();
 
+/** Every installable item in the generated registry index, in index order. */
+export const REGISTRY_ITEMS: readonly { name: string; type: string }[] = registry.items;
+
 /** Every installable item in the generated registry index. */
 export const REGISTRY_ITEM_COUNT = registry.items.length;
 
