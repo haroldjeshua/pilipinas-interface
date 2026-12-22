@@ -62,9 +62,10 @@ const GROUPS: Group[] = [
 
 const ACCENTS: Swatch[] = [
   { token: "Neutral", role: "Upstream default", light: "#6B97FF", dark: "#8FAEFF", fixed: "#6B97FF" },
-  { token: "Pilipinas", role: "Project token", light: "#ff5800", dark: "#E08A6B", fixed: "#ff5800" },
+  { token: "Kahel", role: "Project token", light: "#ff5800", dark: "#E08A6B", fixed: "#ff5800" },
   { token: "Cobalt", role: "National color", light: "oklch(0.456 0.206 264.1)", dark: "oklch(0.840 0.079 264.1)", fixed: "oklch(0.456 0.206 264.1)" },
   { token: "Crimson", role: "National color", light: "oklch(0.513 0.187 14.1)", dark: "oklch(0.840 0.089 14.1)", fixed: "oklch(0.513 0.187 14.1)" },
+  { token: "Sun", role: "National color", light: "oklch(0.859 0.153 92.4)", dark: "oklch(0.885 0.130 92.4)", fixed: "oklch(0.859 0.153 92.4)" },
 ];
 
 function copy(text: string) {
