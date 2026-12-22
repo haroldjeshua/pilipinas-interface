@@ -33,7 +33,7 @@ const flag = (check, message) => findings.push({ check, message });
 const HOST_PACKAGES = new Set(["react", "react-dom", "next"]);
 
 // Docs pages intentionally outside the component catalog.
-const SITE_ONLY_DOCS = new Set(["command-menu"]);
+const SITE_ONLY_DOCS = new Set(["command-menu", "not-found"]);
 
 // Registry items documented somewhere other than /docs/components/<name>.
 const DOCUMENTED_ELSEWHERE = new Map([

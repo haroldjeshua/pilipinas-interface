@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
 import { Diagram } from "../diagram";
-import { HowItWorks } from "../../foundations/get-started/how-it-works";
+import { HowItWorks } from "./how-it-works";
 
 export const metadata: Metadata = { title: "How It Works" };
 
