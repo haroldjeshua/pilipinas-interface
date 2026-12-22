@@ -125,6 +125,7 @@ export const DOCS_GROUPS: readonly NavGroup[] = [
       { label: "Registry", href: "/docs/registry" },
       { label: "Skills", href: "/docs/resources/skills" },
       { label: "MCP", href: "/docs/resources/mcp" },
+      { label: "CLI Tooling", href: "/docs/resources/cli" },
       { label: "Changelog", href: "/docs/changelog" },
     ],
   },
@@ -142,6 +143,7 @@ export const DOCS_PAGER: readonly { readonly href: string; readonly title: strin
   { href: "/docs/registry", title: "Registry" },
   { href: "/docs/resources/skills", title: "Skills" },
   { href: "/docs/resources/mcp", title: "MCP" },
+  { href: "/docs/resources/cli", title: "CLI Tooling" },
   { href: "/docs/changelog", title: "Changelog" },
 ];
 
@@ -157,5 +159,6 @@ export const DOCS_TITLES: Readonly<Record<string, string>> = Object.fromEntries(
   ["/docs/registry", "Registry"],
   ["/docs/resources/skills", "Skills"],
   ["/docs/resources/mcp", "MCP"],
+  ["/docs/resources/cli", "CLI Tooling"],
   ["/docs/changelog", "Changelog"],
 ]);
