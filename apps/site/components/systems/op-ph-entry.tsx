@@ -211,6 +211,21 @@ export function OpPhEntry() {
           </div>
 
           <p className="mt-8 text-caption text-muted-foreground">{opPh.disclaimer}</p>
+          <p data-op-mono className="mt-3 text-caption text-muted-foreground">
+            Malacañang photograph:{" "}
+            <ExternalLink href="https://commons.wikimedia.org/wiki/File:Malacanang_Palace_(Kalayaan_Hall)_-_left-side_distant_view_(San_Miguel,_Manila)(2018-04-06).jpg">
+              Patrick Roque
+            </ExternalLink>
+            ,{" "}
+            <ExternalLink href="https://creativecommons.org/licenses/by-sa/4.0/">
+              CC BY-SA 4.0
+            </ExternalLink>{" "}
+            (cropped). Sources for all institutional imagery are listed in{" "}
+            <ExternalLink href="https://github.com/haroldjeshua/pilipinas-interface/blob/main/docs/backlogs/systems-assets.md">
+              systems-assets.md
+            </ExternalLink>
+            .
+          </p>
       </SystemTheme>
     </div>
   );

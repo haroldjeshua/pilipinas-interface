@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { SYSTEM_ORDER, PILIPINAS_GOV, isActiveSystem } from "@/lib/systems";
 import { spring } from "@/lib/springs";
+import { cn } from "@/lib/utils";
 
 /**
  * Left rail for /systems dossiers. Same sliding-pill pattern as the docs
@@ -68,11 +69,19 @@ export function SystemsSidebar() {
           const href = `/systems/${system.slug}`;
           const active = isActiveSystem(system.slug);
           const current = pathname === href;
+          // Proposed entries with no validated palette get a dashed outline
+          // instead of an invented swatch.
+          const swatchHex = system.palette[2]?.hex;
           const swatch = (
             <span
               aria-hidden
-              className="size-2.5 shrink-0 rounded-sm border border-black/10 dark:border-white/10"
-              style={{ backgroundColor: system.palette[2].hex }}
+              className={cn(
+                "size-2.5 shrink-0 rounded-sm",
+                swatchHex
+                  ? "border border-black/10 dark:border-white/10"
+                  : "border border-dashed border-neutral-400 dark:border-neutral-500"
+              )}
+              style={swatchHex ? { backgroundColor: swatchHex } : undefined}
             />
           );
           if (!active) {
