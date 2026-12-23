@@ -1,5 +1,6 @@
 import type { SystemProfile, SystemStatus } from "./types";
 import { opPh } from "./op-ph";
+import { officialGazette } from "./official-gazette";
 import { philsys } from "./philsys";
 import { philhealth } from "./philhealth";
 import { pagibig } from "./pagibig";
@@ -9,9 +10,19 @@ import { dswd } from "./dswd";
 
 export { PILIPINAS_GOV } from "./pilipinas-gov";
 
-/** Gallery order: the flagship first, then planned systems. This is also the
- *  order of the coming-soon cards; it does not imply any of them has a route. */
-export const SYSTEM_ORDER: SystemProfile[] = [opPh, philsys, philhealth, pagibig, lto, dfa, dswd];
+/** Gallery order: the flagship first, then the proposed Official Gazette and
+ *  planned systems. This is also the order of the coming-soon cards; it does
+ *  not imply any of them has a route. */
+export const SYSTEM_ORDER: SystemProfile[] = [
+  opPh,
+  officialGazette,
+  philsys,
+  philhealth,
+  pagibig,
+  lto,
+  dfa,
+  dswd,
+];
 
 export const SYSTEMS: Record<string, SystemProfile> = Object.fromEntries(
   SYSTEM_ORDER.map((p) => [p.slug, p])
@@ -30,6 +41,7 @@ export function isActiveSystem(slug: string): boolean {
  *  planned and not yet available. */
 export const SYSTEM_STATUS: Record<string, SystemStatus> = {
   "op-ph": "active",
+  "official-gazette": "coming-soon",
   philsys: "coming-soon",
   philhealth: "coming-soon",
   pagibig: "coming-soon",
