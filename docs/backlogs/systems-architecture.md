@@ -43,6 +43,24 @@ v1**; documented here only.
 
 - Exactly one **active** System at a time: `ACTIVE_SYSTEM_SLUGS` in
   `apps/site/lib/systems/index.ts` (currently `op-ph` only).
+- The `/systems` OP PH card carries two destinations: **View System Study**
+  → `/systems/op-ph` (the full System entry: introduction, foundations, study)
+  and **Visit Implementation** → the standalone consumer app in `apps/op-ph`
+  (`http://localhost:3001` in local development). The card itself has no
+  extra expansion dialog; the southeast-to-northwest motion is the card's
+  entrance from its bottom-right corner. A centered faux window over the
+  contextual photograph, grounded by a subtle overlay and capped at the same
+  `max-w-[340px]` scale as the coming-soon windows, gives each system its own
+  entry-point composition: OP renders its issuance register as a document
+  workspace (header, filter pills, white document cards), while the Official
+  Gazette renders a print-edition slip (masthead, volume/issue record,
+  layered pages). Never a shared generic table. Image attribution lives on
+  the OP PH entry slug, not on the Systems index.
+- The Official Gazette (`official-gazette`) is a proposed, coming-soon gallery
+  entry (profile in `lib/systems/official-gazette.ts`): verified identity and
+  contextual public-domain imagery, no route, no published study or
+  implementation, no invented palette. `SystemsSidebar` renders a dashed
+  outline instead of a swatch for entries without a validated palette.
 - All other gallery entries are **coming-soon**: visible cards, no `href`,
   `aria-disabled`, muted thumbnail, "Coming soon" badge. No slug, path, or route exists for
   them — `app/systems/[slug]/layout.tsx` calls `notFound()` for non-active slugs, static
