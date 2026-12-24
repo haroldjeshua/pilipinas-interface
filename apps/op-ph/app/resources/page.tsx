@@ -138,23 +138,31 @@ export default function ResourcesPage() {
                 {group.note}
               </p>
             </div>
-            <ul className="m-0 flex list-none flex-col p-0">
+            <ul className="m-0 mt-4 flex list-none flex-col overflow-hidden rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-0">
               {group.items.map((item) => (
-                <li key={item.href} className="border-b border-[var(--op-line)]">
+                <li key={item.href} className="border-b border-[var(--op-line)] last:border-b-0">
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col gap-1 py-3.5 outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                    className="group flex flex-col gap-1 px-5 py-3.5 outline-none transition-colors duration-150 hover:bg-[var(--op-archive)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-6"
                   >
                     <span className="font-serif text-lg leading-snug">
                       {item.title}
                     </span>
-                    <span
-                      data-op-mono
-                      className="shrink-0 text-[9px] tracking-[0.06em] text-[var(--op-graphite)]"
-                    >
-                      {item.format} · OP-PROPER.GOV.PH
+                    <span className="flex shrink-0 items-baseline gap-3">
+                      <span
+                        data-op-mono
+                        className="text-[9px] tracking-[0.06em] text-[var(--op-graphite)]"
+                      >
+                        {item.format} · OP-PROPER.GOV.PH
+                      </span>
+                      <span
+                        aria-hidden
+                        className="text-[var(--op-graphite)] transition-transform duration-200 group-hover:translate-x-0.5"
+                      >
+                        →
+                      </span>
                     </span>
                   </a>
                 </li>

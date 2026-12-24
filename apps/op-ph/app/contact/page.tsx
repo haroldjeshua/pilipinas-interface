@@ -16,7 +16,7 @@ export default function ContactPage() {
         <h1 data-op-display className="op-display-page mt-4">
           Contact.
         </h1>
-        <address className="mt-10 not-italic">
+        <address className="mt-10 rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-6 not-italic">
           <p data-op-reading>
             Office of the President of the Philippines
             <br />

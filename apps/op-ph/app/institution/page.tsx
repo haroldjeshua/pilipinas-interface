@@ -104,11 +104,11 @@ export default function InstitutionPage() {
         </div>
 
         <nav aria-label="Institutional material" className="flex-1">
-          <ol className="m-0 flex list-none flex-col p-0">
+          <ol className="m-0 flex list-none flex-col overflow-hidden rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-0">
             {INDEX.map((row) => (
               <li
                 key={row.n}
-                className="flex flex-col gap-2 border-t border-[var(--op-line)] py-5 last:border-b sm:flex-row sm:items-baseline sm:gap-6"
+                className="group flex flex-col gap-2 border-b border-[var(--op-line)] px-5 py-5 transition-colors duration-150 last:border-b-0 hover:bg-[var(--op-archive)] sm:flex-row sm:items-baseline sm:gap-6 sm:px-6"
               >
                 <p
                   data-op-mono

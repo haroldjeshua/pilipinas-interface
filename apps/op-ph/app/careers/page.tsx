@@ -19,14 +19,20 @@ export default function CareersPage() {
         <p className="mt-4 font-serif text-lg leading-7 text-[var(--op-graphite)]">
           Vacancy announcements are published as PDFs on the official site.
         </p>
-        <p className="mt-8">
+        <p className="mt-8 overflow-hidden rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)]">
           <a
             href={CAREERS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            className="group flex items-center justify-between px-5 py-4 text-sm outline-none transition-colors duration-150 hover:bg-[var(--op-archive)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            Job vacancies on op-proper.gov.ph →
+            <span>Job vacancies on op-proper.gov.ph</span>
+            <span
+              aria-hidden
+              className="text-[var(--op-graphite)] transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </a>
         </p>
         <p className="mt-8 font-serif text-base leading-6 text-[var(--op-graphite)]">
