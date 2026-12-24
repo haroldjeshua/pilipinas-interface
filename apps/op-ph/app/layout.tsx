@@ -47,9 +47,9 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "OP PH — Independent exploration", template: "%s · OP PH" },
+  title: { default: "Office of the President", template: "%s · Office of the President" },
   description:
-    "An independent design exploration of the Office of the President of the Philippines, built with Pilipinas Interface. Not an official site.",
+    "The Office of the President of the Philippines. Its announcements and official documents, published in one place.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -50,9 +50,8 @@ export default function MandateArticlePage() {
               assistance, special projects, and internal administration.
             </p>
             <p>
-              This exploration treats the office as an institution to be
-              understood. It also publishes current communication and keeps
-              official documents findable. Those jobs need separate places.
+              The Office publishes announcements and official documents as
+              well. Each has its own place on this site.
             </p>
             <ProvenanceNote kind="illustration" sourceLabel="op-proper.gov.ph" sourceHref={MANDATE_URL}>
               The source stays on the page.

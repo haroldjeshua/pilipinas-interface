@@ -132,7 +132,7 @@ export default function AnnouncementsPage() {
       </section>
 
       <p className="mt-10 max-w-2xl font-serif text-base leading-6 text-[var(--op-graphite)]">
-        Sample entries from this study. Official issuances live on the{" "}
+        Official issuances live on the{" "}
         <a
           href={MC_LIST_URL}
           target="_blank"

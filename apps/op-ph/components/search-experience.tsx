@@ -4,149 +4,21 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  ANNOUNCEMENTS,
-  CHARTER_URL,
-  FOI_URL,
-  GAZETTE_URL,
-  MC_141,
-  MC_LIST_URL,
-  OP_HOME,
-  REGISTER_TILES,
-} from "@/lib/documents";
-
-type SearchEntry = {
-  title: string;
-  group: string;
-  note: string;
-  href: string;
-  external?: boolean;
-  keywords: string;
-};
-
-const INDEX: readonly SearchEntry[] = [
-  {
-    title: "The office",
-    group: "Institution",
-    note: "Eight places to understand the Office.",
-    href: "/institution",
-    keywords: "institution about office mandate history organization charter",
-  },
-  {
-    title: "Mandate and functions, in plain order",
-    group: "Institution",
-    note: "Illustration, not official text.",
-    href: "/announcements/mandate-and-functions",
-    keywords: "mandate functions office does",
-  },
-  {
-    title: MC_141.type + " " + MC_141.number,
-    group: "Issuances",
-    note: "Signed " + MC_141.signedDate + ". Summary, not official text.",
-    href: MC_141.href,
-    keywords:
-      "memorandum circular 141 2026 ra 12009 procurement gazette pdf signed",
-  },
-  {
-    title: "Issuances register",
-    group: "Issuances",
-    note: "Documents kept with type, number, date, office and source.",
-    href: "/issuances",
-    keywords: "issuances register administrative executive proclamations circulars orders acts",
-  },
-  {
-    title: "Procurement",
-    group: "Procurement",
-    note: "Seventeen notice categories in four lifecycle stages.",
-    href: "/procurement",
-    keywords: "procurement bid bulletin notice award proceed rfq disposal",
-  },
-  {
-    title: "Resources",
-    group: "Resources",
-    note: "FOI documents, forms and transparency material.",
-    href: "/resources",
-    keywords: "resources foi forms transparency charter documents manual annex",
-  },
-  ...ANNOUNCEMENTS.map((item) => ({
-    title: item.title,
-    group: "Announcements",
-    note: item.note,
-    href: item.href,
-    keywords: `${item.type} ${item.date} ${item.title}`,
-  })),
-  ...REGISTER_TILES.map((tile) => ({
-    title: tile.title,
-    group: tile.kind,
-    note: tile.sub,
-    href: tile.href,
-    external: tile.external,
-    keywords: `${tile.mark} ${tile.title} ${tile.meta} ${tile.sub}`,
-  })),
-  {
-    title: "Official Gazette",
-    group: "Sources",
-    note: "Official texts and the full archive.",
-    href: GAZETTE_URL,
-    external: true,
-    keywords: "official gazette issuances archive pdf",
-  },
-  {
-    title: "All memorandum circulars",
-    group: "Sources",
-    note: "Full list on the Gazette.",
-    href: MC_LIST_URL,
-    external: true,
-    keywords: "memorandum circulars list gazette",
-  },
-  {
-    title: "FOI portal",
-    group: "Sources",
-    note: "File a request on the official portal.",
-    href: FOI_URL,
-    external: true,
-    keywords: "foi freedom information request portal",
-  },
-  {
-    title: "OP Proper",
-    group: "Sources",
-    note: "The official site this study is based on.",
-    href: OP_HOME,
-    external: true,
-    keywords: "op proper office president malacanang official site",
-  },
-  {
-    title: "Citizen’s Charter",
-    group: "Resources",
-    note: "PDF on op-proper.gov.ph.",
-    href: CHARTER_URL,
-    external: true,
-    keywords: "citizens charter services requirements pdf",
-  },
-];
-
-function matches(entry: SearchEntry, query: string) {
-  const haystack = `${entry.title} ${entry.group} ${entry.note} ${entry.keywords}`.toLowerCase();
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((term) => haystack.includes(term));
-}
-
+import { FOI_URL, GAZETTE_URL, OP_HOME } from "@/lib/documents";
+import { SEARCH_INDEX, matchesEntry } from "@/lib/search-index";
 export function SearchExperience() {
   const [query, setQuery] = useState("");
   const trimmed = query.trim();
 
   const results = useMemo(() => {
     if (!trimmed) return [];
-    return INDEX.filter((entry) => matches(entry, trimmed));
+    return SEARCH_INDEX.filter((entry) => matchesEntry(entry, trimmed));
   }, [trimmed]);
 
   return (
     <div className="flex flex-col gap-8">
       <Field>
-        <FieldLabel htmlFor="op-search">Search this exploration</FieldLabel>
+        <FieldLabel htmlFor="op-search">Search the site</FieldLabel>
         <Input
           id="op-search"
           type="search"
@@ -157,8 +29,7 @@ export function SearchExperience() {
           autoComplete="off"
         />
         <FieldDescription>
-          Searches only the records modelled here. It does not search the live
-          government archive.
+          Searches pages, announcements and issuances on this site.
         </FieldDescription>
       </Field>
 
@@ -222,7 +93,7 @@ export function SearchExperience() {
         ) : (
           <div className="border border-[var(--op-line)] bg-[var(--op-paper)] p-6">
             <p data-op-display className="text-2xl leading-tight">
-              No matches in this exploration.
+              No matches on this site.
             </p>
             <p className="mt-2 max-w-xl font-serif text-base leading-6 text-[var(--op-graphite)]">
               Try a document number. Otherwise use the official sources below.

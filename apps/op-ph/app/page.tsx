@@ -1,31 +1,21 @@
 import Link from "next/link";
 import { PressLink } from "@/components/press-link";
-import {
-  CHARTER_URL,
-  DIRECTORY_URL,
-  HISTORY_URL,
-  MC_LIST_URL,
-  MANDATE_URL,
-  OP_HOME,
-} from "@/lib/documents";
-
-const STEPS = [
+const SECTIONS = [
   {
     n: "01",
-    lead: "The office.",
-    rest: "What it does and how it is organized.",
+    title: "The office",
     body: "The Office supports the President through management, research, legislative, project and administrative functions.",
     links: ["History", "Mandate", "Vision", "Organization", "Directory", "Charter"],
   },
   {
     n: "02",
-    lead: "Announcements.",
-    rest: "What the Office has said, with dates and sources.",
+    title: "Announcements",
+    body: "New announcements appear here with their dates.",
   },
   {
     n: "03",
-    lead: "Issuances.",
-    rest: "The documents themselves, with provenance.",
+    title: "Issuances",
+    body: "Each document keeps its type and number beside the file.",
   },
 ] as const;
 
@@ -125,30 +115,25 @@ export default function FrontDoorPage() {
             data-op-mono
             className="bg-[rgba(21,21,21,0.55)] px-2 py-1 text-[10px] tracking-[0.1em]"
           >
-            INDEPENDENT STUDY
+            REPUBLIC OF THE PHILIPPINES
           </p>
         </div>
 
         <div className="flex max-w-[860px] flex-col gap-6">
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="h-px w-6 bg-[var(--op-oxide)]" />
-            <p data-op-mono className="text-[10px] tracking-[0.12em] text-[#D8D2C4]">
-              THE PUBLIC RECORD, IN PLAIN ORDER
-            </p>
-          </div>
           <h1 data-op-display className="op-display-hero">
-            <em>Read</em> the Office of the President.
+            Office of the <em>President.</em>
           </h1>
           <p className="max-w-[560px] font-serif text-[19px] leading-[1.5] text-[#E8E8E2] sm:text-[21px]">
-            An independent guide to the institution, its announcements, and the
-            documents behind them.
+            The Office of the President supports the President through
+            management, research, legislative assistance, special projects
+            and administration.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <PressLink
               href="/institution"
               className="flex items-center gap-2 rounded-full bg-[var(--op-paper)] px-5 py-2.5 text-[13px] font-medium text-[var(--op-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
-              Start with the office <span aria-hidden>→</span>
+              The office <span aria-hidden>→</span>
             </PressLink>
             <PressLink
               href="/issuances"
@@ -173,7 +158,7 @@ export default function FrontDoorPage() {
             Every record <em>keeps its source.</em>
           </h2>
           <p data-op-reading className="relative text-center text-[var(--op-graphite)]">
-            Type, number, date, office and source stay together.
+            Nothing here is detached from its source.
           </p>
         </div>
       </section>
@@ -186,38 +171,22 @@ export default function FrontDoorPage() {
             </h2>
           </div>
 
-          <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:gap-16">
-            <div className="hidden shrink-0 flex-col gap-3 border-l border-[var(--op-line)] pl-4 lg:flex lg:w-56">
-              <p data-op-mono className="text-[10px] tracking-[0.1em] text-[var(--op-oxide)]">
-                INDEX
-              </p>
-              <p className="text-[13px]">01 The office</p>
-              <p className="text-[13px] text-[var(--op-graphite)]">02 Announcements</p>
-              <p className="text-[13px] text-[var(--op-graphite)]">03 Issuances</p>
-            </div>
-
+          <div className="mt-10">
             <div className="flex max-w-[820px] flex-col gap-12">
-              {STEPS.map((step) => (
+              {SECTIONS.map((step) => (
                 <div
                   key={step.n}
                   className="flex flex-col gap-4 border-t border-[var(--op-line)] pt-5"
                 >
-                  <p
-                    data-op-mono
-                    className="text-[10px] tracking-[0.1em] text-[var(--op-oxide)]"
-                  >
-                    STEP {step.n}
-                  </p>
-                  <p className="text-[clamp(22px,2.4vw,28px)] leading-[1.25] tracking-[-0.02em]">
-                    <span>{step.lead}</span>{" "}
-                    <span className="text-[var(--op-graphite)]">{step.rest}</span>
+                  <h3 data-op-display className="text-3xl leading-tight">
+                    {step.title}
+                  </h3>
+                  <p data-op-reading className="text-[var(--op-graphite)]">
+                    {step.body}
                   </p>
 
                   {step.n === "01" && (
                     <>
-                      <p data-op-reading className="text-[var(--op-graphite)]">
-                        {step.body}
-                      </p>
                       <div className="flex flex-wrap gap-2.5" data-op-mono>
                         {step.links.map((label) => (
                           <span
@@ -295,9 +264,6 @@ export default function FrontDoorPage() {
             <h2 data-op-display className="text-4xl">
               Recent <em>records.</em>
             </h2>
-            <p data-op-mono className="text-[10px] tracking-[0.08em] text-[var(--op-graphite)]">
-              Three sample entries
-            </p>
           </div>
 
           {RECORDS.map((record) => (
@@ -371,11 +337,6 @@ export default function FrontDoorPage() {
         </div>
       </section>
 
-      <p className="sr-only">
-        Independent design exploration. Not affiliated with the Office of the President.
-        Institutional sources: OP Proper, Official Gazette, FOI portal. Links: {OP_HOME}{" "}
-        {MANDATE_URL} {HISTORY_URL} {DIRECTORY_URL} {CHARTER_URL} {MC_LIST_URL}
-      </p>
     </main>
   );
 }
