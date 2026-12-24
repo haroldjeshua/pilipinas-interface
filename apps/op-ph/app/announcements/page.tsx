@@ -46,10 +46,10 @@ export default function AnnouncementsPage() {
         </div>
       </div>
 
-      <ul className="m-0 flex list-none flex-col p-0">
+      <ul className="m-0 mt-8 flex list-none flex-col overflow-hidden rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-0">
         {ANNOUNCEMENTS.map((item) => (
-          <li key={item.href}>
-            <article className="flex flex-col gap-5 border-b border-[var(--op-line)] py-8 sm:flex-row sm:gap-10">
+          <li key={item.href} className="border-b border-[var(--op-line)] last:border-b-0">
+            <article className="group flex flex-col gap-5 px-5 py-6 transition-colors duration-150 hover:bg-[var(--op-archive)] sm:flex-row sm:gap-10 sm:px-6">
               <div className="flex w-full shrink-0 flex-col gap-1.5 sm:w-48">
                 <p
                   data-op-mono
@@ -80,6 +80,12 @@ export default function AnnouncementsPage() {
                   Read →
                 </PressLink>
               </div>
+              <span
+                aria-hidden
+                className="hidden shrink-0 self-center text-[var(--op-graphite)] transition-transform duration-200 group-hover:translate-x-0.5 sm:block"
+              >
+                →
+              </span>
             </article>
           </li>
         ))}

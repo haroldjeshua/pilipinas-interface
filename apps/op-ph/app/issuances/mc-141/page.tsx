@@ -78,7 +78,7 @@ export default function Mc141DocumentPage() {
           </Link>
         </article>
 
-        <aside className="flex flex-col gap-7 border-t border-[var(--op-line)] pt-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <aside className="flex flex-col gap-7 self-start rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-6 lg:w-72 lg:shrink-0">
           <DocumentMeta title="Provenance" mono fields={FIELDS} />
 
           <div className="flex flex-col gap-2">

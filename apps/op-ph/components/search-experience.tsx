@@ -41,15 +41,15 @@ export function SearchExperience() {
 
       {trimmed ? (
         results.length > 0 ? (
-          <ul className="m-0 flex list-none flex-col p-0">
+          <ul className="m-0 flex list-none flex-col overflow-hidden rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-0">
             {results.map((entry) => (
-              <li key={entry.title + entry.href} className="border-b border-[var(--op-line)]">
+              <li key={entry.title + entry.href} className="border-b border-[var(--op-line)] last:border-b-0">
                 {entry.external ? (
                   <a
                     href={entry.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col gap-1 py-4 outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                    className="group flex flex-col gap-1 px-5 py-4 outline-none transition-colors duration-150 hover:bg-[var(--op-archive)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-6"
                   >
                     <span>
                       <span data-op-display className="text-xl leading-tight">
@@ -63,13 +63,13 @@ export function SearchExperience() {
                       data-op-mono
                       className="shrink-0 text-[9px] tracking-[0.06em] text-[var(--op-graphite)]"
                     >
-                      {entry.group.toUpperCase()} · EXTERNAL
+                      {entry.group.toUpperCase()} · EXTERNAL →
                     </span>
                   </a>
                 ) : (
                   <Link
                     href={entry.href}
-                    className="flex flex-col gap-1 py-4 outline-none hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                    className="group flex flex-col gap-1 px-5 py-4 outline-none transition-colors duration-150 hover:bg-[var(--op-archive)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-6"
                   >
                     <span>
                       <span data-op-display className="text-xl leading-tight">
@@ -83,7 +83,7 @@ export function SearchExperience() {
                       data-op-mono
                       className="shrink-0 text-[9px] tracking-[0.06em] text-[var(--op-graphite)]"
                     >
-                      {entry.group.toUpperCase()}
+                      {entry.group.toUpperCase()} →
                     </span>
                   </Link>
                 )}
