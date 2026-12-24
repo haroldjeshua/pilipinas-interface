@@ -1144,8 +1144,12 @@ const CommandMenuList = forwardRef<HTMLDivElement, CommandMenuListProps>(
                     id={headingId}
                     role="presentation"
                     className={cn(
-                      "flex shrink-0 items-center text-muted-foreground",
-                      compact ? "h-6 px-1.5" : "h-7 px-2",
+                      "flex shrink-0 items-center font-medium tracking-[0.08em] text-muted-foreground uppercase",
+                      compact ? "h-7 px-1.5" : "h-8 px-2",
+                      // Sections breathe apart: every heading after the
+                      // first carries top space so groups read as groups,
+                      // not as one long list with occasional labels.
+                      sectionIndex > 0 && (compact ? "mt-2" : "mt-3"),
                       typeClass("caption", compact ? "compact" : "default")
                     )}
                   >
