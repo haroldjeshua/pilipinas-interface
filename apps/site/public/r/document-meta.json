@@ -1,0 +1,21 @@
+{
+  "name": "document-meta",
+  "title": "Document Meta",
+  "description": "A document identity block as definition rows: type, number, series, signed date, issuing office and source. Fields are data; omit any field the source does not publish.",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://pilipinas.harv.computer/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/document-meta.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n// ---------------------------------------------------------------------------\n// DocumentMeta is the identity block of a document: type, number, series,\n// signed date, issuing office, source. Fields are data, so the same block\n// renders on a register row, a detail rail or a print footer without\n// retyping. Values use tabular figures so numbers and dates line up.\n// ---------------------------------------------------------------------------\n\nexport type DocumentMetaField = readonly [label: string, value: ReactNode];\n\nexport interface DocumentMetaProps extends HTMLAttributes<HTMLDListElement> {\n  /** Label/value rows, in the order they should read. */\n  fields: readonly DocumentMetaField[];\n  /** Optional caption above the rows, e.g. \"Provenance\". */\n  title?: string;\n  /** Render values in the mono face with tabular figures. */\n  mono?: boolean;\n}\n\nexport const DocumentMeta = forwardRef<HTMLDListElement, DocumentMetaProps>(\n  ({ fields, title, mono, className, ...props }, ref) => (\n    <div data-slot=\"document-meta\" className={cn(\"flex flex-col gap-3\", className)}>\n      {title ? (\n        <p className=\"text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase\">\n          {title}\n        </p>\n      ) : null}\n      <dl ref={ref} className=\"m-0 flex flex-col\" {...props}>\n        {fields.map(([label, value]) => (\n          <div\n            key={label}\n            className=\"flex items-baseline justify-between gap-4 border-b border-border py-2 last:border-b-0\"\n          >\n            <dt className=\"text-caption text-muted-foreground\">{label}</dt>\n            <dd\n              className={cn(\n                \"m-0 text-right text-body text-foreground\",\n                mono && \"font-mono tabular-nums\",\n              )}\n            >\n              {value}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </div>\n  ),\n);\nDocumentMeta.displayName = \"DocumentMeta\";\n",
+      "type": "registry:ui",
+      "target": "components/ui/document-meta.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ]
+}

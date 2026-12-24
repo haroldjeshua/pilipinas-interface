@@ -1,0 +1,21 @@
+{
+  "name": "provenance-note",
+  "title": "Provenance Note",
+  "description": "A fixed label marking nearby content as a summary, illustration or sample, with its authoritative source attached. Prevents a summary of an official document from being read as the record itself.",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://pilipinas.harv.computer/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/provenance-note.tsx",
+      "content": "import type { HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n// ---------------------------------------------------------------------------\n// ProvenanceNote labels content that is not the record itself: a summary of\n// an official document, an illustration standing in for official prose, or a\n// sample record. The wording is fixed per kind so every surface makes the\n// same promise, and the source rides beside the label instead of in a\n// footnote nobody reads.\n// ---------------------------------------------------------------------------\n\nexport type ProvenanceKind = \"summary\" | \"illustration\" | \"sample\" | \"source\";\n\nconst PROVENANCE_LABELS: Record<ProvenanceKind, string> = {\n  summary: \"Summary, not official text.\",\n  illustration: \"Illustration, not official text.\",\n  sample: \"Sample record.\",\n  source: \"Source:\",\n};\n\nexport interface ProvenanceNoteProps extends HTMLAttributes<HTMLParagraphElement> {\n  /** What the nearby content is. Drives the fixed label sentence. */\n  kind?: ProvenanceKind;\n  /** Name of the authoritative source, rendered after the label. */\n  sourceLabel?: string;\n  /** Destination for the source name. The name becomes the link text. */\n  sourceHref?: string;\n}\n\nexport function ProvenanceNote({\n  kind = \"summary\",\n  sourceLabel,\n  sourceHref,\n  className,\n  children,\n  ...props\n}: ProvenanceNoteProps) {\n  return (\n    <p\n      data-slot=\"provenance-note\"\n      className={cn(\"text-caption text-muted-foreground\", className)}\n      {...props}\n    >\n      <span>{PROVENANCE_LABELS[kind]}</span>{\" \"}\n      {children}\n      {sourceLabel ? (\n        <>\n          {\" \"}Source:{\" \"}\n          {sourceHref ? (\n            <a\n              href={sourceHref}\n              target=\"_blank\"\n              rel=\"noopener noreferrer\"\n              className=\"underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]\"\n            >\n              {sourceLabel}\n            </a>\n          ) : (\n            <span>{sourceLabel}</span>\n          )}\n        </>\n      ) : null}\n    </p>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/provenance-note.tsx"
+    }
+  ],
+  "categories": [
+    "components"
+  ]
+}

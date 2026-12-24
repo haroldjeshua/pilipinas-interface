@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProvenanceNote } from "@/components/ui/provenance-note";
 import {
   CHARTER_URL,
   DIRECTORY_URL,
@@ -53,9 +54,9 @@ export default function MandateArticlePage() {
               understood. It also publishes current communication and keeps
               official documents findable. Those jobs need separate places.
             </p>
-            <p className="text-[var(--op-graphite)]">
-              Illustration, not official text. The source stays on the page.
-            </p>
+            <ProvenanceNote kind="illustration" sourceLabel="op-proper.gov.ph" sourceHref={MANDATE_URL}>
+              The source stays on the page.
+            </ProvenanceNote>
           </div>
         </article>
 

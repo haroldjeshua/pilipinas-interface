@@ -618,6 +618,32 @@
       ]
     },
     {
+      "name": "provenance-note",
+      "title": "Provenance Note",
+      "description": "A fixed label marking nearby content as a summary, illustration or sample, with its authoritative source attached. Prevents a summary of an official document from being read as the record itself.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "document-meta",
+      "title": "Document Meta",
+      "description": "A document identity block as definition rows: type, number, series, signed date, issuing office and source. Fields are data; omit any field the source does not publish.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "description": "Breadcrumb trail with overflow collapse and tooltip on truncated segments. Admin/records navigators without fixing breadcrumb art each time.",

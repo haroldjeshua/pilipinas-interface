@@ -12,8 +12,8 @@ potential are understood, with a second use or a clearly generic job.
 
 | Candidate | Evidence in OP PH today | Verdict | Next step |
 |---|---|---|---|
-| Provenance note | 6+ labelled summaries across home, register, search, document | **Promote** (small component) | Build upstream with docs demo |
-| Document metadata block | Full `dl` on MC 141, mini forms on home card and tiles | **Promote** (component) | Build upstream, fields as data |
+| Provenance note | 6+ labelled summaries across home, register, search, document | **Promote** (small component) | Done 2026-12-24: shipped upstream, installed in OP PH, used on MC 141 and the mandate article |
+| Document metadata block | Full `dl` on MC 141, mini forms on home card and tiles | **Promote** (component) | Done 2026-12-24: shipped upstream, installed in OP PH as the MC 141 provenance rail |
 | Archive filter bar | Register filters and search results each implement pressed buttons plus a live count | **Promote as pattern** | Pattern doc with copyable example, no new component |
 | Base layer (F10) | OP app had to carry `::selection` and `:focus-visible` itself | **Promote as registry item** | Done 2026-12-24: `@pilipinas/base-css` shipped and smoke-verified |
 | Notice entry | Three divergent shapes (home records, announcement rows, procurement rows) | **Consolidate in OP first** | One OP-local component, promote after a second System |

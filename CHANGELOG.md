@@ -28,6 +28,18 @@ pages.
 
 ### Added
 
+- `@pilipinas/base-css` registry item: the shared base layer (accent-tinted
+  selection in light and dark, global focus outline) merged into consumer
+  stylesheets on install. Found while rebuilding OP PH, whose app had to
+  carry the rules by hand. Smoke-verified in a fresh project.
+- `@pilipinas/provenance-note` and `@pilipinas/document-meta` registry
+  items, extracted from the OP PH rebuild with docs pages, demos and tests.
+  A fixed summary label with its source attached, and a document identity
+  block as definition rows.
+- OP PH standalone app rebuilt in a new direction with the full page set
+  (13 routes), four-face type (Redaction, Cormorant Garamond, Inter, Paper
+  Mono) and spring motion on interactive controls. Audit trail, original-site
+  captures and gap analysis under `docs/systems/op-ph/reassessment/`.
 - Introduction section in the docs sidebar (`/docs/introduction`), four pages
   ahead of Foundations: Overview, Why It Exists, How It Works, and Design
   Philosophy, with Pele-rendered diagrams, a live components canvas, and an
