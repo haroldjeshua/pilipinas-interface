@@ -16,11 +16,6 @@ export default function ContactPage() {
         <h1 data-op-display className="op-display-page mt-4">
           Contact.
         </h1>
-        <p className="mt-4 font-serif text-lg leading-7 text-[var(--op-graphite)]">
-          The address and phone number below are copied from the official
-          contact page.
-        </p>
-
         <address className="mt-10 not-italic">
           <p data-op-reading>
             Office of the President of the Philippines

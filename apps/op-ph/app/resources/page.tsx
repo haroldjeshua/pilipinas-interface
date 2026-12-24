@@ -118,8 +118,7 @@ export default function ResourcesPage() {
             Services and documents.
           </h1>
           <p className="max-w-md font-serif text-lg leading-7 text-[var(--op-graphite)]">
-            Forms and published documents. Files stay on the official pages; this
-            page is the index.
+            Forms and published documents of the Office.
           </p>
         </div>
       </div>
@@ -166,7 +165,7 @@ export default function ResourcesPage() {
       </div>
 
       <p className="mt-10 max-w-2xl font-serif text-base leading-6 text-[var(--op-graphite)]">
-        To file an FOI request, use the{" "}
+        File a request through the{" "}
         <a
           href={FOI_URL}
           target="_blank"
@@ -175,7 +174,7 @@ export default function ResourcesPage() {
         >
           FOI portal
         </a>
-        . This page does not accept requests.
+        .
       </p>
     </main>
   );

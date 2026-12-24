@@ -49,13 +49,7 @@ export default function MandateArticlePage() {
               functions include management support, research, legislative
               assistance, special projects, and internal administration.
             </p>
-            <p>
-              The Office publishes announcements and official documents as
-              well. Each has its own place on this site.
-            </p>
-            <ProvenanceNote kind="illustration" sourceLabel="op-proper.gov.ph" sourceHref={MANDATE_URL}>
-              The source stays on the page.
-            </ProvenanceNote>
+            <ProvenanceNote kind="illustration" sourceLabel="op-proper.gov.ph" sourceHref={MANDATE_URL} />
           </div>
         </article>
 

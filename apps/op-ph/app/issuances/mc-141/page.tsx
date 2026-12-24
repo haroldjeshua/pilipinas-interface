@@ -113,8 +113,7 @@ export default function Mc141DocumentPage() {
           </div>
 
           <p className="font-serif text-sm leading-6 text-[var(--op-graphite)]">
-            Independent summary. The official text and its PDF live on the Official
-            Gazette.
+            The official text and its PDF are on the Official Gazette.
           </p>
         </aside>
       </div>

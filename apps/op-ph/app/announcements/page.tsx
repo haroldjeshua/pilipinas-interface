@@ -41,8 +41,7 @@ export default function AnnouncementsPage() {
             Announcements.
           </h1>
           <p className="max-w-md font-serif text-lg leading-7 text-[var(--op-graphite)]">
-            What the Office has published, newest first. Each entry links to its
-            source.
+            What the Office has published, newest first.
           </p>
         </div>
       </div>

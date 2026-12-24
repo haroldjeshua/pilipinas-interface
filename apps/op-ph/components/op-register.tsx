@@ -111,7 +111,7 @@ export function OpRegister() {
       </div>
 
       <p className="mt-10 font-serif text-base text-[var(--op-graphite)]">
-        Summaries are labelled. Browse the full archive on the{" "}
+        Browse the full archive on the{" "}
         <a
           href={MC_LIST_URL}
           target="_blank"

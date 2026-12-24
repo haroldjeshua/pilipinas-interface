@@ -38,8 +38,7 @@ export default function IssuancesPage() {
             Provenance on <em>every record.</em>
           </h1>
           <p className="max-w-sm font-serif text-lg leading-7 text-[var(--op-graphite)]">
-            A small register of documents kept with their type, number, signed date,
-            office and source.
+            Documents published by the Office, with their source.
           </p>
         </div>
 

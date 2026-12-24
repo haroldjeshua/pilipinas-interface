@@ -91,8 +91,7 @@ export default function InstitutionPage() {
             The office, <em>in plain order.</em>
           </h1>
           <p className="font-serif text-lg leading-7 text-[var(--op-graphite)]">
-            Eight places to understand the institution. One is read here; the rest stay
-            on their official pages.
+            Eight places to understand the institution.
           </p>
           <div className="flex flex-col gap-1 border-t border-[var(--op-ink)] pt-3">
             <p data-op-mono className="text-[9px] tracking-[0.08em] text-[var(--op-graphite)]">
