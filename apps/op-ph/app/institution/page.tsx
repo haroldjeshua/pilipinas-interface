@@ -1,94 +1,155 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   CHARTER_URL,
+  CHART_URL,
   DIRECTORY_URL,
   HISTORY_URL,
-  MANDATE_URL,
+  ORGANIZATION_URL,
+  PRIVACY_URL,
+  VISION_URL,
 } from "@/lib/documents";
 
 export const metadata: Metadata = { title: "The office" };
 
-/* The full "About OP" shelf from the real site's nav (crawled
-   2026-12-20), condensed: our modelled mandate article first, the rest
-   link to their live pages on op-proper.gov.ph. */
 const INDEX = [
-  { n: "01", label: "History", href: HISTORY_URL, external: true },
-  { n: "02", label: "Mandate and Functions", href: "/announcements/mandate-and-functions", external: false },
-  { n: "03", label: "Vision, Mission and Core Values", href: "https://op-proper.gov.ph/vision-mission/", external: true },
-  { n: "04", label: "Organization", href: "https://op-proper.gov.ph/organizational-profile/", external: true },
-  { n: "05", label: "Organizational Chart", href: "https://op-proper.gov.ph/organizational-chart/", external: true },
-  { n: "06", label: "Organizational directory", href: DIRECTORY_URL, external: true },
-  { n: "07", label: "Citizens Charter", href: CHARTER_URL, external: true },
+  {
+    n: "01",
+    title: "History",
+    note: "The creation of the Office, from the source.",
+    href: HISTORY_URL,
+    action: "Source",
+    external: true,
+  },
+  {
+    n: "02",
+    title: "Mandate and functions",
+    note: "What the Office does, in plain order.",
+    href: "/announcements/mandate-and-functions",
+    action: "Read",
+    external: false,
+  },
+  {
+    n: "03",
+    title: "Vision, mission and core values",
+    note: "The Office’s stated direction.",
+    href: VISION_URL,
+    action: "Source",
+    external: true,
+  },
+  {
+    n: "04",
+    title: "Organization",
+    note: "Offices and structure.",
+    href: ORGANIZATION_URL,
+    action: "Source",
+    external: true,
+  },
+  {
+    n: "05",
+    title: "Organizational chart",
+    note: "The structure as published.",
+    href: CHART_URL,
+    action: "Source",
+    external: true,
+  },
+  {
+    n: "06",
+    title: "Officials directory",
+    note: "Who holds key positions, as of its date.",
+    href: DIRECTORY_URL,
+    action: "Source",
+    external: true,
+  },
+  {
+    n: "07",
+    title: "Citizen’s Charter",
+    note: "Services and requirements.",
+    href: CHARTER_URL,
+    action: "PDF",
+    external: true,
+  },
+  {
+    n: "08",
+    title: "Privacy policy",
+    note: "How the Office handles data.",
+    href: PRIVACY_URL,
+    action: "Source",
+    external: true,
+  },
 ] as const;
 
 export default function InstitutionPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-14 sm:px-10">
-      <p data-op-mono className="text-[11px] uppercase tracking-[0.14em] text-[var(--op-graphite)]">
-        The office · Institution
-      </p>
-      <h1 data-op-display className="mt-4 text-4xl leading-tight">
-        The office, <em>in plain order.</em>
-      </h1>
-      <div data-op-reading className="mt-8 flex flex-col gap-4">
-        <p>
-          The Office supports the President through management, research, legislative, project
-          and administrative functions. Its public site carries that formal mandate alongside
-          holidays, procurement notices and links outward to separate sources for news and
-          issuances.
-        </p>
-        <p>
-          This exploration treats the office as an institution to be understood, a publisher of
-          current communication, and a gateway to official documents. Those three jobs get
-          distinct places instead of competing in one feed.
-        </p>
-        <p className="text-[var(--op-graphite)]">
-          Illustration, not official text. The sources stay on the page.
-        </p>
-      </div>
+    <main className="mx-auto w-full max-w-[1440px] px-6 py-12 sm:px-10 lg:px-20 lg:py-16">
+      <div className="flex flex-col gap-10 lg:flex-row lg:gap-20">
+        <div className="flex flex-col gap-5 lg:w-80 lg:shrink-0">
+          <p data-op-mono className="text-[10px] tracking-[0.1em] text-[var(--op-oxide)]">
+            THE OFFICE · INSTITUTION
+          </p>
+          <h1 data-op-display className="op-display-page">
+            The office, <em>in plain order.</em>
+          </h1>
+          <p className="font-serif text-lg leading-7 text-[var(--op-graphite)]">
+            Eight places to understand the institution. One is read here; the rest stay
+            on their official pages.
+          </p>
+          <div className="flex flex-col gap-1 border-t border-[var(--op-ink)] pt-3">
+            <p data-op-mono className="text-[9px] tracking-[0.08em] text-[var(--op-graphite)]">
+              SOURCE
+            </p>
+            <p data-op-mono className="text-[10px]">
+              op-proper.gov.ph · officialgazette.gov.ph
+            </p>
+          </div>
+        </div>
 
-      <nav aria-label="Institutional material" className="mt-14">
-        <ol className="m-0 flex list-none flex-col p-0 sm:grid sm:grid-cols-3 sm:gap-8">
-          {INDEX.map((row) => (
-            <li key={row.n} className="border-t border-[var(--op-line)] py-5 sm:border-t-0 sm:py-0">
-              <p data-op-mono className="m-0 text-[11px] text-[var(--op-oxide)]">
-                {row.n}
-              </p>
-              <p className="mt-2">
+        <nav aria-label="Institutional material" className="flex-1">
+          <ol className="m-0 flex list-none flex-col p-0">
+            {INDEX.map((row) => (
+              <li
+                key={row.n}
+                className="flex flex-col gap-2 border-t border-[var(--op-line)] py-5 last:border-b sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <p
+                  data-op-mono
+                  className="w-7 shrink-0 text-[10px] text-[var(--op-oxide)]"
+                >
+                  {row.n}
+                </p>
+                <p
+                  data-op-display
+                  className="text-2xl leading-tight sm:w-64 sm:shrink-0"
+                >
+                  {row.title}
+                </p>
+                <p className="flex-1 font-serif text-base leading-6 text-[var(--op-graphite)]">
+                  {row.note}
+                </p>
                 {row.external ? (
                   <a
                     href={row.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    data-op-mono
+                    className="w-fit text-[10px] underline underline-offset-[3px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                   >
-                    {row.label}
+                    {row.action} →
                   </a>
                 ) : (
-                  <a
+                  <Link
                     href={row.href}
-                    className="font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    data-op-mono
+                    className="w-fit text-[10px] underline underline-offset-[3px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                   >
-                    {row.label}
-                  </a>
+                    {row.action} →
+                  </Link>
                 )}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      <p className="mt-12 text-sm text-[var(--op-graphite)]">
-        Source:{" "}
-        <a
-          href={MANDATE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-        >
-          Mandate and functions, op-proper.gov.ph
-        </a>
-      </p>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
     </main>
   );
 }

@@ -11,6 +11,14 @@ export const DIRECTORY_URL =
   "https://op-proper.gov.ph/transparency-seal-2/op-officials-directory/";
 export const CHARTER_URL =
   "https://op-proper.gov.ph/wp-content/uploads/2020/12/2020-OP-Proper-Citizens-Charter.pdf";
+export const VISION_URL = "https://op-proper.gov.ph/vision-mission/";
+export const ORGANIZATION_URL = "https://op-proper.gov.ph/organizational-profile/";
+export const CHART_URL = "https://op-proper.gov.ph/organizational-chart/";
+export const PRIVACY_URL = "https://op-proper.gov.ph/op-privacy-policy/";
+export const CONTACT_URL = "https://op-proper.gov.ph/contact-us/";
+export const CAREERS_URL = "https://op-proper.gov.ph/job-vacancies/";
+export const FOI_URL = "https://www.foi.gov.ph/";
+export const GAZETTE_URL = "https://www.officialgazette.gov.ph/";
 export const MC_LIST_URL =
   "https://www.officialgazette.gov.ph/section/laws/executive-issuances/memorandum-circulars/";
 export const MC_141_URL =
@@ -94,6 +102,7 @@ export const REGISTER_TILES: RegisterTileData[] = [
 export const ANNOUNCEMENTS = [
   {
     href: "/issuances/mc-141",
+    kind: "Memorandum Circular",
     type: "Memorandum Circular No. 141, s. 2026",
     date: "Signed 23 November 2026",
     title: "Directing agencies to comply with RA 12009 on common-use procurement",
@@ -101,6 +110,7 @@ export const ANNOUNCEMENTS = [
   },
   {
     href: "/announcements/mandate-and-functions",
+    kind: "Institutional information",
     type: "Institutional information",
     date: "About 1 minute to read",
     title: "Mandate and functions, in plain order",
