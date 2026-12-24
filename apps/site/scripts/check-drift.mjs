@@ -38,6 +38,7 @@ const SITE_ONLY_DOCS = new Set(["command-menu", "not-found"]);
 // Registry items documented somewhere other than /docs/components/<name>.
 const DOCUMENTED_ELSEWHERE = new Map([
   ["core", "/docs/registry"],
+  ["base-css", "/docs/foundations/installation"],
   ["input", "/docs/components/field"],
   ["textarea", "/docs/components/field"],
   ["location-selector", "/patterns/ph-address-input"],

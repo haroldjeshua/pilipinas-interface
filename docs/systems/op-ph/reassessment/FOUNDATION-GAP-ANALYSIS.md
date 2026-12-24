@@ -128,7 +128,13 @@ that. Decorative hairlines are not the same job as control boundaries.
 `#E2E2DE` for dividers. This is a System token, not a global foundation change.
 Proposed for approval; not implemented.
 
-### F10 · The base layer is not shipped by the registry (Foundation distribution gap)
+### F10 · The base layer is not shipped by the registry (Foundation distribution gap) — FIXED 2026-12-24
+
+Implemented as `@pilipinas/base-css` (`registry:lib`, CSS-only, no files).
+Smoke-verified in a fresh project: the `@layer base` block merges into the
+consumer stylesheet alongside component keyframes, and the project
+type-checks and builds. Documented on the Installation page and in SKILL.md.
+The OP app keeps its manual copy until it reinstalls from the registry.
 
 The docs site's `::selection` and global `:focus-visible` rules live in
 `apps/site/app/globals.css`, not in any registry item. A consumer who installs
