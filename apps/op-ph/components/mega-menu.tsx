@@ -244,7 +244,7 @@ export function MegaMenu() {
     <nav
       ref={navRef}
       aria-label="OP PH sections"
-      className="hidden items-center gap-7 justify-self-center lg:flex"
+      className="relative hidden items-center gap-7 justify-self-center lg:flex"
     >
       {MEGA_MENU.map((item) => {
         const expanded = openLabel === item.label;
@@ -272,6 +272,7 @@ export function MegaMenu() {
 
       <AnimatePresence>
         {open ? (
+          <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[min(680px,92vw)] -translate-x-1/2 pt-2">
           <motion.div
             key={open.label}
             initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
@@ -279,9 +280,8 @@ export function MegaMenu() {
             exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
             transition={spring.moderate}
             style={{ transformOrigin: "center top" }}
-            className="pointer-events-none absolute inset-x-0 top-full z-50 flex justify-center pt-4"
+            className="pointer-events-auto w-full rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)]"
           >
-            <div className="pointer-events-auto w-[min(680px,92vw)] rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)]">
               <div className="flex gap-12">
                 <div className="flex w-52 shrink-0 flex-col gap-4">
                   <p data-op-display className="text-3xl leading-tight">
@@ -320,8 +320,8 @@ export function MegaMenu() {
                   ))}
                 </div>
               </div>
-            </div>
           </motion.div>
+          </div>
         ) : null}
       </AnimatePresence>
     </nav>

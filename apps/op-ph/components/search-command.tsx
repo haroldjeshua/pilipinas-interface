@@ -8,6 +8,7 @@ import {
   CommandMenuEmpty,
   CommandMenuFooter,
   CommandMenuInput,
+  CommandMenuItem,
   CommandMenuList,
   type CommandMenuItemData,
 } from "@/components/ui/command-menu";
@@ -70,7 +71,22 @@ export function SearchCommand() {
         <CommandMenu items={items}>
           <CommandMenuInput placeholder="Search the site…" />
           <CommandMenuEmpty>No matches on this site.</CommandMenuEmpty>
-          <CommandMenuList />
+          <CommandMenuList
+            renderItem={(item) => (
+              <CommandMenuItem value={item.value} className="h-auto py-2.5">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="truncate text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)]">
+                    {item.label}
+                  </span>
+                  {item.description ? (
+                    <span className="truncate font-serif text-sm leading-5 text-[var(--op-graphite)]">
+                      {item.description}
+                    </span>
+                  ) : null}
+                </span>
+              </CommandMenuItem>
+            )}
+          />
           <CommandMenuFooter />
         </CommandMenu>
       </CommandMenuDialog>
