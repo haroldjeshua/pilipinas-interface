@@ -215,6 +215,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   },
   "command-menu": {
     title: "Command Menu",
+    install: install("command-menu"),
     code: `<CommandMenuDialog open={open} onOpenChange={setOpen} shortcut="mod+k">
   <CommandMenu items={items} onSelect={(item) => router.push(item.value)}>
     <CommandMenuInput />

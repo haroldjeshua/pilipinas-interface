@@ -62,7 +62,7 @@ export const COMPONENT_ITEMS = [
   { label: "Checkbox", slug: "checkbox", category: "Forms", note: "Independent choices, including partial select-all." },
   { label: "Code Block", slug: "code-block", category: "Content and navigation", note: "Copyable source and command snippets." },
   { label: "Combobox", slug: "combobox", category: "Forms", note: "Searchable options and a create row." },
-  { label: "Command Menu", slug: "command-menu", category: "Content and navigation", note: "An app-wide palette. Documented, site-only." },
+  { label: "Command Menu", slug: "command-menu", category: "Content and navigation", note: "An app-wide palette. One instance at the root, one shortcut." },
   { label: "Date Picker", slug: "date-picker", category: "Forms", note: "Chooses one calendar date with a named locale." },
   { label: "Document Meta", slug: "document-meta", category: "Content and navigation", note: "A document identity block: type, number, date, office, source." },
   { label: "Provenance Note", slug: "provenance-note", category: "Content and navigation", note: "Labels a summary or sample and keeps its source attached." },

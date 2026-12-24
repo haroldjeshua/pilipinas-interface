@@ -88,7 +88,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
-**There is no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.
+- `@pilipinas/command-menu`; an app-wide palette over your own item data, with fluid highlight and a Dialog shell (`CommandMenuDialog`, built-in `mod+k` shortcut). Mount one instance at the root. It pulls in `dialog`, `tabs` and `scroll-area`. Do not mount a second palette or bind a second combo.
 
 **Patterns:**
 
