@@ -67,6 +67,8 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/segmented-control`; mutually exclusive choices as one strip, radiogroup arrows with roving tabindex, travelling selected fill.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
 - `@pilipinas/badge`; 18 colors solid/dot/ghost, optional tinted leading icon; status columns.
+- `@pilipinas/provenance-note`; fixed label marking content as a summary, illustration or sample, with its source attached. Use it wherever a summary of an official document appears. Never write a free-form disclaimer instead.
+- `@pilipinas/document-meta`; a document identity block (type, number, date, office, source) as definition rows from a fields array. Pass only fields the source publishes.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
 - `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.

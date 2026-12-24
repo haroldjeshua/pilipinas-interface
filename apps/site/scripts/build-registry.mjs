@@ -61,6 +61,7 @@ const UI_ITEMS = [
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker", "stepper", "status-tracker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
+  "provenance-note", "document-meta",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -747,6 +748,32 @@ const ITEMS = [
       { path: "registry/default/ui/government-id-input.tsx", content: src("components/ui/government-id-input.tsx"), type: "registry:ui", target: "components/ui/government-id-input.tsx" },
     ],
     categories: ["patterns"],
+  },
+  {
+    name: "provenance-note",
+    title: "Provenance Note",
+    description:
+      "A fixed label marking nearby content as a summary, illustration or sample, with its authoritative source attached. Prevents a summary of an official document from being read as the record itself.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/provenance-note.tsx", content: src("components/ui/provenance-note.tsx"), type: "registry:ui", target: "components/ui/provenance-note.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "document-meta",
+    title: "Document Meta",
+    description:
+      "A document identity block as definition rows: type, number, series, signed date, issuing office and source. Fields are data; omit any field the source does not publish.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/document-meta.tsx", content: src("components/ui/document-meta.tsx"), type: "registry:ui", target: "components/ui/document-meta.tsx" },
+    ],
+    categories: ["components"],
   },
   {
     name: "breadcrumb",

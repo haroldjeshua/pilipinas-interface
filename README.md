@@ -16,7 +16,7 @@ Early and independent. `@pilipinas/*` ships registry items (components + `core` 
 ## Architecture
 
 - **Foundations** — semantic tokens, type, spacing, motion and accessibility rules (`apps/site/app/globals.css`, documented under `/docs/foundations`).
-- **Components** — 42 registry items under `apps/site/components/ui/`, each documented with variants, states and an agent-readable brief.
+- **Components** — 44 registry items under `apps/site/components/ui/`, each documented with variants, states and an agent-readable brief.
 - **Patterns** — researched compositions for recurring Filipino interface problems (PSGC address, government ID, official receipt) under `/patterns`.
 - **Systems** — contextual expressions of the same foundations; OP PH (Office of the President, independent exploration) is the first, under `/systems`.
 - **Implementation** — worked flows built only from the registry under `/implementation`; every item is smoke-installed in a fresh project by CI before it ships.

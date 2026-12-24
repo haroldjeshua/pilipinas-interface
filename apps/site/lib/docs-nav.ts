@@ -64,6 +64,8 @@ export const COMPONENT_ITEMS = [
   { label: "Combobox", slug: "combobox", category: "Forms", note: "Searchable options and a create row." },
   { label: "Command Menu", slug: "command-menu", category: "Content and navigation", note: "An app-wide palette. Documented, site-only." },
   { label: "Date Picker", slug: "date-picker", category: "Forms", note: "Chooses one calendar date with a named locale." },
+  { label: "Document Meta", slug: "document-meta", category: "Content and navigation", note: "A document identity block: type, number, date, office, source." },
+  { label: "Provenance Note", slug: "provenance-note", category: "Content and navigation", note: "Labels a summary or sample and keeps its source attached." },
   { label: "Dialog", slug: "dialog", category: "Actions and feedback", note: "A focused interruption for one decision." },
   { label: "Empty State", slug: "empty-state", category: "Actions and feedback", note: "An empty region with a reason and one next action." },
   { label: "Not Found", slug: "not-found", category: "Content and navigation", note: "The 404 page: what happened, why, and the two ways out." },

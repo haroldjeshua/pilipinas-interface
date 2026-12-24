@@ -114,6 +114,31 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 <Badge color="gray" variant="ghost">Archived</Badge>`,
     brief: brief("badge"),
   },
+  "document-meta": {
+    title: "Document Meta",
+    install: install("document-meta"),
+    code: `<DocumentMeta
+  title="Provenance"
+  fields={[
+    ["Type", "Memorandum Circular"],
+    ["Number", "141"],
+    ["Signed", "23 November 2026"],
+    ["Office", "Office of the President"],
+    ["Source", "Official Gazette"],
+  ]}
+/>`,
+    brief: brief("document-meta"),
+  },
+  "provenance-note": {
+    title: "Provenance Note",
+    install: install("provenance-note"),
+    code: `<ProvenanceNote
+  kind="summary"
+  sourceLabel="Official Gazette"
+  sourceHref="https://www.officialgazette.gov.ph/"
+/>`,
+    brief: brief("provenance-note"),
+  },
   banner: {
     title: "Banner",
     install: install("banner"),

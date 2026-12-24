@@ -28,6 +28,16 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Keep the text label, map your own status enum to a color, and add a leading icon only as reinforcement.",
     dont: "Use color or icon alone, recolor outside the fixed set, or put long sentences in a badge.",
   },
+  "provenance-note": {
+    usage: "A fixed label stating that nearby content is a summary, an illustration or a sample, with its source attached.",
+    do: "Put it beside the content it qualifies and name the authoritative source in sourceLabel.",
+    dont: "Write a free-form disclaimer in prose, invent a source, or bury the note in a footer.",
+  },
+  "document-meta": {
+    usage: "The identity block of a document: type, number, date, office and source as label and value rows.",
+    do: "Pass only fields the source publishes, and use mono for codes and numbers that should align.",
+    dont: "Fill unknown fields with placeholders, or restyle the rows into a table.",
+  },
   banner: {
     usage: "One advisory that affects everyone on the page.",
     do: "Keep one primary action and let dismissal collapse the height.",
