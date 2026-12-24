@@ -119,16 +119,16 @@ export default function FrontDoorPage() {
           </p>
         </div>
 
-        <div className="flex max-w-[860px] flex-col gap-6">
+        <div className="mx-auto flex max-w-[860px] flex-col items-center gap-6 text-center">
           <h1 data-op-display className="op-display-hero">
             Office of the <em>President.</em>
           </h1>
-          <p className="max-w-[560px] font-serif text-[19px] leading-[1.5] text-[#E8E8E2] sm:text-[21px]">
+          <p className="mx-auto max-w-[560px] font-serif text-[19px] leading-[1.5] text-[#E8E8E2] sm:text-[21px]">
             The Office of the President supports the President through
             management, research, legislative assistance, special projects
             and administration.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <PressLink
               href="/institution"
               className="flex items-center gap-2 rounded-full bg-[var(--op-paper)] px-5 py-2.5 text-[13px] font-medium text-[var(--op-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"

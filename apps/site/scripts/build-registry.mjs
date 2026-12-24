@@ -61,7 +61,7 @@ const UI_ITEMS = [
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker", "stepper", "status-tracker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
-  "provenance-note", "document-meta",
+  "provenance-note", "document-meta", "command-menu",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -202,6 +202,19 @@ const ITEMS = [
     registryDependencies: [self("core"), self("scroll-area")],
     files: [
       { path: "registry/default/ui/combobox.tsx", content: src("components/ui/combobox.tsx"), type: "registry:ui", target: "components/ui/combobox.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "command-menu",
+    title: "Command Menu",
+    description:
+      "An app-wide palette: type to filter grouped actions, arrows to move a fluid highlight, Enter to run. The modal shell comes from Dialog; mount one instance at the root and bind one shortcut.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    registryDependencies: [self("core"), self("dialog"), self("scroll-area"), self("tabs")],
+    files: [
+      { path: "registry/default/ui/command-menu.tsx", content: src("components/ui/command-menu.tsx"), type: "registry:ui", target: "components/ui/command-menu.tsx" },
     ],
     categories: ["components"],
   },

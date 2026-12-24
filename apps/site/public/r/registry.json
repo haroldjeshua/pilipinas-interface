@@ -118,6 +118,24 @@
       ]
     },
     {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "description": "An app-wide palette: type to filter grouped actions, arrows to move a fluid highlight, Enter to run. The modal shell comes from Dialog; mount one instance at the root and bind one shortcut.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json",
+        "https://pilipinas.harv.computer/r/dialog.json",
+        "https://pilipinas.harv.computer/r/scroll-area.json",
+        "https://pilipinas.harv.computer/r/tabs.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "scroll-area",
       "title": "Scroll Area",
       "description": "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary. Ships the scroll-fade edge utilities and Firefox-thin scrollbar CSS.",

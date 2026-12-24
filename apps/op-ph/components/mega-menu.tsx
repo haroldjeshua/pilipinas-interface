@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { spring } from "@/lib/springs";
+import { useIcons } from "@/lib/icon-context";
 import {
   CHARTER_URL,
   CHART_URL,
@@ -199,33 +199,19 @@ function MenuHref({ link, onNavigate }: { link: MenuLink; onNavigate: () => void
 }
 
 /**
- * Desktop megamenu in the shape of the original site's grouped navigation.
- * Opens on hover intent or with the button. Escape closes and returns focus.
- * Reduced motion keeps the fade and drops travel and scale.
+ * Desktop navigation in the shape of the original site's grouped menu.
+ * Click opens an anchored container panel under the trigger. Hover never
+ * opens it. Escape closes and returns focus. Reduced motion keeps the
+ * fade and drops travel and scale.
  */
 export function MegaMenu() {
-  const router = useRouter();
+  const icons = useIcons();
+  const ChevronDown = icons["chevron-down"];
   const reduceMotion = useReducedMotion();
   const [openLabel, setOpenLabel] = useState<string | null>(null);
-  const closeTimer = useRef<number | null>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
 
-  const open = MEGA_MENU.find((item) => item.label === openLabel) ?? null;
-
-  const cancelClose = () => {
-    if (closeTimer.current !== null) {
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-  };
-
-  const scheduleClose = () => {
-    cancelClose();
-    closeTimer.current = window.setTimeout(() => setOpenLabel(null), 140);
-  };
-
   const close = (returnFocus = false) => {
-    cancelClose();
     if (returnFocus && openLabel) {
       buttonRefs.current.get(openLabel)?.focus();
     }
@@ -233,102 +219,100 @@ export function MegaMenu() {
   };
 
   return (
-    <nav
-      aria-label="OP PH sections"
-      className="hidden items-center gap-7 lg:flex"
-      onMouseLeave={scheduleClose}
-    >
-      {MEGA_MENU.map((item) => (
-        <div key={item.label} onMouseEnter={() => { cancelClose(); setOpenLabel(item.label); }}>
-          <button
-            type="button"
-            ref={(node) => {
-              if (node) buttonRefs.current.set(item.label, node);
-            }}
-            aria-expanded={openLabel === item.label}
-            aria-haspopup="true"
-            onClick={() => {
-              if (openLabel === item.label) {
-                close();
-                router.push(item.href);
-              } else {
-                setOpenLabel(item.label);
-              }
-            }}
-            onFocus={() => setOpenLabel(item.label)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") close(true);
-            }}
-            className="flex items-center gap-1.5 text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            <span>{item.label}</span>
-            <span
-              aria-hidden
-              className={`text-[9px] transition-transform duration-200 ${openLabel === item.label ? "rotate-180" : ""}`}
+    <nav aria-label="OP PH sections" className="hidden items-center gap-7 lg:flex">
+      {MEGA_MENU.map((item, index) => {
+        const expanded = openLabel === item.label;
+        const alignRight = index >= 3;
+        return (
+          <div key={item.label} className="relative">
+            <button
+              type="button"
+              ref={(node) => {
+                if (node) buttonRefs.current.set(item.label, node);
+              }}
+              aria-expanded={expanded}
+              aria-haspopup="true"
+              onClick={() => setOpenLabel(expanded ? null : item.label)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") close(true);
+              }}
+              className="flex items-center gap-1.5 text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
-              ▾
-            </span>
-          </button>
-        </div>
-      ))}
+              <span>{item.label}</span>
+              <ChevronDown
+                aria-hidden
+                strokeWidth={2}
+                className={`size-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+              />
+            </button>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            key={open.label}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.99 }}
-            transition={spring.moderate}
-            style={{ transformOrigin: "center top" }}
-            className="absolute inset-x-0 top-full z-50 border-b border-[var(--op-line)] bg-[var(--op-paper)] shadow-[var(--shadow-6)]"
-            onMouseEnter={cancelClose}
-            onMouseLeave={scheduleClose}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") close(true);
-            }}
-          >
-            <div className="mx-auto flex w-full max-w-[1440px] gap-16 px-6 py-10 sm:px-10 lg:px-20">
-              <div className="flex w-64 shrink-0 flex-col gap-4">
-                <p data-op-display className="text-3xl leading-tight">
-                  {open.label}
-                </p>
-                <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
-                  {open.intro}
-                </p>
-                <Link
-                  href={open.href}
-                  onClick={() => close()}
-                  className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            <AnimatePresence>
+              {expanded ? (
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                    y: reduceMotion ? 0 : -6,
+                    scale: reduceMotion ? 1 : 0.98,
+                  }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{
+                    opacity: 0,
+                    y: reduceMotion ? 0 : -6,
+                    scale: reduceMotion ? 1 : 0.98,
+                  }}
+                  transition={spring.moderate}
+                  style={{ transformOrigin: alignRight ? "top right" : "top left" }}
+                  className={`absolute top-full z-50 mt-3 w-[min(680px,92vw)] rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)] ${
+                    alignRight ? "right-0" : "left-0"
+                  }`}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") close(true);
+                  }}
                 >
-                  Open section →
-                </Link>
-              </div>
-              <div className="flex flex-1 gap-16">
-                {open.columns.map((column) => (
-                  <div key={column.heading} className="flex flex-col gap-2">
-                    <p
-                      data-op-mono
-                      className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
-                    >
-                      {column.heading.toUpperCase()}
-                    </p>
-                    <div className="flex flex-col">
-                      {column.links.map((link) => (
-                        <MenuHref
-                          key={link.label + link.href}
-                          link={link}
-                          onNavigate={() => close()}
-                        />
+                  <div className="flex gap-12">
+                    <div className="flex w-52 shrink-0 flex-col gap-4">
+                      <p data-op-display className="text-3xl leading-tight">
+                        {item.label}
+                      </p>
+                      <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
+                        {item.intro}
+                      </p>
+                      <Link
+                        href={item.href}
+                        onClick={() => close()}
+                        className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                      >
+                        Open section →
+                      </Link>
+                    </div>
+                    <div className="flex flex-1 gap-12">
+                      {item.columns.map((column) => (
+                        <div key={column.heading} className="flex flex-col gap-2">
+                          <p
+                            data-op-mono
+                            className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
+                          >
+                            {column.heading.toUpperCase()}
+                          </p>
+                          <div className="flex flex-col">
+                            {column.links.map((link) => (
+                              <MenuHref
+                                key={link.label + link.href}
+                                link={link}
+                                onNavigate={() => close()}
+                              />
+                            ))}
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </div>
+        );
+      })}
     </nav>
   );
 }
