@@ -45,6 +45,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import type { OverlayBackdrop } from "@/lib/overlay-backdrop";
 import { Tabs, TabsItem } from "@/components/ui/tabs";
 
 // ---------------------------------------------------------------------------
@@ -1487,6 +1488,8 @@ export interface CommandMenuDialogProps {
   modal?: boolean;
   /** Portal target, for scoping the dialog to a region (see Dialog). */
   container?: HTMLElement | null;
+  /** Backdrop treatment forwarded to DialogContent. @default "scrim" */
+  backdrop?: OverlayBackdrop;
   /** Merged onto the dialog panel. */
   className?: string;
   children: ReactNode;
@@ -1502,6 +1505,7 @@ function CommandMenuDialog({
   description = "Search for a command to run.",
   modal,
   container,
+  backdrop,
   className,
   children,
 }: CommandMenuDialogProps) {
@@ -1578,6 +1582,7 @@ function CommandMenuDialog({
       <DialogContent
         size="lg"
         container={container}
+        backdrop={backdrop}
         showCloseButton={false}
         // Opens centered at its cap and keeps that top edge: the top is where
         // a panel at the cap height, min(440px, 76dvh), sits centered, so

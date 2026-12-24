@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { spring } from "@/lib/springs";
@@ -97,7 +97,7 @@ export const MEGA_MENU: readonly MegaMenuItem[] = [
         heading: "Register",
         links: [
           { label: "Issuances register", href: "/issuances" },
-          { label: "Memorandum Circular No. 141", href: "/issuances/mc-141", note: "Modelled record" },
+          { label: "Memorandum Circular No. 141", href: "/issuances/mc-141", note: "No. 141, s. 2026" },
         ],
       },
       {
@@ -198,121 +198,132 @@ function MenuHref({ link, onNavigate }: { link: MenuLink; onNavigate: () => void
   );
 }
 
+
 /**
  * Desktop navigation in the shape of the original site's grouped menu.
- * Click opens an anchored container panel under the trigger. Hover never
- * opens it. Escape closes and returns focus. Reduced motion keeps the
- * fade and drops travel and scale.
+ * Click opens one centered container panel below the header. Outside
+ * click or Escape dismisses it and returns focus to the trigger.
+ * Reduced motion keeps the fade and drops travel and scale.
  */
 export function MegaMenu() {
   const icons = useIcons();
   const ChevronDown = icons["chevron-down"];
   const reduceMotion = useReducedMotion();
   const [openLabel, setOpenLabel] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
 
-  const close = (returnFocus = false) => {
+  const open = MEGA_MENU.find((item) => item.label === openLabel) ?? null;
+
+  const close = useCallback((returnFocus = false) => {
     if (returnFocus && openLabel) {
       buttonRefs.current.get(openLabel)?.focus();
     }
     setOpenLabel(null);
-  };
+  }, [openLabel]);
+
+  useEffect(() => {
+    if (!openLabel) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenLabel(null);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close(true);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openLabel, close]);
 
   return (
-    <nav aria-label="OP PH sections" className="hidden items-center gap-7 lg:flex">
-      {MEGA_MENU.map((item, index) => {
+    <nav
+      ref={navRef}
+      aria-label="OP PH sections"
+      className="hidden items-center gap-7 justify-self-center lg:flex"
+    >
+      {MEGA_MENU.map((item) => {
         const expanded = openLabel === item.label;
-        const alignRight = index >= 3;
         return (
-          <div key={item.label} className="relative">
-            <button
-              type="button"
-              ref={(node) => {
-                if (node) buttonRefs.current.set(item.label, node);
-              }}
-              aria-expanded={expanded}
-              aria-haspopup="true"
-              onClick={() => setOpenLabel(expanded ? null : item.label)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") close(true);
-              }}
-              className="flex items-center gap-1.5 text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-            >
-              <span>{item.label}</span>
-              <ChevronDown
-                aria-hidden
-                strokeWidth={2}
-                className={`size-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-              />
-            </button>
-
-            <AnimatePresence>
-              {expanded ? (
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: reduceMotion ? 0 : -6,
-                    scale: reduceMotion ? 1 : 0.98,
-                  }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{
-                    opacity: 0,
-                    y: reduceMotion ? 0 : -6,
-                    scale: reduceMotion ? 1 : 0.98,
-                  }}
-                  transition={spring.moderate}
-                  style={{ transformOrigin: alignRight ? "top right" : "top left" }}
-                  className={`absolute top-full z-50 mt-3 w-[min(680px,92vw)] rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)] ${
-                    alignRight ? "right-0" : "left-0"
-                  }`}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") close(true);
-                  }}
-                >
-                  <div className="flex gap-12">
-                    <div className="flex w-52 shrink-0 flex-col gap-4">
-                      <p data-op-display className="text-3xl leading-tight">
-                        {item.label}
-                      </p>
-                      <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
-                        {item.intro}
-                      </p>
-                      <Link
-                        href={item.href}
-                        onClick={() => close()}
-                        className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                      >
-                        Open section →
-                      </Link>
-                    </div>
-                    <div className="flex flex-1 gap-12">
-                      {item.columns.map((column) => (
-                        <div key={column.heading} className="flex flex-col gap-2">
-                          <p
-                            data-op-mono
-                            className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
-                          >
-                            {column.heading.toUpperCase()}
-                          </p>
-                          <div className="flex flex-col">
-                            {column.links.map((link) => (
-                              <MenuHref
-                                key={link.label + link.href}
-                                link={link}
-                                onNavigate={() => close()}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-          </div>
+          <button
+            key={item.label}
+            type="button"
+            ref={(node) => {
+              if (node) buttonRefs.current.set(item.label, node);
+            }}
+            aria-expanded={expanded}
+            aria-haspopup="true"
+            onClick={() => setOpenLabel(expanded ? null : item.label)}
+            className="flex items-center gap-1.5 text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          >
+            <span>{item.label}</span>
+            <ChevronDown
+              aria-hidden
+              strokeWidth={2}
+              className={`size-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+            />
+          </button>
         );
       })}
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            key={open.label}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
+            transition={spring.moderate}
+            style={{ transformOrigin: "center top" }}
+            className="pointer-events-none absolute inset-x-0 top-full z-50 flex justify-center pt-4"
+          >
+            <div className="pointer-events-auto w-[min(680px,92vw)] rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)]">
+              <div className="flex gap-12">
+                <div className="flex w-52 shrink-0 flex-col gap-4">
+                  <p data-op-display className="text-3xl leading-tight">
+                    {open.label}
+                  </p>
+                  <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
+                    {open.intro}
+                  </p>
+                  <Link
+                    href={open.href}
+                    onClick={() => close()}
+                    className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                  >
+                    Open section →
+                  </Link>
+                </div>
+                <div className="flex flex-1 gap-12">
+                  {open.columns.map((column) => (
+                    <div key={column.heading} className="flex flex-col gap-2">
+                      <p
+                        data-op-mono
+                        className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
+                      >
+                        {column.heading.toUpperCase()}
+                      </p>
+                      <div className="flex flex-col">
+                        {column.links.map((link) => (
+                          <MenuHref
+                            key={link.label + link.href}
+                            link={link}
+                            onNavigate={() => close()}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </nav>
   );
 }

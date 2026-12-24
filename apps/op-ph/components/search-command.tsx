@@ -63,6 +63,7 @@ export function SearchCommand() {
         open={open}
         onOpenChange={setOpen}
         shortcut="mod+k"
+        backdrop="blur"
         title="Search"
         description="Search pages, announcements and issuances"
       >
