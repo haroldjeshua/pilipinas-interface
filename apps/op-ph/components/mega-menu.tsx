@@ -94,7 +94,7 @@ export const MEGA_MENU: readonly MegaMenuItem[] = [
     intro: "Official documents, each kept with its source.",
     columns: [
       {
-        heading: "On this site",
+        heading: "Register",
         links: [
           { label: "Issuances register", href: "/issuances" },
           { label: "Memorandum Circular No. 141", href: "/issuances/mc-141", note: "Modelled record" },
@@ -116,7 +116,7 @@ export const MEGA_MENU: readonly MegaMenuItem[] = [
   {
     label: "Procurement",
     href: "/procurement",
-    intro: "Notices by lifecycle stage. Deadlines live on the official pages.",
+    intro: "Procurement notices by stage.",
     columns: [
       {
         heading: "Stages",

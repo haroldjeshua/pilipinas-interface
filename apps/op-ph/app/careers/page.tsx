@@ -17,9 +17,7 @@ export default function CareersPage() {
           Vacancies.
         </h1>
         <p className="mt-4 font-serif text-lg leading-7 text-[var(--op-graphite)]">
-          The Office publishes vacancy announcements as dated PDFs on its own
-          site. This page points there. It does not list positions the source
-          has not confirmed.
+          Vacancy announcements are published as PDFs on the official site.
         </p>
         <p className="mt-8">
           <a

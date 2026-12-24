@@ -10,12 +10,12 @@ const SECTIONS = [
   {
     n: "02",
     title: "Announcements",
-    body: "New announcements appear here with their dates.",
+    body: "The latest announcements from the Office.",
   },
   {
     n: "03",
     title: "Issuances",
-    body: "Each document keeps its type and number beside the file.",
+    body: "Issuances are published with their type, number and date.",
   },
 ] as const;
 
@@ -155,10 +155,10 @@ export default function FrontDoorPage() {
           <Artifact className="bottom-2 right-[6%] h-44 w-36" mark="REFERENCE" rotate={-8} />
 
           <h2 data-op-display className="op-display-section relative max-w-2xl">
-            Every record <em>keeps its source.</em>
+            Malacañang <em>Palace.</em>
           </h2>
           <p data-op-reading className="relative text-center text-[var(--op-graphite)]">
-            Nothing here is detached from its source.
+            The principal workplace of the President, in San Miguel, Manila.
           </p>
         </div>
       </section>
@@ -166,7 +166,7 @@ export default function FrontDoorPage() {
       <section className="px-6 py-16 sm:px-10 lg:px-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="mt-2">
-            <div className="flex max-w-[820px] flex-col gap-12">
+            <div className="mx-auto flex w-full max-w-[820px] flex-col gap-12">
               {SECTIONS.map((step) => (
                 <div
                   key={step.n}
@@ -235,13 +235,20 @@ export default function FrontDoorPage() {
                           PDF · OFFICIAL GAZETTE
                         </p>
                       </div>
-                      <div className="flex flex-1 flex-col justify-center gap-2">
+                      <div className="flex flex-1 flex-col justify-center gap-3">
                         <p data-op-display className="text-3xl leading-tight">
-                          A document is more than its PDF.
+                          Memorandum Circular No. 141
                         </p>
                         <p className="max-w-sm font-serif text-base text-[var(--op-graphite)]">
-                          The metadata stays beside the file, not in a separate system.
+                          Signed 23 November 2026. The signed copy is published by
+                          the Official Gazette.
                         </p>
+                        <Link
+                          href="/issuances/mc-141"
+                          className="w-fit text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                        >
+                          Read the summary →
+                        </Link>
                       </div>
                     </div>
                   )}

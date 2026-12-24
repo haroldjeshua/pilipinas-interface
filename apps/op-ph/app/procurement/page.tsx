@@ -81,9 +81,8 @@ export default function ProcurementPage() {
             Every notice, <em>in its stage.</em>
           </h1>
           <p className="max-w-md font-serif text-lg leading-7 text-[var(--op-graphite)]">
-            The OP Proper site publishes procurement as a stream of notices. This page
-            groups its seventeen categories into four lifecycle stages; each row links
-            to the live list on the official site.
+            Notices are grouped by stage. Select a category to open the live
+            list on the official site.
           </p>
         </div>
       </div>

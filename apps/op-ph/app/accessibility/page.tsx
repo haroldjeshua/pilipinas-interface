@@ -18,9 +18,8 @@ export default function AccessibilityPage() {
         </h1>
         <div data-op-reading className="mt-6 flex flex-col gap-4">
           <p>
-            This site is built on the Pilipinas Interface foundations. Focus
-            outlines, text contrast and reduced-motion behaviour come from
-            those foundations.
+            Focus outlines stay visible on every control. Text contrast meets
+            WCAG AA on the paper ground.
           </p>
           <p>
             Text colours meet WCAG AA on the paper ground. Graphite body text
