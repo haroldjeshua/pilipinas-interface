@@ -17,7 +17,7 @@ export default function SearchPage() {
           Find a record.
         </h1>
         <p className="mt-4 font-serif text-lg leading-7 text-[var(--op-graphite)]">
-          Start with a number. “141” finds the modelled circular.
+          Start with a number.
         </p>
         <div className="mt-10">
           <SearchExperience />

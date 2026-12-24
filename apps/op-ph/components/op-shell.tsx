@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MobileMenu } from "@/components/mobile-menu";
+import { MegaMenu } from "@/components/mega-menu";
+import { SearchCommand } from "@/components/search-command";
 import {
   CHARTER_URL,
   CHART_URL,
@@ -82,14 +84,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 export function OpShell({ children }: { children: ReactNode }) {
   return (
     <div className="op-ph-type flex min-h-svh flex-col bg-[var(--op-paper)] text-[var(--op-ink)]">
-      <div className="flex items-center justify-center gap-2 border-b border-[var(--op-line)] px-6 py-2.5 text-center">
-        <span aria-hidden className="size-1.5 rounded-full bg-[var(--op-oxide)]" />
-        <p data-op-mono className="text-[11px] tracking-[0.05em] text-[var(--op-graphite)]">
-          Independent design exploration. Not an official government site.
-        </p>
-      </div>
-
-      <header className="border-b border-[var(--op-line)]">
+      <header className="relative border-b border-[var(--op-line)]">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-8 px-6 py-4 sm:px-10 lg:px-20">
           <Link
             href="/"
@@ -106,31 +101,10 @@ export function OpShell({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          <nav aria-label="OP PH sections" className="hidden items-center gap-7 lg:flex">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <MegaMenu />
 
           <div className="hidden items-center gap-5 sm:flex">
-            <Link
-              href="/search"
-              className="text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-            >
-              Search
-            </Link>
-            <Link
-              href="/issuances"
-              className="flex items-center gap-2 rounded-full bg-[var(--op-ink)] px-4 py-2 text-xs font-medium text-[var(--op-paper)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-            >
-              Issuances <span aria-hidden>→</span>
-            </Link>
+            <SearchCommand />
           </div>
 
           <MobileMenu
@@ -155,8 +129,8 @@ export function OpShell({ children }: { children: ReactNode }) {
                 <span className="text-[15px] font-medium">Office of the President</span>
               </div>
               <p data-op-reading className="text-[var(--op-graphite)]">
-                An independent exploration of the Office of the President and the
-                documents it publishes.
+                The Office of the President of the Philippines. Malacañang,
+                Manila.
               </p>
             </div>
             <div className="flex flex-wrap gap-x-14 gap-y-8">
@@ -189,21 +163,11 @@ export function OpShell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--op-line)] pt-4">
             <p data-op-mono className="text-[10px] tracking-[0.04em] text-[var(--op-graphite)]">
-              © 2026 Pilipinas Interface · Independent exploration
+              © 2026 Pilipinas Interface
             </p>
             <p data-op-mono className="text-[10px] tracking-[0.04em] text-[var(--op-graphite)]">
-              Malacañang photograph: Patrick Roque,{" "}
-              <a
-                href="https://creativecommons.org/licenses/by-sa/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2"
-              >
-                CC BY-SA 4.0
-              </a>
-            </p>
-            <p data-op-mono className="text-[10px] tracking-[0.04em] text-[var(--op-graphite)]">
-              Not affiliated with the Office of the President.
+              Independent design exploration. Not an official website of the
+              Office of the President.
             </p>
           </div>
         </div>

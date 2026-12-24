@@ -18,9 +18,9 @@ export default function AccessibilityPage() {
         </h1>
         <div data-op-reading className="mt-6 flex flex-col gap-4">
           <p>
-            This is an independent design exploration. It is built on the
-            Pilipinas Interface foundations. Focus outlines, text contrast and
-            reduced-motion behaviour come from those foundations.
+            This site is built on the Pilipinas Interface foundations. Focus
+            outlines, text contrast and reduced-motion behaviour come from
+            those foundations.
           </p>
           <p>
             Text colours meet WCAG AA on the paper ground. Graphite body text
@@ -34,8 +34,21 @@ export default function AccessibilityPage() {
           </p>
           <p>
             Not yet verified. Keyboard walkthroughs, screen reader testing
-            and text resize have not been completed for this exploration. No
+            and text resize have not been completed on this site. No
             conformance level is claimed.
+          </p>
+          <p>
+            The Malacañang photograph on the home page is by Patrick Roque,
+            licensed under{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            >
+              CC BY-SA 4.0
+            </a>
+            .
           </p>
         </div>
         <p className="mt-8">
@@ -43,7 +56,7 @@ export default function AccessibilityPage() {
             href="/search"
             className="text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            Search this exploration →
+            Search the site →
           </Link>
         </p>
       </div>
