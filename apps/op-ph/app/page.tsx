@@ -1,102 +1,199 @@
-import Link from "next/link";
-import { PressLink } from "@/components/press-link";
-const SECTIONS = [
-  {
-    n: "01",
-    title: "The office",
-    body: "The Office supports the President through management, research, legislative, project and administrative functions.",
-    links: ["History", "Mandate", "Vision", "Organization", "Directory", "Charter"],
-  },
-  {
-    n: "02",
-    title: "Announcements",
-    body: "The latest announcements from the Office.",
-  },
-  {
-    n: "03",
-    title: "Issuances",
-    body: "Issuances are published with their type, number and date.",
-  },
-] as const;
+"use client";
 
-const RECORDS = [
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { PressLink } from "@/components/press-link";
+import { MC_141_URL } from "@/lib/documents";
+
+type PostKind = "Issuances" | "Procurement" | "Careers";
+
+type Post = {
+  kind: PostKind;
+  category: string;
+  meta: string;
+  title: string;
+  excerpt: string;
+  href: string;
+  external: boolean;
+};
+
+const POSTS: readonly Post[] = [
   {
-    kind: "MEMORANDUM CIRCULAR",
-    meta: "Signed 23 Nov 2026",
-    title: "Memorandum Circular No. 141, s. 2026",
-    body: "Directing agencies to comply with RA 12009 on common-use procurement. A summary, not official text.",
-    action: "Read the summary",
+    kind: "Issuances",
+    category: "Memorandum Circular",
+    meta: "No. 141, s. 2026 · Signed 23 November 2026",
+    title: "Directing agencies to comply with RA 12009 on common-use procurement",
+    excerpt:
+      "Agencies are directed to apply the new procurement act to common supplies and to use the government electronic marketplace.",
     href: "/issuances/mc-141",
     external: false,
-    mark: "MC · 2026",
   },
   {
-    kind: "INSTITUTIONAL INFORMATION",
-    meta: "About 1 minute read",
-    title: "Mandate and functions, in plain order",
-    body: "What the Office does, set out in plain order. An illustration, not official text.",
-    action: "Read the article",
-    href: "/announcements/mandate-and-functions",
-    external: false,
-    mark: "MANDATE",
+    kind: "Procurement",
+    category: "Notice to Proceed (NTP) and Contract",
+    meta: "December 2026 · NTP PR No. 26-04-0836",
+    title: "Supply and delivery of 300 laptop computers for the Office of the President",
+    excerpt:
+      "One lot. Supply and delivery of three hundred laptop computers for the Office of the President (re-bid).",
+    href: "https://op-proper.gov.ph/notice-to-proceed-ntp/",
+    external: true,
   },
   {
-    kind: "PROCUREMENT NOTICE",
-    meta: "December 2026 crawl",
-    title: "Bid bulletin, common-use supplies",
-    body: "The latest notice categories on op-proper.gov.ph. The official notice holds the deadlines.",
-    action: "Open the source",
+    kind: "Procurement",
+    category: "Bid Bulletin",
+    meta: "December 2026 · BB PR No. 26-11-2662",
+    title: "Supply, delivery and installation of office furniture and workstations, Mabini Hall, Phase I-A",
+    excerpt: "For various OP offices in Mabini Hall.",
     href: "https://op-proper.gov.ph/bid-bulletin-2/",
     external: true,
-    mark: "BID",
   },
-] as const;
+  {
+    kind: "Procurement",
+    category: "Results of Bid Evaluation",
+    meta: "December 2026 · RBE PR No. 27-10-0010",
+    title: "Janitorial service requirements of the Office of the President for CY 2027",
+    excerpt: "Early procurement activity for calendar year 2027.",
+    href: "https://op-proper.gov.ph/results-of-bid-evaluation/",
+    external: true,
+  },
+  {
+    kind: "Procurement",
+    category: "Award Notice Abstract",
+    meta: "December 2026 · AN PR No. 26-09-2090",
+    title: "Twelve uninterruptible power supplies and six ink tank printers",
+    excerpt:
+      "Award notice abstract, purchase order and BAC resolution for award. Six pieces of high-performing ink tank colored printers are included.",
+    href: "https://op-proper.gov.ph/award-notice-abstract-purchase-order-and-bac-resolution-for-award/",
+    external: true,
+  },
+  {
+    kind: "Procurement",
+    category: "Request for Quotation / Proposal",
+    meta: "December 2026 · RFQ PR No. 26-11-2629",
+    title: "Fire detection and alarm system for one office",
+    excerpt:
+      "Supply, delivery, installation and commissioning of one lot of fire detection and alarm system.",
+    href: "https://op-proper.gov.ph/request-for-quotation-rfq/",
+    external: true,
+  },
+  {
+    kind: "Procurement",
+    category: "Invitation to Bid",
+    meta: "December 2026 · ITB PR No. 26-11-2693",
+    title: "Supply, delivery and installation of office furniture and workstations, Mabini Hall, Phase I-B",
+    excerpt: "For various OP offices in Mabini Hall.",
+    href: "https://op-proper.gov.ph/invitation-to-bid/",
+    external: true,
+  },
+  {
+    kind: "Procurement",
+    category: "Notice of Award (NOA)",
+    meta: "December 2026 · NOA PR No. 26-04-0273",
+    title: "Supply and delivery of LED bulbs and other line items",
+    excerpt:
+      "Eighty-five pieces of LED bulb, E27, T32, 8 watts, warm white, tubular, clear, and forty-seven other line items.",
+    href: "https://op-proper.gov.ph/notice-of-awards-noa/",
+    external: true,
+  },
+  {
+    kind: "Careers",
+    category: "Career Opportunities",
+    meta: "Vacancy announcements",
+    title: "Vacant positions in the Office of the President",
+    excerpt:
+      "Vacant position (OP) as of 28 October 2026, MRO. Vacant position (OP) as of 14 October 2026, TSO. PDFs on the official site.",
+    href: "https://op-proper.gov.ph/career-opportunities-in-the-office-of-the-president/",
+    external: true,
+  },
+  {
+    kind: "Procurement",
+    category: "Notice of Postponement",
+    meta: "September 2026 · NOP PR No. 26-05-0498",
+    title: "Supply and delivery of one utility tractor and two other line items",
+    excerpt: "One lot. Postponement notice for the September 2026 procurement.",
+    href: "https://op-proper.gov.ph/notice-of-postponement/",
+    external: true,
+  },
+  {
+    kind: "Procurement",
+    category: "Notice of Renewal (NOR)",
+    meta: "July 2026 · Contract No. 2025-0027",
+    title: "Fleet card services and office space lease",
+    excerpt:
+      "Renewal of contract for fleet card system for CY 2025 fuel requirements. Contract No. 2024-0118 covers the lease for office space.",
+    href: "https://op-proper.gov.ph/notice-of-renewal-nor/",
+    external: true,
+  },
+];
 
-function Artifact({
-  className,
-  mark,
-  rotate = 0,
-}: {
-  className: string;
-  mark: string;
-  rotate?: number;
-}) {
-  return (
-    <div
-      aria-hidden
-      className={`absolute hidden w-[150px] flex-col gap-2 border border-[var(--op-line)] bg-[var(--op-paper)] p-4 shadow-[0_14px_30px_rgba(21,21,21,0.07)] md:flex ${className}`}
-      style={{ transform: `rotate(${rotate}deg)` }}
-    >
-      <span className="h-[3px] w-7 bg-[var(--op-oxide)]" />
-      <span data-op-mono className="text-[8px] tracking-[0.08em]">
-        {mark}
+const FILTERS = ["All", "Issuances", "Procurement", "Careers"] as const;
+type Filter = (typeof FILTERS)[number];
+
+function PostRow({ post }: { post: Post }) {
+  const content = (
+    <>
+      <div className="flex w-full shrink-0 flex-col gap-1 sm:w-44">
+        <p
+          data-op-mono
+          className="text-[10px] tracking-[0.06em] text-[var(--op-oxide)]"
+        >
+          {post.category.toUpperCase()}
+        </p>
+        <p data-op-mono className="flex flex-col gap-0.5 text-[10px] text-[var(--op-graphite)]">
+          {post.meta.split(" · ").map((part) => (
+            <span key={part} className="whitespace-nowrap">
+              {part}
+            </span>
+          ))}
+        </p>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <h3 data-op-display className="text-[22px] leading-snug">
+          {post.title}
+        </h3>
+        <p className="max-w-[620px] truncate font-serif text-[15px] leading-6 text-[var(--op-graphite)]">
+          {post.excerpt}
+        </p>
+      </div>
+      <span
+        aria-hidden
+        className="hidden shrink-0 self-center text-[var(--op-graphite)] transition-transform duration-200 group-hover:translate-x-0.5 sm:block"
+      >
+        →
       </span>
-      <span className="h-[3px] w-4/5 bg-[#D9D9D0]" />
-      <span className="h-[3px] w-3/5 bg-[#D9D9D0]" />
-      <span className="h-[3px] w-2/3 bg-[#D9D9D0]" />
-    </div>
+    </>
   );
-}
-
-function PaperSheet({ mark }: { mark: string }) {
-  return (
-    <div className="flex h-20 w-16 flex-col gap-1.5 border border-[var(--op-line)] bg-[var(--op-paper)] p-2">
-      <span className="h-0.5 w-5 bg-[var(--op-oxide)]" />
-      <span data-op-mono className="text-[6px] tracking-[0.06em]">
-        {mark}
-      </span>
-      <span className="h-0.5 w-4/5 bg-[#D9D9D0]" />
-      <span className="h-0.5 w-3/5 bg-[#D9D9D0]" />
-      <span className="h-0.5 w-2/3 bg-[#D9D9D0]" />
-    </div>
+  const className =
+    "group flex flex-col gap-3 px-5 py-5 outline-none transition-colors duration-150 hover:bg-[var(--op-archive)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:flex-row sm:items-start sm:gap-8 sm:px-6";
+  return post.external ? (
+    <a
+      href={post.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${post.title} (opens on op-proper.gov.ph)`}
+      className={className}
+    >
+      {content}
+    </a>
+  ) : (
+    <Link href={post.href} className={className}>
+      {content}
+    </Link>
   );
 }
 
 export default function FrontDoorPage() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const posts = useMemo(
+    () => (filter === "All" ? POSTS : POSTS.filter((post) => post.kind === filter)),
+    [filter],
+  );
+
   return (
     <main>
       <section
-        className="flex min-h-[620px] flex-col justify-between gap-16 overflow-hidden px-6 pb-14 pt-7 text-[var(--op-paper)] sm:px-10 lg:min-h-[700px] lg:px-20 lg:pb-16"
+        className="flex min-h-[340px] flex-col justify-between gap-10 overflow-hidden px-6 pb-10 pt-6 text-[var(--op-paper)] sm:px-10 lg:px-20"
         style={{
           backgroundImage:
             "linear-gradient(rgba(21,21,21,0.58), rgba(21,21,21,0.30) 38%, rgba(21,21,21,0.68)), url('/systems/op-ph-malacanang.webp')",
@@ -119,11 +216,11 @@ export default function FrontDoorPage() {
           </p>
         </div>
 
-        <div className="mx-auto flex max-w-[860px] flex-col items-center gap-6 text-center">
+        <div className="mx-auto flex w-full max-w-[860px] flex-col items-center gap-5 text-center">
           <h1 data-op-display className="op-display-hero">
             Office of the <em>President.</em>
           </h1>
-          <p className="mx-auto max-w-[560px] font-serif text-[19px] leading-[1.5] text-[#E8E8E2] sm:text-[21px]">
+          <p className="mx-auto max-w-[560px] font-serif text-[18px] leading-[1.5] text-[#E8E8E2]">
             The Office of the President supports the President through
             management, research, legislative assistance, special projects
             and administration.
@@ -139,205 +236,76 @@ export default function FrontDoorPage() {
               href="/issuances"
               className="flex items-center gap-2 rounded-full border border-[rgba(250,250,248,0.35)] px-5 py-2.5 text-[13px] text-[var(--op-paper)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
-              Browse issuances
+              Issuances
             </PressLink>
           </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[var(--op-archive)] px-6 py-20 sm:px-10 lg:py-28">
-        <div className="relative mx-auto flex min-h-[340px] max-w-[1100px] flex-col items-center justify-center gap-4 text-center">
-          <Artifact className="left-2 top-0 h-44" mark="MC · 2026" rotate={-7} />
-          <Artifact className="right-6 top-2 h-48 w-40" mark="NOTICE" rotate={6} />
-          <Artifact className="left-0 top-1/2 h-40 w-36" mark="AO · 2024" rotate={4} />
-          <Artifact className="right-0 top-1/2 h-44" mark="EO · 2025" rotate={-5} />
-          <Artifact className="bottom-0 left-[6%] h-40 w-32" mark="PDF" rotate={8} />
-          <Artifact className="bottom-2 right-[6%] h-44 w-36" mark="REFERENCE" rotate={-8} />
-
-          <h2 data-op-display className="op-display-section relative max-w-2xl">
-            Malacañang <em>Palace.</em>
-          </h2>
-          <p data-op-reading className="relative text-center text-[var(--op-graphite)]">
-            The principal workplace of the President, in San Miguel, Manila.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-6 py-16 sm:px-10 lg:px-20 lg:py-24">
-        <div className="mx-auto w-full max-w-[1440px]">
-          <div className="mt-2">
-            <div className="mx-auto flex w-full max-w-[820px] flex-col gap-12">
-              {SECTIONS.map((step) => (
-                <div
-                  key={step.n}
-                  className="flex flex-col gap-4 border-t border-[var(--op-line)] pt-5"
+      <section aria-labelledby="posts-heading" className="px-6 pb-16 pt-10 sm:px-10 lg:px-20">
+        <div className="mx-auto w-full max-w-[1100px]">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="posts-heading" data-op-display className="text-3xl leading-tight">
+              Posts
+            </h2>
+            <div role="group" aria-label="Filter posts" className="flex flex-wrap gap-2">
+              {FILTERS.map((item) => (
+                <Button
+                  key={item}
+                  type="button"
+                  size="compact"
+                  variant="outline"
+                  aria-pressed={filter === item}
+                  active={filter === item}
+                  onClick={() => setFilter(item)}
+                  className="rounded-full"
                 >
-                  <h3 data-op-display className="text-3xl leading-tight">
-                    {step.title}
-                  </h3>
-                  <p data-op-reading className="text-[var(--op-graphite)]">
-                    {step.body}
-                  </p>
-
-                  {step.n === "01" && (
-                    <>
-                      <div className="flex flex-wrap gap-2.5" data-op-mono>
-                        {step.links.map((label) => (
-                          <span
-                            key={label}
-                            className="text-[10px] underline underline-offset-[3px]"
-                          >
-                            {label}
-                          </span>
-                        ))}
-                      </div>
-                    </>
-                  )}
-
-                  {step.n === "02" && (
-                    <div className="flex max-w-[620px] flex-col">
-                      <div className="flex items-baseline justify-between gap-6 border-t border-[var(--op-line)] py-3">
-                        <p className="font-serif text-lg">Memorandum Circular No. 141, s. 2026</p>
-                        <p data-op-mono className="shrink-0 text-[9px] text-[var(--op-graphite)]">
-                          SIGNED 23 NOV 2026
-                        </p>
-                      </div>
-                      <div className="flex items-baseline justify-between gap-6 border-y border-[var(--op-line)] py-3">
-                        <p className="font-serif text-lg">Mandate and functions, in plain order</p>
-                        <p data-op-mono className="shrink-0 text-[9px] text-[var(--op-graphite)]">
-                          INSTITUTIONAL
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {step.n === "03" && (
-                    <div className="flex flex-col gap-6 sm:flex-row sm:items-stretch">
-                      <div className="flex w-full max-w-80 flex-col gap-2 border border-[var(--op-line)] bg-[var(--op-paper)] p-5">
-                        <span className="h-[3px] w-7 bg-[var(--op-oxide)]" />
-                        <p data-op-mono className="text-[8px] tracking-[0.08em]">
-                          MC · 2026
-                        </p>
-                        <p data-op-display className="text-[22px] leading-tight">
-                          Memorandum Circular
-                        </p>
-                        <p data-op-mono className="text-[9px] text-[var(--op-graphite)]">
-                          No. 141, s. 2026
-                        </p>
-                        <p data-op-mono className="text-[9px] text-[var(--op-graphite)]">
-                          Signed 23 November 2026
-                        </p>
-                        <p data-op-mono className="text-[9px] text-[var(--op-graphite)]">
-                          Office of the President
-                        </p>
-                        <span className="mt-3 h-px w-full bg-[var(--op-line)]" />
-                        <p data-op-mono className="text-[8px] tracking-[0.08em] text-[var(--op-oxide)]">
-                          PDF · OFFICIAL GAZETTE
-                        </p>
-                      </div>
-                      <div className="flex flex-1 flex-col justify-center gap-3">
-                        <p data-op-display className="text-3xl leading-tight">
-                          Memorandum Circular No. 141
-                        </p>
-                        <p className="max-w-sm font-serif text-base text-[var(--op-graphite)]">
-                          Signed 23 November 2026. The signed copy is published by
-                          the Official Gazette.
-                        </p>
-                        <Link
-                          href="/issuances/mc-141"
-                          className="w-fit text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                        >
-                          Read the summary →
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  {item}
+                </Button>
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="px-6 pb-20 sm:px-10 lg:px-20">
-        <div className="mx-auto w-full max-w-[1440px]">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--op-ink)] pb-3">
-            <h2 data-op-display className="text-4xl">
-              Recent <em>records.</em>
-            </h2>
+          <p aria-live="polite" className="sr-only">
+            {posts.length} {posts.length === 1 ? "post" : "posts"} shown
+          </p>
+
+          <div className="mt-6 overflow-hidden rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)]">
+            {posts.map((post) => (
+              <div
+                key={`${post.category}-${post.meta}`}
+                className="border-b border-[var(--op-line)] last:border-b-0"
+              >
+                <PostRow post={post} />
+              </div>
+            ))}
           </div>
 
-          {RECORDS.map((record) => (
-            <article
-              key={record.title}
-              className="flex flex-col gap-6 border-b border-[var(--op-line)] py-7 sm:flex-row sm:items-start sm:gap-10"
+          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3">
+            <a
+              href="https://op-proper.gov.ph/page/2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
-              <div className="flex w-full shrink-0 flex-col gap-1 sm:w-44">
-                <p data-op-mono className="text-[10px] tracking-[0.06em] text-[var(--op-oxide)]">
-                  {record.kind}
-                </p>
-                <p data-op-mono className="text-[10px] text-[var(--op-graphite)]">
-                  {record.meta}
-                </p>
-              </div>
-              <div className="flex max-w-[560px] flex-1 flex-col gap-2">
-                <h3 data-op-display className="text-2xl leading-tight">
-                  {record.title}
-                </h3>
-                <p className="font-serif text-[15px] leading-6 text-[var(--op-graphite)]">
-                  {record.body}
-                </p>
-                {record.external ? (
-                  <a
-                    href={record.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-op-mono
-                    className="w-fit text-[10px] underline underline-offset-[3px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                  >
-                    {record.action} →
-                  </a>
-                ) : (
-                  <Link
-                    href={record.href}
-                    data-op-mono
-                    className="w-fit text-[10px] underline underline-offset-[3px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                  >
-                    {record.action} →
-                  </Link>
-                )}
-              </div>
-              <div
-                className="hidden h-24 w-36 shrink-0 items-center justify-center border border-[var(--op-line)] bg-[var(--op-archive)] sm:flex"
-                style={{ marginLeft: "auto" }}
+              ← Older posts
+            </a>
+            <p className="font-serif text-base text-[var(--op-graphite)]">
+              Notices open on op-proper.gov.ph. Issuances open here, with the
+              signed copy on the{" "}
+              <a
+                href={MC_141_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
-                <PaperSheet mark={record.mark} />
-              </div>
-            </article>
-          ))}
+                Official Gazette
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </section>
-
-      <section className="flex flex-col items-center gap-5 border-t border-[var(--op-line)] px-6 py-20 text-center">
-        <h2 data-op-display className="op-display-section">
-          Browse the registers.
-        </h2>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <PressLink
-            href="/issuances"
-            className="flex items-center gap-2 rounded-full bg-[var(--op-ink)] px-5 py-2.5 text-[13px] font-medium text-[var(--op-paper)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            Open the register <span aria-hidden>→</span>
-          </PressLink>
-          <PressLink
-            href="/procurement"
-            className="flex items-center gap-2 rounded-full border border-[var(--op-line-strong)] px-5 py-2.5 text-[13px] text-[var(--op-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            Browse procurement
-          </PressLink>
-        </div>
-      </section>
-
     </main>
   );
 }
