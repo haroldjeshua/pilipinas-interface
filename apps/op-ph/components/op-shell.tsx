@@ -85,10 +85,10 @@ export function OpShell({ children }: { children: ReactNode }) {
   return (
     <div className="op-ph-type flex min-h-svh flex-col bg-[var(--op-paper)] text-[var(--op-ink)]">
       <header className="relative border-b border-[var(--op-line)]">
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-8 px-6 py-4 sm:px-10 lg:px-20">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-6 py-4 sm:px-10 lg:grid-cols-[auto_1fr_auto] lg:gap-8 lg:px-20">
           <Link
             href="/"
-            className="flex items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            className="flex items-center gap-3 justify-self-start outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
             <span
               data-op-mono
@@ -103,13 +103,14 @@ export function OpShell({ children }: { children: ReactNode }) {
 
           <MegaMenu />
 
-          <div className="hidden items-center gap-5 sm:flex">
-            <SearchCommand />
+          <div className="flex items-center justify-self-end gap-5">
+            <div className="hidden sm:block">
+              <SearchCommand />
+            </div>
+            <MobileMenu
+              items={[...NAV, { href: "/search", label: "Search" }, { href: "/resources", label: "Services" }]}
+            />
           </div>
-
-          <MobileMenu
-            items={[...NAV, { href: "/search", label: "Search" }, { href: "/resources", label: "Services" }]}
-          />
         </div>
       </header>
 
