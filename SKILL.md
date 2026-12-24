@@ -45,6 +45,8 @@ A component is not done when it renders on your machine. It is done when a clean
 
 **Core (always installed automatically when a component needs it)**; `@pilipinas/core`: shared lib and hooks every component imports (`utils`, springs, shape-context, size-context, icon-context with Keyline stroke defaults, `fluid-provider`, elevation layer, popup chrome, surface classes, the type scale). It is not useful on its own; it is what keeps installs offline after fetch.
 
+**Base (install once per project)**; `@pilipinas/base-css`: CSS only, no files. Merges the shared base layer into your stylesheet: accent-tinted `::selection` (light and dark) and one global `:focus-visible` outline. Without it, consumers ship the browser's default blue selection.
+
 **Components (copy-in source, one install each):**
 
 - `@pilipinas/button`; variants primary/brand/secondary/outline/tertiary/ghost/link/destructive, sizes, loading, icon slots. `brand` fills from the scope accent pair (`--system-accent`/`-ink`, else `--fluid-accent`/`-ink`). `tertiary` stays as a compatibility alias.

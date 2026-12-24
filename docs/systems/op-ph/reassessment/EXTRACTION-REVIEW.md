@@ -15,7 +15,7 @@ potential are understood, with a second use or a clearly generic job.
 | Provenance note | 6+ labelled summaries across home, register, search, document | **Promote** (small component) | Build upstream with docs demo |
 | Document metadata block | Full `dl` on MC 141, mini forms on home card and tiles | **Promote** (component) | Build upstream, fields as data |
 | Archive filter bar | Register filters and search results each implement pressed buttons plus a live count | **Promote as pattern** | Pattern doc with copyable example, no new component |
-| Base layer (F10) | OP app had to carry `::selection` and `:focus-visible` itself | **Promote as registry item** | Spike a `base-css` item, then build |
+| Base layer (F10) | OP app had to carry `::selection` and `:focus-visible` itself | **Promote as registry item** | Done 2026-12-24: `@pilipinas/base-css` shipped and smoke-verified |
 | Notice entry | Three divergent shapes (home records, announcement rows, procurement rows) | **Consolidate in OP first** | One OP-local component, promote after a second System |
 | Archive tile | One register, three tiles | **System-specific for now** | Revisit when the Gazette System activates |
 | PressLink | Four call sites, all OP motion policy | **Keep app-local** | Revisit with the inverse Button variant |

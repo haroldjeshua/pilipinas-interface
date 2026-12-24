@@ -88,6 +88,38 @@ const ITEMS = [
     categories: ["lib"],
   },
   {
+    // The global rules every component assumes but no item shipped: text
+    // selection tinted by the accent, and one shared focus-visible outline.
+    // CSS only, no files. The CLI merges `css` into the consumer stylesheet
+    // named in components.json, same as the button keyframes above.
+    name: "base-css",
+    title: "Base CSS",
+    description:
+      "The shared base layer: accent-tinted text selection (light and dark) and one global :focus-visible outline. Install once per project alongside your first component.",
+    type: "registry:lib",
+    dependencies: [],
+    registryDependencies: [],
+    css: {
+      "@layer base": {
+        "::selection": {
+          "background-color": "color-mix(in oklab, var(--fluid-accent, #6B97FF) 25%, transparent)",
+        },
+        ".dark ::selection": {
+          "background-color": "color-mix(in oklab, var(--fluid-accent, #6B97FF) 40%, transparent)",
+        },
+        ":focus-visible": {
+          outline: "1px solid var(--focus-ring, #6B97FF)",
+          "outline-offset": "2px",
+          "border-radius": "var(--shape-input-radius, 8px)",
+        },
+        "a:focus-visible": {
+          "border-radius": "2px",
+        },
+      },
+    },
+    categories: ["lib"],
+  },
+  {
     name: "button",
     title: "Button",
     description:
