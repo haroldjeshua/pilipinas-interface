@@ -1,0 +1,73 @@
+url,title,section,parent,reachable,notes
+https://op-proper.gov.ph/,Office of the President of the Philippines,Home,,checked-200,205 anchors; one empty h1; procurement post feed; paginated /page/2/
+https://op-proper.gov.ph/history/,OP History,About OP,About OP,checked-200,Captured D-ABOUT-01; two h1 (one empty)
+https://op-proper.gov.ph/mandate-functions/,Mandate and Functions,About OP,About OP,checked-200,Captured D-ABOUT-02; three h1 (one empty)
+https://op-proper.gov.ph/vision-mission/,Vision & Mission,About OP,About OP,checked-200,Captured D-ABOUT-03; two h1 (one empty)
+https://op-proper.gov.ph/organizational-profile/,Organization,About OP,About OP,checked-200,Captured D-ABOUT-04; carries Recent Posts sidebar
+https://op-proper.gov.ph/organizational-chart/,Organizational Chart,About OP,About OP,checked-200,Captured D-ABOUT-05; carries Recent Posts sidebar
+https://op-proper.gov.ph/transparency-seal-2/op-officials-directory/,Office of the President - Proper Directory as of October 31 2026,About OP,About OP,checked-200,Captured D-ABOUT-06; full page 14098 px tall
+https://op-proper.gov.ph/wp-content/uploads/2020/12/2020-OP-Proper-Citizens-Charter.pdf,OP Proper Citizen’s Charter (PDF),About OP,About OP,linked-not-checked,PDF; not opened
+https://op-proper.gov.ph/op-privacy-policy/,OP Privacy Policy,About OP,About OP,linked-not-checked,Also in utility row
+https://op-proper.gov.ph/imp-uncac/,IMP & UNCAC,Programs and Projects,Programs and Projects,linked-not-checked,
+https://op-proper.gov.ph/civil-service-form-no-6-revised-2020/,Civil Service Form No. 6 (Revised 2020),Resources,Resources,linked-not-checked,
+https://op-proper.gov.ph/online-forms/,Online Forms,Resources,Resources,linked-not-checked,
+https://op-proper.gov.ph/request-for-documents/,Request for Documents,Resources,Resources,linked-not-checked,
+https://op-proper.gov.ph/transparency-seal-2/,Transparency Documents,Resources,Resources,linked-not-checked,Opens in new tab
+http://officialgazette.gov.ph/section/executive-issuances/administrative-orders/,Administrative Orders,Issuances,Issuances,external,http link
+http://officialgazette.gov.ph/2011/10/11/administrative-order-no-22-s-2011/,Administrative Order No. 22,Issuances,Administrative Orders,external,http link
+http://officialgazette.gov.ph/section/executive-orders/,Executive Orders,Issuances,Issuances,external,http link
+http://officialgazette.gov.ph/1987/07/25/executive-order-no-292/,Executive Order No. 292,Issuances,Executive Orders,external,http link
+http://officialgazette.gov.ph/2010/11/15/executive-order-no-13-2/,Executive Order No. 13,Issuances,Executive Orders,external,http link
+http://officialgazette.gov.ph/section/executive-issuances/proclamations/,Proclamations,Issuances,Issuances,external,http link
+http://officialgazette.gov.ph/section/executive-issuances/memorandum-circulars/,Memorandum Circulars,Issuances,Issuances,external,http link; the canonical circular list
+http://officialgazette.gov.ph/section/executive-issuances/memorandum-orders/,Memorandum Orders,Issuances,Issuances,external,http link
+http://officialgazette.gov.ph/tag/republic-acts/,Republic Acts,Issuances,Issuances,external,http link
+http://officialgazette.gov.ph/section/executive-issuances/,More…,Issuances,Issuances,external,http link
+https://www.officialgazette.gov.ph/nationwide-holidays/2026/,2026 Holidays,News,News,external,
+https://www.officialgazette.gov.ph/nationwide-holidays/2025/,2025 Holidays,News,News,external,
+https://www.officialgazette.gov.ph/nationwide-holidays/2024/,2024 Holidays,News,News,external,
+https://www.officialgazette.gov.ph/nationwide-holidays/2023/,2023 Holidays,News,News,external,
+https://www.officialgazette.gov.ph/nationwide-holidays/,2022 Holidays,News,News,external,
+https://www.officialgazette.gov.ph/nationwide-holidays/,2021 Holidays,News,News,external,Same URL as 2022
+https://pco.gov.ph/news-releases/,Latest News from PCO,News,News,external,
+https://op-proper.gov.ph/request-for-the-posting-of-erratum/,Request for the Posting of Erratum,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/op-proper/,Invitation to Bid,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/bid-bulletin-2/,Bid Bulletin,Procurement,Procurement,checked-200,Captured D-PROC-01; 34046 px tall; full-page capture failed
+https://op-proper.gov.ph/notice-of-eligibility/,Notice of Eligibility,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/certification-2/,Certification / Request for Expression of Interest,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/request-for-quotation/,Request for Quotation (RFQ),Procurement,Procurement,linked-not-checked,Duplicate topic of /request-for-quotation-rfq/
+https://op-proper.gov.ph/notice-of-awards/,Notice of Award (NOA),Procurement,Procurement,linked-not-checked,Duplicate topic of /notice-of-awards-noa/
+https://op-proper.gov.ph/notice-to-proceed/,Notice to Proceed (NTP),Procurement,Procurement,linked-not-checked,Duplicate topic of /notice-to-proceed-ntp/
+https://op-proper.gov.ph/notice-of-negotiated-procurement-nnp/,Notice for Negotiated Procurement (NNP),Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/award-notice-abstract/,Award Notice Abstract,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/notice-of-postponement/,Notice of Postponement,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/notice-of-renewal-nor/,Notice of Renewal (NOR),Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/results-of-bid-evaluation/,Results of Bid Evaluation,Procurement,Procurement,linked-not-checked,
+https://op-proper.gov.ph/invitation-bid-disposal/,Invitation to Bid – Disposal,Disposal,Disposal,linked-not-checked,
+https://op-proper.gov.ph/bid-bulletin-disposal/,Bid Bulletin – Disposal,Disposal,Disposal,linked-not-checked,
+https://op-proper.gov.ph/contact-us/,Contact Us,Contact,top bar,checked-200,Captured D-CONTACT-01; two h1 (one empty)
+https://op-proper.gov.ph/job-vacancies/,Job Vacancies,Careers,utility row,checked-200,Captured D-CAREERS-01; 4088 px tall; dated PDF postings
+https://op-proper.gov.ph/page/2/,Home page 2,Home,Home,linked-not-checked,Pagination
+https://op-proper.gov.ph/notice-to-proceed-ntp/,Notice to Proceed (NTP) and Contract,Home feed,Home,linked-not-checked,Post detail; duplicates nav category
+https://op-proper.gov.ph/award-notice-abstract-purchase-order-and-bac-resolution-for-award/,Award Notice Abstract Purchase Order and BAC Resolution,Home feed,Home,linked-not-checked,Post detail
+https://op-proper.gov.ph/request-for-quotation-rfq/,Request for Quotation (RFQ)/Request for Proposal (RFP),Home feed,Home,linked-not-checked,Post detail; duplicates nav category
+https://op-proper.gov.ph/invitation-to-bid/,Invitation to Bid,Home feed,Home,linked-not-checked,Post detail; separate from /op-proper/
+https://op-proper.gov.ph/notice-of-awards-noa/,Notice of Award (NOA),Home feed,Home,linked-not-checked,Post detail; duplicates nav category
+https://op-proper.gov.ph/career-opportunities-in-the-office-of-the-president/,Career Opportunities in the Office of the President,Home feed,Home,linked-not-checked,
+https://op-proper.gov.ph/wp-content/uploads/2021/01/Peoples-FOI-Manual-v1.pdf,People’s FOI Manual (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2016/11/Standard-FOI-Request-Form.pdf,Annex A Standard FOI Request Form (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2021/01/Peoples-FOI-Manual-Annex-B.pdf,Annex B List of Exceptions to FOI (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2021/01/Peoples-FOI-Manual-Annex-C.pdf,Annex C Requestable Documents (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2021/01/Peoples-FOI-Manual-Annex-D.pdf,Annex D FOI Request Flow Chart (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2026/07/One-Page-FOI-Manual-English-version.jpg,FOI Program / Procedure (JPEG),FOI,FOI shelf,linked-not-checked,Image
+https://op-proper.gov.ph/wp-content/uploads/2026/07/One-Page-FOI-Manual-Tagalog-version-1.jpg,FOI Program / Procedure Filipino (JPEG),FOI,FOI shelf,linked-not-checked,Image
+https://op-proper.gov.ph/wp-content/uploads/2026/10/Memorandum-Circular-No.-15-s-2023.pdf,Memorandum Circular No. 15 s. 2023 (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2016/11/Exceptions-to-Right-of-Access-to-Information.pdf,Exceptions to RTI (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://op-proper.gov.ph/wp-content/uploads/2016/11/Schedule-of-Fees-FOI-Manual-Section-13.2.pdf,Schedule of Fees (PDF),FOI,FOI shelf,linked-not-checked,PDF
+https://www.officialgazette.gov.ph/section/laws/executive-issuances/memorandum-circulars/,Memorandum Circulars | Official Gazette,Issuances,Official Gazette,checked-200,Captured D-GAZETTE-01
+https://www.officialgazette.gov.ph/2026/11/23/memorandum-circular-no-141-s-2026/,Memorandum Circular No. 141 s. 2026 | Official Gazette,Issuances,Official Gazette,checked-200,Captured D-GAZETTE-02
+http://www.gov.ph/,GOVPH,GOVPH,top bar,external,http link
+https://pco.gov.ph/news-releases/,PCO News Releases,News,News,external,
+https://www.foi.gov.ph/,FOI portal,FOI,sidebar,external,
+https://gad.op.gov.ph/,OP GAD Corner,Utility,sidebar,external,
+https://www.anticorruptionday.org/,Anti-corruption day mark,Utility,sidebar,external,
