@@ -35,9 +35,14 @@ const paperMono = localFont({
   display: "swap",
 });
 
-const allo = localFont({
-  src: "../assets/fonts/allo/AlloVariable.woff2",
-  variable: "--font-op-controls",
+// Interface voice: Inter. The four-face OP direction is Redaction (display),
+// Cormorant Garamond (reading), Inter (interface) and Paper Mono (references).
+const inter = localFont({
+  src: [
+    { path: "../assets/fonts/inter/InterVariable.woff2", weight: "100 900", style: "normal" },
+    { path: "../assets/fonts/inter/InterVariable-Italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-op-interface",
   display: "swap",
 });
 
@@ -49,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${redaction.variable} ${cormorant.variable} ${paperMono.variable} ${allo.variable}`}>
+    <html lang="en" className={`${redaction.variable} ${cormorant.variable} ${paperMono.variable} ${inter.variable}`}>
       <body>
         <OpShell>{children}</OpShell>
         <AgentationWrapper />
