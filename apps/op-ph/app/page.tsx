@@ -165,13 +165,7 @@ export default function FrontDoorPage() {
 
       <section className="px-6 py-16 sm:px-10 lg:px-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--op-line)] pb-5">
-            <h2 data-op-display className="op-display-section">
-              What this site does.
-            </h2>
-          </div>
-
-          <div className="mt-10">
+          <div className="mt-2">
             <div className="flex max-w-[820px] flex-col gap-12">
               {SECTIONS.map((step) => (
                 <div
