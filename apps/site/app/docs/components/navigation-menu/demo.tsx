@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,50 +13,164 @@ import {
   NavigationMenuTrigger,
   NavigationMenuViewport,
 } from "@/components/ui/navigation-menu";
+import { useIcons } from "@/lib/icon-context";
 
-const LINKS = {
-  office: [
-    { label: "Mandate and functions", href: "/docs/introduction" },
-    { label: "Design philosophy", href: "/docs/introduction/design-philosophy" },
-    { label: "How it works", href: "/docs/introduction/how-it-works" },
-  ],
-  components: [
-    { label: "Alert", href: "/docs/components/alert" },
-    { label: "Button", href: "/docs/components/button" },
-    { label: "Dialog", href: "/docs/components/dialog" },
-  ],
-} as const;
+const INTRODUCTIONS: { title: string; href: string; description: string }[] = [
+  {
+    title: "Introduction",
+    href: "/docs/introduction",
+    description: "Reusable components built on PH-INT tokens and primitives.",
+  },
+  {
+    title: "Design philosophy",
+    href: "/docs/introduction/design-philosophy",
+    description: "Copy-in first: install, compose, own the code.",
+  },
+  {
+    title: "How it works",
+    href: "/docs/introduction/how-it-works",
+    description: "Registry, tokens and themes, end to end.",
+  },
+];
+
+const COMPONENTS: { title: string; href: string; description: string }[] = [
+  {
+    title: "Alert",
+    href: "/docs/components/alert",
+    description: "A callout that interrupts the flow with important content.",
+  },
+  {
+    title: "Button",
+    href: "/docs/components/button",
+    description: "Actions in every weight, from primary to ghost.",
+  },
+  {
+    title: "Dialog",
+    href: "/docs/components/dialog",
+    description: "A modal surface for decisions that need a response.",
+  },
+  {
+    title: "Navigation Menu",
+    href: "/docs/components/navigation-menu",
+    description: "Grouped links in one shared viewport, no switching flicker.",
+  },
+  {
+    title: "Progress",
+    href: "/docs/components/progress",
+    description: "Completion of a task, as a bar or a number.",
+  },
+  {
+    title: "Tabs",
+    href: "/docs/components/tabs",
+    description: "Layered sections shown one at a time.",
+  },
+];
+
+function ListItem({
+  title,
+  href,
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"li"> & {
+  title: string;
+  href: string;
+  children: ReactNode;
+}) {
+  return (
+    <li {...props}>
+      <NavigationMenuLink
+        render={
+          <Link href={href}>
+            <span className="flex flex-col gap-1 text-sm">
+              <span className="leading-none font-medium">{title}</span>
+              <span className="line-clamp-2 text-muted-foreground">
+                {children}
+              </span>
+            </span>
+          </Link>
+        }
+      />
+    </li>
+  );
+}
 
 export function NavigationMenuDemo() {
+  const icons = useIcons();
+  const AlertIcon = icons["circle-alert"];
+  const DashedIcon = icons["clock"];
+  const CheckIcon = icons["check"];
+
   return (
     <NavigationMenu aria-label="Example sections">
       <NavigationMenuList>
-        <NavigationMenuItem value="office">
-          <NavigationMenuTrigger>The office</NavigationMenuTrigger>
+        <NavigationMenuItem value="getting-started">
+          <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-72">
-              {LINKS.office.map((link) => (
-                <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
-                  {link.label}
-                </NavigationMenuLink>
-              ))}
+            <NavigationMenuPanel className="w-96">
+              <ul className="flex flex-col gap-1">
+                {INTRODUCTIONS.map((item) => (
+                  <ListItem key={item.href} title={item.title} href={item.href}>
+                    {item.description}
+                  </ListItem>
+                ))}
+              </ul>
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
+
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-72">
-              {LINKS.components.map((link) => (
-                <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
-                  {link.label}
-                </NavigationMenuLink>
-              ))}
+            <NavigationMenuPanel className="w-[560px]">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
+                {COMPONENTS.map((component) => (
+                  <ListItem
+                    key={component.title}
+                    title={component.title}
+                    href={component.href}
+                  >
+                    {component.description}
+                  </ListItem>
+                ))}
+              </ul>
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
+
+        <NavigationMenuItem value="with-icon">
+          <NavigationMenuTrigger>With icon</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <NavigationMenuPanel className="w-56">
+              <ul className="flex flex-col gap-1">
+                {[
+                  { label: "Backlog", Icon: AlertIcon },
+                  { label: "To do", Icon: DashedIcon },
+                  { label: "Done", Icon: CheckIcon },
+                ].map(({ label, Icon }) => (
+                  <li key={label}>
+                    <NavigationMenuLink
+                      render={
+                        <Link
+                          href="/docs/components/navigation-menu"
+                          className="flex items-center gap-2"
+                        >
+                          <Icon aria-hidden size={16} strokeWidth={2} />
+                          {label}
+                        </Link>
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            </NavigationMenuPanel>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+
         <NavigationMenuItem value="docs">
-          <NavigationMenuTrigger render={<Link href="/docs" />}>Docs</NavigationMenuTrigger>
+          <NavigationMenuLink
+            className="text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            render={<Link href="/docs">Docs</Link>}
+          />
         </NavigationMenuItem>
       </NavigationMenuList>
       <NavigationMenuViewport />
@@ -65,12 +180,12 @@ export function NavigationMenuDemo() {
 
 const FRAMED = {
   library: [
-    { heading: "Reading", links: LINKS.office },
-    { heading: "Reference", links: LINKS.components },
+    { heading: "Reading", links: INTRODUCTIONS },
+    { heading: "Reference", links: COMPONENTS.slice(0, 3) },
   ],
   standards: [
-    { heading: "Foundations", links: LINKS.office },
-    { heading: "Patterns", links: LINKS.components },
+    { heading: "Foundations", links: INTRODUCTIONS },
+    { heading: "Patterns", links: COMPONENTS.slice(3) },
   ],
 } as const;
 
@@ -95,7 +210,7 @@ export function NavigationMenuFramedDemo() {
                     </p>
                     {group.links.map((link) => (
                       <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
-                        {link.label}
+                        {link.title}
                       </NavigationMenuLink>
                     ))}
                   </NavigationMenuGroup>
@@ -125,9 +240,9 @@ export function NavigationMenuGroupsDemo() {
                 <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
                   Actions
                 </p>
-                {LINKS.components.map((link) => (
+                {COMPONENTS.slice(0, 3).map((link) => (
                   <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
-                    {link.label}
+                    {link.title}
                   </NavigationMenuLink>
                 ))}
               </div>
@@ -135,9 +250,9 @@ export function NavigationMenuGroupsDemo() {
                 <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
                   Foundation
                 </p>
-                {LINKS.office.map((link) => (
+                {INTRODUCTIONS.map((link) => (
                   <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
-                    {link.label}
+                    {link.title}
                   </NavigationMenuLink>
                 ))}
               </div>

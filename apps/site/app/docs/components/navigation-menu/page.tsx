@@ -18,12 +18,24 @@ export default function NavigationMenuPage() {
       <ComponentSpecimen
         code={`<NavigationMenu>
   <NavigationMenuList>
-    <NavigationMenuItem value="office">
-      <NavigationMenuTrigger>The office</NavigationMenuTrigger>
+    <NavigationMenuItem value="components">
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuPanel className="grid grid-cols-2 gap-8">
-          <div>...links...</div>
-          <div>...links...</div>
+        <NavigationMenuPanel className="grid w-[520px] grid-cols-2 gap-8">
+          <div className="flex flex-col gap-3">
+            <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              Actions
+            </p>
+            <NavigationMenuLink href="/docs/components/alert">Alert</NavigationMenuLink>
+            <NavigationMenuLink href="/docs/components/button">Button</NavigationMenuLink>
+            <NavigationMenuLink href="/docs/components/dialog">Dialog</NavigationMenuLink>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              Foundation
+            </p>
+            <NavigationMenuLink href="/docs/introduction">Introduction</NavigationMenuLink>
+          </div>
         </NavigationMenuPanel>
       </NavigationMenuContent>
     </NavigationMenuItem>
@@ -37,7 +49,11 @@ export default function NavigationMenuPage() {
         All contents share one <code>NavigationMenuViewport</code>. Moving between
         triggers swaps content inside the existing surface rather than
         unmounting it, so the panel never flashes an empty frame. Use the
-        shape preference to square or round the panel.
+        shape preference to square or round the panel. Three shapes cover most
+        menus: a single described column, a two-column described grid, and a
+        short icon list — plus a plain <code>NavigationMenuLink</code> item with
+        no popup at all. Icons come from <code>useIcons()</code> (Keyline),
+        never inline SVG.
       </p>
 
       <h2 id="framed">Framed variant</h2>
@@ -50,9 +66,22 @@ export default function NavigationMenuPage() {
         <code>gap-2.5</code>) so the nesting reads as one system.
       </p>
       <ComponentSpecimen
-        code={`<NavigationMenuPanel variant="framed" className="grid gap-2.5">
-  <NavigationMenuGroup>...links...</NavigationMenuGroup>
-  <NavigationMenuGroup>...links...</NavigationMenuGroup>
+        code={`<NavigationMenuPanel
+  variant="framed"
+  className="grid w-[520px] grid-cols-2 gap-2.5"
+>
+  <NavigationMenuGroup className="flex flex-col gap-3">
+    <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
+      Reading
+    </p>
+    <NavigationMenuLink href="/docs/introduction">Introduction</NavigationMenuLink>
+  </NavigationMenuGroup>
+  <NavigationMenuGroup className="flex flex-col gap-3">
+    <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
+      Reference
+    </p>
+    <NavigationMenuLink href="/docs/components/alert">Alert</NavigationMenuLink>
+  </NavigationMenuGroup>
 </NavigationMenuPanel>`}
       >
         <NavigationMenuFramedDemo />
