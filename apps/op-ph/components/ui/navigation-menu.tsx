@@ -177,10 +177,13 @@ function NavigationMenuPanel({
 function NavigationMenuGroup({
   className,
   children,
+  style,
   ...props
 }: HTMLAttributes<HTMLDivElement> & { children: ReactNode }) {
+  const shape = usePopupShape();
   return (
     <div
+      style={{ borderRadius: Math.max(1, shape.bgRadius - 2), ...style }}
       className={cn("border border-border bg-popover p-5", className)}
       {...props}
     >
