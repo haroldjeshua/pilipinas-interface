@@ -45,6 +45,8 @@ A component is not done when it renders on your machine. It is done when a clean
 
 **Core (always installed automatically when a component needs it)**; `@pilipinas/core`: shared lib and hooks every component imports (`utils`, springs, shape-context, size-context, icon-context with Keyline stroke defaults, `fluid-provider`, elevation layer, popup chrome, surface classes, the type scale). It is not useful on its own; it is what keeps installs offline after fetch.
 
+**Base (install once per project)**; `@pilipinas/base-css`: CSS only, no files. Merges the shared base layer into your stylesheet: accent-tinted `::selection` (light and dark) and one global `:focus-visible` outline. Without it, consumers ship the browser's default blue selection.
+
 **Components (copy-in source, one install each):**
 
 - `@pilipinas/button`; variants primary/brand/secondary/outline/tertiary/ghost/link/destructive, sizes, loading, icon slots. `brand` fills from the scope accent pair (`--system-accent`/`-ink`, else `--fluid-accent`/`-ink`). `tertiary` stays as a compatibility alias.
@@ -65,6 +67,8 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/segmented-control`; mutually exclusive choices as one strip, radiogroup arrows with roving tabindex, travelling selected fill.
 - `@pilipinas/accordion`; FAQ-style disclosure; spring chevron.
 - `@pilipinas/badge`; 18 colors solid/dot/ghost, optional tinted leading icon; status columns.
+- `@pilipinas/provenance-note`; fixed label marking content as a summary, illustration or sample, with its source attached. Use it wherever a summary of an official document appears. Never write a free-form disclaimer instead.
+- `@pilipinas/document-meta`; a document identity block (type, number, date, office, source) as definition rows from a fields array. Pass only fields the source publishes.
 - `@pilipinas/alert`; lightweight, non-dismissible inline callout. Use Banner for page-level advisories.
 - `@pilipinas/empty-state`; standalone empty condition with a reason and one next action. Table and Combobox keep their own scoped empty rows.
 - `@pilipinas/pagination`; page navigation with ellipsis collapse, landmark naming and disabled edges.
@@ -84,7 +88,8 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
-**There is no `@pilipinas/command-menu` registry item.** Command Menu is documented as a composed example; do not install it as a registry item.
+- `@pilipinas/navigation-menu`; a horizontal menu with grouped content in one shared viewport, built on Base UI NavigationMenu. Mount one `NavigationMenuViewport` for all items so switching triggers never flickers. Use it for grouped navigation, not flat nav bars.
+- `@pilipinas/command-menu`; an app-wide palette over your own item data, with fluid highlight and a Dialog shell (`CommandMenuDialog`, built-in `mod+k` shortcut). Mount one instance at the root. It pulls in `dialog`, `tabs` and `scroll-area`. Do not mount a second palette or bind a second combo.
 
 **Patterns:**
 

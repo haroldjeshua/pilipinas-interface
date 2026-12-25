@@ -114,6 +114,31 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 <Badge color="gray" variant="ghost">Archived</Badge>`,
     brief: brief("badge"),
   },
+  "document-meta": {
+    title: "Document Meta",
+    install: install("document-meta"),
+    code: `<DocumentMeta
+  title="Provenance"
+  fields={[
+    ["Type", "Memorandum Circular"],
+    ["Number", "141"],
+    ["Signed", "23 November 2026"],
+    ["Office", "Office of the President"],
+    ["Source", "Official Gazette"],
+  ]}
+/>`,
+    brief: brief("document-meta"),
+  },
+  "provenance-note": {
+    title: "Provenance Note",
+    install: install("provenance-note"),
+    code: `<ProvenanceNote
+  kind="summary"
+  sourceLabel="Official Gazette"
+  sourceHref="https://www.officialgazette.gov.ph/"
+/>`,
+    brief: brief("provenance-note"),
+  },
   banner: {
     title: "Banner",
     install: install("banner"),
@@ -190,6 +215,7 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   },
   "command-menu": {
     title: "Command Menu",
+    install: install("command-menu"),
     code: `<CommandMenuDialog open={open} onOpenChange={setOpen} shortcut="mod+k">
   <CommandMenu items={items} onSelect={(item) => router.push(item.value)}>
     <CommandMenuInput />
@@ -199,6 +225,44 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   </CommandMenu>
 </CommandMenuDialog>`,
     brief: brief("command-menu"),
+  },
+  "navigation-menu": {
+    title: "Navigation Menu",
+    install: install("navigation-menu"),
+    code: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem value="getting-started">
+      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuPanel className="w-96 p-2">
+          <ul className="flex flex-col gap-0.5">
+            <li>
+              <NavigationMenuLink
+                className="hover:no-underline"
+                render={
+                  <Link
+                    href="/docs/introduction"
+                    className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150"
+                  >
+                    <span className="leading-none font-medium">Introduction</span>
+                    <span className="line-clamp-2 leading-snug text-muted-foreground">
+                      Reusable components built on PH-INT tokens and primitives.
+                    </span>
+                  </Link>
+                }
+              />
+            </li>
+          </ul>
+        </NavigationMenuPanel>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem value="docs">
+      <NavigationMenuLink render={<Link href="/docs">Docs</Link>} />
+    </NavigationMenuItem>
+  </NavigationMenuList>
+  <NavigationMenuViewport />
+</NavigationMenu>`,
+    brief: brief("navigation-menu"),
   },
   "not-found": {
     title: "Not Found",

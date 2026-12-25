@@ -67,9 +67,15 @@ export default function InstallationPage() {
               </p>
               <InstallCommand command={REGISTER} />
             </Step>
-            <Step n={2} title="Add one component">
-              <p>Start with the block your screen actually needs.</p>
+            <Step n={2} title="Add one component, plus the base layer">
+              <p>
+                Start with the block your screen actually needs. Add{" "}
+                <code>@pilipinas/base-css</code> once per project: it merges the
+                shared selection tint and focus outline into your stylesheet.
+                Components assume it; without it you ship the browser defaults.
+              </p>
               <InstallCommand command={ADD} />
+              <InstallCommand command="npx shadcn@latest add @pilipinas/base-css" />
             </Step>
             <Step n={3} title="Verify the whole project">
               <p>
@@ -148,6 +154,7 @@ export function SubmitApplication() {
         <li>Editable source at <code>components/ui/&lt;item&gt;.tsx</code>.</li>
         <li>Shared runtime in <code>lib/</code> and <code>hooks/</code>, installed automatically as <code>@pilipinas/core</code> when an item needs it.</li>
         <li>Keyframes and token additions written into your stylesheet. Your existing token scale is left alone.</li>
+        <li>The shared base layer (<code>@pilipinas/base-css</code>): selection tint and the global focus outline, merged into your stylesheet on install.</li>
         <li>Dependencies declared per item, so the copy compiles in a fresh project with nothing fetched at runtime.</li>
       </ul>
 
