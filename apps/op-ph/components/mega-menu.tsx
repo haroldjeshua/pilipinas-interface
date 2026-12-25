@@ -270,58 +270,70 @@ export function MegaMenu() {
         );
       })}
 
+      {/* One persistent panel. Switching sections crossfades the content
+          inside the same surface, so the container never unmounts and
+          flickers between triggers. */}
       <AnimatePresence>
         {open ? (
-          <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[min(680px,92vw)] -translate-x-1/2 pt-2">
           <motion.div
-            key={open.label}
+            key="mega-menu-panel"
             initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
             transition={spring.moderate}
             style={{ transformOrigin: "center top" }}
-            className="pointer-events-auto w-full rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)]"
+            className="pointer-events-none absolute left-1/2 top-full z-50 w-[min(680px,92vw)] -translate-x-1/2 pt-2"
           >
-              <div className="flex gap-12">
-                <div className="flex w-52 shrink-0 flex-col gap-4">
-                  <p data-op-display className="text-3xl leading-tight">
-                    {open.label}
-                  </p>
-                  <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
-                    {open.intro}
-                  </p>
-                  <Link
-                    href={open.href}
-                    onClick={() => close()}
-                    className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                  >
-                    Open section →
-                  </Link>
-                </div>
-                <div className="flex flex-1 gap-12">
-                  {open.columns.map((column) => (
-                    <div key={column.heading} className="flex flex-col gap-2">
-                      <p
-                        data-op-mono
-                        className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
-                      >
-                        {column.heading.toUpperCase()}
-                      </p>
-                      <div className="flex flex-col">
-                        {column.links.map((link) => (
-                          <MenuHref
-                            key={link.label + link.href}
-                            link={link}
-                            onNavigate={() => close()}
-                          />
-                        ))}
+            <div className="pointer-events-auto w-full rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)]">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={open.label}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, position: "absolute", inset: "28px" }}
+                  transition={{ duration: reduceMotion ? 0.08 : 0.16, ease: "easeOut" }}
+                  className="relative flex gap-12"
+                >
+                  <div className="flex w-52 shrink-0 flex-col gap-4">
+                    <p data-op-display className="text-3xl leading-tight">
+                      {open.label}
+                    </p>
+                    <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
+                      {open.intro}
+                    </p>
+                    <Link
+                      href={open.href}
+                      onClick={() => close()}
+                      className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                    >
+                      Open section →
+                    </Link>
+                  </div>
+                  <div className="flex flex-1 gap-12">
+                    {open.columns.map((column) => (
+                      <div key={column.heading} className="flex flex-col gap-2">
+                        <p
+                          data-op-mono
+                          className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
+                        >
+                          {column.heading.toUpperCase()}
+                        </p>
+                        <div className="flex flex-col">
+                          {column.links.map((link) => (
+                            <MenuHref
+                              key={link.label + link.href}
+                              link={link}
+                              onNavigate={() => close()}
+                            />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </motion.div>
-          </div>
         ) : null}
       </AnimatePresence>
     </nav>
