@@ -88,6 +88,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/on-this-page`; right-rail contents list, scanned or explicit items.
 - `@pilipinas/code-block`; code output surface; composes button/tooltip/scroll-area; token highlighting.
 
+- `@pilipinas/navigation-menu`; a horizontal menu with grouped content in one shared viewport, built on Base UI NavigationMenu. Mount one `NavigationMenuViewport` for all items so switching triggers never flickers. Use it for grouped navigation, not flat nav bars.
 - `@pilipinas/command-menu`; an app-wide palette over your own item data, with fluid highlight and a Dialog shell (`CommandMenuDialog`, built-in `mod+k` shortcut). Mount one instance at the root. It pulls in `dialog`, `tabs` and `scroll-area`. Do not mount a second palette or bind a second combo.
 
 **Patterns:**

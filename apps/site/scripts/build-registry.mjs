@@ -61,7 +61,7 @@ const UI_ITEMS = [
   "location-selector", "accordion", "badge", "banner",
   "checkbox", "radio-group", "switch", "slider", "file-upload", "calendar", "date-picker", "stepper", "status-tracker",
   "card", "table", "breadcrumb", "alert", "avatar", "empty-state", "pagination", "sheet",
-  "provenance-note", "document-meta", "command-menu",
+  "provenance-note", "document-meta", "command-menu", "navigation-menu",
   "government-id-input",
   "ph-gov-theme",
 ];
@@ -215,6 +215,19 @@ const ITEMS = [
     registryDependencies: [self("core"), self("dialog"), self("scroll-area"), self("tabs")],
     files: [
       { path: "registry/default/ui/command-menu.tsx", content: src("components/ui/command-menu.tsx"), type: "registry:ui", target: "components/ui/command-menu.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "navigation-menu",
+    title: "Navigation Menu",
+    description:
+      "A horizontal navigation menu with grouped content in one shared viewport. Built on Base UI NavigationMenu with hover intent, flicker-free switching, Keyline chevrons and shared springs.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/navigation-menu.tsx", content: src("components/ui/navigation-menu.tsx"), type: "registry:ui", target: "components/ui/navigation-menu.tsx" },
     ],
     categories: ["components"],
   },

@@ -136,6 +136,22 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "description": "A horizontal navigation menu with grouped content in one shared viewport. Built on Base UI NavigationMenu with hover intent, flicker-free switching, Keyline chevrons and shared springs.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "scroll-area",
       "title": "Scroll Area",
       "description": "Scroll container with overlay scrollbars and a spring-paged thumb, touch-primary aware via useTouchPrimary. Ships the scroll-fade edge utilities and Firefox-thin scrollbar CSS.",

@@ -75,6 +75,18 @@ export const COMPONENT_CONTRACTS: Readonly<Record<string, ComponentContract>> = 
     accessibility: ["keep a text label; color and icon are never the only signal", "the leading icon is decorative", "no button or link semantics"],
     note: "Gray uses the theme's neutral fill and muted text instead of a hue.",
   },
+  "navigation-menu": {
+    slug: "navigation-menu",
+    title: "Navigation Menu",
+    responsibility: "A horizontal menu with grouped content in one shared viewport. Base UI owns hover intent, switching, collision and keyboard movement; this layer owns shape, chevrons and springs.",
+    variants: ["single-column content", "multi-column panel"],
+    sizes: ["content width set by the consumer"],
+    states: ["closed", "open", "switching between triggers", "keyboard highlight", "closing while the spring finishes"],
+    composition: ["NavigationMenu root", "NavigationMenuList and Item", "NavigationMenuTrigger", "NavigationMenuContent and Panel", "one NavigationMenuViewport", "NavigationMenuLink"],
+    consumerMayOverride: ["item values and content", "panel layout and width", "delay and closeDelay"],
+    controlled: ["single shared viewport, so switching never unmounts the surface", "hover intent and outside/Escape dismissal", "Keyline chevron rotation"],
+    accessibility: ["visible focus on triggers", "arrow-key navigation through triggers", "reduced motion keeps the fade and drops travel"],
+  },
   "provenance-note": {
     slug: "provenance-note",
     title: "Provenance Note",
