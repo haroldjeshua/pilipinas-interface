@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   NavigationMenu,
   NavigationMenuContent,
+  NavigationMenuGroup,
   NavigationMenuItem,
   NavigationMenuList,
   NavigationMenuPanel,
@@ -220,9 +221,11 @@ export function MegaMenu() {
           <NavigationMenuItem key={item.label} value={item.label}>
             <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <NavigationMenuPanel variant="framed" className="w-[720px]">
-                <div className="flex gap-2.5">
-                  <div className="flex w-52 shrink-0 flex-col gap-4 border border-border bg-popover p-5">
+              <NavigationMenuPanel
+                variant="framed"
+                className="grid w-[720px] grid-cols-[1.4fr_1fr_1fr] gap-2.5"
+              >
+                  <NavigationMenuGroup className="flex flex-col gap-4">
                     <p data-op-display className="text-3xl leading-tight">
                       {item.label}
                     </p>
@@ -235,10 +238,9 @@ export function MegaMenu() {
                     >
                       Open section →
                     </Link>
-                  </div>
-                  <div className="flex flex-1 gap-2.5">
+                  </NavigationMenuGroup>
                     {item.columns.map((column) => (
-                      <div key={column.heading} className="flex flex-1 flex-col gap-2 border border-border bg-popover p-5">
+                      <NavigationMenuGroup key={column.heading} className="flex flex-col gap-2">
                         <p
                           data-op-mono
                           className="text-[10px] tracking-[0.08em] text-[var(--op-oxide)]"
@@ -253,10 +255,8 @@ export function MegaMenu() {
                             />
                           ))}
                         </div>
-                      </div>
+                      </NavigationMenuGroup>
                     ))}
-                  </div>
-                </div>
               </NavigationMenuPanel>
             </NavigationMenuContent>
           </NavigationMenuItem>
