@@ -28,6 +28,11 @@ pages.
 
 ### Added
 
+- `DESIGN.md` design authority and `SKILLS.md` skill manifest, with official
+  skills (`skills/design-review`, `skills/documentation-authoring`) and an
+  agent-project template (`templates/agent-project/`, including an OP-PH
+  example). Drift guard now validates the agent docs, skill frontmatter and
+  skills-page metadata.
 - Introduction section in the docs sidebar (`/docs/introduction`), four pages
   ahead of Foundations: Overview, Why It Exists, How It Works, and Design
   Philosophy, with Pele-rendered diagrams, a live components canvas, and an
