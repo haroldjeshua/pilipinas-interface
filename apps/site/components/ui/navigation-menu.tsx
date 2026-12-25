@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  forwardRef,
-  useEffect,
-  useState,
-  type HTMLAttributes,
-  type ReactNode,
-} from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -106,27 +100,13 @@ NavigationMenuLink.displayName = "NavigationMenuLink";
 const NavigationMenuContent = forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Content>
->(({ className, children, ...props }, ref) => {
-  const reduceMotion = useReducedMotion();
-  return (
-    <NavigationMenuPrimitive.Content
-      ref={ref}
-      className={cn("w-full outline-none", className)}
-      {...props}
-    >
-      {/* Each content mounts fresh on switch, so this enter is the switch
-          easing: a short rise under the shared spring while the viewport
-          springs to the new size. */}
-      <motion.div
-        initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={spring.moderate}
-      >
-        {children}
-      </motion.div>
-    </NavigationMenuPrimitive.Content>
-  );
-});
+>(({ className, ...props }, ref) => (
+  <NavigationMenuPrimitive.Content
+    ref={ref}
+    className={cn("w-full outline-none", className)}
+    {...props}
+  />
+));
 NavigationMenuContent.displayName = "NavigationMenuContent";
 
 /**
@@ -141,30 +121,6 @@ const NavigationMenuViewport = forwardRef<
   const reduceMotion = useReducedMotion();
   const shape = usePopupShape();
   const popupRadius = shape.bgRadius + 4;
-  const [viewportNode, setViewportNode] = useState<HTMLDivElement | null>(
-    null
-  );
-  const [contentSize, setContentSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
-
-  // Measure the active content (scroll size, so the measurement stays honest
-  // while the wrapper is mid-resize) and spring the surface between sizes when
-  // the open item changes, instead of jumping. Reduced motion keeps auto size.
-  useEffect(() => {
-    if (!viewportNode || reduceMotion) return;
-    const measure = () =>
-      setContentSize({
-        width: viewportNode.scrollWidth,
-        height: viewportNode.scrollHeight,
-      });
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(viewportNode);
-    return () => observer.disconnect();
-  }, [viewportNode, reduceMotion]);
-
   return (
     <NavigationMenuPrimitive.Portal {...props}>
       <NavigationMenuPrimitive.Positioner
@@ -174,24 +130,12 @@ const NavigationMenuViewport = forwardRef<
       >
         <motion.div
           initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            ...(contentSize && !reduceMotion ? contentSize : null),
-          }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={spring.moderate}
           style={{ transformOrigin: "center top", borderRadius: popupRadius }}
           className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)]"
         >
-          <NavigationMenuPrimitive.Viewport
-            ref={(node) => {
-              setViewportNode(node);
-              if (typeof ref === "function") ref(node);
-              else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
-            }}
-            className="relative"
-          >
+          <NavigationMenuPrimitive.Viewport ref={ref} className="relative">
             {children}
           </NavigationMenuPrimitive.Viewport>
         </motion.div>
