@@ -238,10 +238,11 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
           <ul className="flex flex-col gap-0.5">
             <li>
               <NavigationMenuLink
+                className="hover:no-underline"
                 render={
                   <Link
                     href="/docs/introduction"
-                    className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150 hover:bg-[var(--surface-1)] hover:no-underline"
+                    className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150 hover:bg-[var(--surface-1)]"
                   >
                     <span className="leading-none font-medium">Introduction</span>
                     <span className="line-clamp-2 leading-snug text-muted-foreground">
