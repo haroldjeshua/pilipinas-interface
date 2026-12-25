@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { useRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { useFluidHover } from "@/hooks/use-fluid-hover";
+import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -70,20 +72,22 @@ function ListItem({
   title,
   href,
   children,
+  ref,
   ...props
 }: ComponentPropsWithoutRef<"li"> & {
   title: string;
   href: string;
   children: ReactNode;
+  ref?: (el: HTMLElement | null) => void;
 }) {
   return (
-    <li {...props}>
+    <li ref={ref} {...props}>
       <NavigationMenuLink
         className="hover:no-underline"
         render={
           <Link
             href={href}
-            className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150 hover:bg-[var(--surface-1)]"
+            className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150"
           >
             <span className="leading-none font-medium">{title}</span>
             <span className="line-clamp-2 leading-snug text-muted-foreground">
@@ -102,6 +106,15 @@ export function NavigationMenuDemo() {
   const DashedIcon = icons["clock"];
   const CheckIcon = icons["check"];
 
+  // Fluid hover for the list rows: one gliding fill follows the pointer
+  // across rows, per the Fluid Functionalism motion rules.
+  const listRef = useRef<HTMLUListElement>(null);
+  const iconListRef = useRef<HTMLUListElement>(null);
+  const hover = useFluidHover(listRef);
+  const iconHover = useFluidHover(iconListRef);
+  const { registerItem } = hover;
+  const { registerItem: registerIconItem } = iconHover;
+
   return (
     <NavigationMenu aria-label="Example sections">
       <NavigationMenuList>
@@ -109,13 +122,19 @@ export function NavigationMenuDemo() {
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuPanel className="w-96 p-2">
-              <ul className="flex flex-col gap-0.5">
-                {INTRODUCTIONS.map((item) => (
-                  <ListItem key={item.href} title={item.title} href={item.href}>
+              <ul className="flex flex-col gap-0.5" ref={listRef}>
+                {INTRODUCTIONS.map((item, i) => (
+                  <ListItem
+                    key={item.href}
+                    ref={(el) => registerItem(i, el)}
+                    title={item.title}
+                    href={item.href}
+                  >
                     {item.description}
                   </ListItem>
                 ))}
               </ul>
+              <FluidHoverHighlight hover={hover} className="rounded-lg" />
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -143,19 +162,19 @@ export function NavigationMenuDemo() {
           <NavigationMenuTrigger>With icon</NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuPanel className="w-56 p-2">
-              <ul className="flex flex-col gap-0.5">
+              <ul className="flex flex-col gap-0.5" ref={iconListRef}>
                 {[
                   { label: "Backlog", Icon: AlertIcon },
                   { label: "To do", Icon: DashedIcon },
                   { label: "Done", Icon: CheckIcon },
-                ].map(({ label, Icon }) => (
-                  <li key={label}>
+                ].map(({ label, Icon }, i) => (
+                  <li key={label} ref={(el) => registerIconItem(i, el)}>
                     <NavigationMenuLink
                       className="hover:no-underline"
                       render={
                         <Link
                           href="/docs/components/navigation-menu"
-                          className="flex items-center gap-2 rounded-lg p-3 transition-colors duration-150 hover:bg-[var(--surface-1)]"
+                          className="flex items-center gap-2 rounded-lg p-3 transition-colors duration-150"
                         >
                           <Icon aria-hidden size={16} strokeWidth={2} />
                           {label}
@@ -165,6 +184,7 @@ export function NavigationMenuDemo() {
                   </li>
                 ))}
               </ul>
+              <FluidHoverHighlight hover={iconHover} className="rounded-lg" />
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
