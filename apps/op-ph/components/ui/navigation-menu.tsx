@@ -145,14 +145,45 @@ const NavigationMenuViewport = forwardRef<
 });
 NavigationMenuViewport.displayName = "NavigationMenuViewport";
 
-/** Convenience panel for one content column inside NavigationMenuContent. */
+/**
+ * Convenience panel for one content column inside NavigationMenuContent.
+ * variant="framed" recesses the panel one surface step and insets it, so
+ * NavigationMenuGroup cards inside sit as separate bordered tiles divided
+ * by gaps over the recessed ground — the nested-borders treatment.
+ */
 function NavigationMenuPanel({
+  className,
+  children,
+  variant = "default",
+  ...props
+}: HTMLAttributes<HTMLDivElement> & {
+  children: ReactNode;
+  variant?: "default" | "framed";
+}) {
+  return (
+    <div
+      className={cn(
+        variant === "framed" ? "bg-surface-1 p-2.5" : "p-6",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** One bordered tile inside a framed panel, with its own surface and padding. */
+function NavigationMenuGroup({
   className,
   children,
   ...props
 }: HTMLAttributes<HTMLDivElement> & { children: ReactNode }) {
   return (
-    <div className={cn("p-6", className)} {...props}>
+    <div
+      className={cn("border border-border bg-popover p-5", className)}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -167,4 +198,5 @@ export {
   NavigationMenuLink,
   NavigationMenuViewport,
   NavigationMenuPanel,
+  NavigationMenuGroup,
 };

@@ -30,7 +30,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   },
   "navigation-menu": {
     usage: "A horizontal menu whose items open grouped content in one shared viewport.",
-    do: "Mount one NavigationMenuViewport for all items, and keep each panel to two or three clear link groups.",
+    do: "Mount one NavigationMenuViewport for all items, and keep each panel to two or three clear link groups. For distinct groups, use variant=\"framed\" with NavigationMenuGroup tiles and one gap step between them.",
     dont: "Use it for a single-level nav with no content, or mount a separate popup for every trigger.",
   },
   "provenance-note": {
