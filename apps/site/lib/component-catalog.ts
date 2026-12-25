@@ -226,6 +226,22 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </CommandMenuDialog>`,
     brief: brief("command-menu"),
   },
+  "navigation-menu": {
+    title: "Navigation Menu",
+    install: install("navigation-menu"),
+    code: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem value="office">
+      <NavigationMenuTrigger>The office</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuPanel>...</NavigationMenuPanel>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+  <NavigationMenuViewport />
+</NavigationMenu>`,
+    brief: brief("navigation-menu"),
+  },
   "not-found": {
     title: "Not Found",
     code: `<main className="flex min-h-svh items-center justify-center">

@@ -1,10 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { spring } from "@/lib/springs";
-import { useIcons } from "@/lib/icon-context";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuPanel,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+} from "@/components/ui/navigation-menu";
 import {
   CHARTER_URL,
   CHART_URL,
@@ -163,7 +168,7 @@ export const MEGA_MENU: readonly MegaMenuItem[] = [
   },
 ];
 
-function MenuHref({ link, onNavigate }: { link: MenuLink; onNavigate: () => void }) {
+function MenuHref({ link }: { link: MenuLink }) {
   const className =
     "flex flex-col gap-0.5 py-1.5 outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]";
   const content = (
@@ -186,131 +191,53 @@ function MenuHref({ link, onNavigate }: { link: MenuLink; onNavigate: () => void
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={onNavigate}
       className={className}
     >
       {content}
     </a>
   ) : (
-    <Link href={link.href} onClick={onNavigate} className={className}>
+    <Link href={link.href} className={className}>
       {content}
     </Link>
   );
 }
 
-
 /**
- * Desktop navigation in the shape of the original site's grouped menu.
- * Click opens one centered container panel below the header. Outside
- * click or Escape dismisses it and returns focus to the trigger.
- * Reduced motion keeps the fade and drops travel and scale.
+ * Desktop navigation on the shared NavigationMenu primitive. Base UI owns
+ * hover intent, switching between triggers without flicker, outside press,
+ * Escape and keyboard movement. This component supplies OP's grouped content.
  */
 export function MegaMenu() {
-  const icons = useIcons();
-  const ChevronDown = icons["chevron-down"];
-  const reduceMotion = useReducedMotion();
-  const [openLabel, setOpenLabel] = useState<string | null>(null);
-  const navRef = useRef<HTMLElement>(null);
-  const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  const open = MEGA_MENU.find((item) => item.label === openLabel) ?? null;
-
-  const close = useCallback((returnFocus = false) => {
-    if (returnFocus && openLabel) {
-      buttonRefs.current.get(openLabel)?.focus();
-    }
-    setOpenLabel(null);
-  }, [openLabel]);
-
-  useEffect(() => {
-    if (!openLabel) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setOpenLabel(null);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close(true);
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [openLabel, close]);
-
   return (
-    <nav
-      ref={navRef}
+    <NavigationMenu
       aria-label="OP PH sections"
-      className="relative hidden items-center gap-7 justify-self-center lg:flex"
+      delay={80}
+      closeDelay={120}
+      className="hidden justify-self-center lg:flex"
     >
-      {MEGA_MENU.map((item) => {
-        const expanded = openLabel === item.label;
-        return (
-          <button
-            key={item.label}
-            type="button"
-            ref={(node) => {
-              if (node) buttonRefs.current.set(item.label, node);
-            }}
-            aria-expanded={expanded}
-            aria-haspopup="true"
-            onClick={() => setOpenLabel(expanded ? null : item.label)}
-            className="flex items-center gap-1.5 text-[13px] text-[var(--op-graphite)] outline-none transition-colors duration-150 hover:text-[var(--op-ink)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            <span>{item.label}</span>
-            <ChevronDown
-              aria-hidden
-              strokeWidth={2}
-              className={`size-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-            />
-          </button>
-        );
-      })}
-
-      {/* One persistent panel. Switching sections crossfades the content
-          inside the same surface, so the container never unmounts and
-          flickers between triggers. */}
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            key="mega-menu-panel"
-            initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
-            transition={spring.moderate}
-            style={{ transformOrigin: "center top" }}
-            className="pointer-events-none absolute left-1/2 top-full z-50 w-[min(680px,92vw)] -translate-x-1/2 pt-2"
-          >
-            <div className="pointer-events-auto w-full rounded-xl border border-[var(--op-line)] bg-[var(--op-paper)] p-7 shadow-[var(--shadow-8)]">
-              <AnimatePresence initial={false}>
-                <motion.div
-                  key={open.label}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, position: "absolute", inset: "28px" }}
-                  transition={{ duration: reduceMotion ? 0.08 : 0.16, ease: "easeOut" }}
-                  className="relative flex gap-12"
-                >
+      <NavigationMenuList>
+        {MEGA_MENU.map((item) => (
+          <NavigationMenuItem key={item.label} value={item.label}>
+            <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuPanel className="w-[680px] p-7">
+                <div className="flex gap-12">
                   <div className="flex w-52 shrink-0 flex-col gap-4">
                     <p data-op-display className="text-3xl leading-tight">
-                      {open.label}
+                      {item.label}
                     </p>
                     <p className="font-serif text-base leading-6 text-[var(--op-graphite)]">
-                      {open.intro}
+                      {item.intro}
                     </p>
                     <Link
-                      href={open.href}
-                      onClick={() => close()}
+                      href={item.href}
                       className="w-fit text-xs underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                     >
                       Open section →
                     </Link>
                   </div>
                   <div className="flex flex-1 gap-12">
-                    {open.columns.map((column) => (
+                    {item.columns.map((column) => (
                       <div key={column.heading} className="flex flex-col gap-2">
                         <p
                           data-op-mono
@@ -323,19 +250,19 @@ export function MegaMenu() {
                             <MenuHref
                               key={link.label + link.href}
                               link={link}
-                              onNavigate={() => close()}
                             />
                           ))}
                         </div>
                       </div>
                     ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </nav>
+                </div>
+              </NavigationMenuPanel>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+      <NavigationMenuViewport />
+    </NavigationMenu>
   );
 }

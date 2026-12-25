@@ -28,6 +28,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Keep the text label, map your own status enum to a color, and add a leading icon only as reinforcement.",
     dont: "Use color or icon alone, recolor outside the fixed set, or put long sentences in a badge.",
   },
+  "navigation-menu": {
+    usage: "A horizontal menu whose items open grouped content in one shared viewport.",
+    do: "Mount one NavigationMenuViewport for all items, and keep each panel to two or three clear link groups.",
+    dont: "Use it for a single-level nav with no content, or mount a separate popup for every trigger.",
+  },
   "provenance-note": {
     usage: "A fixed label stating that nearby content is a summary, an illustration or a sample, with its source attached.",
     do: "Put it beside the content it qualifies and name the authoritative source in sourceLabel.",
