@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   NavigationMenu,
   NavigationMenuContent,
+  NavigationMenuGroup,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
@@ -55,6 +56,43 @@ export function NavigationMenuDemo() {
         </NavigationMenuItem>
         <NavigationMenuItem value="docs">
           <NavigationMenuTrigger render={<Link href="/docs" />}>Docs</NavigationMenuTrigger>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+      <NavigationMenuViewport />
+    </NavigationMenu>
+  );
+}
+
+export function NavigationMenuFramedDemo() {
+  return (
+    <NavigationMenu aria-label="Framed example">
+      <NavigationMenuList>
+        <NavigationMenuItem value="components">
+          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <NavigationMenuPanel variant="framed" className="grid w-[520px] grid-cols-[180px_1fr] gap-2.5">
+              <NavigationMenuGroup className="flex flex-col gap-3">
+                <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                  Components
+                </p>
+                {LINKS.components.map((link) => (
+                  <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
+                    {link.label}
+                  </NavigationMenuLink>
+                ))}
+              </NavigationMenuGroup>
+              <NavigationMenuGroup className="flex flex-col gap-3">
+                <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                  Foundation
+                </p>
+                {LINKS.office.map((link) => (
+                  <NavigationMenuLink key={link.href} href={link.href} render={<Link href={link.href} />}>
+                    {link.label}
+                  </NavigationMenuLink>
+                ))}
+              </NavigationMenuGroup>
+            </NavigationMenuPanel>
+          </NavigationMenuContent>
         </NavigationMenuItem>
       </NavigationMenuList>
       <NavigationMenuViewport />

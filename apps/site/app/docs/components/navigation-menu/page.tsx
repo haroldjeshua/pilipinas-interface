@@ -1,4 +1,4 @@
-import { NavigationMenuDemo, NavigationMenuGroupsDemo } from "./demo";
+import { NavigationMenuDemo, NavigationMenuFramedDemo, NavigationMenuGroupsDemo } from "./demo";
 import type { Metadata } from "next";
 import { ComponentArticle, ComponentSpecimen } from "@/components/component-article";
 
@@ -40,6 +40,24 @@ export default function NavigationMenuPage() {
         shape preference to square or round the panel.
       </p>
 
+      <h2 id="framed">Framed variant</h2>
+      <p>
+        <code>NavigationMenuPanel variant=&quot;framed&quot;</code> recesses the panel
+        one surface step and insets it; <code>NavigationMenuGroup</code> tiles sit
+        inside as separate bordered cards divided by gaps over that ground.
+        Use it when the menu carries an intro tile or several distinct groups,
+        and keep the gap at one step (
+        <code>gap-2.5</code>) so the nesting reads as one system.
+      </p>
+      <ComponentSpecimen
+        code={`<NavigationMenuPanel variant="framed" className="grid gap-2.5">
+  <NavigationMenuGroup>...links...</NavigationMenuGroup>
+  <NavigationMenuGroup>...links...</NavigationMenuGroup>
+</NavigationMenuPanel>`}
+      >
+        <NavigationMenuFramedDemo />
+      </ComponentSpecimen>
+
       <h2>Props</h2>
       <div className="not-typeset my-4 overflow-x-auto rounded-lg border border-border">
         <table className="w-full text-left text-caption">
@@ -64,7 +82,11 @@ export default function NavigationMenuPage() {
             </tr>
             <tr>
               <td className="px-3 py-2 font-mono">NavigationMenuContent / Panel</td>
-              <td className="px-3 py-2">Content for one item. Panel is a padded container you can lay out in columns.</td>
+              <td className="px-3 py-2">Content for one item. Panel is a padded container you can lay out in columns; <code>variant=&quot;framed&quot;</code> recesses and insets it for nested tiles.</td>
+            </tr>
+            <tr>
+              <td className="px-3 py-2 font-mono">NavigationMenuGroup</td>
+              <td className="px-3 py-2">One bordered tile inside a framed panel, on the popover surface.</td>
             </tr>
             <tr>
               <td className="px-3 py-2 font-mono">NavigationMenuViewport</td>
