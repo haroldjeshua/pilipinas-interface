@@ -35,7 +35,6 @@ const HOST_PACKAGES = new Set(["react", "react-dom", "next"]);
 // Docs pages intentionally outside the component catalog.
 const SITE_ONLY_DOCS = new Set(["not-found"]);
 
-// Registry items documented somewhere other than /docs/components/<name>.
 const DOCUMENTED_ELSEWHERE = new Map([
   ["core", "/docs/registry"],
   ["base-css", "/docs/foundations/installation"],
@@ -210,6 +209,69 @@ for (const item of index.items) {
 }
 
 // ---------------------------------------------------------------------------
+// 7. Agent integration docs and official skill files.
+// ---------------------------------------------------------------------------
+
+const requiredRepoFiles = [
+  "AGENTS.md",
+  "DESIGN.md",
+  "SKILLS.md",
+  "SKILL.md",
+  "templates/agent-project/README.md",
+  "templates/agent-project/AGENTS.md",
+  "templates/agent-project/DESIGN.md",
+  "templates/agent-project/SKILLS.md",
+];
+for (const rel of requiredRepoFiles) {
+  if (!existsSync(resolve(REPO, rel))) flag("agent-docs", `missing required file ${rel}`);
+}
+
+const skillManifest = readRepo("SKILLS.md");
+const manifestPaths = [...skillManifest.matchAll(/\((\.\/[^)]+\.md)\)/g)].map((m) => m[1].replace(/^\.\//, ""));
+for (const rel of manifestPaths) {
+  if (!existsSync(resolve(REPO, rel))) {
+    flag("skills", `SKILLS.md references ${rel}, but the file does not exist`);
+  }
+}
+
+function parseFrontmatter(source) {
+  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return null;
+  const fields = new Map();
+  for (const line of match[1].split(/\r?\n/)) {
+    const m = line.match(/^([a-zA-Z0-9_-]+):\s*(.+)$/);
+    if (m) fields.set(m[1], m[2].trim());
+  }
+  return fields;
+}
+
+const officialSkillFiles = ["SKILL.md", "skills/design-review/SKILL.md", "skills/documentation-authoring/SKILL.md"];
+for (const rel of officialSkillFiles) {
+  if (!existsSync(resolve(REPO, rel))) continue;
+  const fm = parseFrontmatter(readRepo(rel));
+  if (!fm) {
+    flag("skills", `${rel} is missing YAML frontmatter`);
+    continue;
+  }
+  for (const key of ["name", "description"]) {
+    if (!fm.get(key)) flag("skills", `${rel} frontmatter is missing "${key}"`);
+  }
+  if (!skillManifest.includes(rel) && rel !== "SKILL.md") {
+    flag("skills", `${rel} exists but is not referenced by SKILLS.md`);
+  }
+}
+if (existsSync(resolve(REPO, "SKILL.md")) && !skillManifest.includes("./SKILL.md")) {
+  flag("skills", "SKILLS.md does not reference the canonical root SKILL.md");
+}
+
+const skillsPageSource = readRepo("apps/site/lib/skills.ts");
+for (const rel of ["SKILL.md", "skills/design-review/SKILL.md", "skills/documentation-authoring/SKILL.md"]) {
+  if (!skillsPageSource.includes(rel.replace(/^skills\//, "skills/")) && !skillsPageSource.includes(rel)) {
+    flag("skills-page", `apps/site/lib/skills.ts does not reference ${rel}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Report.
 // ---------------------------------------------------------------------------
 
@@ -218,4 +280,6 @@ if (findings.length) {
   for (const { check, message } of findings) console.error(`  [${check}] ${message}`);
   process.exit(1);
 }
-console.log(`drift guard OK — ${index.items.length} registry items, ${docsSlugs.length} component pages, ${skillNames.size} skill names`);
+console.log(
+  `drift guard OK - ${index.items.length} registry items, ${docsSlugs.length} component pages, ${skillNames.size} skill names, ${officialSkillFiles.length} official skill files`,
+);

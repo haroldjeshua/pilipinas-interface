@@ -28,6 +28,11 @@ pages.
 
 ### Added
 
+- `DESIGN.md` design authority and `SKILLS.md` skill manifest, with official
+  skills (`skills/design-review`, `skills/documentation-authoring`) and an
+  agent-project template (`templates/agent-project/`, including an OP-PH
+  example). Drift guard now validates the agent docs, skill frontmatter and
+  skills-page metadata.
 - `@pilipinas/base-css` registry item: the shared base layer (accent-tinted
   selection in light and dark, global focus outline) merged into consumer
   stylesheets on install. Found while rebuilding OP PH, whose app had to
@@ -36,6 +41,12 @@ pages.
   items, extracted from the OP PH rebuild with docs pages, demos and tests.
   A fixed summary label with its source attached, and a document identity
   block as definition rows.
+- `@pilipinas/navigation-menu` registry item: Base UI-backed grouped navigation
+  in one shared viewport (hover intent, collision, outside press, Escape and
+  keyboard movement), with a framed nested-tile variant and slow-in/faster-out
+  motion on the popup surface.
+- `@pilipinas/command-menu` promoted from site-only to a registry item (dialog
+  command palette with grouped items, shortcuts, search and blur backdrop).
 - OP PH standalone app rebuilt in a new direction with the full page set
   (13 routes), four-face type (Redaction, Cormorant Garamond, Inter, Paper
   Mono) and spring motion on interactive controls. Audit trail, original-site
@@ -50,7 +61,7 @@ pages.
 - Public changelog at `/docs/changelog`, condensed to major updates and
   backfilled to the November 16 direction reset.
 - A designed 404 page (`app/not-found.tsx`, shared `components/not-found-panel.tsx`)
-  documented under Components → Content and navigation as a site-only item.
+  documented under Components ?+' Content and navigation as a site-only item.
 - Sun accent (`data-accent="sun"`) in the preferences, with a focus-ring
   override to a darker ochre step so the indicator keeps its 3:1 floor; the
   orange accent is now named Kahel everywhere.

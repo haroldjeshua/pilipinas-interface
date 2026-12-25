@@ -6,6 +6,11 @@ places.
 
 ## Authoritative sources
 
+- Design authority: `DESIGN.md`. Use it for UI decisions; it points to
+  canonical foundations instead of duplicating values.
+- Agent skills: `SKILLS.md` is the manifest. `SKILL.md` is the canonical
+  Pilipinas Interface integration skill; task-specific skills live under
+  `skills/`.
 - Tokens, themes and type: `apps/site/app/globals.css`. Semantic roles, the
   surface scale, the type ladder, dark mode and system themes all live there.
   The rendered guide is `/docs/foundations/colors`.
@@ -24,7 +29,8 @@ places.
 ## Rules
 
 1. Search the inventory before creating a component. If one exists, install or
-   compose it instead of writing an equivalent.
+   compose it instead of writing an equivalent. For UI work, read `DESIGN.md`
+   and the relevant entry in `SKILLS.md` before implementing.
 2. Prefer semantic tokens (`--background`, `--foreground`, `--surface-*`,
    `--fs-*`) over raw values. `--ph-*` national scales are reference-only.
 3. Use existing variants and supported props. Do not rebuild a component's
