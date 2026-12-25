@@ -111,9 +111,9 @@ const NavigationMenuContent = forwardRef<
       {/* Each content mounts fresh on switch, so this enter is the switch
           easing: a short rise under the same spring as the popup surface. */}
       <motion.div
-        initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={spring.slow}
+        initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(6px)" }}
+        animate={{ opacity: 1, transform: "translateY(0px)" }}
+        transition={reduceMotion ? { duration: 0 } : spring.slow}
       >
         {children}
       </motion.div>
@@ -143,10 +143,10 @@ const NavigationMenuViewport = forwardRef<
       >
         <AnimatePresence>
           <motion.div
-            initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.95, transition: spring.slow.exit }}
-            transition={spring.slow}
+            initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.98)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.95)", transition: reduceMotion ? { duration: 0 } : spring.slow.exit }}
+            transition={reduceMotion ? { duration: 0 } : spring.slow}
             style={{ transformOrigin: "center top", borderRadius: popupRadius }}
             className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)]"
           >
