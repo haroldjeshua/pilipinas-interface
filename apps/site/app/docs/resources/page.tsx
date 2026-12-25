@@ -28,9 +28,28 @@ export default function ResourcesPage() {
       <h2 id="agents">For agents</h2>
       <ul>
         <li>
-          <Link href="/docs/resources/skills">Skills</Link>: the canonical <code>SKILL.md</code>{" "}
-          that teaches builder agents the install pattern, the item map, and the fixed rules.
-          Distribution is still being worked out, and the page says so.
+          <Link href="/docs/resources/skills">Skills</Link>: official task skills for integration,
+          design review, and documentation authoring, plus clear separation from external working
+          skills. File-based and copyable today; no marketplace distribution is claimed.
+        </li>
+        <li>
+          <a href="https://github.com/haroldjeshua/pilipinas-interface/blob/main/DESIGN.md" rel="noreferrer" target="_blank">
+            DESIGN.md
+          </a>
+          : design authority for agents, grounded in existing foundations and component contracts.
+        </li>
+        <li>
+          <a href="https://github.com/haroldjeshua/pilipinas-interface/blob/main/SKILLS.md" rel="noreferrer" target="_blank">
+            SKILLS.md
+          </a>
+          : skill manifest and activation map.
+        </li>
+        <li>
+          <a href="https://github.com/haroldjeshua/pilipinas-interface/tree/main/templates/agent-project" rel="noreferrer" target="_blank">
+            Agent project template
+          </a>
+          : reusable <code>AGENTS.md</code>, <code>DESIGN.md</code>, and <code>SKILLS.md</code> for
+          consumer projects.
         </li>
         <li>
           <Link href="/docs/resources/mcp">MCP</Link>: coming soon. No first-party server exists,
