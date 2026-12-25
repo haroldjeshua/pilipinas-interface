@@ -221,7 +221,10 @@ export function NavigationMenuFramedDemo() {
           </NavigationMenuItem>
         ))}
         <NavigationMenuItem value="about">
-          <NavigationMenuTrigger render={<Link href="/docs/introduction" />}>About</NavigationMenuTrigger>
+          <NavigationMenuLink
+            className="text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            render={<Link href="/docs/introduction">About</Link>}
+          />
         </NavigationMenuItem>
       </NavigationMenuList>
       <NavigationMenuViewport />
