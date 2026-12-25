@@ -13,14 +13,18 @@ function Sheet({ mark }: { mark: string }) {
   return (
     <div
       aria-hidden
-      className="flex h-[124px] w-[92px] flex-col gap-2 rounded-[2px] bg-white p-3 shadow-[0_2px_10px_rgb(21_21_21/0.12)]"
+      className="flex h-[158px] w-[118px] flex-col gap-2 border border-[var(--op-line)] bg-[var(--op-paper)] p-3.5 shadow-[0_14px_30px_rgba(21,21,21,0.08)]"
     >
-      <div className="h-[3px] w-[30px] bg-[var(--op-oxide)]" />
-      <p data-op-mono className="m-0 text-[9px] tracking-[0.08em]">
+      <div className="h-[3px] w-[26px] bg-[var(--op-oxide)]" />
+      <p data-op-mono className="text-[7px] tracking-[0.08em]">
         {mark}
       </p>
-      {[80, 62, 70].map((w) => (
-        <div key={w} className="h-1 rounded-[2px] bg-[#d9d9d0]" style={{ width: `${w}%` }} />
+      {[80, 62, 70, 54].map((width) => (
+        <div
+          key={width}
+          className="h-[3px] bg-[#D9D9D0]"
+          style={{ width: `${width}%` }}
+        />
       ))}
     </div>
   );
@@ -29,12 +33,21 @@ function Sheet({ mark }: { mark: string }) {
 function Tile({ tile }: { tile: RegisterTileData }) {
   const inner = (
     <>
-      <div className="flex h-[180px] items-center justify-center rounded bg-[var(--op-tile)] transition-colors group-hover:bg-[#d8d8cd] motion-safe:group-active:scale-[0.98]">
+      <div className="flex h-[210px] items-center justify-center bg-[var(--op-tile)] transition-colors duration-150 group-hover:bg-[#D8D8CD] motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-active:scale-[0.98]">
         <Sheet mark={tile.mark} />
       </div>
-      <p className="mt-4 text-base leading-snug font-medium">{tile.title}</p>
-      <p className="mt-1 text-sm leading-snug text-[#4e4e47]">{tile.meta}</p>
-      <p className="mt-0.5 text-[13px] leading-snug text-[var(--op-graphite)]">{tile.sub}</p>
+      <p data-op-display className="mt-4 text-xl leading-tight">
+        {tile.title}
+      </p>
+      <p className="mt-1 font-serif text-[15px] leading-snug text-[#4E4E47]">
+        {tile.meta}
+      </p>
+      <p
+        data-op-mono
+        className="mt-0.5 text-[9px] leading-snug text-[var(--op-graphite)]"
+      >
+        {tile.sub}
+      </p>
     </>
   );
   const className =
@@ -51,41 +64,54 @@ function Tile({ tile }: { tile: RegisterTileData }) {
 }
 
 /**
- * OP PH archive register — tiles, not cards (DESIGN.md). Filters are real
- * toggle buttons; the grid narrows and announces the count.
+ * OP PH archive register. Tiles, not cards: a quiet field, a document sheet,
+ * and a plain caption with provenance. Filters are real controls; the tile
+ * grid narrows and announces the count.
  */
 export function OpRegister() {
   const [filter, setFilter] = useState<Filter>("All");
-  const tiles = filter === "All" ? REGISTER_TILES : REGISTER_TILES.filter((t) => t.kind === filter);
+  const tiles =
+    filter === "All" ? REGISTER_TILES : REGISTER_TILES.filter((t) => t.kind === filter);
 
   return (
     <div>
-      <div role="group" aria-label="Archive filters" className="flex flex-wrap gap-2">
-        {FILTERS.map((item) => (
-          <Button
-            key={item}
-            type="button"
-            size="compact"
-            variant="outline"
-            aria-pressed={filter === item}
-            active={filter === item}
-            onClick={() => setFilter(item)}
-            className="rounded-full"
-          >
-            {item}
-          </Button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div role="group" aria-label="Archive filters" className="flex flex-wrap gap-2">
+          {FILTERS.map((item) => (
+            <Button
+              key={item}
+              type="button"
+              size="compact"
+              variant="outline"
+              aria-pressed={filter === item}
+              active={filter === item}
+              onClick={() => setFilter(item)}
+              className="rounded-full"
+            >
+              {item}
+            </Button>
+          ))}
+        </div>
+        <p
+          data-op-mono
+          className="text-[9px] tracking-[0.06em] text-[var(--op-graphite)]"
+        >
+          SAMPLES · LABELLED SUMMARIES
+        </p>
       </div>
+
       <p aria-live="polite" className="sr-only">
         {tiles.length} {tiles.length === 1 ? "record" : "records"} shown
       </p>
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+
+      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
         {tiles.map((tile) => (
           <Tile key={tile.title} tile={tile} />
         ))}
       </div>
-      <p className="mt-10 text-sm text-[var(--op-graphite)]">
-        Sample records only; summaries are labelled. Browse the full archive on the{" "}
+
+      <p className="mt-10 font-serif text-base text-[var(--op-graphite)]">
+        Browse the full archive on the{" "}
         <a
           href={MC_LIST_URL}
           target="_blank"

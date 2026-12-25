@@ -46,6 +46,18 @@ In: entry with front door, archive register, editorial article, official
 document, institution index, foundation deltas, study. Out: live search or
 data, submissions, official branding, dark palette invention.
 
+## Implemented state (2026-12-24)
+
+The standalone app (`apps/op-ph`) has 13 routes: front door, institution,
+announcements, mandate article, issuances register, MC 141 document,
+procurement, resources, search, careers, contact, accessibility, 404.
+Type is the four-face direction (Redaction display, Cormorant Garamond
+reading, Inter interface, Paper Mono references). Motion on interactive
+controls follows Apple-style spring behaviour with reduced-motion guards,
+recorded as an amendment in `DESIGN.md`. The reassessment audit trail,
+including Phase 08 release readiness, lives in `reassessment/`.
+Search covers only the records modelled here and says so.
+
 ## Lifecycle
 
 Active flagship. Slug `op-ph`. When a second System activates, this spec's

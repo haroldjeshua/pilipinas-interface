@@ -20,6 +20,17 @@
       ]
     },
     {
+      "name": "base-css",
+      "title": "Base CSS",
+      "description": "The shared base layer: accent-tinted text selection (light and dark) and one global :focus-visible outline. Install once per project alongside your first component.",
+      "type": "registry:lib",
+      "dependencies": [],
+      "registryDependencies": [],
+      "categories": [
+        "lib"
+      ]
+    },
+    {
       "name": "button",
       "title": "Button",
       "description": "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source; not a package dependency.",
@@ -101,6 +112,40 @@
       "registryDependencies": [
         "https://pilipinas.harv.computer/r/core.json",
         "https://pilipinas.harv.computer/r/scroll-area.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "description": "An app-wide palette: type to filter grouped actions, arrows to move a fluid highlight, Enter to run. The modal shell comes from Dialog; mount one instance at the root and bind one shortcut.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json",
+        "https://pilipinas.harv.computer/r/dialog.json",
+        "https://pilipinas.harv.computer/r/scroll-area.json",
+        "https://pilipinas.harv.computer/r/tabs.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "description": "A horizontal navigation menu with grouped content in one shared viewport. Built on Base UI NavigationMenu with hover intent, flicker-free switching, Keyline chevrons and shared springs.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
       ],
       "categories": [
         "components"
@@ -604,6 +649,32 @@
       ],
       "categories": [
         "patterns"
+      ]
+    },
+    {
+      "name": "provenance-note",
+      "title": "Provenance Note",
+      "description": "A fixed label marking nearby content as a summary, illustration or sample, with its authoritative source attached. Prevents a summary of an official document from being read as the record itself.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "document-meta",
+      "title": "Document Meta",
+      "description": "A document identity block as definition rows: type, number, series, signed date, issuing office and source. Fields are data; omit any field the source does not publish.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
+      ],
+      "categories": [
+        "components"
       ]
     },
     {

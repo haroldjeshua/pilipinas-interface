@@ -31,10 +31,13 @@ pnpm --filter op-ph build
 
 ## Status
 
-Front door + all five scenes built (2026-12-20): `/` front door,
-`/institution`, `/announcements`, `/announcements/mandate-and-functions`
-(article), `/issuances` (register with real filters), `/issuances/mc-141`
-(document). Content is copied facts from the OP PH study only — MC 141
-provenance, summaries labelled, everything else links to its real source.
-Next: hands-on design refinement per screen, then dissection into the
-site's Systems pages (skin components + delta verification).
+Rebuilt in the new direction (2026-12-24): photographic front door,
+`/institution`, `/announcements` with the mandate article, `/issuances`
+register with real filters, `/issuances/mc-141` document detail,
+`/procurement`, plus `/resources`, `/search` (scoped to the records modelled
+here), `/careers`, `/contact`, and `/accessibility`. Type is the four-face
+direction: Redaction for display, Cormorant Garamond for reading, Inter for
+interface, Paper Mono for codes and numbers. Motion is Apple-style and
+spring-based on interactive controls, with reduced-motion guards. Content is
+copied facts only. Summaries are labelled, and everything else links to its
+real source.

@@ -14,14 +14,37 @@
   --op-ink: #151515;
   --op-graphite: #6b6b6b;
   --op-line: #e2e2de;
+  /* Interactive boundaries need 3:1 non-text contrast (WCAG 1.4.11);
+     #e2e2de is for decorative hairlines only. #80807a is 3.80:1 on paper
+     and 3.38:1 on the archive ground. */
+  --op-line-strong: #80807a;
   --op-oxide: #8c2f2f;
+  /* The single accent wash; never a second accent. */
+  --op-oxide-wash: rgba(140, 47, 47, 0.14);
 
   --background: var(--op-paper);
   --foreground: var(--op-ink);
   --surface-0: var(--op-paper);
   --surface-1: var(--op-archive);
   --surface-2: var(--op-tile);
-  --surface-3: var(--op-ink);
+  /* Elevated surfaces (dialogs, popups) resolve through the surface scale.
+     Higher steps are the sheet white; the earlier ink mapping for step 3
+     left dialogs unpainted. */
+  --surface-3: #ffffff;
+  --surface-4: #ffffff;
+  --surface-5: #ffffff;
+  --surface-6: #ffffff;
+  --surface-7: #ffffff;
+  --surface-8: #ffffff;
+  --shadow-color: rgb(21 21 21 / 0.08);
+  --shadow-1: 0 0 0 1px var(--shadow-color);
+  --shadow-2: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color);
+  --shadow-3: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color);
+  --shadow-4: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color);
+  --shadow-5: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color);
+  --shadow-6: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color);
+  --shadow-7: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color), 0 48px 48px -24px var(--shadow-color);
+  --shadow-8: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color), 0 48px 48px -24px var(--shadow-color), 0 96px 96px -48px var(--shadow-color);
   --card: var(--op-paper);
   --card-foreground: var(--op-ink);
   --popover: var(--op-paper);
@@ -41,6 +64,9 @@
   --hover: #e7e7df;
   --active: #dddcd2;
   --selected: var(--op-tile);
+  --destructive-light: #fef2f2;
+  --tint: rgb(21 21 21 / 0.08);
+  --tint-hover: rgb(21 21 21 / 0.065);
   --destructive: var(--op-oxide);
   --destructive-foreground: #ffffff;
   --fluid-accent: var(--op-oxide);
@@ -51,7 +77,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-op-controls), "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-op-interface), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-op-reading), "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-mono: var(--font-op-mono), "Paper Mono", ui-monospace, monospace;
   --font-display: var(--font-op-display), "Redaction", ui-serif, Georgia, serif;
@@ -61,6 +87,42 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-selected: var(--selected);
+  --color-destructive-light: var(--destructive-light);
+  --color-tint: var(--tint);
+  --color-tint-hover: var(--tint-hover);
+  --focus-ring: var(--focus-ring);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-surface-5: var(--surface-5);
+  --color-surface-6: var(--surface-6);
+  --color-surface-7: var(--surface-7);
+  --color-surface-8: var(--surface-8);
+  --shadow-surface-1: var(--shadow-1);
+  --shadow-surface-2: var(--shadow-2);
+  --shadow-surface-3: var(--shadow-3);
+  --shadow-surface-4: var(--shadow-4);
+  --shadow-surface-5: var(--shadow-5);
+  --shadow-surface-6: var(--shadow-6);
+  --shadow-surface-7: var(--shadow-7);
+  --shadow-surface-8: var(--shadow-8);
   @keyframes spinner-turn {
   to {
     transform: rotate(360deg);
@@ -76,15 +138,31 @@
     stroke-dashoffset: -12;
     }
   }
+  @keyframes sf-reveal-start {
+  from {
+    --sf-start: 1;
+    }
+  to {
+    --sf-start: 0;
+    }
+  }
+  @keyframes sf-reveal-end {
+  from {
+    --sf-end: 0;
+    }
+  to {
+    --sf-end: 1;
+    }
+  }
 }
 
 body {
-  background: var(--op-archive);
+  background: var(--op-paper);
   color: var(--op-ink);
 }
 
-/* OP type voices (DESIGN.md): Redaction display only, Cormorant reading
-   at a 17px floor, Paper Mono references, Allo controls. */
+/* OP type voices: Redaction display only, Cormorant reading at a 17px
+   floor, Paper Mono references, Inter interface. */
 .op-ph-type {
   font-synthesis: none;
 }
@@ -101,4 +179,114 @@ body {
 .op-ph-type [data-op-mono] {
   font-family: var(--font-op-mono), "Paper Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* Editorial display sizes. The shared ladder tops out at 28px (recorded as
+   foundation gap F1 in docs/systems/op-ph/reassessment), so OP keeps these
+   System values until the ladder is extended. */
+.op-display-hero {
+  font-size: clamp(52px, 7vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.op-display-section {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+.op-display-page {
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* Base layer carried over from the shared Foundations
+   (apps/site/app/globals.css). The registry ships component source and token
+   additions, not the docs site's base layer, so a consumer must carry these
+   rules itself. Recorded as foundation gap F10; a base-css registry item is
+   the durable fix. No dark variant: OP keeps one light stage. */
+@layer base {
+  ::selection {
+    background-color: color-mix(in oklab, var(--fluid-accent, #6b97ff) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 1px solid var(--focus-ring, #6b97ff);
+    outline-offset: 2px;
+    border-radius: var(--shape-input-radius, var(--radius, 8px));
+  }
+  a:focus-visible {
+    border-radius: 2px;
+  }
+}
+  @property --sf-start {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+  @property --sf-end {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+  .scroll-fade, .scroll-fade-x {
+    --scroll-fade-size: 48px;
+}
+/*
+ ---break---
+ */
+@supports (animation-timeline: scroll()) {
+  .scroll-fade {
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    animation: sf-reveal-start both linear, sf-reveal-end both linear;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range-start: 0, calc(100% - var(--scroll-fade-size));
+    animation-range-end: var(--scroll-fade-size), 100%;
+  }
+  .scroll-fade-x {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%);
+    animation: sf-reveal-start both linear, sf-reveal-end both linear;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range-start: 0, calc(100% - var(--scroll-fade-size));
+    animation-range-end: var(--scroll-fade-size), 100%;
+  }
+}
+/*
+ ---break---
+ */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--overlay) / 0.08) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--overlay) / 0.08);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--overlay) / 0.12);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: rgb(var(--overlay) / 0.16);
+  }
+}
+  @property --sf-start {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+  @property --sf-end {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
 }

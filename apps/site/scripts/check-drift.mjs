@@ -33,10 +33,11 @@ const flag = (check, message) => findings.push({ check, message });
 const HOST_PACKAGES = new Set(["react", "react-dom", "next"]);
 
 // Docs pages intentionally outside the component catalog.
-const SITE_ONLY_DOCS = new Set(["command-menu", "not-found"]);
+const SITE_ONLY_DOCS = new Set(["not-found"]);
 
 const DOCUMENTED_ELSEWHERE = new Map([
   ["core", "/docs/registry"],
+  ["base-css", "/docs/foundations/installation"],
   ["input", "/docs/components/field"],
   ["textarea", "/docs/components/field"],
   ["location-selector", "/patterns/ph-address-input"],

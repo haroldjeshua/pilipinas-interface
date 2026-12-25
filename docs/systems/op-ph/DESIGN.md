@@ -49,6 +49,11 @@ needs the 17px floor above. Measure holds at 68ch.
 
 ## Motion
 
+Amendment 2026-12-23 (owner direction): the interface now targets Apple-HIG-style
+motion, so fluid, interruptible spring motion is in scope for **interactive
+controls** (buttons, menus, disclosures, sheets). Document and paper surfaces stay
+still. The rules below remain the floor.
+
 - Press: `scale(0.97)`, 160ms `cubic-bezier(0.23, 1, 0.32, 1)`, transform only.
 - Hover: background-color 150ms ease, gated behind `(hover: hover)`. No lift.
 - Enter: opacity 0 + `translateY(8px)`, 300ms ease-out, stagger 50ms.

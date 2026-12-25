@@ -45,6 +45,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import type { OverlayBackdrop } from "@/lib/overlay-backdrop";
 import { Tabs, TabsItem } from "@/components/ui/tabs";
 
 // ---------------------------------------------------------------------------
@@ -1143,8 +1144,12 @@ const CommandMenuList = forwardRef<HTMLDivElement, CommandMenuListProps>(
                     id={headingId}
                     role="presentation"
                     className={cn(
-                      "flex shrink-0 items-center text-muted-foreground",
-                      compact ? "h-6 px-1.5" : "h-7 px-2",
+                      "flex shrink-0 items-center font-medium tracking-[0.08em] text-muted-foreground uppercase",
+                      compact ? "h-7 px-1.5" : "h-8 px-2",
+                      // Sections breathe apart: every heading after the
+                      // first carries top space so groups read as groups,
+                      // not as one long list with occasional labels.
+                      sectionIndex > 0 && (compact ? "mt-2" : "mt-3"),
                       typeClass("caption", compact ? "compact" : "default")
                     )}
                   >
@@ -1487,6 +1492,8 @@ export interface CommandMenuDialogProps {
   modal?: boolean;
   /** Portal target, for scoping the dialog to a region (see Dialog). */
   container?: HTMLElement | null;
+  /** Backdrop treatment forwarded to DialogContent. @default "scrim" */
+  backdrop?: OverlayBackdrop;
   /** Merged onto the dialog panel. */
   className?: string;
   children: ReactNode;
@@ -1502,6 +1509,7 @@ function CommandMenuDialog({
   description = "Search for a command to run.",
   modal,
   container,
+  backdrop,
   className,
   children,
 }: CommandMenuDialogProps) {
@@ -1578,6 +1586,7 @@ function CommandMenuDialog({
       <DialogContent
         size="lg"
         container={container}
+        backdrop={backdrop}
         showCloseButton={false}
         // Opens centered at its cap and keeps that top edge: the top is where
         // a panel at the cap height, min(440px, 76dvh), sits centered, so

@@ -4,8 +4,9 @@
 // Keyline stroke glyphs for every slot the components look up (see icon-context).
 // `icon-context.tsx` imports this map as its default, so the slots always
 // resolve; the exported map can also be passed to IconProvider to swap slots.
-// All 73 slots are resolved. Names describe roles, not the set's own glyph
-// names, so a missing brand mark never becomes a fabricated icon.
+// Every slot is resolved. Names describe roles, not the set's own glyph
+// names, so a missing brand mark never becomes a fabricated icon. Brand
+// marks (GitHub) are drawn as their own filled SVG, not borrowed from here.
 // ---------------------------------------------------------------------------
 
 import type { ComponentType } from "react";
@@ -18,7 +19,7 @@ import {
   Inbox, PenLine, Scale, SkipForward, CornerDownRight, CornerDownLeft,
   PanelLeft, PanelRight, ChevronsUpDown, MoreHorizontal, MoreVertical,
   Calendar, Folder, SlidersHorizontal, Info, CircleAlert, File, Minus,
-  Maximize, Minimize, GripVertical, Tag, Filter, GitBranch, ArrowUpRight, Eye, EyeOff,
+  Maximize, Minimize, GripVertical, Tag, Filter, ArrowUpRight, Eye, EyeOff,
   type IconProps,
 } from "@keyline-icons/react";
 import type { IconComponent, IconComponentProps, IconName } from "@/lib/icon-context";
@@ -104,7 +105,5 @@ export const keylineIcons: Record<IconName, IconComponent> = {
   "grip-vertical": keyline(GripVertical),
   tag: keyline(Tag),
   filter: keyline(Filter),
-  // No brand mark in the set: a neutral source glyph fills the role.
-  github: keyline(GitBranch),
   external: keyline(ArrowUpRight),
 };
