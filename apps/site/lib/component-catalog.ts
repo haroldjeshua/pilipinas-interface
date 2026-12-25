@@ -234,17 +234,18 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     <NavigationMenuItem value="getting-started">
       <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuPanel className="w-96">
-          <ul className="flex flex-col gap-1">
+        <NavigationMenuPanel className="w-96 p-2">
+          <ul className="flex flex-col gap-0.5">
             <li>
               <NavigationMenuLink
                 render={
-                  <Link href="/docs/introduction">
-                    <span className="flex flex-col gap-1 text-sm">
-                      <span className="leading-none font-medium">Introduction</span>
-                      <span className="line-clamp-2 text-muted-foreground">
-                        Reusable components built on PH-INT tokens and primitives.
-                      </span>
+                  <Link
+                    href="/docs/introduction"
+                    className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150 hover:bg-[var(--surface-1)] hover:no-underline"
+                  >
+                    <span className="leading-none font-medium">Introduction</span>
+                    <span className="line-clamp-2 leading-snug text-muted-foreground">
+                      Reusable components built on PH-INT tokens and primitives.
                     </span>
                   </Link>
                 }
