@@ -80,12 +80,13 @@ function ListItem({
     <li {...props}>
       <NavigationMenuLink
         render={
-          <Link href={href}>
-            <span className="flex flex-col gap-1 text-sm">
-              <span className="leading-none font-medium">{title}</span>
-              <span className="line-clamp-2 text-muted-foreground">
-                {children}
-              </span>
+          <Link
+            href={href}
+            className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150 hover:bg-[var(--surface-1)] hover:no-underline"
+          >
+            <span className="leading-none font-medium">{title}</span>
+            <span className="line-clamp-2 leading-snug text-muted-foreground">
+              {children}
             </span>
           </Link>
         }
@@ -106,8 +107,8 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="getting-started">
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-96">
-              <ul className="flex flex-col gap-1">
+            <NavigationMenuPanel className="w-96 p-2">
+              <ul className="flex flex-col gap-0.5">
                 {INTRODUCTIONS.map((item) => (
                   <ListItem key={item.href} title={item.title} href={item.href}>
                     {item.description}
@@ -121,8 +122,8 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-[560px]">
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
+            <NavigationMenuPanel className="w-[560px] p-2">
+              <ul className="grid grid-cols-2 gap-0.5">
                 {COMPONENTS.map((component) => (
                   <ListItem
                     key={component.title}
@@ -140,8 +141,8 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="with-icon">
           <NavigationMenuTrigger>With icon</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-56">
-              <ul className="flex flex-col gap-1">
+            <NavigationMenuPanel className="w-56 p-2">
+              <ul className="flex flex-col gap-0.5">
                 {[
                   { label: "Backlog", Icon: AlertIcon },
                   { label: "To do", Icon: DashedIcon },
@@ -152,7 +153,7 @@ export function NavigationMenuDemo() {
                       render={
                         <Link
                           href="/docs/components/navigation-menu"
-                          className="flex items-center gap-2"
+                          className="flex items-center gap-2 rounded-lg p-3 transition-colors duration-150 hover:bg-[var(--surface-1)] hover:no-underline"
                         >
                           <Icon aria-hidden size={16} strokeWidth={2} />
                           {label}
