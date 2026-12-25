@@ -131,7 +131,7 @@ const NavigationMenuViewport = forwardRef<
         <motion.div
           initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={spring.moderate}
+          transition={spring.slow}
           style={{ transformOrigin: "center top", borderRadius: popupRadius }}
           className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)]"
         >
