@@ -2,7 +2,7 @@
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { spring } from "@/lib/springs";
 import { useIcons } from "@/lib/icon-context";
@@ -100,13 +100,26 @@ NavigationMenuLink.displayName = "NavigationMenuLink";
 const NavigationMenuContent = forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Content>
->(({ className, ...props }, ref) => (
-  <NavigationMenuPrimitive.Content
-    ref={ref}
-    className={cn("w-full outline-none", className)}
-    {...props}
-  />
-));
+>(({ className, children, ...props }, ref) => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <NavigationMenuPrimitive.Content
+      ref={ref}
+      className={cn("w-full outline-none", className)}
+      {...props}
+    >
+      {/* Each content mounts fresh on switch, so this enter is the switch
+          easing: a short rise under the same spring as the popup surface. */}
+      <motion.div
+        initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={spring.slow}
+      >
+        {children}
+      </motion.div>
+    </NavigationMenuPrimitive.Content>
+  );
+});
 NavigationMenuContent.displayName = "NavigationMenuContent";
 
 /**
@@ -128,17 +141,20 @@ const NavigationMenuViewport = forwardRef<
         align="center"
         className="z-50 outline-none"
       >
-        <motion.div
-          initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={spring.slow}
-          style={{ transformOrigin: "center top", borderRadius: popupRadius }}
-          className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)]"
-        >
-          <NavigationMenuPrimitive.Viewport ref={ref} className="relative">
-            {children}
-          </NavigationMenuPrimitive.Viewport>
-        </motion.div>
+        <AnimatePresence>
+          <motion.div
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.95, transition: spring.slow.exit }}
+            transition={spring.slow}
+            style={{ transformOrigin: "center top", borderRadius: popupRadius }}
+            className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)]"
+          >
+            <NavigationMenuPrimitive.Viewport ref={ref} className="relative">
+              {children}
+            </NavigationMenuPrimitive.Viewport>
+          </motion.div>
+        </AnimatePresence>
       </NavigationMenuPrimitive.Positioner>
     </NavigationMenuPrimitive.Portal>
   );
