@@ -231,11 +231,31 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     install: install("navigation-menu"),
     code: `<NavigationMenu>
   <NavigationMenuList>
-    <NavigationMenuItem value="office">
-      <NavigationMenuTrigger>The office</NavigationMenuTrigger>
+    <NavigationMenuItem value="getting-started">
+      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuPanel>...</NavigationMenuPanel>
+        <NavigationMenuPanel className="w-96">
+          <ul className="flex flex-col gap-1">
+            <li>
+              <NavigationMenuLink
+                render={
+                  <Link href="/docs/introduction">
+                    <span className="flex flex-col gap-1 text-sm">
+                      <span className="leading-none font-medium">Introduction</span>
+                      <span className="line-clamp-2 text-muted-foreground">
+                        Reusable components built on PH-INT tokens and primitives.
+                      </span>
+                    </span>
+                  </Link>
+                }
+              />
+            </li>
+          </ul>
+        </NavigationMenuPanel>
       </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem value="docs">
+      <NavigationMenuLink render={<Link href="/docs">Docs</Link>} />
     </NavigationMenuItem>
   </NavigationMenuList>
   <NavigationMenuViewport />
