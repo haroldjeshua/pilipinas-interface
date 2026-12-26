@@ -82,12 +82,11 @@ export default function BannerPage() {
         title="fixed · above nav"
         code={`<Banner status="info" contrast="high" variant="fixed" dismissible>
   <BannerTitle>Pilipinas Interface v0.1 is out</BannerTitle>
-  <BannerDescription>Read the release notes.</BannerDescription>
+  <BannerDescription>New patterns and a Code Block page. Read the release notes.</BannerDescription>
   <BannerActions>
     <BannerAction variant="ghost" href="#release-notes">Release notes</BannerAction>
   </BannerActions>
-</Banner>
-<SiteNav />`}
+</Banner>`}
       >
         <BannerAnnouncementDemo />
       </ComponentSpecimen>
@@ -99,19 +98,34 @@ export default function BannerPage() {
       </p>
 
       <h2 id="statuses">Statuses</h2>
-      <ComponentSpecimen title="default" code={`<Banner status="default">…</Banner>`}>
+      <ComponentSpecimen title="default" code={`<Banner status="default">
+  <BannerTitle>Maintenance complete</BannerTitle>
+  <BannerDescription>The registry is back to normal. No action needed.</BannerDescription>
+</Banner>`}>
         <BannerStatusDefaultDemo />
       </ComponentSpecimen>
-      <ComponentSpecimen title="info" code={`<Banner status="info">…</Banner>`}>
+      <ComponentSpecimen title="info" code={`<Banner status="info">
+  <BannerTitle>New registry URL</BannerTitle>
+  <BannerDescription>Update your registry entry once; existing installs keep working.</BannerDescription>
+</Banner>`}>
         <BannerStatusInfoDemo />
       </ComponentSpecimen>
-      <ComponentSpecimen title="success" code={`<Banner status="success">…</Banner>`}>
+      <ComponentSpecimen title="success" code={`<Banner status="success">
+  <BannerTitle>Application received</BannerTitle>
+  <BannerDescription>Reference PH-2026-0842. Keep the number for status checks.</BannerDescription>
+</Banner>`}>
         <BannerStatusSuccessDemo />
       </ComponentSpecimen>
-      <ComponentSpecimen title="warning" code={`<Banner status="warning">…</Banner>`}>
+      <ComponentSpecimen title="warning" code={`<Banner status="warning">
+  <BannerTitle>Payment window closes Friday</BannerTitle>
+  <BannerDescription>Processing takes three business days after payment.</BannerDescription>
+</Banner>`}>
         <BannerStatusWarningDemo />
       </ComponentSpecimen>
-      <ComponentSpecimen title="error" code={`<Banner status="error">…</Banner>`}>
+      <ComponentSpecimen title="error" code={`<Banner status="error">
+  <BannerTitle>Submission did not go through</BannerTitle>
+  <BannerDescription>Nothing was charged. Retry, or check the reference number first.</BannerDescription>
+</Banner>`}>
         <BannerStatusErrorDemo />
       </ComponentSpecimen>
       <p>
@@ -121,10 +135,16 @@ export default function BannerPage() {
       </p>
 
       <h2 id="contrast">Contrast</h2>
-      <ComponentSpecimen title="low" code={`<Banner status="warning" contrast="low">…</Banner>`}>
+      <ComponentSpecimen title="low" code={`<Banner status="warning" contrast="low">
+  <BannerTitle>Low contrast</BannerTitle>
+  <BannerDescription>Neutral fill; only the icon carries the status color.</BannerDescription>
+</Banner>`}>
         <BannerContrastLowDemo />
       </ComponentSpecimen>
-      <ComponentSpecimen title="high" code={`<Banner status="warning" contrast="high">…</Banner>`}>
+      <ComponentSpecimen title="high" code={`<Banner status="warning" contrast="high">
+  <BannerTitle>High contrast</BannerTitle>
+  <BannerDescription>A light wash of the status color behind the text.</BannerDescription>
+</Banner>`}>
         <BannerContrastHighDemo />
       </ComponentSpecimen>
       <p>
@@ -138,8 +158,18 @@ export default function BannerPage() {
         code={`<Banner status="warning" contrast="high" dismissible
   open={open} onDismiss={() => setOpen(false)}>
   <BannerTitle>API key expires soon</BannerTitle>
-  <BannerDescription>Rotate it before requests start failing.</BannerDescription>
-</Banner>`}
+  <BannerDescription>
+    Rotate it before requests start failing. Dismissing collapses the height; the content
+    below slides up.
+  </BannerDescription>
+</Banner>
+{!open && (
+  <div className="mt-2 flex justify-end">
+    <Button size="compact" variant="ghost" onClick={() => setOpen(true)}>
+      Show banner again
+    </Button>
+  </div>
+)}`}
       >
         <BannerDismissibleDemo />
       </ComponentSpecimen>
@@ -153,19 +183,27 @@ export default function BannerPage() {
       <h2 id="actions">Actions</h2>
       <ComponentSpecimen
         title="primary · secondary · ghost"
-        code={`<BannerActions>
-  <BannerAction variant="primary">Review changes</BannerAction>
-  <BannerAction variant="secondary">Changelog</BannerAction>
-  <BannerAction variant="ghost">Ignore</BannerAction>
-</BannerActions>`}
+        code={`<Banner status="info">
+  <BannerTitle>Registry update available</BannerTitle>
+  <BannerDescription>Three components changed. Review before updating.</BannerDescription>
+  <BannerActions>
+    <BannerAction variant="primary">Review changes</BannerAction>
+    <BannerAction variant="secondary">Changelog</BannerAction>
+    <BannerAction variant="ghost">Ignore</BannerAction>
+  </BannerActions>
+</Banner>`}
       >
         <BannerActionsDemo />
       </ComponentSpecimen>
       <ComponentSpecimen
         title="link action"
-        code={`<BannerAction variant="primary" href="#release-notes">
-  Read notes
-</BannerAction>`}
+        code={`<Banner status="success">
+  <BannerTitle>Release notes published</BannerTitle>
+  <BannerDescription>The action renders an anchor when href is set.</BannerDescription>
+  <BannerActions>
+    <BannerAction variant="primary" href="#release-notes">Read notes</BannerAction>
+  </BannerActions>
+</Banner>`}
       >
         <BannerLinkActionDemo />
       </ComponentSpecimen>
@@ -176,10 +214,16 @@ export default function BannerPage() {
       </p>
 
       <h2 id="sizes">Sizes</h2>
-      <ComponentSpecimen title="default" code={`<Banner status="info" size="default">…</Banner>`}>
+      <ComponentSpecimen title="default" code={`<Banner status="info" size="default">
+  <BannerTitle>Default size</BannerTitle>
+  <BannerDescription>16px inset, 20px glyph, subtitle type.</BannerDescription>
+</Banner>`}>
         <BannerDefaultSizeDemo />
       </ComponentSpecimen>
-      <ComponentSpecimen title="compact" code={`<Banner status="info" size="compact">…</Banner>`}>
+      <ComponentSpecimen title="compact" code={`<Banner status="info" size="compact">
+  <BannerTitle>Compact size</BannerTitle>
+  <BannerDescription>12px inset, 16px glyph, denser for toolbars and sidebars.</BannerDescription>
+</Banner>`}>
         <BannerCompactSizeDemo />
       </ComponentSpecimen>
       <p>
