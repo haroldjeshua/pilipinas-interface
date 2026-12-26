@@ -1,41 +1,79 @@
 "use client";
 
-import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import { createContext, forwardRef, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { spring } from "@/lib/springs";
+import { spring, exitFallbackMs } from "@/lib/springs";
 import { useIcons } from "@/lib/icon-context";
 import { usePopupShape } from "@/lib/shape-context";
 
 // ---------------------------------------------------------------------------
 // NavigationMenu — Base UI's NavigationMenu primitive in the PH-INT voice.
 //
-// Base UI owns hover intent, switching between triggers without flicker,
-// viewport collision, outside press, Escape and keyboard movement. This layer
-// owns the shape, the Keyline chevron and the shared spring transition.
-//
-//   <NavigationMenu>
-//     <NavigationMenuList>
-//       <NavigationMenuItem value="office">
-//         <NavigationMenuTrigger>The office</NavigationMenuTrigger>
-//         <NavigationMenuContent>...your links...</NavigationMenuContent>
-//       </NavigationMenuItem>
-//     </NavigationMenuList>
-//     <NavigationMenuViewport />
-//   </NavigationMenu>
+// Motion wiring follows FF's Base UI dialog pattern:
+// - Root is controlled and gets actionsRef.
+// - Closing calls details.preventUnmountOnClose() so Base UI doesn't unmount
+//   before the Motion exit finishes; onAnimationComplete calls unmount().
+// - Popup uses a render callback and reads state.transitionStatus === "ending"
+//   to drive Motion animate/transition (Motion owns opacity/transform).
 // ---------------------------------------------------------------------------
+
+type NavigationMenuActions = NavigationMenuPrimitive.Root.Actions;
+type NavigationMenuOpenContextValue = {
+  open: boolean;
+  actionsRef: React.RefObject<NavigationMenuActions | null>;
+};
+const NavigationMenuOpenContext = createContext<NavigationMenuOpenContextValue | null>(null);
 
 const NavigationMenu = forwardRef<
   HTMLElement,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <NavigationMenuPrimitive.Root
-    ref={ref}
-    className={cn("relative flex items-center", className)}
-    {...props}
-  />
-));
+>(({ className, value: controlledValue, defaultValue, onValueChange, ...props }, ref) => {
+  const [uncontrolledValue, setUncontrolledValue] = useState<string | null>(
+    (defaultValue as string | null | undefined) ?? null
+  );
+  const value = controlledValue !== undefined ? (controlledValue as string | null) : uncontrolledValue;
+  const open = value != null;
+
+  // FF Base UI pattern: hold unmount so Motion exit can finish.
+  const actionsRef = useRef<NavigationMenuActions | null>(null);
+  const [rootOpen, setRootOpen] = useState(open);
+  if (open && !rootOpen) setRootOpen(true);
+  useLayoutEffect(() => {
+    if (open || !rootOpen) return;
+    if (actionsRef.current) actionsRef.current.close();
+    else setRootOpen(false);
+  }, [open, rootOpen]);
+
+  const handleValueChange = (
+    next: string | null,
+    eventDetails: { preventUnmountOnClose?: () => void } & Record<string, unknown>
+  ) => {
+    const nextOpen = next != null;
+    if (!nextOpen) {
+      eventDetails.preventUnmountOnClose?.();
+      setRootOpen(false);
+    }
+    if (controlledValue === undefined) setUncontrolledValue(next);
+    if (next !== value) onValueChange?.(next as never, eventDetails as never);
+  };
+
+  const exit = useMemo(() => ({ open, actionsRef }), [open, actionsRef]);
+
+  return (
+    <NavigationMenuOpenContext.Provider value={exit}>
+      <NavigationMenuPrimitive.Root
+        ref={ref}
+        className={cn("relative flex items-center", className)}
+        value={(rootOpen ? value : null) as never}
+        onValueChange={handleValueChange as never}
+        actionsRef={actionsRef}
+        {...props}
+      />
+    </NavigationMenuOpenContext.Provider>
+  );
+});
 NavigationMenu.displayName = "NavigationMenu";
 
 const NavigationMenuList = forwardRef<
@@ -88,8 +126,8 @@ const NavigationMenuLink = forwardRef<
   <NavigationMenuPrimitive.Link
     ref={ref}
     className={cn(
-      "rounded-sm text-body text-foreground underline-offset-4 outline-none",
-      "hover:underline focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+      "rounded-sm text-body text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground",
+      "focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
       className
     )}
     {...props}
@@ -108,8 +146,7 @@ const NavigationMenuContent = forwardRef<
       className={cn("w-full outline-none", className)}
       {...props}
     >
-      {/* Each content mounts fresh on switch, so this enter is the switch
-          easing: a short rise under the same spring as the popup surface. */}
+      {/* Content mounts fresh on switch; Motion owns this enter transition. */}
       <motion.div
         initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(6px)" }}
         animate={{ opacity: 1, transform: "translateY(0px)" }}
@@ -122,51 +159,88 @@ const NavigationMenuContent = forwardRef<
 });
 NavigationMenuContent.displayName = "NavigationMenuContent";
 
-/**
- * The single viewport all contents switch inside. Base UI keeps it mounted
- * while the open value changes, so moving between triggers swaps content
- * without unmounting the surface or flashing an empty frame.
- */
 const NavigationMenuViewport = forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Portal>
->(({ children, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
+>(({ className, children, ...props }, ref) => {
   const reduceMotion = useReducedMotion();
   const shape = usePopupShape();
+  const exit = useContext(NavigationMenuOpenContext);
+  const exitOpen = exit?.open ?? true;
+  const exitActionsRef = exit?.actionsRef;
   const popupRadius = shape.bgRadius + 4;
+
+  useEffect(() => {
+    if (exitOpen) return;
+    const id = setTimeout(
+      () => exitActionsRef?.current?.unmount(),
+      exitFallbackMs(spring.slow)
+    );
+    return () => clearTimeout(id);
+  }, [exitOpen, exitActionsRef]);
+
   return (
-    <NavigationMenuPrimitive.Portal {...props}>
+    <NavigationMenuPrimitive.Portal>
       <NavigationMenuPrimitive.Positioner
         sideOffset={8}
         align="center"
         className="z-50 outline-none"
       >
-        <AnimatePresence>
-          <motion.div
-            initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.98)" }}
-            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-            exit={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.95)", transition: reduceMotion ? { duration: 0 } : spring.slow.exit }}
-            transition={reduceMotion ? { duration: 0 } : spring.slow}
-            style={{ transformOrigin: "center top", borderRadius: popupRadius }}
-            className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)]"
-          >
-            <NavigationMenuPrimitive.Viewport ref={ref} className="relative">
-              {children}
-            </NavigationMenuPrimitive.Viewport>
-          </motion.div>
-        </AnimatePresence>
+        <NavigationMenuPrimitive.Popup
+          render={(popupProps, state) => {
+            const exiting = state.transitionStatus === "ending";
+            const {
+              style: baseStyle,
+              className: popupClassName,
+              onDrag: _onDrag,
+              onDragStart: _onDragStart,
+              onDragEnd: _onDragEnd,
+              onAnimationStart: _onAnimationStart,
+              onAnimationEnd: _onAnimationEnd,
+              onAnimationIteration: _onAnimationIteration,
+              ...rest
+            } = popupProps as React.HTMLAttributes<HTMLDivElement> & Record<string, unknown>;
+            return (
+              <motion.div
+                {...(rest as Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">)}
+                className={cn(
+                  "overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)] outline-none",
+                  popupClassName as string | undefined
+                )}
+                style={{
+                  ...(baseStyle as React.CSSProperties | undefined),
+                  transformOrigin: "var(--transform-origin)",
+                  borderRadius: popupRadius,
+                }}
+                initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.98)" }}
+                animate={{
+                  opacity: exiting ? 0 : 1,
+                  transform: exiting
+                    ? (reduceMotion ? "none" : "translateY(-6px) scale(0.96)")
+                    : "translateY(0px) scale(1)",
+                }}
+                transition={exiting ? spring.slow.exit : spring.slow}
+                onAnimationComplete={() => {
+                  if (exiting) exitActionsRef?.current?.unmount();
+                }}
+              >
+                <NavigationMenuPrimitive.Viewport
+                  ref={ref}
+                  className={cn("relative", className)}
+                  {...props}
+                >
+                  {children}
+                </NavigationMenuPrimitive.Viewport>
+              </motion.div>
+            );
+          }}
+        />
       </NavigationMenuPrimitive.Positioner>
     </NavigationMenuPrimitive.Portal>
   );
 });
 NavigationMenuViewport.displayName = "NavigationMenuViewport";
 
-/**
- * Convenience panel for one content column inside NavigationMenuContent.
- * variant="framed" recesses the panel one surface step and insets it, so
- * NavigationMenuGroup cards inside sit as separate bordered tiles divided
- * by gaps over the recessed ground — the nested-borders treatment.
- */
 function NavigationMenuPanel({
   className,
   children,
@@ -189,7 +263,6 @@ function NavigationMenuPanel({
   );
 }
 
-/** One bordered tile inside a framed panel, with its own surface and padding. */
 function NavigationMenuGroup({
   className,
   children,
