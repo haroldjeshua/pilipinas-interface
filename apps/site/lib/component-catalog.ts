@@ -85,6 +85,12 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   <AvatarFallback />
 </Avatar>
 
+<span data-accent="cobalt">
+  <Avatar name="Maria Santos" status="online">
+    <AvatarFallback variant="accent" />
+  </Avatar>
+</span>
+
 <Avatar name="Harv Cooperative" shape="square">
   <AvatarFallback />
 </Avatar>
@@ -109,8 +115,11 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   badge: {
     title: "Badge",
     install: install("badge"),
-    code: `<Badge color="amber" variant="dot">For review</Badge>
-<Badge color="emerald" variant="solid" leadingIcon={Check}>Published</Badge>
+    code: `<Badge color="amber">For review</Badge>
+<Badge color="emerald">Published</Badge>
+<Badge color="blue">Budget approved</Badge>
+<Badge color="red" variant="dot">Delinquent</Badge>
+<Badge color="accent" variant="dot">Tracking</Badge>
 <Badge color="gray" variant="ghost">Archived</Badge>`,
     brief: brief("badge"),
   },

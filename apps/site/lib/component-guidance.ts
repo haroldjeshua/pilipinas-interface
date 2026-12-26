@@ -15,8 +15,8 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   },
   avatar: {
     usage: "An identity mark in a row, list or group: circle for an individual, square for an organization or community.",
-    do: "Pass shape explicitly when person-versus-organization meaning matters, and give a meaningful avatar a name so initials derive and it announces.",
-    dont: "Use it for a logo or decorative art; let the global shape preference decide person vs organization; put actions inside the avatar.",
+    do: "Pass shape explicitly when person-versus-organization meaning matters, give meaningful avatars a name, use a scoped accent for themed initials, and use status for presence so its label is announced.",
+    dont: "Use it for decorative art, rely on a colored dot alone for presence, or put actions inside the avatar.",
   },
   accordion: {
     usage: "FAQs, requirements and schedules where most readers need one section at a time.",
