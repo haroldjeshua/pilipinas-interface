@@ -34,7 +34,8 @@ function Specimen({ label, children, code }: { label: string; children: ReactNod
  * stays keyboard-operable. Use one per section so a reader can skim the page
  * by interactable examples instead of reading prose about controls. One
  * component per canvas, centered: split variants into separate specimens
- * instead of grouping them in one container.
+ * instead of grouping them in one container. A floating title reserves an
+ * equal top and bottom padding band, so it cannot cover the sample.
  */
 export function ComponentSpecimen({
   children,
@@ -49,7 +50,11 @@ export function ComponentSpecimen({
 }) {
   return (
     <section className="not-typeset my-4 overflow-hidden rounded-xl border border-border bg-card">
-      <div className="relative flex flex-wrap items-center justify-center gap-2 bg-[var(--surface-2)] p-5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]">
+      <div
+        className={`relative flex flex-wrap items-center justify-center gap-2 ${
+          title ? "px-5 py-16" : "p-5"
+        } bg-[var(--surface-2)] bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px]`}
+      >
         {title ? (
           <span
             className="pointer-events-none absolute left-1 top-1 z-10 rounded-lg border border-border bg-surface-3 px-2.5 py-1 text-caption font-medium text-muted-foreground shadow-[var(--shadow-1)]"

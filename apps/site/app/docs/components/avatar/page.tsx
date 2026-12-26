@@ -1,33 +1,120 @@
 import type { Metadata } from "next";
 import { ComponentArticle, ComponentSpecimen } from "@/components/component-article";
+import { ApiReference, type ApiPart } from "@/components/api-reference";
 import {
   AvatarDemo,
+  AvatarAccentThemesDemo,
+  AvatarFallbacksDemo,
   AvatarGroupDemo,
-  AvatarPersonDemo,
+  AvatarPresenceDemo,
   AvatarShapesDemo,
   AvatarSizesDemo,
 } from "./demo";
 
 export const metadata: Metadata = { title: "Avatar" };
 
+const AVATAR_API: ApiPart[] = [
+  {
+    name: "Avatar",
+    description: "The clipped identity mark. Circle for an individual; square for an organization or community.",
+    props: [
+      { prop: "size", type: '"xs" | "sm" | "md" | "default" | "lg" | "xl" | "2xl"', default: '"default"', description: "Fixed size from 24px to 64px." },
+      { prop: "shape", type: '"circle" | "square"', default: "shape preference", description: "Pass explicitly when person-versus-organization meaning matters." },
+      { prop: "name", type: "string", description: "Accessible name and source for derived initials." },
+      { prop: "status", type: '"online" | "away" | "busy" | "offline"', description: "Adds a semantic presence dot and appends the state to the accessible name." },
+      { prop: "decorative", type: "boolean", default: "false", description: "Hides the avatar and its status from assistive technology." },
+      { prop: "…span props", type: "HTMLAttributes", description: "Layout belongs to the consumer; the component owns its dimensions and clipped image surface." },
+    ],
+  },
+  {
+    name: "AvatarImage",
+    description: "An image that covers the fallback after it loads.",
+    props: [
+      { prop: "src", type: "string", description: "Local or remote image URL. A missing or failed image leaves the fallback visible. The docs demo uses a local public asset." },
+      { prop: "alt", type: "string", default: '""', description: "Defaults empty because the Avatar carries the accessible name." },
+      { prop: "…img props", type: "ImgHTMLAttributes", description: "Standard image attributes, including loading and fetchPriority." },
+    ],
+  },
+  {
+    name: "AvatarFallback",
+    description: "Initials or a quiet placeholder while the image is unavailable.",
+    props: [
+      { prop: "children", type: "ReactNode", description: "Explicit content wins. Without children, derives one initial from a single-word name or the first and last initials from a longer name." },
+      { prop: "variant", type: '"default" | "accent"', default: '"default"', description: "Neutral gray, or a light tint from the surrounding national, cultural-study or system accent scope." },
+      { prop: "delayMs", type: "number", default: "0", description: "Waits before showing the fallback to avoid a flash on fast image loads." },
+      { prop: "…span props", type: "HTMLAttributes", description: "Passed to the fallback layer." },
+    ],
+  },
+  {
+    name: "AvatarIcon",
+    description: "The default user glyph, or an icon supplied by the consumer.",
+    props: [
+      { prop: "icon", type: "IconComponent", description: "Optional icon from the shared icon slot map." },
+      { prop: "className", type: "string", description: "Styles the icon wrapper." },
+    ],
+  },
+  {
+    name: "AvatarGroup",
+    description: "A stack of related identities with optional overflow count.",
+    props: [
+      { prop: "size", type: "AvatarSize", default: '"default"', description: "Applied to children unless they set their own size." },
+      { prop: "shape", type: '"circle" | "square"', default: "shape preference", description: "Applied to children unless they set their own shape." },
+      { prop: "max", type: "number", description: "Shows at most this many avatars and adds a +N overflow chip." },
+      { prop: "…div props", type: "HTMLAttributes", description: "Passed to the group wrapper." },
+    ],
+  },
+];
+
 export default function AvatarPage() {
   return (
     <ComponentArticle
       slug="avatar"
       title="Avatar"
-      previewLabel="Types"
-      lede="An identity mark for a person or an organization: an image, derived initials, or an icon fallback. Circle means individual; square means organization or community."
+      previewLabel="Image and fallback"
+      lede="A compact identity mark for people and organizations. Use a photo when one is available, initials when a name is known, an icon when neither applies, and a labeled presence indicator when status matters."
     >
       <AvatarDemo />
 
+      <h2 id="fallbacks">Fallbacks</h2>
+      <ComponentSpecimen
+        title="derived · explicit · icon"
+        code={`{/* A single initial from one word. */}
+<Avatar name="Ana"><AvatarFallback /></Avatar>
+
+{/* First and last initials from a longer name. */}
+<Avatar name="Liza Ocampo"><AvatarFallback /></Avatar>
+
+{/* Explicit initials take precedence over derived initials. */}
+<Avatar name="Juan dela Cruz"><AvatarFallback>JD</AvatarFallback></Avatar>
+
+{/* Neutral gray is the default fallback fill. */}
+<Avatar name="No profile image"><AvatarIcon /></Avatar>
+
+{/* An image avatar; the initials stay as the fallback until the image loads. */}
+<Avatar name="Sample profile">
+  <AvatarImage src="/images/avatar-demo-filipina.jpg" alt="" />
+  <AvatarFallback />
+</Avatar>`}
+      >
+        <AvatarFallbacksDemo />
+      </ComponentSpecimen>
+      <p>
+        With no explicit children, <code>AvatarFallback</code> derives one initial from a
+        single-word name, or the first and last initials from a longer name. Pass text when a
+        product needs a different abbreviation. The default fill is the neutral gray selection
+        surface. Use <code>AvatarIcon</code> when there is no useful name to abbreviate. When
+        an image is available, <code>AvatarImage</code> covers the fallback; the initials stay
+        as the fallback until the image loads.
+      </p>
+
       <h2 id="shapes">Shapes</h2>
       <ComponentSpecimen
-        code={`{/* Circle: an individual person. */}
+        code={`{/* Circle for an individual. */}
 <Avatar name="Juan dela Cruz">
   <AvatarFallback />
 </Avatar>
 
-{/* Square: an organization or community. */}
+{/* Square for an organization or community. */}
 <Avatar name="Harv Cooperative" shape="square">
   <AvatarFallback />
 </Avatar>`}
@@ -35,14 +122,10 @@ export default function AvatarPage() {
         <AvatarShapesDemo />
       </ComponentSpecimen>
       <p>
-        Shape carries meaning, so it is part of the variant contract, not decoration. A{" "}
-        <strong>circle</strong> (fully rounded) avatar is for an <strong>individual</strong>{" "}
-        person. A <strong>square</strong> avatar is for an <strong>organization or
-        community</strong> — a cooperative, clinic, barangay office or group account. By default
-        the shape follows the global shape preference (a sharp preference resolves square), but
-        when the distinction matters, pass <code>shape</code> explicitly: a preference is a
-        rendering choice, and a person-versus-organization distinction should never depend on
-        it. Shape is visual only; the accessible <code>name</code> carries the identity itself.
+        Shape carries meaning, so pass it explicitly when the distinction matters. A circle is for
+        an individual. A square is for an organization or community, such as a cooperative, clinic,
+        or barangay office. When omitted, the shape follows the global preference. The accessible
+        <code>name</code> carries identity; shape is visual only.
       </p>
 
       <h2 id="sizes">Sizes</h2>
@@ -58,39 +141,79 @@ export default function AvatarPage() {
         <AvatarSizesDemo />
       </ComponentSpecimen>
       <p>
-        Sizes follow the shared ladder in pixels: <code>xs</code> 24, <code>sm</code> 28,{" "}
-        <code>md</code> 32, <code>default</code> 36, <code>lg</code> 40, <code>xl</code> 48 and{" "}
-        <code>2xl</code> 64. Fallback type is sized to the step, and a group accepts the same
-        values for its children. See{" "}
-        <a href="/docs/foundations/layout">Layout &amp; Spacing</a>.
+        Sizes follow the shared ladder: <code>xs</code> 24px, <code>sm</code> 28px, <code>md</code>{" "}
+        32px, <code>default</code> 36px, <code>lg</code> 40px, <code>xl</code> 48px, and{" "}
+        <code>2xl</code> 64px. Groups pass their size to children that do not set one directly.
       </p>
 
-      <h2 id="individuals">Individuals</h2>
+      <h2 id="color-scopes">National, cultural and sector colors</h2>
       <ComponentSpecimen
-        code={`{/* The person pattern: small, round, named. */}
-<Avatar size="sm" name="Maria Santos">
-  <AvatarFallback />
-</Avatar>
-<Avatar size="sm" name="Ana Reyes">
-  <AvatarIcon />
-</Avatar>`}
+        title="accent fallback · scoped color"
+        code={`{/* National color scopes. */}
+<span data-accent="cobalt">
+  <Avatar name="Barangay information"><AvatarFallback variant="accent">BI</AvatarFallback></Avatar>
+</span>
+
+{/* A consumer-owned cultural study scope. This Narra value is a reference preview, not a shipped theme. */}
+<div style={{ "--system-accent": "oklch(0.45 0.10 70)" }}>
+  <Avatar name="Narra archive"><AvatarFallback variant="accent">NA</AvatarFallback></Avatar>
+</div>
+
+{/* Sector theme. */}
+<SystemTheme slug="op-ph">
+  <Avatar name="Official Gazette"><AvatarFallback variant="accent">OG</AvatarFallback></Avatar>
+</SystemTheme>`}
       >
-        <AvatarPersonDemo />
+        <AvatarAccentThemesDemo />
       </ComponentSpecimen>
       <p>
-        For a person, compose a small circle instead of reaching for a separate preset:{" "}
-        <code>size="xs"</code> or <code>"sm"</code> for dense rows, <code>name</code> for the
-        accessible label, derived initials when there is no image, and{" "}
-        <code>AvatarIcon</code> when there is no name either. The initials derive from the same{" "}
-        <code>name</code>, so the label and the fallback can never disagree.
+        <code>variant="accent"</code> mixes the active accent into the surface and keeps the text
+        on the foreground token. It reads <code>--system-accent</code> when a system or custom
+        cultural scope provides one, then falls back to <code>--fluid-accent</code>. National{" "}
+        <code>data-accent</code> scopes and the shipped sector themes work without extra Avatar
+        props. The Narra row is a reference-only preview from{" "}
+        <a href="/docs/foundations/expressions#cultural-themes">Cultural studies</a>; cultural
+        studies are not shipped theme tokens. Consumers can connect an admitted study to the same
+        scoped accent contract.
+      </p>
+
+      <h2 id="presence">Presence</h2>
+      <ComponentSpecimen
+        title="online · away · busy · offline"
+        code={`<Avatar name="Maria Reyes" status="online">
+  <AvatarFallback variant="accent">MR</AvatarFallback>
+</Avatar>
+
+<Avatar name="Hannah Ibarra" status="away">
+  <AvatarFallback variant="accent">HI</AvatarFallback>
+</Avatar>
+
+<Avatar name="Gino Rivera" status="busy">
+  <AvatarFallback variant="accent">GR</AvatarFallback>
+</Avatar>
+
+<Avatar name="Team account" status="offline">
+  <AvatarFallback>TA</AvatarFallback>
+</Avatar>`}
+      >
+        <AvatarPresenceDemo />
+      </ComponentSpecimen>
+      <p>
+        <code>status</code> adds a small dot at the lower edge. Its green, amber, red or gray fill
+        comes from the semantic status tokens, not the avatar&apos;s national or sector accent. The
+        status name is appended to <code>name</code> for assistive technology; the dot itself is
+        decorative. Omit <code>status</code> when the state is unknown.
       </p>
 
       <h2 id="groups">Groups</h2>
       <ComponentSpecimen
+        title="overlap · max=4"
         code={`<AvatarGroup max={4}>
   <Avatar name="Juan dela Cruz"><AvatarFallback /></Avatar>
   <Avatar name="Maria Santos"><AvatarFallback /></Avatar>
-  {/* more */}
+  <Avatar name="Ana Reyes"><AvatarFallback /></Avatar>
+  <Avatar name="Pedro Lim"><AvatarFallback /></Avatar>
+  <Avatar name="Liza Torres"><AvatarFallback /></Avatar>
 </AvatarGroup>
 
 <AvatarGroup shape="square" max={4}>
@@ -101,99 +224,54 @@ export default function AvatarPage() {
         <AvatarGroupDemo />
       </ComponentSpecimen>
       <p>
-        A group overlaps its children and collapses extras into a +N chip when{" "}
-        <code>max</code> is set. The group&apos;s <code>shape</code> applies to every member and
-        to the chip, so a group of organizations stays square. Lower <code>max</code> on narrow
-        panels rather than shrinking the avatars.
+        A group overlaps its children. Set <code>max</code> to replace additional members with a
+        <code> +N</code> chip. The group&apos;s shape and size apply to children unless a child
+        overrides them. Lower <code>max</code> in a narrow panel rather than shrinking the marks.
       </p>
 
-      <h2>Behavior and states</h2>
+      <h2 id="behavior">Behavior</h2>
       <p>
-        The image shows once it loads; an error or a missing <code>src</code> reveals the
-        fallback underneath — derived initials when the fallback has no children, explicit
-        children when it does, and the flat fill alone when there is neither. While an image is
-        loading its element is transparent, so the fallback itself is the placeholder; pass{" "}
-        <code>delayMs</code> on <code>AvatarFallback</code> to hold the initials back briefly
-        and avoid a flash on fast loads. There is no hover animation.
+        The image appears after it loads. If the image is missing or fails, the fallback stays
+        visible. <code>delayMs</code> can hold initials back briefly to avoid a flash on fast
+        connections. There is no hover animation, and the component does not fetch or crop images
+        itself.
+      </p>
+      <p>
+        The preview uses a local copy of a Filipino traditional-dress portrait by{" "}
+        <a href="https://www.pexels.com/photo/filipino-woman-in-traditional-dress-outdoors-34621091/">
+          Kenna Evangelista-Ruzol on Pexels
+        </a>{" "}
+        as a sample, not as a named profile. It is served from{" "}
+        <code>public/images/avatar-demo-filipina.jpg</code>. <code>AvatarImage</code> uses a native{" "}
+        <code>&lt;img&gt;</code>, so the demo needs no Next.js remote-image configuration. The
+        Pexels License permits use without attribution; the repository keeps the optional credit in{" "}
+        <code>ATTRIBUTION.md</code>.
       </p>
 
-      <h2>Props</h2>
-      <div className="not-typeset my-4 overflow-x-auto rounded-lg border border-border">
-        <table className="w-full text-left text-caption">
-          <thead>
-            <tr className="border-b border-border text-muted-foreground">
-              <th className="px-3 py-2 font-medium">Prop</th>
-              <th className="px-3 py-2 font-medium">Type</th>
-              <th className="px-3 py-2 font-medium">Description</th>
-            </tr>
-          </thead>
-          <tbody className="align-top [&_tr]:border-b [&_tr]:border-border [&_tr:last-child]:border-0">
-            <tr>
-              <td className="px-3 py-2 font-mono">Avatar.size</td>
-              <td className="px-3 py-2 font-mono">size ladder</td>
-              <td className="px-3 py-2">Step size in pixels, <code>xs</code> 24 to <code>2xl</code> 64. Default <code>default</code> (36).</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">Avatar.shape</td>
-              <td className="px-3 py-2 font-mono">"circle" | "square"</td>
-              <td className="px-3 py-2">Circle for an individual, square for an organization or community. Defaults to the shape preference (sharp resolves square).</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">Avatar.name</td>
-              <td className="px-3 py-2 font-mono">string</td>
-              <td className="px-3 py-2">Accessible label, and the source of derived fallback initials.</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">Avatar.decorative</td>
-              <td className="px-3 py-2 font-mono">boolean</td>
-              <td className="px-3 py-2">Hides the avatar from assistive technology. Default <code>false</code>.</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">AvatarImage</td>
-              <td className="px-3 py-2 font-mono">img attributes</td>
-              <td className="px-3 py-2"><code>src</code> and the standard image attributes; <code>alt</code> defaults to empty because the container carries the label. Set <code>loading="eager"</code> or <code>fetchPriority</code> when the mark matters above the fold.</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">AvatarFallback</td>
-              <td className="px-3 py-2 font-mono">ReactNode, delayMs</td>
-              <td className="px-3 py-2">Children win; with none, initials derive from <code>name</code> (up to two letters). <code>delayMs</code> holds the fallback back to avoid a flash before the image loads.</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">AvatarIcon</td>
-              <td className="px-3 py-2 font-mono">icon</td>
-              <td className="px-3 py-2">Optional icon component; defaults to the slot map user glyph.</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-mono">AvatarGroup</td>
-              <td className="px-3 py-2 font-mono">size, shape, max</td>
-              <td className="px-3 py-2">Applies size and shape to its children; <code>max</code> collapses extras into a labelled +N chip.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <ApiReference parts={AVATAR_API} />
 
-      <h2>Accessibility</h2>
+      <h2 id="accessibility">Accessibility</h2>
       <p>
-        A meaningful avatar uses <code>name</code> so it is announced as an image with a label;{" "}
-        <code>AvatarImage</code> alt text defaults to empty so the label is not announced twice.
-        A decorative avatar passes <code>decorative</code> and is hidden. A group&apos;s +N chip
-        has an accessible label. Shape meaning is visual only — an organization announced by
-        name is still an organization. Never put actions inside an avatar; wrap it in a button
-        if it must be clickable.
+        Give a meaningful avatar a <code>name</code>. The wrapper announces that name as an image,
+        while <code>AvatarImage</code> defaults to empty alt text to avoid repeating it. Pass{" "}
+        <code>decorative</code> when the identity is already conveyed nearby. Use an icon fallback
+        if initials would be misleading. Never rely on color alone for presence or status, and
+        wrap the avatar in a named button or link when it is interactive.
       </p>
 
-      <h2>Responsive</h2>
+      <h2 id="responsive">Responsive</h2>
       <p>
-        Sizes are fixed pixels from the shared ladder, so an avatar never stretches with its
-        container. In a narrow group, lower <code>max</code> or let the group wrap rather than
-        shrinking the avatars or their overlap.
+        Avatar sizes are fixed, so the mark does not stretch with its container. Let groups wrap or
+        reduce <code>max</code> in narrow layouts rather than shrinking the avatars or their overlap.
       </p>
 
       <h2>Related</h2>
       <p>
-        Shape follows <a href="/docs/foundations/expressions">Expressions</a> and the global shape
-        preference. Sizes follow the ladder in{" "}
-        <a href="/docs/foundations/layout">Layout &amp; Spacing</a>.
+        National and sector color scopes are covered in{" "}
+        <a href="/docs/foundations/expressions">Expressions</a>. See{" "}
+        <a href="/docs/foundations/colors">Colors</a> for semantic surface and foreground roles,
+        and <a href="/docs/foundations/accessibility">Accessibility</a> for naming and decorative
+        images.
       </p>
     </ComponentArticle>
   );

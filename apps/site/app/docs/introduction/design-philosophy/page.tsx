@@ -79,10 +79,9 @@ export default function DesignPhilosophyPage() {
         never generic. Expressive, always usable.
       </p>
       <p>
-        Those balances come down to three concerns pulling against each other: useful, refined,
-        accessible. Most design arguments are really arguments between them, and the overlap is
-        where a decision has to live. This project takes a side in that argument, against zombie
-        UI. Hover or tap a circle to see what each one guards.
+        Three concerns pull against each other: useful, refined, accessible. Most design arguments
+        are between them, and the overlap is where a decision has to live. This project takes that
+        side, against zombie UI. Hover or tap a circle to see what each one guards.
       </p>
 
       <BalanceFigure />

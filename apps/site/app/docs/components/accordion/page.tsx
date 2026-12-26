@@ -89,18 +89,34 @@ export default function AccordionPage() {
 
       <h2 id="modes">Modes</h2>
       <ComponentSpecimen title="Single · collapsible"
-        code={`<Accordion type="single" defaultValue="a">
-  <AccordionItem value="a">…</AccordionItem>
-  <AccordionItem value="b">…</AccordionItem>
-</Accordion>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" defaultValue="a" className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger>Single — opening closes the rest</AccordionTrigger>
+      <AccordionContent>Policy text most readers need once, start to finish.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger>Second item</AccordionTrigger>
+      <AccordionContent>Opening this closes the first.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionSingleModeDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Multiple"
-        code={`<Accordion type="multiple" defaultValue={["a", "b"]}>
-  <AccordionItem value="a">…</AccordionItem>
-  <AccordionItem value="b">…</AccordionItem>
-</Accordion>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="multiple" defaultValue={["a", "b"]} className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger>Multiple — items stay open</AccordionTrigger>
+      <AccordionContent>Compare two requirements side by side without re-opening.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger>Second item</AccordionTrigger>
+      <AccordionContent>Both panels can read at once.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionMultipleModeDemo />
       </ComponentSpecimen>
@@ -112,14 +128,30 @@ export default function AccordionPage() {
 
       <h2 id="filled">Filled</h2>
       <ComponentSpecimen
-        code={`<Accordion type="single" variant="filled" defaultValue="schedules">
-  <AccordionItem value="schedules">
-    <AccordionTrigger leadingIcon={CalendarIcon}>
-      When is my barangay on the caravan?
-    </AccordionTrigger>
-    <AccordionContent>Schedules are posted at your barangay hall.</AccordionContent>
-  </AccordionItem>
-</Accordion>`}
+        code={`const icons = useIcons();
+
+<div className="mx-auto w-full max-w-md">
+  <Accordion type="single" variant="filled" defaultValue="schedules" className="w-full">
+    <AccordionItem value="schedules">
+      <AccordionTrigger leadingIcon={icons.calendar}>
+        When is my barangay on the caravan?
+      </AccordionTrigger>
+      <AccordionContent>Schedules are posted at your barangay hall and on the barangay page. Most provinces finish the round in two weekends.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="requirements">
+      <AccordionTrigger leadingIcon={icons.file}>
+        Ano ang daladala ko?
+      </AccordionTrigger>
+      <AccordionContent>Any government-issued ID — UMID, PhilHealth, driver's license or passport — plus one copy of the project brief.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="forms">
+      <AccordionTrigger leadingIcon={icons.users}>
+        Where do I get the form set?
+      </AccordionTrigger>
+      <AccordionContent>From the barangay Secretary, or print the PDFs linked under Services on this site.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionFilledDemo />
       </ComponentSpecimen>
@@ -134,20 +166,52 @@ export default function AccordionPage() {
 
       <h2 id="icons">Icons</h2>
       <ComponentSpecimen title="Leading icon · chevron right"
-        code={`{/* Left slot is the item's icon; right edge is reserved for the toggle. */}
-<AccordionTrigger leadingIcon={CalendarIcon}>…</AccordionTrigger>`}
+        code={`const icons = useIcons();
+
+<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" defaultValue="a" className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger leadingIcon={icons.calendar}>Leading icon, indicator right</AccordionTrigger>
+      <AccordionContent>The left slot is the item's; the right edge stays the toggle's.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger leadingIcon={icons.file}>Second requirement</AccordionTrigger>
+      <AccordionContent>Chevron rotates 90° when open.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionIconsLeadingDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Plus–minus"
-        code={`{/* Plus/minus swaps glyph instead of rotating. */}
-<AccordionTrigger indicator="plus-minus">…</AccordionTrigger>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" defaultValue="a" className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger indicator="plus-minus">Plus swaps to minus</AccordionTrigger>
+      <AccordionContent>The glyph swaps instead of rotating.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger indicator="plus-minus">Second question</AccordionTrigger>
+      <AccordionContent>The shadcn-style affordance, on the same spring.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionIconsPlusMinusDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Indicator left"
-        code={`{/* Indicator first, tree-style. */}
-<AccordionTrigger indicatorPosition="left">…</AccordionTrigger>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" defaultValue="a" className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger indicatorPosition="left">Indicator on the left</AccordionTrigger>
+      <AccordionContent>For lists that scan like a tree — chevron first, then the label.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger indicatorPosition="left">Second section</AccordionTrigger>
+      <AccordionContent>Leave the leading slot empty when the indicator moves.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionIconsLeftDemo />
       </ComponentSpecimen>
@@ -160,18 +224,34 @@ export default function AccordionPage() {
 
       <h2 id="highlight">Highlight</h2>
       <ComponentSpecimen title="Highlight · item"
-        code={`<AccordionItem value="a" highlight="item">
-  <AccordionTrigger>Item</AccordionTrigger>
-  <AccordionContent>The whole open block tints.</AccordionContent>
-</AccordionItem>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" defaultValue="a" className="w-full">
+    <AccordionItem value="a" highlight="item">
+      <AccordionTrigger>Item — tints row and panel</AccordionTrigger>
+      <AccordionContent>The open block reads as one surface.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b" highlight="item">
+      <AccordionTrigger>Closed row</AccordionTrigger>
+      <AccordionContent>Hover fill only.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionHighlightItemDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Highlight · trigger"
-        code={`<AccordionItem value="a" highlight="trigger">
-  <AccordionTrigger>Trigger</AccordionTrigger>
-  <AccordionContent>Only the row tints; the panel keeps the page surface.</AccordionContent>
-</AccordionItem>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" defaultValue="a" className="w-full">
+    <AccordionItem value="a" highlight="trigger">
+      <AccordionTrigger>Trigger — tints the row only</AccordionTrigger>
+      <AccordionContent>The panel keeps the page surface, like a sidebar sub-tree.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b" highlight="trigger">
+      <AccordionTrigger>Closed row</AccordionTrigger>
+      <AccordionContent>Hover fill only.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionHighlightTriggerDemo />
       </ComponentSpecimen>
@@ -184,12 +264,34 @@ export default function AccordionPage() {
 
       <h2 id="sizes">Sizes</h2>
       <ComponentSpecimen title="Default · 36px"
-        code={`<Accordion size="default">…</Accordion>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" size="default" defaultValue="a" className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger>Default rows · 36px</AccordionTrigger>
+      <AccordionContent>Same contract, denser rhythm for toolbars and side panels.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger>Second row</AccordionTrigger>
+      <AccordionContent>One open at a time.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionDefaultSizeDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Compact · 28px"
-        code={`<Accordion size="compact">…</Accordion>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <Accordion type="single" size="compact" defaultValue="a" className="w-full">
+    <AccordionItem value="a">
+      <AccordionTrigger>Compact rows · 28px</AccordionTrigger>
+      <AccordionContent>Same contract, denser rhythm for toolbars and side panels.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="b">
+      <AccordionTrigger>Second row</AccordionTrigger>
+      <AccordionContent>One open at a time.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionCompactSizeDemo />
       </ComponentSpecimen>
@@ -200,23 +302,56 @@ export default function AccordionPage() {
 
       <h2 id="shapes">Shapes</h2>
       <ComponentSpecimen title="Sharp"
-        code={`<ShapeProvider defaultShape="sharp">
-  <Accordion>…</Accordion>
-</ShapeProvider>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <ShapeProvider defaultShape="sharp">
+    <Accordion type="single" defaultValue="a" className="w-full">
+      <AccordionItem value="a">
+        <AccordionTrigger>Sharp</AccordionTrigger>
+        <AccordionContent>Corners come from the shape context, not the accordion.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Second row</AccordionTrigger>
+        <AccordionContent>One open at a time.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </ShapeProvider>
+</div>`}
       >
         <AccordionSharpShapeDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Rounded"
-        code={`<ShapeProvider defaultShape="rounded">
-  <Accordion>…</Accordion>
-</ShapeProvider>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <ShapeProvider defaultShape="rounded">
+    <Accordion type="single" defaultValue="a" className="w-full">
+      <AccordionItem value="a">
+        <AccordionTrigger>Rounded</AccordionTrigger>
+        <AccordionContent>Corners come from the shape context, not the accordion.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Second row</AccordionTrigger>
+        <AccordionContent>One open at a time.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </ShapeProvider>
+</div>`}
       >
         <AccordionRoundedShapeDemo />
       </ComponentSpecimen>
       <ComponentSpecimen title="Pill"
-        code={`<ShapeProvider defaultShape="pill">
-  <Accordion>…</Accordion>
-</ShapeProvider>`}
+        code={`<div className="mx-auto w-80 max-w-full">
+  <ShapeProvider defaultShape="pill">
+    <Accordion type="single" defaultValue="a" className="w-full">
+      <AccordionItem value="a">
+        <AccordionTrigger>Pill</AccordionTrigger>
+        <AccordionContent>Corners come from the shape context, not the accordion.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Second row</AccordionTrigger>
+        <AccordionContent>One open at a time.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </ShapeProvider>
+</div>`}
       >
         <AccordionPillShapeDemo />
       </ComponentSpecimen>
@@ -228,15 +363,21 @@ export default function AccordionPage() {
       <h2 id="in-a-system">In a system</h2>
       <ComponentSpecimen
         code={`<SystemTheme slug="op-ph">
-  <Accordion type="single" defaultValue="copy">
-    <AccordionItem value="copy">
-      <AccordionTrigger>Where is the signed copy?</AccordionTrigger>
-      <AccordionContent>
-        Type, number, signed date, issuing office and PDF travel
-        together; summaries are labelled.
-      </AccordionContent>
-    </AccordionItem>
-  </Accordion>
+  <div className="mx-auto w-80 max-w-full">
+    <Accordion type="single" defaultValue="copy" className="w-full">
+      <AccordionItem value="copy">
+        <AccordionTrigger>Where is the signed copy?</AccordionTrigger>
+        <AccordionContent>
+          Each issuance keeps its type, number, signed date, issuing office and PDF together —
+          summaries are labelled, nothing is invented.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="source">
+        <AccordionTrigger>Who issued this?</AccordionTrigger>
+        <AccordionContent>The issuing office travels with the document, one click from the tile.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </div>
 </SystemTheme>`}
       >
         <AccordionSystemDemo />
@@ -250,11 +391,24 @@ export default function AccordionPage() {
 
       <h2 id="states">States</h2>
       <ComponentSpecimen
-        code={`<Accordion type="single" defaultValue="open">
-  <AccordionItem value="open">…</AccordionItem>
-  <AccordionItem value="closed">…</AccordionItem>
-  <AccordionItem value="locked" disabled>…</AccordionItem>
-</Accordion>`}
+        code={`const icons = useIcons();
+
+<div className="mx-auto w-full max-w-md">
+  <Accordion type="single" defaultValue="open" className="w-full">
+    <AccordionItem value="open">
+      <AccordionTrigger leadingIcon={icons["circle-alert"]}>Open — answer in view</AccordionTrigger>
+      <AccordionContent>The open item carries the semibold label and the tint.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="closed">
+      <AccordionTrigger leadingIcon={icons.clock}>Closed — question only</AccordionTrigger>
+      <AccordionContent>Height springs; content dissolves ahead of the clip edge.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="locked" disabled>
+      <AccordionTrigger leadingIcon={icons.lock}>Disabled — period closed</AccordionTrigger>
+      <AccordionContent>Not activatable.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`}
       >
         <AccordionStatesDemo />
       </ComponentSpecimen>

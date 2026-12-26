@@ -107,7 +107,7 @@ export default function AlertPage() {
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Application received</AlertTitle>
-    <AlertDescription>Reference PH-2026-0842.</AlertDescription>
+    <AlertDescription>Reference PH-2026-0842. Keep the number for status checks.</AlertDescription>
   </AlertContent>
 </Alert>`}
       >
@@ -119,7 +119,7 @@ export default function AlertPage() {
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Data did not load</AlertTitle>
-    <AlertDescription>We could not load responses for this run.</AlertDescription>
+    <AlertDescription>We could not load responses for this run. Retry shortly.</AlertDescription>
   </AlertContent>
 </Alert>`}
       >
@@ -141,7 +141,7 @@ export default function AlertPage() {
   <AlertIcon />
   <AlertContent>
     <AlertTitle>New CLI version available</AlertTitle>
-    <AlertDescription>Brand accent from the surrounding scope.</AlertDescription>
+    <AlertDescription>Brand accent from the surrounding scope — no status token involved.</AlertDescription>
   </AlertContent>
 </Alert>`}
       >
@@ -149,24 +149,42 @@ export default function AlertPage() {
       </ComponentSpecimen>
       <ComponentSpecimen
         title="national · cobalt"
-        code={`<span data-accent="cobalt">
-  <Alert variant="accent">…</Alert>
-</span>`}
+        code={`<div data-accent="cobalt">
+  <Alert variant="accent">
+    <AlertIcon />
+    <AlertContent>
+      <AlertTitle>National accent · Cobalt</AlertTitle>
+      <AlertDescription>The data-accent scope recolours the fluid accent pair underneath.</AlertDescription>
+    </AlertContent>
+  </Alert>
+</div>`}
       >
         <AlertAccentCobaltDemo />
       </ComponentSpecimen>
       <ComponentSpecimen
         title="national · crimson"
-        code={`<span data-accent="crimson">
-  <Alert variant="accent">…</Alert>
-</span>`}
+        code={`<div data-accent="crimson">
+  <Alert variant="accent">
+    <AlertIcon />
+    <AlertContent>
+      <AlertTitle>National accent · Crimson</AlertTitle>
+      <AlertDescription>Selection, focus and brand actions follow the same scope.</AlertDescription>
+    </AlertContent>
+  </Alert>
+</div>`}
       >
         <AlertAccentCrimsonDemo />
       </ComponentSpecimen>
       <ComponentSpecimen
         title="sector · OP PH"
         code={`<SystemTheme slug="op-ph">
-  <Alert variant="accent">…</Alert>
+  <Alert variant="accent">
+    <AlertIcon />
+    <AlertContent>
+      <AlertTitle>Sector accent · OP PH</AlertTitle>
+      <AlertDescription>The system scope declares its own accent pair — oxide here.</AlertDescription>
+    </AlertContent>
+  </Alert>
 </SystemTheme>`}
       >
         <AlertAccentSectorDemo />
@@ -190,7 +208,7 @@ export default function AlertPage() {
         code={`<Alert variant="default">
   <AlertContent>
     <AlertTitle>No icon, same contract</AlertTitle>
-    <AlertDescription>The icon is optional.</AlertDescription>
+    <AlertDescription>The icon is optional; tone still reads from the words and tint.</AlertDescription>
   </AlertContent>
 </Alert>`}
       >
@@ -200,7 +218,7 @@ export default function AlertPage() {
         title="bare sentence"
         code={`<Alert variant="default">
   <AlertIcon />
-  Schedules may change with the weather.
+  Schedules may change with the weather — check the barangay page before travelling.
 </Alert>`}
       >
         <AlertBareDemo />
@@ -233,7 +251,7 @@ export default function AlertPage() {
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Refresh budget almost used</AlertTitle>
-    <AlertDescription>Near this month's limit for this category.</AlertDescription>
+    <AlertDescription>You are near this month's limit for this category.</AlertDescription>
     <div className="mt-2 flex gap-2">
       <Button size="compact" variant="secondary">Refresh now</Button>
       <Button size="compact" variant="ghost">View usage</Button>
@@ -289,7 +307,10 @@ const reduceMotion = useReducedMotion();
       >
         <Alert variant="warning">
           <AlertIcon />
-          <AlertContent>…</AlertContent>
+          <AlertContent>
+            <AlertTitle>API key expires soon</AlertTitle>
+            <AlertDescription>Rotate it before requests start failing.</AlertDescription>
+          </AlertContent>
           <AlertClose onClick={() => setVisible(false)} />
         </Alert>
       </motion.div>
@@ -316,13 +337,25 @@ const reduceMotion = useReducedMotion();
       <h2 id="sizes">Sizes</h2>
       <ComponentSpecimen
         title="default · 36px rhythm"
-        code={`<Alert variant="success" size="default">…</Alert>`}
+        code={`<Alert variant="success" size="default">
+  <AlertIcon />
+  <AlertContent>
+    <AlertTitle>Default size</AlertTitle>
+    <AlertDescription>Body title, caption description at the 36px rhythm: 16px glyph.</AlertDescription>
+  </AlertContent>
+</Alert>`}
       >
         <AlertDefaultSizeDemo />
       </ComponentSpecimen>
       <ComponentSpecimen
         title="compact · 28px rhythm"
-        code={`<Alert variant="success" size="compact">…</Alert>`}
+        code={`<Alert variant="success" size="compact">
+  <AlertIcon />
+  <AlertContent>
+    <AlertTitle>Compact size</AlertTitle>
+    <AlertDescription>One step down everywhere — type, leading and the 14px glyph.</AlertDescription>
+  </AlertContent>
+</Alert>`}
       >
         <AlertCompactSizeDemo />
       </ComponentSpecimen>
@@ -336,7 +369,13 @@ const reduceMotion = useReducedMotion();
       <ComponentSpecimen
         title="sharp"
         code={`<ShapeProvider defaultShape="sharp">
-  <Alert variant="warning">…</Alert>
+  <Alert variant="warning">
+    <AlertIcon />
+    <AlertContent>
+      <AlertTitle>Sharp corners</AlertTitle>
+      <AlertDescription>The container role follows the shape context, like every shell.</AlertDescription>
+    </AlertContent>
+  </Alert>
 </ShapeProvider>`}
       >
         <AlertSharpShapeDemo />
@@ -344,7 +383,13 @@ const reduceMotion = useReducedMotion();
       <ComponentSpecimen
         title="rounded"
         code={`<ShapeProvider defaultShape="rounded">
-  <Alert variant="warning">…</Alert>
+  <Alert variant="warning">
+    <AlertIcon />
+    <AlertContent>
+      <AlertTitle>Rounded corners</AlertTitle>
+      <AlertDescription>The container role follows the shape context, like every shell.</AlertDescription>
+    </AlertContent>
+  </Alert>
 </ShapeProvider>`}
       >
         <AlertRoundedShapeDemo />
@@ -352,7 +397,13 @@ const reduceMotion = useReducedMotion();
       <ComponentSpecimen
         title="pill"
         code={`<ShapeProvider defaultShape="pill">
-  <Alert variant="warning">…</Alert>
+  <Alert variant="warning">
+    <AlertIcon />
+    <AlertContent>
+      <AlertTitle>Pill corners</AlertTitle>
+      <AlertDescription>The container role follows the shape context, like every shell.</AlertDescription>
+    </AlertContent>
+  </Alert>
 </ShapeProvider>`}
       >
         <AlertPillShapeDemo />

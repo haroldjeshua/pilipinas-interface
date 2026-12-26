@@ -139,13 +139,11 @@ was silently removed.
 ## Recorded exception: navigation-menu demo restyle warnings
 
 The Navigation Menu demo (`app/docs/components/navigation-menu/demo.tsx`)
-passes layout and typography classes to components that own them:
-`NavigationMenuLink` receives `gap-1.5`, `rounded-lg`, `p-3`, `text-sm`,
-`transition-colors`, `duration-150` and `hover:no-underline`;
-`NavigationMenuPanel` receives `p-2`;
-`NavigationMenuGroup` receives `gap-3`;
-and `FluidHoverHighlight` receives `rounded-lg`. These are advisory
-`shadcn/no-restyle` warnings, not errors. They are deliberate: the demo
-composes the primitive from the outside (data in, markup out) to show consumer
-usage, and the primitive's own contract does not expose variants for these
-treatments. No rule was disabled.
+composes its PH-INT document-index rows inside the primitive. The link's
+`render` child supplies a custom grid, spacing and focus outline; the panel uses
+compact padding; and `FluidHoverHighlight` receives its corner radius. The
+framed and grouped specimens also pass panel/group layout classes. These
+produce advisory `shadcn/no-restyle` warnings, not errors. They are deliberate
+composition choices recorded in the component contract: link content layout is
+a consumer concern, and the hover fill is one shared overlay rather than
+per-row restyling. No rule was disabled.
