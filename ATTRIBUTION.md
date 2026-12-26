@@ -28,6 +28,10 @@ The docs site bundles these typefaces under `apps/site/assets/fonts/`; each dire
 | Timeless Sans / Serif | Timeless Free Font License **v1.3** (elected per §8.4; see `apps/site/assets/fonts/timeless/LICENSE.txt`, which travels with the files per §5.5). Get the fonts from [timeless.co](https://timeless.co) |
 | Newsreader, JetBrains Mono | SIL OFL 1.1, loaded from Google Fonts at build time (not vendored) |
 
+## Demo photography
+
+- `apps/site/public/images/avatar-demo-filipina.jpg` is a local copy of ["Filipino Woman in Traditional Dress Outdoors"](https://www.pexels.com/photo/filipino-woman-in-traditional-dress-outdoors-34621091/) by Kenna Evangelista-Ruzol, used under the [Pexels License](https://www.pexels.com/license/). Pexels allows free use without attribution; this credit is included by courtesy. It is a sample portrait and does not imply the subject endorses Pilipinas Interface.
+
 ## What is ours
 
 - The `@pilipinas/*` registry names, the Pilipinas Interface docs site and its copy, and the PSGC-aware patterns (`location-selector`) layered on top.

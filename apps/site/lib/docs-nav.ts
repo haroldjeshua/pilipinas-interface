@@ -53,7 +53,7 @@ export const FOUNDATION_ITEMS = [
 export const COMPONENT_ITEMS = [
   { label: "Accordion", slug: "accordion", category: "Content and navigation", note: "Progressive disclosure for requirements and FAQs." },
   { label: "Alert", slug: "alert", category: "Actions and feedback", note: "Inline callout for information, warnings, success and errors." },
-  { label: "Avatar", slug: "avatar", category: "Actions and feedback", note: "Identity mark with image, initials or icon fallback." },
+  { label: "Avatar", slug: "avatar", category: "Actions and feedback", note: "Identity mark with image, initials or scoped color fallback." },
   { label: "Badge", slug: "badge", category: "Actions and feedback", note: "Short status labels with solid, dot and ghost forms." },
   { label: "Banner", slug: "banner", category: "Actions and feedback", note: "Advisories that collapse on dismiss." },
   { label: "Breadcrumb", slug: "breadcrumb", category: "Content and navigation", note: "A collapsible locator for nested admin surfaces." },
