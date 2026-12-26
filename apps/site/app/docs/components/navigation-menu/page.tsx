@@ -48,12 +48,12 @@ export default function NavigationMenuPage() {
       <p>
         All contents share one <code>NavigationMenuViewport</code>. Moving between
         triggers swaps content inside the existing surface rather than
-        unmounting it, so the panel never flashes an empty frame. Use the
-        shape preference to square or round the panel. Three shapes cover most
-        menus: a single described column, a two-column described grid, and a
-        short icon list — plus a plain <code>NavigationMenuLink</code> item with
-        no popup at all. Icons come from <code>useIcons()</code> (Keyline),
-        never inline SVG.
+        unmounting it, so the panel never flashes an empty frame. The first
+        preview uses a PH-INT document index: a sequence number, destination,
+        short purpose and route slug, with one shared hover fill instead of a
+        card on every row. The other examples show a two-column component list,
+        resource links with Keyline icons, and a plain <code>NavigationMenuLink</code>
+        with no popup. Use the shape preference to square or round the panel.
       </p>
 
       <h2 id="framed">Framed variant</h2>
@@ -123,7 +123,7 @@ export default function NavigationMenuPage() {
             </tr>
             <tr>
               <td className="px-3 py-2 font-mono">NavigationMenuLink</td>
-              <td className="px-3 py-2">An actionable link inside content.</td>
+              <td className="px-3 py-2">A muted link with foreground hover and focus states.</td>
             </tr>
           </tbody>
         </table>
