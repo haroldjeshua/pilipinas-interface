@@ -193,10 +193,10 @@ export default function FrontDoorPage() {
   return (
     <main>
       <section
-        className="flex min-h-[340px] flex-col justify-between gap-10 overflow-hidden px-6 pb-10 pt-6 text-[var(--op-paper)] sm:px-10 lg:px-20"
+        className="flex h-[70dvh] min-h-[340px] flex-col overflow-hidden px-6 pb-10 pt-6 text-[var(--op-paper)] sm:px-10 lg:px-20"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(21,21,21,0.58), rgba(21,21,21,0.30) 38%, rgba(21,21,21,0.68)), url('/systems/op-ph-malacanang.webp')",
+            "linear-gradient(rgba(21,21,21,0.58), rgba(21,21,21,0.30) 38%, rgba(21,21,21,0.68)), url('/systems/home-hero-flag.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -216,7 +216,7 @@ export default function FrontDoorPage() {
           </p>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[860px] flex-col items-center gap-5 text-center">
+        <div className="mx-auto my-auto flex w-full max-w-[860px] flex-col items-center gap-5 self-center text-center">
           <h1 data-op-display className="op-display-hero">
             Office of the <em>President.</em>
           </h1>

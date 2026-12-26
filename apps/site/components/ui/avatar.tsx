@@ -8,6 +8,8 @@ import {
   isValidElement,
   useContext,
   useEffect,
+  useImperativeHandle,
+  useRef,
   useState,
   type HTMLAttributes,
   type ImgHTMLAttributes,
@@ -25,6 +27,21 @@ import { useShape } from "@/lib/shape-context";
 
 type AvatarSize = "xs" | "sm" | "md" | "default" | "lg" | "xl" | "2xl";
 type AvatarShape = "circle" | "square";
+type AvatarStatus = "online" | "away" | "busy" | "offline";
+
+const STATUS_COLOR: Record<AvatarStatus, string> = {
+  online: "color-mix(in oklab, var(--success) 70%, var(--foreground))",
+  away: "color-mix(in oklab, var(--warning) 70%, var(--foreground))",
+  busy: "color-mix(in oklab, var(--destructive) 70%, var(--foreground))",
+  offline: "var(--muted-foreground)",
+};
+
+const STATUS_LABEL: Record<AvatarStatus, string> = {
+  online: "Online",
+  away: "Away",
+  busy: "Busy",
+  offline: "Offline",
+};
 
 const SIZE_PX: Record<AvatarSize, number> = {
   xs: 24,
@@ -73,6 +90,8 @@ interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   shape?: AvatarShape;
   /** Accessible name. Use the person's name when the image is meaningful. */
   name?: string;
+  /** Presence state. The label is added to the accessible name. */
+  status?: AvatarStatus;
   /** Decorative avatar: hides it from assistive technology. */
   decorative?: boolean;
 }
@@ -83,6 +102,7 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
       size = "default",
       shape,
       name,
+      status,
       decorative = false,
       className,
       children,
@@ -94,6 +114,10 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     const shapeContext = useShape();
     const resolvedShape = shape ?? (shapeContext.variant === "sharp" ? "square" : "circle");
     const dimension = SIZE_PX[size];
+    const indicatorSize = size === "xs" ? 8 : size === "sm" ? 9 : 10;
+    const accessibleLabel = [name, status ? STATUS_LABEL[status] : undefined]
+      .filter(Boolean)
+      .join(", ");
 
     return (
       <AvatarContext.Provider value={{ size, shape: resolvedShape, name }}>
@@ -101,17 +125,34 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
           ref={ref}
           data-slot="avatar"
           role={decorative ? undefined : "img"}
-          aria-label={decorative ? undefined : name}
+          aria-label={decorative ? undefined : accessibleLabel || undefined}
           aria-hidden={decorative || undefined}
-          className={cn(
-            "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-[var(--selected)] align-middle text-[var(--muted-foreground)]",
-            resolvedShape === "circle" ? "rounded-full" : shapeContext.item,
-            className
-          )}
+          className={cn("relative inline-flex shrink-0 select-none align-middle", className)}
           style={{ width: dimension, height: dimension, ...style }}
           {...props}
         >
-          {children}
+          <span
+            data-slot="avatar-surface"
+            className={cn(
+              "relative flex size-full items-center justify-center overflow-hidden bg-[var(--selected)] text-[var(--muted-foreground)]",
+              resolvedShape === "circle" ? "rounded-full" : shapeContext.item
+            )}
+          >
+            {children}
+          </span>
+          {status ? (
+            <span
+              data-slot="avatar-indicator"
+              data-status={status}
+              aria-hidden="true"
+              className="absolute -bottom-0.5 -right-0.5 z-10 rounded-full ring-2 ring-[var(--surface-1)]"
+              style={{
+                width: indicatorSize,
+                height: indicatorSize,
+                backgroundColor: STATUS_COLOR[status],
+              }}
+            />
+          ) : null}
         </span>
       </AvatarContext.Provider>
     );
@@ -123,11 +164,22 @@ type AvatarImageProps = ImgHTMLAttributes<HTMLImageElement>;
 
 const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
   ({ className, alt = "", onLoad, onError, ...props }, ref) => {
+    const imageRef = useRef<HTMLImageElement>(null);
     const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
+    useImperativeHandle(ref, () => imageRef.current as HTMLImageElement, []);
+    useEffect(() => {
+      const image = imageRef.current;
+      if (!image) return;
+      if (!image.complete) {
+        setStatus("loading");
+        return;
+      }
+      setStatus(image.naturalWidth > 0 ? "loaded" : "error");
+    }, [props.src, props.srcSet]);
     return (
       // oxlint-disable-next-line nextjs/no-img-element
       <img
-        ref={ref}
+        ref={imageRef}
         data-slot="avatar-image"
         alt={alt}
         onLoad={(event) => {
@@ -139,7 +191,7 @@ const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
           onError?.(event);
         }}
         className={cn(
-          "absolute inset-0 size-full object-cover",
+          "absolute inset-0 z-10 size-full object-cover",
           status === "loaded" ? "opacity-100" : "opacity-0",
           className
         )}
@@ -150,12 +202,16 @@ const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
 );
 AvatarImage.displayName = "AvatarImage";
 
+type AvatarFallbackVariant = "default" | "accent";
+
 interface AvatarFallbackProps extends HTMLAttributes<HTMLSpanElement> {
   delayMs?: number;
+  /** Neutral gray by default; accent tint follows a national or system scope. */
+  variant?: AvatarFallbackVariant;
 }
 
 const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
-  ({ className, children, delayMs = 0, ...props }, ref) => {
+  ({ className, children, delayMs = 0, variant = "default", style, ...props }, ref) => {
     const { size, name } = useContext(AvatarContext);
     // With no children, initials derive from the avatar's name. With neither,
     // the fallback is fill only — the quiet placeholder while an image loads.
@@ -170,13 +226,22 @@ const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
       <span
         ref={ref}
         data-slot="avatar-fallback"
+        data-variant={variant}
         className={cn(
-          "absolute inset-0 flex items-center justify-center font-medium leading-none",
+          "absolute inset-0 z-0 flex items-center justify-center font-medium leading-none",
           delayMs > 0 && "transition-opacity duration-200 ease-out motion-reduce:transition-none",
           delayMs > 0 && (visible ? "opacity-100" : "opacity-0"),
           className
         )}
-        style={{ fontSize: FONT_PX[size] }}
+        style={{
+          fontSize: FONT_PX[size],
+          backgroundColor:
+            variant === "accent"
+              ? "color-mix(in oklab, var(--system-accent, var(--fluid-accent, var(--selected))) 22%, var(--surface-1, var(--background)))"
+              : "var(--selected)",
+          color: "var(--foreground)",
+          ...style,
+        }}
         {...props}
       >
         {text}
@@ -261,6 +326,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
               fontSize: FONT_PX[size],
               zIndex: 0,
             }}
+            role="img"
             aria-label={`${extra} more`}
           >
             +{extra}
@@ -280,4 +346,6 @@ export type {
   AvatarGroupProps,
   AvatarSize,
   AvatarShape,
+  AvatarFallbackVariant,
+  AvatarStatus,
 };

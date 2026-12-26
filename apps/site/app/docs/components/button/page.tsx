@@ -26,14 +26,24 @@ export default function ButtonPage() {
       <ComponentSpecimen
         code={`<Button variant="brand">Default accent</Button>
 
-{/* National accents ride a data-accent scope. */}
-<span data-accent="cobalt">
+<span data-accent="cobalt" className="inline-flex">
   <Button variant="brand">National · Cobalt</Button>
 </span>
 
-{/* A sector theme declares the accent pair on its scope. */}
-<SystemTheme slug="philsys">
-  <Button variant="brand">Sector · PhilSys</Button>
+<span data-accent="crimson" className="inline-flex">
+  <Button variant="brand">National · Crimson</Button>
+</span>
+
+<span data-accent="kahel" className="inline-flex">
+  <Button variant="brand">Kahel accent</Button>
+</span>
+
+<SystemTheme slug="op-ph">
+  <Button variant="brand">Sector · OP PH</Button>
+</SystemTheme>
+
+<SystemTheme slug="pilipinas-gov">
+  <Button variant="brand">Sector · Pilipinas</Button>
 </SystemTheme>`}
       >
         <ButtonBrandDemo />
@@ -74,10 +84,17 @@ export default function ButtonPage() {
 
       <h2 id="sizes">Sizes</h2>
       <ComponentSpecimen
-        code={`<Button size="default">Default · 36px</Button>
+        code={`const icons = useIcons();
+const PlusIcon = icons.plus;
+
+<Button size="default">Default · 36px</Button>
 <Button size="compact">Compact · 28px</Button>
-<Button size="icon" aria-label="Add" />
-<Button size="icon-compact" aria-label="Add compact" />`}
+<Button size="icon" aria-label="Add">
+  <PlusIcon size={16} strokeWidth={2} aria-hidden />
+</Button>
+<Button size="icon-compact" aria-label="Add compact">
+  <PlusIcon size={14} strokeWidth={2} aria-hidden />
+</Button>`}
       >
         <ButtonSizesDemo />
       </ComponentSpecimen>
@@ -89,9 +106,21 @@ export default function ButtonPage() {
 
       <h2 id="with-icon">With icon</h2>
       <ComponentSpecimen
-        code={`<Button leadingIcon={Plus}>Leading icon</Button>
-<Button trailingIcon={ArrowRight}>Trailing icon</Button>
-<Button variant="brand" trailingIcon={ArrowRight}>Brand</Button>`}
+        code={`const icons = useIcons();
+const PlusIcon = icons.plus;
+const ArrowRightIcon = icons["arrow-right"];
+
+<Button leadingIcon={PlusIcon}>Leading icon</Button>
+<Button trailingIcon={ArrowRightIcon}>Trailing icon</Button>
+<Button variant="secondary" leadingIcon={PlusIcon}>
+  Secondary
+</Button>
+<Button variant="brand" trailingIcon={ArrowRightIcon}>
+  Brand
+</Button>
+<Button variant="outline" size="compact" trailingIcon={ArrowRightIcon}>
+  Compact
+</Button>`}
       >
         <ButtonIconsDemo />
       </ComponentSpecimen>
@@ -103,8 +132,24 @@ export default function ButtonPage() {
 
       <h2 id="icon-only">Icon only</h2>
       <ComponentSpecimen
-        code={`<Button size="icon" aria-label="Add item">
-  <PlusIcon aria-hidden />
+        code={`const icons = useIcons();
+const PlusIcon = icons.plus;
+const StarIcon = icons.star;
+
+<Button size="icon" aria-label="Add item">
+  <PlusIcon size={16} strokeWidth={2} aria-hidden />
+</Button>
+<Button size="icon" variant="secondary" aria-label="Mark as important">
+  <StarIcon size={16} strokeWidth={2} aria-hidden />
+</Button>
+<Button size="icon" variant="outline" aria-label="Add item outline">
+  <PlusIcon size={16} strokeWidth={2} aria-hidden />
+</Button>
+<Button size="icon" variant="brand" aria-label="Add item brand">
+  <PlusIcon size={16} strokeWidth={2} aria-hidden />
+</Button>
+<Button size="icon-compact" variant="ghost" aria-label="Star compact">
+  <StarIcon size={14} strokeWidth={2} aria-hidden />
 </Button>`}
       >
         <ButtonIconOnlyDemo />
@@ -124,6 +169,9 @@ export default function ButtonPage() {
 </ShapeProvider>
 <ShapeProvider defaultShape="pill">
   <Button>Pill</Button>
+</ShapeProvider>
+<ShapeProvider defaultShape="pill">
+  <Button variant="brand">Pill brand</Button>
 </ShapeProvider>`}
       >
         <ButtonShapesDemo />

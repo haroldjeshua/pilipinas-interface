@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { useFluidHover } from "@/hooks/use-fluid-hover";
 import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
 import {
@@ -15,83 +15,142 @@ import {
   NavigationMenuTrigger,
   NavigationMenuViewport,
 } from "@/components/ui/navigation-menu";
-import { useIcons } from "@/lib/icon-context";
+import { useIcons, type IconComponent } from "@/lib/icon-context";
 
-const INTRODUCTIONS: { title: string; href: string; description: string }[] = [
+const INTRODUCTIONS = [
   {
-    title: "Introduction",
+    ordinal: "01",
+    path: "introduction",
+    title: "Overview",
     href: "/docs/introduction",
-    description: "Reusable components built on PH-INT tokens and primitives.",
+    description: "The foundations, components and patterns in one map.",
   },
   {
+    ordinal: "02",
+    path: "design-philosophy",
     title: "Design philosophy",
     href: "/docs/introduction/design-philosophy",
-    description: "Copy-in first: install, compose, own the code.",
+    description: "The decisions that shape the system and its trade-offs.",
   },
   {
+    ordinal: "03",
+    path: "how-it-works",
     title: "How it works",
     href: "/docs/introduction/how-it-works",
-    description: "Registry, tokens and themes, end to end.",
+    description: "Copy-in registry, local source and installation flow.",
   },
-];
+] as const;
 
-const COMPONENTS: { title: string; href: string; description: string }[] = [
+const COMPONENTS = [
   {
+    ordinal: "01",
+    path: "components/alert",
     title: "Alert",
     href: "/docs/components/alert",
-    description: "A callout that interrupts the flow with important content.",
+    description: "Status copy, recovery action and urgency in one callout.",
   },
   {
+    ordinal: "02",
+    path: "components/button",
     title: "Button",
     href: "/docs/components/button",
-    description: "Actions in every weight, from primary to ghost.",
+    description: "Actions with loading, press and focus feedback.",
   },
   {
+    ordinal: "03",
+    path: "components/dialog",
     title: "Dialog",
     href: "/docs/components/dialog",
-    description: "A modal surface for decisions that need a response.",
+    description: "A focused response surface with a spring exit.",
   },
   {
+    ordinal: "04",
+    path: "components/navigation-menu",
     title: "Navigation Menu",
     href: "/docs/components/navigation-menu",
-    description: "Grouped links in one shared viewport, no switching flicker.",
+    description: "Grouped links in one Base UI viewport.",
   },
   {
+    ordinal: "05",
+    path: "components/progress",
     title: "Progress",
     href: "/docs/components/progress",
-    description: "Completion of a task, as a bar or a number.",
+    description: "Completion as a bar or a precise value.",
   },
   {
+    ordinal: "06",
+    path: "components/tabs",
     title: "Tabs",
     href: "/docs/components/tabs",
-    description: "Layered sections shown one at a time.",
+    description: "Related views with a fluid selected marker.",
   },
-];
+] as const;
+
+const RESOURCES = [
+  {
+    ordinal: "A",
+    path: "foundations/installation",
+    title: "Installation",
+    href: "/docs/foundations/installation",
+    description: "Add the system to a project you own.",
+  },
+  {
+    ordinal: "B",
+    path: "registry",
+    title: "Registry",
+    href: "/docs/registry",
+    description: "Browse copyable components and their dependencies.",
+  },
+  {
+    ordinal: "C",
+    path: "resources/skills",
+    title: "Skills",
+    href: "/docs/resources/skills",
+    description: "Project rules and task-specific agent workflows.",
+  },
+] as const;
 
 function ListItem({
+  index,
+  ordinal,
+  path,
   title,
   href,
-  children,
-  ref,
-  ...props
-}: ComponentPropsWithoutRef<"li"> & {
+  description,
+  registerItem,
+  icon: Icon,
+}: {
+  index: number;
+  ordinal: string;
+  path: string;
   title: string;
   href: string;
-  children: ReactNode;
-  ref?: (el: HTMLElement | null) => void;
+  description: string;
+  registerItem: (index: number, element: HTMLElement | null) => void;
+  icon?: IconComponent;
 }) {
   return (
-    <li ref={ref} {...props}>
+    <li
+      ref={(element) => registerItem(index, element)}
+      className="relative border-b border-border/60 last:border-0"
+    >
       <NavigationMenuLink
-        className="hover:no-underline"
         render={
           <Link
             href={href}
-            className="flex flex-col gap-1.5 rounded-lg p-3 text-sm transition-colors duration-150"
+            className="group/nav-entry relative z-10 grid min-h-14 w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 outline-none"
           >
-            <span className="leading-none font-medium">{title}</span>
-            <span className="line-clamp-2 leading-snug text-muted-foreground">
-              {children}
+            <span className="flex size-8 items-center justify-center font-mono text-caption tabular-nums text-muted-foreground">
+              {Icon ? <Icon aria-hidden size={16} strokeWidth={2} /> : ordinal}
+            </span>
+            <span className="min-w-0">
+              <span className="block text-body font-medium text-foreground">{title}</span>
+              <span className="mt-0.5 block line-clamp-2 text-caption leading-snug text-muted-foreground">
+                {description}
+              </span>
+            </span>
+            <span className="max-w-28 truncate font-mono text-micro text-muted-foreground transition-colors duration-150 group-hover/nav-entry:text-foreground">
+              {path}
             </span>
           </Link>
         }
@@ -102,39 +161,41 @@ function ListItem({
 
 export function NavigationMenuDemo() {
   const icons = useIcons();
-  const AlertIcon = icons["circle-alert"];
-  const DashedIcon = icons["clock"];
-  const CheckIcon = icons["check"];
+  const FileIcon = icons.file;
+  const RegistryIcon = icons["square-library"];
+  const SkillsIcon = icons.settings;
 
-  // Fluid hover for the list rows: one gliding fill follows the pointer
-  // across rows, per the Fluid Functionalism motion rules.
-  const listRef = useRef<HTMLUListElement>(null);
-  const iconListRef = useRef<HTMLUListElement>(null);
-  const hover = useFluidHover(listRef);
-  const iconHover = useFluidHover(iconListRef);
-  const { registerItem } = hover;
-  const { registerItem: registerIconItem } = iconHover;
+  // One moving highlight per list. The rows read as a PH-INT document index,
+  // not a stack of generic feature cards.
+  const introductionListRef = useRef<HTMLUListElement>(null);
+  const componentListRef = useRef<HTMLUListElement>(null);
+  const resourceListRef = useRef<HTMLUListElement>(null);
+  const introductionHover = useFluidHover(introductionListRef);
+  const componentHover = useFluidHover(componentListRef, { axis: "xy" });
+  const resourceHover = useFluidHover(resourceListRef);
 
   return (
-    <NavigationMenu aria-label="Example sections">
+    <NavigationMenu aria-label="Pilipinas Interface documentation">
       <NavigationMenuList>
-        <NavigationMenuItem value="getting-started">
-          <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+        <NavigationMenuItem value="introduction">
+          <NavigationMenuTrigger>Introduction</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-96 p-2">
-              <ul className="flex flex-col gap-0.5" ref={listRef}>
-                {INTRODUCTIONS.map((item, i) => (
+            <NavigationMenuPanel className="w-[440px] p-2">
+              <ul className="flex flex-col" ref={introductionListRef} {...introductionHover.handlers}>
+                {INTRODUCTIONS.map((item, index) => (
                   <ListItem
                     key={item.href}
-                    ref={(el) => registerItem(i, el)}
+                    index={index}
+                    ordinal={item.ordinal}
+                    path={item.path}
                     title={item.title}
                     href={item.href}
-                  >
-                    {item.description}
-                  </ListItem>
+                    description={item.description}
+                    registerItem={introductionHover.registerItem}
+                  />
                 ))}
               </ul>
-              <FluidHoverHighlight hover={hover} className="rounded-lg" />
+              <FluidHoverHighlight hover={introductionHover} className="rounded-md" />
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -142,58 +203,52 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-[560px] p-2">
-              <ul className="grid grid-cols-2 gap-0.5">
-                {COMPONENTS.map((component) => (
+            <NavigationMenuPanel className="w-[620px] p-2">
+              <ul className="grid grid-cols-2" ref={componentListRef} {...componentHover.handlers}>
+                {COMPONENTS.map((item, index) => (
                   <ListItem
-                    key={component.title}
-                    title={component.title}
-                    href={component.href}
-                  >
-                    {component.description}
-                  </ListItem>
+                    key={item.href}
+                    index={index}
+                    ordinal={item.ordinal}
+                    path={item.path}
+                    title={item.title}
+                    href={item.href}
+                    description={item.description}
+                    registerItem={componentHover.registerItem}
+                  />
                 ))}
               </ul>
+              <FluidHoverHighlight hover={componentHover} className="rounded-md" />
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
 
-        <NavigationMenuItem value="with-icon">
-          <NavigationMenuTrigger>With icon</NavigationMenuTrigger>
+        <NavigationMenuItem value="resources">
+          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-56 p-2">
-              <ul className="flex flex-col gap-0.5" ref={iconListRef}>
-                {[
-                  { label: "Backlog", Icon: AlertIcon },
-                  { label: "To do", Icon: DashedIcon },
-                  { label: "Done", Icon: CheckIcon },
-                ].map(({ label, Icon }, i) => (
-                  <li key={label} ref={(el) => registerIconItem(i, el)}>
-                    <NavigationMenuLink
-                      className="hover:no-underline"
-                      render={
-                        <Link
-                          href="/docs/components/navigation-menu"
-                          className="flex items-center gap-2 rounded-lg p-3 transition-colors duration-150"
-                        >
-                          <Icon aria-hidden size={16} strokeWidth={2} />
-                          {label}
-                        </Link>
-                      }
-                    />
-                  </li>
+            <NavigationMenuPanel className="w-[400px] p-2">
+              <ul className="flex flex-col" ref={resourceListRef} {...resourceHover.handlers}>
+                {RESOURCES.map((item, index) => (
+                  <ListItem
+                    key={item.href}
+                    index={index}
+                    ordinal={item.ordinal}
+                    path={item.path}
+                    title={item.title}
+                    href={item.href}
+                    description={item.description}
+                    registerItem={resourceHover.registerItem}
+                    icon={[FileIcon, RegistryIcon, SkillsIcon][index]}
+                  />
                 ))}
               </ul>
-              <FluidHoverHighlight hover={iconHover} className="rounded-lg" />
+              <FluidHoverHighlight hover={resourceHover} className="rounded-md" />
             </NavigationMenuPanel>
           </NavigationMenuContent>
         </NavigationMenuItem>
 
         <NavigationMenuItem value="docs">
-          <NavigationMenuLink
-            className="text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
-            render={<Link href="/docs">Docs</Link>}
-          />
+          <NavigationMenuLink render={<Link href="/docs">All docs</Link>} />
         </NavigationMenuItem>
       </NavigationMenuList>
       <NavigationMenuViewport />
@@ -243,10 +298,7 @@ export function NavigationMenuFramedDemo() {
           </NavigationMenuItem>
         ))}
         <NavigationMenuItem value="about">
-          <NavigationMenuLink
-            className="text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
-            render={<Link href="/docs/introduction">About</Link>}
-          />
+          <NavigationMenuLink render={<Link href="/docs/introduction">About</Link>} />
         </NavigationMenuItem>
       </NavigationMenuList>
       <NavigationMenuViewport />

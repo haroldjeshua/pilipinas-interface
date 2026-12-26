@@ -14,6 +14,7 @@ If you cannot say it plainly; with a concrete use case, not a vibe; the change d
 
 - A pattern grounded in a Philippine-service reality (PSGC, bilingual labels, government IDs, public-sector flow) with a matching research note.
 - A component the current catalog is missing, with the sentence above and a live doc demo.
+- Filipino builders need Avatar initials that follow national accents, cultural studies and sector themes without baking separate palettes into every identity mark.
 - Bug fixes and typography/copy corrections anywhere.
 - Documentation that shortens the path from install to working component.
 

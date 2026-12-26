@@ -120,6 +120,7 @@ function EntryCard({ item }: { item: EntryGridItem }) {
               alt={item.imageAlt ?? ""}
               fill
               unoptimized
+              loading="eager"
               sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
               className={cn(
                 "object-cover",
