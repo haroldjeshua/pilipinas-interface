@@ -17,11 +17,11 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   alert: {
     title: "Alert",
     install: install("alert"),
-    code: `<Alert variant="warning">
+    code: `<Alert variant="default">
   <AlertIcon />
   <AlertContent>
-    <AlertTitle>Payment window closes Friday</AlertTitle>
-    <AlertDescription>Settle before the 21st to guarantee release.</AlertDescription>
+    <AlertTitle>Schedules are posted at the barangay hall</AlertTitle>
+    <AlertDescription>Most provinces finish the caravan round in two weekends.</AlertDescription>
   </AlertContent>
 </Alert>`,
     brief: brief("alert"),
@@ -104,10 +104,20 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   accordion: {
     title: "Accordion",
     install: install("accordion"),
-    code: `<Accordion type="single" collapsible defaultValue="q1">
-  <AccordionItem value="q1">
-    <AccordionTrigger>When is my barangay on the caravan?</AccordionTrigger>
-    <AccordionContent>Schedules are posted at the barangay hall.</AccordionContent>
+    code: `const icons = useIcons();
+
+<Accordion type="single" defaultValue="schedules" className="w-full">
+  <AccordionItem value="schedules">
+    <AccordionTrigger leadingIcon={icons.calendar}>When is my barangay on the caravan?</AccordionTrigger>
+    <AccordionContent>Schedules are posted at your barangay hall and on the barangay page. Most provinces finish the round in two weekends.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="requirements">
+    <AccordionTrigger leadingIcon={icons.file}>Ano ang daladala ko?</AccordionTrigger>
+    <AccordionContent>Any government-issued ID — UMID, PhilHealth, driver's license or passport — plus one copy of the project brief.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="forms">
+    <AccordionTrigger leadingIcon={icons.folder}>Where do I get the form set?</AccordionTrigger>
+    <AccordionContent>From the barangay Secretary, or print the PDFs linked under Services on this site.</AccordionContent>
   </AccordionItem>
 </Accordion>`,
     brief: brief("accordion"),
@@ -151,9 +161,12 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   banner: {
     title: "Banner",
     install: install("banner"),
-    code: `<Banner status="warning" variant="inline">
-  <BannerTitle>Payment window closes Friday</BannerTitle>
-  <BannerDescription>Settle before the 21st to guarantee release.</BannerDescription>
+    code: `<Banner status="info" variant="inline">
+  <BannerTitle>Service advisory</BannerTitle>
+  <BannerDescription>Barangay caravan rolls through NCR weekends 12–26. Bring any government-issued ID.</BannerDescription>
+  <BannerActions>
+    <BannerAction variant="primary">Full schedule</BannerAction>
+  </BannerActions>
 </Banner>`,
     brief: brief("banner"),
   },
@@ -171,12 +184,14 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   button: {
     title: "Button",
     install: install("button"),
-    code: `<Button variant="primary">Submit application</Button>
-<Button variant="brand">Brand accent</Button>
-<Button variant="outline">Cancel</Button>
-<Button variant="secondary" size="compact">Save draft</Button>
-<Button variant="link">Learn more</Button>
-<Button variant="destructive" loading>Delete</Button>`,
+    code: `<Button variant="primary">Primary</Button>
+<Button variant="brand">Brand</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="tertiary">Tertiary</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="link">Link</Button>
+<Button variant="destructive">Destructive</Button>`,
     brief: brief("button"),
   },
   card: {
