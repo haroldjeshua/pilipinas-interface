@@ -46,6 +46,51 @@ export function BadgeDemo() {
   );
 }
 
+export function BadgeWorkflowDemo() {
+  const icons = useIcons();
+  const review = [
+    { label: "Draft", color: "gray", icon: icons.circle },
+    { label: "In progress", color: "orange", icon: icons.clock },
+    { label: "In review", color: "blue", icon: icons["circle-alert"] },
+    { label: "Completed", color: "emerald", icon: icons.check },
+  ] as const;
+  const tasks = [
+    { label: "Todo", color: "gray", icon: icons.circle },
+    { label: "In progress", color: "orange", icon: icons.clock },
+    { label: "Testing", color: "blue", icon: icons.loader },
+    { label: "Done", color: "emerald", icon: icons.check },
+  ] as const;
+
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <p className="m-0 font-mono text-micro uppercase tracking-wide text-muted-foreground">
+          Review
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {review.map(({ label, color, icon }) => (
+            <Badge key={label} color={color} leadingIcon={icon}>
+              {label}
+            </Badge>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="m-0 font-mono text-micro uppercase tracking-wide text-muted-foreground">
+          Task
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {tasks.map(({ label, color, icon }) => (
+            <Badge key={label} color={color} leadingIcon={icon}>
+              {label}
+            </Badge>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function BadgeColorsDemo() {
   return (
     <>
