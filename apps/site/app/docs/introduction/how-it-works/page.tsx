@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
 import { Diagram } from "../diagram";
+import { DeliveryStack } from "./delivery-stack";
 import { HowItWorks } from "./how-it-works";
+import { StackFigure } from "./stack-figure";
 
 export const metadata: Metadata = { title: "How It Works" };
 
@@ -13,12 +15,6 @@ export default function HowItWorksPage() {
       title="How It Works"
       lede="From shared foundations to working interfaces."
     >
-      <p>
-        The <Link href="/docs/introduction">Overview</Link> draws the chain. This page gives each
-        layer a job description and a refusal. A layer that refuses nothing ends up doing
-        everything badly.
-      </p>
-
       <h2 id="specimens">The four layers, specimen by specimen</h2>
       <p>
         Each preview below is the real layer doing its one job. Switch the foundation preview
@@ -27,6 +23,8 @@ export default function HowItWorksPage() {
         the component underneath.
       </p>
       <HowItWorks />
+
+      <StackFigure />
 
       <h2 id="foundations">Foundations decide once</h2>
       <p>
@@ -91,11 +89,14 @@ export default function HowItWorksPage() {
         glyphs stay consistent without a second library sneaking in.
       </p>
 
-      <Diagram
-        idPrefix="how-stack"
-        label="Diagram: The shadcn CLI copies registry items into a consumer project. Components sit on Base UI primitives and Keyline icons, and read semantic tokens from the project's stylesheet."
-        caption="The delivery stack. Registry JSON is generated from source in this repository, copied into the consumer project, and compiled there. Nothing is fetched at runtime."
-        source={`flowchart TB
+      <DeliveryStack
+        diagram={
+          <Diagram
+            frame={false}
+            idPrefix="how-stack"
+            label="Diagram: The shadcn CLI copies registry items into a consumer project. Components sit on Base UI primitives and Keyline icons, and read semantic tokens from the project's stylesheet."
+            caption="The delivery stack. Registry JSON is generated from source in this repository, copied into the consumer project, and compiled there. Nothing is fetched at runtime."
+            source={`flowchart TB
   subgraph consumer ["Consumer project"]
     cli["shadcn CLI\nadd item"] --> src["Source copy\ncomponents/ui + @pilipinas/core"]
     src --> app["Your screen"]
@@ -104,6 +105,8 @@ export default function HowItWorksPage() {
   base["Base UI primitives"] --> src
   icons["Keyline icons\nbehind slots"] --> src
   css["Semantic tokens\nglobals.css"] --> app`}
+          />
+        }
       />
 
       <h2 id="implementation">Implementation is the path, not an afterthought</h2>
