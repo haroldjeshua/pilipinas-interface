@@ -20,8 +20,8 @@ maintainer-only final step.
 - [x] Timeless v1.3 `LICENSE.txt` travels with font files in-tree.
 - [x] Pexels avatar credited (`ATTRIBUTION.md:33`).
 - [x] Systems-image credits promoted into `ATTRIBUTION.md` (2026-12-27; CC BY-SA Patrick Roque, PD seal/gazette).
-- [!] `home-hero-flag.png` source/license documented.
-- [!] OP research screenshots publish/exclude decision recorded.
+- [x] `home-hero-flag.png` identified by maintainer 2026-12-27 as Mara Rivera via Unsplash (Unsplash License); credited in `ATTRIBUTION.md`.
+- [x] OP research screenshots purged 2026-12-27: 27 captures relocated to maintainer local archive (`C:\vaults\harv\Research\op-ph-original-website-screenshots`), references updated, history rewritten via filter-repo in a mirror clone and force-pushed (all 16 remote branches). Verified zero `screenshots/` paths in full history and in a fresh clone; CI green on rewritten main. Local stale feature branches still hold old objects locally until pruned.
 - [ ] (Optional) Runtime-dep license lines added to `ATTRIBUTION.md`.
 
 ## Repository & GitHub
