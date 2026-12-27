@@ -38,6 +38,8 @@ Contextual images on the Systems pages (`apps/site/public/systems/`, full sourci
 
 These images imply no affiliation with, or endorsement by, the Office of the President, the Official Gazette, or the Republic of the Philippines.
 
+The OP PH standalone app (`apps/op-ph/public/systems/home-hero-flag.png`, hero background) is "Flag of Philippines" by Mara Rivera via [Unsplash](https://unsplash.com/photos/flag-of-philippines-oXKiJzsCYJs), under the Unsplash License. Attribution is not required; credited here by courtesy. Identified by the maintainer on 2026-12-27.
+
 ## Demo photography
 
 - `apps/site/public/images/avatar-demo-filipina.jpg` is a local copy of ["Filipino Woman in Traditional Dress Outdoors"](https://www.pexels.com/photo/filipino-woman-in-traditional-dress-outdoors-34621091/) by Kenna Evangelista-Ruzol, used under the [Pexels License](https://www.pexels.com/license/). Pexels allows free use without attribution; this credit is included by courtesy. It is a sample portrait and does not imply the subject endorses Pilipinas Interface.

@@ -15,6 +15,10 @@ not cover.
 - The browse tool writes to the session temp root, not the repository. Files
   were copied into `research/original-website/screenshots/` unmodified after
   capture; the copy is byte-identical.
+- **2026-12-27:** the captures were relocated to the maintainer's local
+  research archive (outside this repository) and purged from git history
+  before any public release. They are evidence held privately, not
+  redistributed. `manifest.csv` keeps the filenames for reference.
 - Images and PDFs from the site were not downloaded; only their links are
   recorded.
 - The carousel is a rotating element; a capture shows one slide at one moment.

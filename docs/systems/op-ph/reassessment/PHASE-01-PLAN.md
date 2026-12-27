@@ -71,7 +71,7 @@ Target: 20–30 captures. Expand only when a page type is clearly missing.
 
 ## 5. Naming and metadata
 
-File: `research/original-website/screenshots/<viewport>/<ID>-<slug>.<png>`
+File: `<viewport>/<ID>-<slug>.<png>` in the maintainer's local research archive (captures left the repo on 2026-12-27; see `research/original-website/LIMITATIONS.md`)
 ID scheme: `D` desktop, `T` tablet, `M` mobile, `I` interaction, e.g. `D-HOME-01`.
 
 Every capture records:
@@ -111,7 +111,7 @@ docs/systems/op-ph/reassessment/
    ├─ navigation-analysis.md
    ├─ content-inventory.md
    ├─ LIMITATIONS.md
-   └─ screenshots/{desktop,tablet,mobile,interactions}/
+   └─ (screenshots held in the maintainer's local archive, not in the repo)
 ```
 
 ## 7. Risks and mitigations
