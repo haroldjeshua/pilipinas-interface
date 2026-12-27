@@ -143,18 +143,54 @@ const NavigationMenuContent = forwardRef<
   return (
     <NavigationMenuPrimitive.Content
       ref={ref}
-      className={cn("w-full outline-none", className)}
+      render={(contentProps, state) => {
+        const {
+          className: contentClassName,
+          onDrag: _onDrag,
+          onDragStart: _onDragStart,
+          onDragEnd: _onDragEnd,
+          onAnimationStart: _onAnimationStart,
+          onAnimationEnd: _onAnimationEnd,
+          onAnimationIteration: _onAnimationIteration,
+          ...rest
+        } = contentProps as React.HTMLAttributes<HTMLDivElement> & Record<string, unknown>;
+        const dir = state.activationDirection;
+        const fromX =
+          reduceMotion || !dir
+            ? 0
+            : dir === "right"
+              ? -12
+              : dir === "left"
+                ? 12
+                : 0;
+        const toX =
+          reduceMotion || !dir
+            ? 0
+            : dir === "right"
+              ? 12
+              : dir === "left"
+                ? -12
+                : 0;
+        const exiting = !state.open;
+        return (
+          <motion.div
+            {...(rest as Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">)}
+            className={cn("w-full outline-none", contentClassName as string | undefined)}
+            initial={{ opacity: 0, x: fromX, y: reduceMotion ? 0 : 4 }}
+            animate={
+              exiting
+                ? { opacity: 0, x: toX, y: 0 }
+                : { opacity: 1, x: 0, y: 0 }
+            }
+            transition={reduceMotion ? { duration: 0 } : exiting ? spring.slow.exit : spring.slow}
+          >
+            {children}
+          </motion.div>
+        );
+      }}
+      className={className}
       {...props}
-    >
-      {/* Content mounts fresh on switch; Motion owns this enter transition. */}
-      <motion.div
-        initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(6px)" }}
-        animate={{ opacity: 1, transform: "translateY(0px)" }}
-        transition={reduceMotion ? { duration: 0 } : spring.slow}
-      >
-        {children}
-      </motion.div>
-    </NavigationMenuPrimitive.Content>
+    />
   );
 });
 NavigationMenuContent.displayName = "NavigationMenuContent";
@@ -184,6 +220,7 @@ const NavigationMenuViewport = forwardRef<
       <NavigationMenuPrimitive.Positioner
         sideOffset={8}
         align="center"
+        collisionPadding={{ top: 8, right: 16, bottom: 8, left: 16 }}
         className="z-50 outline-none"
       >
         <NavigationMenuPrimitive.Popup
@@ -205,12 +242,17 @@ const NavigationMenuViewport = forwardRef<
                 {...(rest as Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">)}
                 className={cn(
                   "overflow-hidden border border-border bg-popover text-popover-foreground shadow-[var(--shadow-8)] outline-none",
+                  "transition-[width,height] duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                  "data-[starting-style]:transition-none data-[ending-style]:transition-none",
                   popupClassName as string | undefined
                 )}
                 style={{
                   ...(baseStyle as React.CSSProperties | undefined),
                   transformOrigin: "var(--transform-origin)",
                   borderRadius: popupRadius,
+                  width: "var(--popup-width)",
+                  height: "var(--popup-height)",
+                  maxWidth: "var(--available-width)",
                 }}
                 initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.98)" }}
                 animate={{
@@ -226,7 +268,7 @@ const NavigationMenuViewport = forwardRef<
               >
                 <NavigationMenuPrimitive.Viewport
                   ref={ref}
-                  className={cn("relative", className)}
+                  className={cn("relative h-full w-full", className)}
                   {...props}
                 >
                   {children}

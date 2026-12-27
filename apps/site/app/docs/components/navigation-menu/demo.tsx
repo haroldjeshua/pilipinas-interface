@@ -180,7 +180,7 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="introduction">
           <NavigationMenuTrigger>Introduction</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-[440px] p-2">
+            <NavigationMenuPanel className="w-[min(440px,calc(100vw-3rem))] max-w-full p-2">
               <ul className="flex flex-col" ref={introductionListRef} {...introductionHover.handlers}>
                 {INTRODUCTIONS.map((item, index) => (
                   <ListItem
@@ -203,7 +203,7 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-[620px] p-2">
+            <NavigationMenuPanel className="w-[min(620px,calc(100vw-3rem))] max-w-full p-2">
               <ul className="grid grid-cols-2" ref={componentListRef} {...componentHover.handlers}>
                 {COMPONENTS.map((item, index) => (
                   <ListItem
@@ -226,7 +226,7 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem value="resources">
           <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="w-[400px] p-2">
+            <NavigationMenuPanel className="w-[min(400px,calc(100vw-3rem))] max-w-full p-2">
               <ul className="flex flex-col" ref={resourceListRef} {...resourceHover.handlers}>
                 {RESOURCES.map((item, index) => (
                   <ListItem
@@ -280,7 +280,7 @@ export function NavigationMenuFramedDemo() {
           <NavigationMenuItem key={value} value={value}>
             <NavigationMenuTrigger>{label}</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <NavigationMenuPanel variant="framed" className="grid w-[520px] grid-cols-2 gap-2.5">
+              <NavigationMenuPanel variant="framed" className="grid w-[min(520px,calc(100vw-3rem))] max-w-full grid-cols-2 gap-2.5">
                 {FRAMED[value].map((group) => (
                   <NavigationMenuGroup key={group.heading} className="flex flex-col gap-3">
                     <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
@@ -313,7 +313,7 @@ export function NavigationMenuGroupsDemo() {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuPanel className="grid w-[520px] grid-cols-2 gap-8">
+            <NavigationMenuPanel className="grid w-[min(520px,calc(100vw-3rem))] max-w-full grid-cols-2 gap-8">
               <div className="flex flex-col gap-3">
                 <p className="text-caption font-medium tracking-[0.08em] text-muted-foreground uppercase">
                   Actions
