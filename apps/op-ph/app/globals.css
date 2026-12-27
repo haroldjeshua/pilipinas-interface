@@ -201,7 +201,7 @@ body {
 }
 
 /* Base layer carried over from the shared Foundations
-   (apps/site/app/globals.css). The registry ships component source and token
+   globals in the docs site app. The registry ships component source and token
    additions, not the docs site's base layer, so a consumer must carry these
    rules itself. Recorded as foundation gap F10; a base-css registry item is
    the durable fix. No dark variant: OP keeps one light stage. */
