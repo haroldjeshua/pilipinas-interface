@@ -4,6 +4,7 @@ import { TypeLab } from "./type-lab";
 import { TypeSetProvider, TypeSetSwitcher, type TypeSet } from "./type-set-switcher";
 import { Hierarchy } from "./hierarchy";
 import { specimenFontVariables } from "./fonts";
+import { ChoosingTypeCards } from "./choosing-type";
 
 export const metadata: Metadata = {
   title: "Typography",
@@ -107,41 +108,7 @@ export default function TypographyPage() {
           You are not limited to the sets this site ships. But the choices below are the ones the
           foundations can actually back, so start here before reaching for a new family.
         </p>
-        <ul>
-          <li>
-            <strong>Pick by role, not by font.</strong> Decide what you need three faces to do:
-            display for headings, text for reading, mono for code and references. Then choose faces
-            for those jobs. Most projects need two families plus a mono, not four.
-          </li>
-          <li>
-            <strong>Try the shipped sets first.</strong> Four type sets are installed and can be
-            previewed from the interface preferences: Editorial (the default), Interface, Geist, and
-            Document. Switch between them above and watch the same content change. If one already
-            fits, changing families buys you little.
-          </li>
-          <li>
-            <strong>Group for contrast in structure, not mood.</strong> Pair a text face with a
-            display face that shares its construction (same skeleton, different weight or width)
-            rather than two near-identical sans faces. Hierarchy comes from size and weight on the
-            ladder before it comes from a second family.
-          </li>
-          <li>
-            <strong>Test in Filipino.</strong> Longer words, Spanish-derived spellings and
-            diacritics change how a line wraps. Check your longest labels, not just English
-            placeholders, and keep the measure around 60 to 75 characters.
-          </li>
-          <li>
-            <strong>Keep the contract.</strong> Components read the token ladder, not family names.
-            Whatever you choose, keep sizes, leading and weights on the scale described above so
-            every copied component still behaves. The design-rule lint flags off-scale values.
-          </li>
-          <li>
-            <strong>Verify contrast and fallbacks.</strong> A new face must clear the same contrast
-            floors as the default, with a sensible fallback stack while it loads. Check{" "}
-            <a href="/docs/foundations/accessibility">Accessibility</a> before shipping a family
-            change.
-          </li>
-        </ul>
+        <ChoosingTypeCards />
 
         <h2 id="in-code">In code</h2>
         <p className="max-w-[62ch] text-[13px] leading-6 text-neutral-600 dark:text-neutral-400">
