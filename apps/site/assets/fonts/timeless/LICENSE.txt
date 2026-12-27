@@ -8,6 +8,12 @@ the license, Pilipinas Interface elects to follow this later version (v1.3)
 for the Timeless files in this directory. The previous v1.2 PDF shipped with
 the original download and is superseded by this election.
 
+Provenance update (2026-12-27): the font files in this directory were
+re-obtained from timeless.co (Timeless-Type-Family-1.094) and verified
+byte-identical by SHA-256 against the tracked copies. See SOURCE.txt.
+The mailed bundle still ships a v1.2 PDF; the v1.3 election above remains
+the governing terms for these files.
+
 1 Introduction
 
 We give the Timeless type family away free of charge so that anyone can set
