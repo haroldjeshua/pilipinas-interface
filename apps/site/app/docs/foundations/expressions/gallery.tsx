@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { spring } from "@/lib/springs";
 import { LabChip, LabFrame, LabReadout, LabToolbar } from "@/components/docs-lab";
 import { contrastRatio, formatRatio, inkOn } from "@/lib/color-contrast";
@@ -203,10 +202,32 @@ function scopeFor(theme: ThemeStudy): CSSProperties {
   } as CSSProperties;
 }
 
+// Each theme study is previewed through a sector-faithful faux window:
+// the screen belongs to an industry (a clinic visit, a harvest delivery),
+// rendered only in the theme's scoped tokens. The sector changes what the
+// screen says; the theme only changes how it is filed.
+const THEME_SECTOR: Record<string, string> = {
+  National: "Social protection",
+  Amihan: "Disaster response",
+  Habagat: "Science · DOST",
+  Dagat: "Tourism",
+  Sampaguita: "Culture & heritage",
+  Narra: "Education",
+  Palay: "Agriculture",
+  Abaca: "Culture & heritage",
+  Kawayan: "Healthcare",
+  Mayon: "Disaster response",
+  Sierra: "Healthcare",
+  Taal: "Tourism",
+};
+
 function ThemeScene({ theme }: { theme: ThemeStudy }) {
   const [copied, setCopied] = useState<string | null>(null);
   const textContrast = formatRatio(contrastRatio(theme.ink, theme.ground));
   const accentContrast = formatRatio(contrastRatio(theme.accent, theme.ground));
+  const sector = SECTORS.find((item) => item.name === THEME_SECTOR[theme.name]) ?? SECTORS[0];
+  const scene = sector.scene;
+  const line = `color-mix(in oklab, ${theme.ink} 14%, transparent)`;
   return (
     <div className="rounded-xl border p-5 shadow-[var(--shadow-2)]" style={scopeFor(theme)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -219,23 +240,46 @@ function ThemeScene({ theme }: { theme: ThemeStudy }) {
       </div>
 
       <div
-        className="mt-5 rounded-lg border p-4"
-        style={{
-          background: `color-mix(in oklab, ${theme.accent} 7%, ${theme.ground})`,
-          borderColor: theme.border,
-        }}
+        className="mt-5 overflow-hidden rounded-xl border shadow-[var(--shadow-1)]"
+        style={{ borderColor: theme.border, background: theme.ground }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[10px] tabular-nums opacity-60">REF 2026-0271-8891</span>
-          <Badge color="accent" variant="dot">In review</Badge>
+        <div
+          className="flex items-center gap-2 border-b px-4 py-2.5"
+          style={{ borderColor: line, background: `color-mix(in oklab, ${theme.accent} 8%, ${theme.ground})` }}
+        >
+          <span aria-hidden className="flex gap-1.5">
+            <span className="size-2.5 rounded-full" style={{ background: theme.border }} />
+            <span className="size-2.5 rounded-full" style={{ background: theme.accent, opacity: 0.55 }} />
+            <span className="size-2.5 rounded-full" style={{ background: theme.ink, opacity: 0.35 }} />
+          </span>
+          <span className="ml-2 truncate font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
+            {sector.name} · {sector.descriptor}
+          </span>
+          <span
+            className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium"
+            style={{ background: `color-mix(in oklab, ${theme.accent} 16%, transparent)`, color: theme.ink }}
+          >
+            {scene.status}
+          </span>
         </div>
-        <p className="m-0 mt-3 text-[14px] font-medium">Your documents are being checked.</p>
-        <p className="m-0 mt-1 max-w-[46ch] text-[12px] leading-5 opacity-70">
-          We will notify you when a decision is ready. Keep this reference for follow-ups.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="brand" size="compact">Check status</Button>
-          <Button variant="tertiary" size="compact">Copy reference</Button>
+        <div className="p-4 sm:p-5">
+          <p className="m-0 text-[15px] font-semibold">{scene.title}</p>
+          <div className="mt-1">
+            {scene.rows.map((row) => (
+              <div
+                key={row.label}
+                className="flex items-baseline justify-between gap-4 border-b py-2 last:border-b-0"
+                style={{ borderColor: line }}
+              >
+                <span className="text-[11px] opacity-60">{row.label}</span>
+                <span className="text-right text-[12px] font-medium tabular-nums">{row.value}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <Button variant="brand" size="compact">{scene.action}</Button>
+            <span className="font-mono text-[9px] opacity-60">{scene.foot}</span>
+          </div>
         </div>
       </div>
 
@@ -353,9 +397,8 @@ function SectorStage() {
 
   return (
     <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-[220px_1fr]">
-      <div className="scroll-fade min-h-0 [&_[data-slot=scroll-area-scrollbar]]:opacity-40">
-        <ScrollArea className="h-full max-h-[540px]">
-          <div className="flex flex-col gap-2 py-1 pr-3">
+      <div className="-mx-4 px-4 pb-1 sm:-mx-5 sm:px-5 md:mx-0 md:px-0">
+        <div className="scroll-fade flex snap-x gap-2 overflow-x-auto pb-2 md:max-h-[540px] md:snap-none md:flex-col md:overflow-x-visible md:overflow-y-auto md:pb-0 md:pr-3">
             {SECTORS.map((item, index) => (
               <button
                 key={item.name}
@@ -363,7 +406,7 @@ function SectorStage() {
                 aria-pressed={index === selected}
                 onClick={() => setSelected(index)}
                 className={cn(
-                  "w-full rounded-xl border p-3 text-left transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+                  "w-[176px] shrink-0 snap-start rounded-xl border p-3 text-left transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] md:w-full md:shrink",
                   index === selected
                     ? "border-neutral-900 bg-neutral-50 dark:border-neutral-100 dark:bg-neutral-900/40"
                     : "border-neutral-200 hover:bg-[var(--hover)] dark:border-neutral-800"
@@ -385,8 +428,7 @@ function SectorStage() {
                 </span>
               </button>
             ))}
-          </div>
-        </ScrollArea>
+        </div>
       </div>
 
       <div>
@@ -474,21 +516,20 @@ export function ExpressionGallery() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Filter studies…"
             />
-            {/* Thumb rests faintly visible so the list reads as a scroll
-                region at a glance; it still strengthens on hover/scroll. */}
-            <div className="scroll-fade min-h-0 flex-1 [&_[data-slot=scroll-area-scrollbar]]:opacity-40">
-              <ScrollArea className="h-full max-h-[440px]">
-                <div className="flex flex-col gap-2 py-1 pr-3">
+            {/* Selector strip: swipeable on small screens so the preview
+                stays one tap away instead of a long cascade below the list.
+                Vertical scroll column from md up. */}
+            <div className="scroll-fade -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5 md:mx-0 md:max-h-[440px] md:snap-none md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-0 md:pb-0 md:pr-3">
               {matches.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-neutral-300 p-4 text-center text-[11px] text-neutral-500 dark:border-neutral-700">
+                <p className="w-full rounded-xl border border-dashed border-neutral-300 p-4 text-center text-[11px] text-neutral-500 dark:border-neutral-700">
                   No study matches “{query}”.
                 </p>
               ) : matches.map(({ item, index }, position) => {
                 const firstOfGroup = position === 0 || matches[position - 1].item.group !== item.group;
                 return (
-                  <div key={item.name}>
+                  <div key={item.name} className="shrink-0 snap-start md:shrink md:snap-none">
                     {firstOfGroup ? (
-                      <p className="mb-1 mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-400">
+                      <p className="mb-1 mt-1 hidden font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-400 md:block">
                         {item.group}
                       </p>
                     ) : null}
@@ -497,7 +538,7 @@ export function ExpressionGallery() {
                       aria-pressed={index === themeIndex}
                       onClick={() => setThemeIndex(index)}
                       className={cn(
-                        "w-full rounded-xl border p-3 text-left transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+                        "w-[168px] rounded-xl border p-3 text-left transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] md:w-full",
                         index === themeIndex
                           ? "border-neutral-900 bg-neutral-50 dark:border-neutral-100 dark:bg-neutral-900/40"
                           : "border-neutral-200 hover:bg-[var(--hover)] dark:border-neutral-800"
@@ -512,8 +553,6 @@ export function ExpressionGallery() {
                   </div>
                 );
               })}
-                </div>
-              </ScrollArea>
             </div>
             <p className="m-0 mt-1 text-[11px] leading-4 text-neutral-500">
               Select a study to preview its scoped tokens. Click any swatch to copy its value.
