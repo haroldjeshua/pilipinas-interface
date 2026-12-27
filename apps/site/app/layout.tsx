@@ -12,8 +12,9 @@ import { GlobalCommandMenu } from "@/components/global-command-menu";
 // preferences): Timeless Sans static text cuts (Sans style, STYL 100
 // instances as statics so no axis pinning is needed where components set
 // their own font-variation-settings) and Timeless Serif variable fonts.
-// Timeless Free Font License v1.3 (elected per §8.4); the bundled
-// LICENSE.txt sits in assets/fonts/timeless/ and travels with the files.
+// Timeless Free Font License v1.3 (elected per §8.4; files re-obtained
+// from timeless.co 2026-12-27 and verified byte-identical, see
+// assets/fonts/timeless/SOURCE.txt). LICENSE.txt travels with the files.
 const timelessSans = localFont({
   src: [
     { path: "../assets/fonts/timeless/TimelessSans-SansLight.woff2", weight: "300", style: "normal" },
@@ -144,6 +145,9 @@ export const metadata: Metadata = {
   },
   description:
     "A Philippines-first design and implementation system for Filipino builders: foundations, components, patterns and systems — installed with the shadcn CLI.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Pilipinas Interface",
     description:
@@ -151,10 +155,30 @@ export const metadata: Metadata = {
     url: "https://pilipinas.harv.computer",
     siteName: "Pilipinas Interface",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Pilipinas Interface",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pilipinas Interface",
+    description:
+      "A Philippines-first design and implementation system for Filipino builders: foundations, components, patterns and systems — installed with the shadcn CLI.",
+    images: ["/og-image.png"],
   },
   icons: {
-    icon: "/favicon.svg",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
   manifest: "/site.webmanifest",
 };
