@@ -182,7 +182,7 @@ export function StackFigure() {
           aria-label="Isometric stack showing the four Pilipinas Interface layers: foundations, components, patterns, and systems"
           className="mx-auto block h-auto w-full max-w-[860px]"
         >
-          {LAYERS.map((layer, index) => {
+          {LAYERS.map((layer) => {
             const [ax, ay] = layer.labelAnchor;
             const lx = 250;
             const ly = ay;
