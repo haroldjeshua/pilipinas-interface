@@ -1,4 +1,4 @@
-<p align="left"><img src="./apps/site/public/favicon.svg" width="88" height="88" alt="Pilipinas Interface logo"></p>
+![Pilipinas Interface](./apps/site/public/og-image.png)
 
 # Pilipinas Interface
 
