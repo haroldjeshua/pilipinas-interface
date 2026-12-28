@@ -13,6 +13,51 @@ interface ChangelogEntry {
 
 const ENTRIES: ChangelogEntry[] = [
   {
+    weekday: "Monday",
+    date: "December 28, 2026",
+    groups: [
+      {
+        heading: "Site and docs",
+        lines: [
+          <>
+            <Link href="/showcase">Showcase</Link>, <Link href="/roadmap">Roadmap</Link>, and{" "}
+            <Link href="/contribute">Contribute</Link> pages added, with the footer and navigation
+            wired to the wider taxonomy.
+          </>,
+          <>
+            Introduction, Expressions, and component docs refined. The Card page now follows the
+            audited specimen and API-reference structure, and the How It Works stack figures were
+            rebuilt as clearer layer diagrams.
+          </>,
+        ],
+      },
+      {
+        heading: "Patterns and components",
+        lines: [
+          <>
+            <Link href="/patterns/navigation">Navigation</Link> pattern documented. The PH address
+            demos now use real PSGC-backed data and a fuller composition example.
+          </>,
+          <>
+            Small hardening pass across command menu, accordion, alert, button, field, slider,
+            scroll area, segmented control, and location selector; registry artifacts regenerated.
+          </>,
+        ],
+      },
+      {
+        heading: "Release readiness",
+        lines: [
+          <>
+            Public-readiness pass: monochrome mark across the favicon set, Open Graph and Twitter
+            cards, canonical URL, <code className="font-mono text-[12px]">robots.txt</code> and{" "}
+            <code className="font-mono text-[12px]">sitemap.xml</code>, plus README and attribution
+            cleanup for the public repo.
+          </>,
+        ],
+      },
+    ],
+  },
+  {
     weekday: "Tuesday",
     date: "December 22, 2026",
     groups: [
@@ -289,20 +334,22 @@ export default function ChangelogPage() {
     >
       <Diagram
         idPrefix="changelog-timeline"
-        label="Diagram: six milestones. November 16 direction reset, November 17 registry begins, November 26 registry expands, December 13 systems flagship, December 19 release preparation, December 22 Introduction section."
+        label="Diagram: seven milestones. November 16 direction reset, November 17 registry begins, November 26 registry expands, December 13 systems flagship, December 19 release preparation, December 22 Introduction section, December 28 public readiness."
         caption="There are no tagged releases yet. Entries are dated by when the change reached the site and the registry, and only the changes a builder would feel get a line here."
         source={`flowchart LR
   A["Nov 16: Direction reset"] --> B["Nov 17: Registry begins"]
   B --> C["Nov 26: Registry expands"]
   C --> D["Dec 13: Systems flagship"]
   D --> E["Dec 19: Release prep"]
-  E --> F["Dec 22: Introduction"]`}
+  E --> F["Dec 22: Introduction"]
+  F --> G["Dec 28: Public readiness"]`}
         narrowSource={`flowchart TB
   A["Nov 16: Direction reset"] --> B["Nov 17: Registry begins"]
   B --> C["Nov 26: Registry expands"]
   C --> D["Dec 13: Systems flagship"]
   D --> E["Dec 19: Release prep"]
-  E --> F["Dec 22: Introduction"]`}
+  E --> F["Dec 22: Introduction"]
+  F --> G["Dec 28: Public readiness"]`}
       />
 
       <div className="not-typeset mt-10 flex flex-col gap-12">
