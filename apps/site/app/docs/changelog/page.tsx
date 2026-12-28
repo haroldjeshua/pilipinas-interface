@@ -336,13 +336,18 @@ export default function ChangelogPage() {
         idPrefix="changelog-timeline"
         label="Diagram: seven milestones. November 16 direction reset, November 17 registry begins, November 26 registry expands, December 13 systems flagship, December 19 release preparation, December 22 Introduction section, December 28 public readiness."
         caption="There are no tagged releases yet. Entries are dated by when the change reached the site and the registry, and only the changes a builder would feel get a line here."
-        source={`flowchart LR
-  A["Nov 16: Direction reset"] --> B["Nov 17: Registry begins"]
-  B --> C["Nov 26: Registry expands"]
-  C --> D["Dec 13: Systems flagship"]
-  D --> E["Dec 19: Release prep"]
-  E --> F["Dec 22: Introduction"]
-  F --> G["Dec 28: Public readiness"]`}
+        source={`flowchart TB
+  subgraph row1[ ]
+    direction LR
+    A["Nov 16: Direction reset"] --> B["Nov 17: Registry begins"] --> C["Nov 26: Registry expands"] --> D["Dec 13: Systems flagship"]
+  end
+  subgraph row2[ ]
+    direction RL
+    E["Dec 19: Release prep"] --> F["Dec 22: Introduction"] --> G["Dec 28: Public readiness"]
+  end
+  D --> E
+  classDef row fill:transparent,stroke:transparent,color:transparent
+  class row1,row2 row`}
         narrowSource={`flowchart TB
   A["Nov 16: Direction reset"] --> B["Nov 17: Registry begins"]
   B --> C["Nov 26: Registry expands"]

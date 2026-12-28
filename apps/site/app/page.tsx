@@ -29,7 +29,7 @@ export default function Home() {
             <Link href="/docs/introduction">Get started</Link>
           </Button>
           <Button variant="secondary" asChild>
-            <Link href="/docs/components/button">Browse components</Link>
+            <Link href="/docs/components">Browse components</Link>
           </Button>
         </div>
       </section>
