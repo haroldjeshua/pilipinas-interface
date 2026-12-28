@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
+import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@/components/ui/alert";
 
 export const metadata: Metadata = {
   title: "Patterns",
@@ -281,8 +282,44 @@ function MultiStepSheet() {
           </div>
         ))}
         <p className="m-0 mt-2 text-[8px] leading-[14px] text-neutral-400">
-          Progress is kept on this device. Close it and come back — you resume here.
+          Progress is kept on this device. Close it and come back. You resume here.
         </p>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
+
+function NavigationSheet() {
+  const stages: [string, string][] = [
+    ["Default", "Full-width bar"],
+    ["Floating", "Inset · sharp / round / pill"],
+    ["Floating, divided", "Logo · nav · actions"],
+    ["Nested sheet", "Layer 1 → layer 2"],
+  ];
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Site header</p>
+        </div>
+        <span className="rounded-full bg-neutral-900 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-white">
+         3 stages
+        </span>
+      </header>
+      <div className="px-6 py-5">
+        <div className="flex flex-col gap-3">
+          {stages.map(([name, note], i) => (
+            <div key={name} className={i === 1 ? "-mx-2 rounded-md bg-[#F2EEE3] p-2" : ""}>
+              <p className="m-0 text-[11px] font-medium text-neutral-800">{name}</p>
+              <p className="m-0 mt-0.5 text-[8px] text-neutral-500">{note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-auto border-t border-neutral-200 px-6 py-4">
+        <p className="m-0 font-mono text-[8px] text-neutral-500">GOV.PH GRID · HEADER TRIGGER</p>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
     </>
@@ -293,11 +330,24 @@ export default function PatternsIndexPage() {
   return (
     <DocsArticle
       title="Patterns"
-      lede="Components for problems Filipino interfaces keep re-solving. Research first, then a registry item, then these docs."
+      lede="Researched, reusable flows for problems Filipino interfaces keep re-solving. Each pattern teaches one repeatable solution with a live demo, built from registry components. For complete flows assembled end to end, see Implementations."
     >
+      <div className="not-typeset my-6">
+        <Alert variant="warning">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Still under construction</AlertTitle>
+            <AlertDescription>
+              These patterns are drafts. They have not been fully audited, refined, or polished
+              yet, so treat the demos as direction, not final guidance. Contributions are open
+              through the same pipelines as the rest of the taxonomy.
+            </AlertDescription>
+          </AlertContent>
+        </Alert>
+      </div>
       <div className="not-typeset mt-8 flex items-baseline justify-between border-t border-border pt-3">
         <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Registry</p>
-        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">05 patterns</p>
+        <p className="m-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">06 patterns</p>
       </div>
 
       <div className="not-typeset my-6 grid gap-10 sm:grid-cols-2">
@@ -403,10 +453,32 @@ export default function PatternsIndexPage() {
             <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">05</span>
           </div>
           <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
-            Eligibility first, progress saved as you go, review before submit — then a
+            Eligibility first, progress saved as you go, review before submit. Then a
             read-only tracker instead of a reopened wizard.
           </p>
           <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Stepper + StatusTracker</p>
+        </Link>
+
+        <Link
+          href="/patterns/navigation"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Header and Navigation"
+        >
+          <Stage tint="bg-[#EDE9E1] dark:bg-[#181715]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <NavigationSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Header &amp; Navigation</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">06</span>
+          </div>
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
+            Default, floating and floating-divided headers; a nested sheet for small screens; a
+            gov.ph directory grid off the header.
+          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · NavigationMenu + Sheet + Dialog</p>
         </Link>
       </div>
 

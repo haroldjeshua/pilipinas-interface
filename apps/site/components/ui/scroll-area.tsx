@@ -90,8 +90,12 @@ const ScrollArea = forwardRef<
               )}
             >
               {/* Content gives Base UI an intrinsic size to measure
-                  horizontal overflow against. */}
-              <ScrollAreaPrimitive.Content>
+                  horizontal overflow against. For vertical-only scroll areas,
+                  constrain min-width so content wraps instead of blowing out
+                  the viewport on small screens. */}
+              <ScrollAreaPrimitive.Content
+                className={orientation === "vertical" ? "!min-w-0 w-full" : undefined}
+              >
                 {children}
               </ScrollAreaPrimitive.Content>
             </ScrollAreaPrimitive.Viewport>

@@ -140,7 +140,9 @@
   to {
     opacity: 0;}}}
 
-:root {
+:root,
+.light {
+  color-scheme: light;
   --background: oklch(0.99 0.002 90);
   --foreground: oklch(0.21 0.01 70);
   --card: oklch(1 0 0);
@@ -325,11 +327,21 @@
   --warning: #FCD34D;
 }
 
+/* The peso sign (₱, U+20B1) is missing from some bundled mono faces
+   (Helix Mono, JetBrains Mono). This unicode-range fallback hands only
+   that glyph to a common system font, leaving every other character on
+   the selected type set. */
+@font-face {
+  font-family: "Peso Sign";
+  src: local("Segoe UI"), local("Arial"), local("Helvetica Neue"), local("Noto Sans"), local("sans-serif");
+  unicode-range: U+20B1;
+}
+
 @theme {
   --font-sans: var(--font-timeless-sans), "Timeless Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-timeless-serif), "Timeless Serif", ui-serif, serif;
   --font-serif: var(--font-timeless-serif), "Timeless Serif", ui-serif, serif;
-  --font-mono: var(--font-helix-mono), "Helix Mono", ui-monospace, monospace;
+  --font-mono: "Peso Sign", var(--font-helix-mono), "Helix Mono", ui-monospace, monospace;
 }
 
 /* Type-set preference: remap the family tokens per set. The Editorial
@@ -338,19 +350,19 @@ html[data-type-set="interface"] {
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter-display), "Inter Display", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), "Newsreader", ui-serif, serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Peso Sign", var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 html[data-type-set="geist"] {
   --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-geist-serif), "Geist Serif", ui-serif, serif;
   --font-serif: var(--font-geist-serif), "Geist Serif", ui-serif, serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --font-mono: "Peso Sign", var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
 }
 html[data-type-set="document"] {
   --font-sans: var(--font-allo), "Allo", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-redaction), "Redaction", ui-serif, serif;
   --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", ui-serif, serif;
-  --font-mono: var(--font-paper-mono), "Paper Mono", ui-monospace, monospace;
+  --font-mono: "Peso Sign", var(--font-paper-mono), "Paper Mono", ui-monospace, monospace;
 }
 /* The Editorial serif face is Timeless Serif Text (its STYL 100 style);
    fonts without a STYL axis ignore this. */
@@ -1502,9 +1514,9 @@ html[data-type-set="document"] {
 /* Civic: a restrained institutional expression — warm paper, ink-forward
    actions and a hairline rule on the nav. Not a filter over the baseline. */
 [data-direction="civic"] {
-  --background: oklch(0.985 0.006 85);
-  --surface-1: #FBF9F4;
-  --surface-2: #F5F2EA;
+  --background: oklch(0.975 0.012 85);
+  --surface-1: #F7F3E9;
+  --surface-2: #F1EBDC;
   --surface-3: #FFFDF8;
   --surface-4: #FFFDF8;
   --card: #FFFDF8;

@@ -58,8 +58,9 @@ export function HowItWorks() {
             <div
               className={cn(
                 "w-full max-w-sm rounded-xl border border-border bg-card p-3 shadow-surface-2",
-                appearance === "dark" && "dark"
+                appearance === "dark" ? "dark" : "light"
               )}
+              style={{ colorScheme: appearance }}
             >
               <p className="text-[10px] font-semibold text-foreground">Surface and ink</p>
               <div className="mt-2 grid grid-cols-4 gap-1.5">

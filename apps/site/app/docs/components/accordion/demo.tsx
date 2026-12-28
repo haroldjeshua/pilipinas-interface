@@ -20,7 +20,7 @@ const FAQ = [
   {
     value: "requirements",
     label: "Ano ang daladala ko?",
-    body: "Any government-issued ID — UMID, PhilHealth, driver's license or passport — plus one copy of the project brief.",
+    body: "Any government-issued ID. UMID, PhilHealth, driver's license or passport, plus one copy of the project brief.",
   },
   {
     value: "forms",
@@ -52,7 +52,7 @@ export function AccordionSingleModeDemo() {
     <div className="mx-auto w-80 max-w-full">
       <Accordion type="single" defaultValue="a" className="w-full">
         <AccordionItem value="a">
-          <AccordionTrigger>Single — opening closes the rest</AccordionTrigger>
+          <AccordionTrigger>Single, opening closes the rest</AccordionTrigger>
           <AccordionContent>Policy text most readers need once, start to finish.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="b">
@@ -69,7 +69,7 @@ export function AccordionMultipleModeDemo() {
     <div className="mx-auto w-80 max-w-full">
       <Accordion type="multiple" defaultValue={["a", "b"]} className="w-full">
         <AccordionItem value="a">
-          <AccordionTrigger>Multiple — items stay open</AccordionTrigger>
+          <AccordionTrigger>Multiple, items stay open</AccordionTrigger>
           <AccordionContent>Compare two requirements side by side without re-opening.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="b">
@@ -140,7 +140,7 @@ export function AccordionIconsLeftDemo() {
       <Accordion type="single" defaultValue="a" className="w-full">
         <AccordionItem value="a">
           <AccordionTrigger indicatorPosition="left">Indicator on the left</AccordionTrigger>
-          <AccordionContent>For lists that scan like a tree — chevron first, then the label.</AccordionContent>
+          <AccordionContent>For lists that scan like a tree. Chevron first, then the label.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="b">
           <AccordionTrigger indicatorPosition="left">Second section</AccordionTrigger>
@@ -156,7 +156,7 @@ export function AccordionHighlightItemDemo() {
     <div className="mx-auto w-80 max-w-full">
       <Accordion type="single" defaultValue="a" className="w-full">
         <AccordionItem value="a" highlight="item">
-          <AccordionTrigger>Item — tints row and panel</AccordionTrigger>
+          <AccordionTrigger>Item, tints row and panel</AccordionTrigger>
           <AccordionContent>The open block reads as one surface.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="b" highlight="item">
@@ -173,7 +173,7 @@ export function AccordionHighlightTriggerDemo() {
     <div className="mx-auto w-80 max-w-full">
       <Accordion type="single" defaultValue="a" className="w-full">
         <AccordionItem value="a" highlight="trigger">
-          <AccordionTrigger>Trigger — tints the row only</AccordionTrigger>
+          <AccordionTrigger>Trigger, tints the row only</AccordionTrigger>
           <AccordionContent>The panel keeps the page surface, like a sidebar sub-tree.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="b" highlight="trigger">
@@ -249,15 +249,15 @@ export function AccordionStatesDemo() {
     <div className="mx-auto w-full max-w-md">
       <Accordion type="single" defaultValue="open" className="w-full">
       <AccordionItem value="open">
-        <AccordionTrigger leadingIcon={icons["circle-alert"]}>Open — answer in view</AccordionTrigger>
+        <AccordionTrigger leadingIcon={icons["circle-alert"]}>Open, answer in view</AccordionTrigger>
         <AccordionContent>The open item carries the semibold label and the tint.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="closed">
-        <AccordionTrigger leadingIcon={icons.clock}>Closed — question only</AccordionTrigger>
+        <AccordionTrigger leadingIcon={icons.clock}>Closed, question only</AccordionTrigger>
         <AccordionContent>Height springs; content dissolves ahead of the clip edge.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="locked" disabled>
-        <AccordionTrigger leadingIcon={icons.lock}>Disabled — period closed</AccordionTrigger>
+        <AccordionTrigger leadingIcon={icons.lock}>Disabled, period closed</AccordionTrigger>
         <AccordionContent>Not activatable.</AccordionContent>
       </AccordionItem>
       </Accordion>
@@ -273,8 +273,8 @@ export function AccordionSystemDemo() {
           <AccordionItem value="copy">
             <AccordionTrigger>Where is the signed copy?</AccordionTrigger>
             <AccordionContent>
-              Each issuance keeps its type, number, signed date, issuing office and PDF together —
-              summaries are labelled, nothing is invented.
+              Each issuance keeps its type, number, signed date, issuing office and PDF together.
+              Summaries are labelled, nothing is invented.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="source">

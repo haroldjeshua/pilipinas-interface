@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useIcons } from "@/lib/icon-context";
 import { pageContextPayload } from "@/lib/page-context";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 function categoryFor(pathname: string): string {
@@ -74,10 +75,12 @@ function collectPageContext(extra?: string): string {
 }
 
 /**
- * "Get page context" action for the docs rail. Copies a self-contained
- * brief of the current page (title, purpose, outline, concepts, related
- * docs, extra component context when provided, project conventions) for
- * pasting into a builder agent.
+ * The one agent action on component pages. Copies a self-contained brief
+ * of the current page (title, purpose, outline, concepts, related docs,
+ * extra component context when provided, project conventions) for pasting
+ * into a builder agent. There is deliberately no second component-only
+ * button next to it: this payload already appends the component context,
+ * so a sibling button only looked like a different action.
  */
 export function PageContextCopy({
   extra,
@@ -94,28 +97,22 @@ export function PageContextCopy({
   const [copied, setCopied] = useState(false);
 
   return (
-    <button
-      type="button"
+    <Button
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(collectPageContext(extra));
           setCopied(true);
           window.setTimeout(() => setCopied(false), 1600);
         } catch {
-          // clipboard unavailable — leave the state untouched
+          // clipboard unavailable, leave the state untouched
         }
       }}
-      className={cn(
-        "flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-left text-[12px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900/60 dark:hover:text-neutral-100",
-        compact ? "w-auto" : "w-full"
-      )}
-      aria-label={copied ? "Page context copied" : "Copy page context for your agent"}
+      className={cn("w-full justify-start", compact && "w-auto")}
+      aria-label={copied ? "Agent context copied" : "Copy agent context for this page"}
+      leadingIcon={copied ? CheckIcon : CopyIcon}
     >
-      <span aria-hidden className="inline-flex shrink-0">
-        {copied ? <CheckIcon size={14} strokeWidth={2} /> : <CopyIcon size={14} strokeWidth={2} />}
-      </span>
-      {copied ? "Copied" : "Get page context"}
-    </button>
+      {copied ? "Copied" : "Copy agent context"}
+    </Button>
   );
 }
 
@@ -147,7 +144,7 @@ export function PageContextFab() {
         }
       }}
       aria-label={copied ? "Page context copied" : "Copy page context for your agent"}
-      className="fixed bottom-4 right-4 z-40 flex h-10 items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white px-3.5 text-[12px] font-medium text-neutral-700 shadow-surface-3 transition-[background-color,transform] duration-150 ease-out hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] motion-safe:active:scale-[0.97] dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+      className="fixed right-4 top-16 z-40 flex h-9 items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white/95 px-3 text-[12px] font-medium text-neutral-700 shadow-surface-3 backdrop-blur-sm transition-[background-color,transform] duration-150 ease-out hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] motion-safe:active:scale-[0.97] dark:border-neutral-800 dark:bg-neutral-900/95 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
     >
       <span aria-hidden className="inline-flex shrink-0">
         {copied ? <CheckIcon size={14} strokeWidth={2} /> : <CopyIcon size={14} strokeWidth={2} />}

@@ -216,19 +216,19 @@ function Tile({ swatch, format }: { swatch: Swatch; format: ColorFormat }) {
         setCopied(true);
       }}
       title={`Copy ${value}`}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 text-left transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] hover:shadow-[var(--shadow-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800"
+      className="group flex min-w-0 flex-col gap-2 overflow-hidden rounded-2xl border border-neutral-200 bg-white p-1.5 text-left transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] hover:shadow-[var(--shadow-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-3)]"
     >
       <span
         aria-hidden
         className={cn(
-          "relative block h-16 w-full border-b border-black/5 dark:border-white/10",
+          "relative block h-16 w-full overflow-hidden rounded-[10px] ring-1 ring-inset ring-black/5 dark:ring-white/10",
           swatch.translucent &&
             "bg-[repeating-conic-gradient(#e7e7e7_0%_25%,#fff_0%_50%)] bg-[length:12px_12px] dark:bg-[repeating-conic-gradient(#2a2a2a_0%_25%,#333_0%_50%)]"
         )}
       >
         <span ref={colorRef} className="absolute inset-0" style={{ background }} />
       </span>
-      <span className="min-w-0 px-3 py-2.5">
+      <span className="min-w-0 px-1.5 pb-1">
         <span className="block truncate font-mono text-[11px] text-neutral-800 dark:text-neutral-200">
           {swatch.token}
         </span>

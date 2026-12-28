@@ -107,11 +107,18 @@ export default function DesignPhilosophyPage() {
 
       <h2 id="one-system-two-readers">Documentation has two readers</h2>
       <p>
-        I keep coming back to two talks while building this. Cassie Groos at Unily points out that a
-        design system now has a third reader beside designers and developers: the agent. Katie Dill
-        at Stripe says the quiet part out loud: without a point of view of your own, an AI will hand
-        you the most probable answer instead of the right one. My notebook has both talks boiled
-        down to four lines. They are the bets below.
+        Two talks frame this work.{" "}
+        <a href="https://www.youtube.com/watch?v=JeJhPtsbIGA" target="_blank" rel="noreferrer noopener">
+          Cassie Groos at Unily
+        </a>{" "}
+        points out that a design system now has a third reader beside designers and developers: the
+        agent.{" "}
+        <a href="https://www.youtube.com/watch?v=GLvFTMtw4Jk" target="_blank" rel="noreferrer noopener">
+          Katie Dill at Stripe
+        </a>{" "}
+        says the quiet part out loud: without a point of view of your own, an AI will hand you the
+        most probable answer instead of the right one. Distilled to four lines, those talks become
+        the bets below.
       </p>
 
       <figure className="not-typeset my-6 grid gap-3 sm:grid-cols-2">

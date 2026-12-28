@@ -418,7 +418,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(
                   setActiveIndex(null);
                 }}
                 className={cn(
-                  "relative flex flex-col w-72 max-w-full",
+                  "relative flex flex-col w-72 max-w-full gap-0.5",
                   variant === "filled" && "gap-2",
                   className
                 )}
@@ -616,7 +616,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
               {...restRoot}
               ref={ref}
               className={cn(
-                "w-72 max-w-full flex flex-col",
+                "w-72 max-w-full flex flex-col gap-0.5",
                 variant === "filled" && "gap-2",
                 className
               )}

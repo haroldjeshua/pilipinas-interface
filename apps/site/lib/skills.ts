@@ -96,6 +96,7 @@ export const EXTERNAL_SKILLS: readonly ExternalSkillEntry[] = [
   { name: "layout-composition", category: "Interface craft", note: "Improves layout, spacing, and hierarchy." },
   { name: "surface-consistency", category: "Interface craft", note: "Audits radii and surface treatment consistency." },
   { name: "animation-polish", category: "Motion", note: "Refines motion quality and timing." },
+  { name: "fluid-interactions", category: "Motion", note: "Drag, momentum, morphing and sheet gestures built on springs.", href: "https://github.com/rndrealm/fluid-interactions" },
   { name: "emil-design-eng", category: "Motion", note: "Emil Kowalski's design engineering direction.", href: "https://emilkowal.ski/" },
   { name: "stageshow", category: "Illustration", note: "Builds product-demo style visuals." },
   { name: "anatomy", category: "Illustration", note: "Builds technical explanatory figures." },

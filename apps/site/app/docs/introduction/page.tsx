@@ -77,8 +77,8 @@ export default function IntroductionOverviewPage() {
           <ComponentsCanvas registryCount={REGISTRY_ITEM_COUNT} />
         </div>
         <p className="m-0 mt-3 px-1 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-          Live registry components on one ground. The calendar, one-time code boxes, and accordion
-          are static specimens. Everything else is the real item, installable with one command.{" "}
+          Live registry components on one ground. Every tile here is a real item, installable with
+          one command.{" "}
           <Link href="/docs/components">Browse the component catalog</Link>.
         </p>
       </div>

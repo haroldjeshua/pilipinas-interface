@@ -11,7 +11,7 @@ import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 /**
  * Pilipinas — the flagship placeholder. Honest by construction:
  * nothing here is ratified; the dossier exists so the gallery tells the
- * whole story — one concept in design, six sector directions proposed.
+ * whole story — one concept in design, sector directions proposed.
  */
 export function PilipinasGovDossier() {
   const next = SYSTEM_ORDER[0];
@@ -104,7 +104,7 @@ export function PilipinasGovDossier() {
           id="directory"
           label="Directory"
           caption="A sector list with a status a reader can act on."
-          footer={{ meta: "Six directions proposed" }}
+          footer={{ meta: "Sector directions proposed" }}
           rule="A status is an icon and a human sentence, never a raw enum."
         >
           <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
@@ -286,7 +286,7 @@ export function PilipinasGovDossier() {
             layer that becomes the concept&apos;s starting palette.
           </li>
           <li>
-            <Link href="/systems">Systems</Link> — six sector directions proposed for the agencies
+            <Link href="/systems">Systems</Link> — sector directions proposed for the agencies
             the concept will link to.
           </li>
           <li>

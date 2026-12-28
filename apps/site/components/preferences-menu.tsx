@@ -66,7 +66,9 @@ const DENSITY: { value: Density; label: string }[] = [
 
 const SHAPE: { value: ShapePreference; label: string; radius: string }[] = [
   { value: "sharp", label: "Sharp", radius: "1px" },
-  { value: "rounded", label: "Rounded", radius: "7px" },
+  // 4px on a 14px box reads as a rounded square. 7px would render a circle,
+  // indistinguishable from pill.
+  { value: "rounded", label: "Rounded", radius: "4px" },
   { value: "pill", label: "Pill", radius: "999px" },
 ];
 
@@ -84,9 +86,11 @@ const ACCENT: { value: AccentPreference; label: string; swatch: string }[] = [
   { value: "sun", label: "Sun", swatch: "oklch(0.859 0.153 92.4)" },
 ];
 
+// Internal value stays "civic" for stored-preference compatibility; the label
+// visitors see is "Paper" — "Direction" alone reads as RTL/layout direction.
 const DIRECTION: { value: DirectionPreference; label: string; hint: string }[] = [
   { value: "default", label: "Default", hint: "Baseline interface" },
-  { value: "civic", label: "Civic", hint: "Paper and ink" },
+  { value: "civic", label: "Paper", hint: "Warm paper surfaces, ink-navy actions" },
 ];
 
 const TYPE_SET: { value: TypeSetPreference; label: string }[] = [
@@ -347,9 +351,13 @@ function PreferencesPanel() {
               value={preferences.shape}
               options={SHAPE}
               onSelect={(value) => setPreference("shape", value)}
-              render={(option) => (
-                <span className="size-3.5 border border-current" style={{ borderRadius: option.radius }} />
-              )}
+              render={(option) =>
+                option.value === "pill" ? (
+                  <span className="h-3.5 w-5 rounded-full border border-current" aria-hidden />
+                ) : (
+                  <span className="size-3.5 border border-current" style={{ borderRadius: option.radius }} aria-hidden />
+                )
+              }
             />
             <OptionRow
               legend="Accent"
@@ -362,7 +370,7 @@ function PreferencesPanel() {
               )}
             />
             <OptionRow
-              legend="Direction"
+              legend="Surface direction"
               group="direction"
               value={preferences.direction}
               options={DIRECTION}

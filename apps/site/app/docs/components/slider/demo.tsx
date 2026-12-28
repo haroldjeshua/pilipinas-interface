@@ -39,7 +39,7 @@ export function SliderTracksDemo() {
   const [fine, setFine] = useState(320000);
   return (
     <div className="flex w-full flex-col gap-5">
-      <Row caption="Pill — monthly income">
+      <Row caption="Pill, monthly income">
         <Slider
           size="compact"
           label="Peso amount"
@@ -52,7 +52,7 @@ export function SliderTracksDemo() {
           valuePosition="right"
         />
       </Row>
-      <Row caption="Bar — monthly income">
+      <Row caption="Bar, monthly income">
         <Slider
           size="compact"
           track="bar"
@@ -75,7 +75,7 @@ export function SliderStepsDemo() {
   const [pillCount, setPillCount] = useState(1);
   return (
     <div className="flex w-full flex-col gap-5">
-      <Row caption="Bar ticks — dependents">
+      <Row caption="Bar ticks, dependents">
         <Slider
           track="bar"
           label="Count"
@@ -86,7 +86,7 @@ export function SliderStepsDemo() {
           valuePosition="right"
         />
       </Row>
-      <Row caption="Pill dots — dependents">
+      <Row caption="Pill dots, dependents">
         <Slider
           label="Count"
           value={pillCount}
@@ -105,7 +105,7 @@ export function SliderRangeDemo() {
   const [incomeBand, setIncomeBand] = useState<[number, number]>([50000, 250000]);
   return (
     <div className="flex w-full flex-col gap-5">
-      <Row caption="Bar range — age">
+      <Row caption="Bar range, age">
         <Slider
           track="bar"
           label="Years"
@@ -117,7 +117,7 @@ export function SliderRangeDemo() {
           valuePosition="right"
         />
       </Row>
-      <Row caption="Pill range — income band">
+      <Row caption="Pill range, income band">
         <Slider
           size="compact"
           label="Peso amount"
@@ -139,7 +139,7 @@ export function SliderLayoutsDemo() {
   const [volume, setVolume] = useState(60);
   return (
     <div className="flex w-full flex-col gap-5">
-      <Row caption="Pips — household size">
+      <Row caption="Pips, household size">
         <Slider
           variant="pips"
           label="Household size"
@@ -150,7 +150,7 @@ export function SliderLayoutsDemo() {
           step={1}
         />
       </Row>
-      <Row caption="Scrubber — volume">
+      <Row caption="Scrubber, volume">
         <Slider
           variant="scrubber"
           label="Volume"
@@ -172,7 +172,7 @@ export function SliderValuesDemo() {
   const [volume, setVolume] = useState(60);
   return (
     <div className="flex w-full flex-col gap-5">
-      <Row caption="Top — income">
+      <Row caption="Top, income">
         <Slider
           size="compact"
           label="Peso amount"
@@ -185,7 +185,7 @@ export function SliderValuesDemo() {
           valuePosition="top"
         />
       </Row>
-      <Row caption="Right — household size">
+      <Row caption="Right, household size">
         <Slider
           size="compact"
           label="People"
@@ -197,7 +197,7 @@ export function SliderValuesDemo() {
           valuePosition="right"
         />
       </Row>
-      <Row caption="Tooltip — volume (hover or press)">
+      <Row caption="Tooltip, volume (hover or press)">
         <Slider
           size="compact"
           label="Volume"
@@ -217,10 +217,10 @@ export function SliderValuesDemo() {
 export function SliderStatesDemo() {
   return (
     <div className="flex w-full flex-col gap-5">
-      <Row caption="Disabled — bar">
+      <Row caption="Disabled, bar">
         <Slider track="bar" label="Volume" value={40} onChange={() => {}} disabled />
       </Row>
-      <Row caption="Disabled — pips">
+      <Row caption="Disabled, pips">
         <Slider
           variant="pips"
           label="Household size"

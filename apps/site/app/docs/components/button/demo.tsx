@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SystemTheme } from "@/components/systems/system-theme";
 import { useIcons } from "@/lib/icon-context";
@@ -128,6 +129,23 @@ export function ButtonShapesDemo() {
       <ShapeProvider defaultShape="pill">
         <Button variant="brand">Pill brand</Button>
       </ShapeProvider>
+    </>
+  );
+}
+
+/** A contained button that navigates: same fill, press and focus behavior,
+ *  rendered as a real link through `render`. Pass a Link component element,
+ *  not a plain <a>, when the parent is a Server Component. */
+export function ButtonLinkDemo() {
+  return (
+    <>
+      <Button render={<Link href="/docs/introduction" />}>Get started</Button>
+      <Button variant="brand" render={<Link href="/systems" />}>
+        View Systems
+      </Button>
+      <Button variant="secondary" render={<Link href="/roadmap" />}>
+        See the roadmap
+      </Button>
     </>
   );
 }

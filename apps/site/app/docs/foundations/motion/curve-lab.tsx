@@ -118,7 +118,13 @@ function CurveGraph({ samples, dot, large }: { samples: Sample[]; dot: { x: numb
       <circle cx={PLOT.left} cy={PLOT.bottom} r="1.6" fill="currentColor" fillOpacity="0.5" />
       <circle cx={PLOT.right} cy={PLOT.top} r="1.6" fill="currentColor" fillOpacity="0.5" />
       {dot ? (
-        <circle cx={dot.x} cy={dot.y} r={large ? 2.6 : 3.2} fill="var(--fluid-accent,#6B97FF)" opacity={dot.opacity} />
+        <circle
+          cx={dot.x}
+          cy={dot.y}
+          r={large ? 2.6 : 3.2}
+          fill="var(--fluid-accent,#6B97FF)"
+          style={{ opacity: dot.opacity, transition: "opacity 150ms ease-out" }}
+        />
       ) : null}
     </svg>
   );
@@ -126,11 +132,12 @@ function CurveGraph({ samples, dot, large }: { samples: Sample[]; dot: { x: numb
 
 type DotState = { x: number; y: number; opacity: number } | null;
 
-/** Runs the sampled response on a rAF clock. `loop` holds the end state
- *  briefly, then restarts, while the holder stays hovered or focused, the
- *  way easing.dev behaves. Under reduced motion the dot jumps to the end
- *  instead of travelling. `onProgress` mirrors the sampled value for
- *  anything that should move in step, like the position preview track. */
+/** Runs the sampled response once on a rAF clock, then rests at the end
+ *  state. No looping: a mid-hover restart teleports the dot back to the
+ *  origin, which reads as flicker. Re-entry (leave, then hover again) is
+ *  the replay. Under reduced motion the dot jumps to the end instead of
+ *  travelling. `onProgress` mirrors the sampled value for anything that
+ *  should move in step, like the position preview track. */
 function useRunner(samples: Sample[], reduce: boolean, onProgress?: (x: number) => void) {
   const [dot, setDot] = useState<DotState>(null);
   const handleRef = useRef({ raf: null as number | null, alive: false });
@@ -141,46 +148,45 @@ function useRunner(samples: Sample[], reduce: boolean, onProgress?: (x: number) 
     handleRef.current.raf = null;
   }, []);
 
-  const play = useCallback(
-    (loop: boolean) => {
-      const handle = handleRef.current;
-      const total = samples[samples.length - 1].t;
-      if (reduce) {
-        setDot({ x: PLOT.right, y: PLOT.top, opacity: 1 });
-        onProgress?.(1);
+  const play = useCallback(() => {
+    const handle = handleRef.current;
+    const total = samples[samples.length - 1].t;
+    if (reduce) {
+      setDot({ x: PLOT.right, y: PLOT.top, opacity: 1 });
+      onProgress?.(1);
+      return;
+    }
+    stop();
+    handle.alive = true;
+    const start = performance.now();
+    const tick = (now: number) => {
+      if (!handle.alive) return;
+      const elapsed = (now - start) / 1000;
+      if (elapsed < total) {
+        const x = sampleAt(samples, elapsed);
+        setDot({ x: plotX(samples, elapsed), y: plotY(x), opacity: 1 });
+        onProgress?.(x);
+        handle.raf = requestAnimationFrame(tick);
         return;
       }
-      stop();
-      handle.alive = true;
-      let start = performance.now();
-      const tick = (now: number) => {
-        if (!handle.alive) return;
-        const elapsed = (now - start) / 1000;
-        if (elapsed < total) {
-          const x = sampleAt(samples, elapsed);
-          setDot({ x: plotX(samples, elapsed), y: plotY(x), opacity: 1 });
-          onProgress?.(x);
-          handle.raf = requestAnimationFrame(tick);
-          return;
-        }
-        setDot({ x: PLOT.right, y: PLOT.top, opacity: 1 });
-        onProgress?.(1);
-        if (!loop) {
-          handle.alive = false;
-          return;
-        }
-        // Hold at the end for a beat, then restart the clock.
-        if (now - start >= total * 1000 + 350) start = now;
-        handle.raf = requestAnimationFrame(tick);
-      };
-      handle.raf = requestAnimationFrame(tick);
-    },
-    [onProgress, reduce, samples, stop]
-  );
+      // Finished: rest at the end state. Nothing restarts on its own.
+      setDot({ x: PLOT.right, y: PLOT.top, opacity: 1 });
+      onProgress?.(1);
+      handle.alive = false;
+      handle.raf = null;
+    };
+    handle.raf = requestAnimationFrame(tick);
+  }, [onProgress, reduce, samples, stop]);
+
+  /** Fade the dot out in place instead of unmounting it mid-hover. */
+  const fadeOut = useCallback(() => {
+    stop();
+    setDot((prev) => (prev ? { ...prev, opacity: 0 } : prev));
+  }, [stop]);
 
   useEffect(() => stop, [stop]);
 
-  return { dot, play, stop, setDot };
+  return { dot, play, stop, setDot, fadeOut };
 }
 
 function CurveCard({
@@ -195,7 +201,7 @@ function CurveCard({
   onSelect: () => void;
 }) {
   const reduce = useReducedMotion() ?? false;
-  const { dot, play, stop, setDot } = useRunner(samples, reduce);
+  const { dot, play, fadeOut } = useRunner(samples, reduce);
   const token = spring[tier.key];
 
   return (
@@ -205,22 +211,16 @@ function CurveCard({
       aria-label={`${tier.label} curve, ${Math.round(token.duration * 1000)} milliseconds, bounce ${token.bounce}. Activate to play and inspect.`}
       onClick={() => {
         onSelect();
-        play(false);
+        play();
       }}
       onMouseEnter={() => {
-        if (!reduce) play(true);
+        if (!reduce) play();
       }}
-      onMouseLeave={() => {
-        stop();
-        setDot(null);
-      }}
+      onMouseLeave={fadeOut}
       onFocus={() => {
-        if (!reduce) play(true);
+        if (!reduce) play();
       }}
-      onBlur={() => {
-        stop();
-        setDot(null);
-      }}
+      onBlur={fadeOut}
       className={cn(
         "group flex flex-col gap-2 rounded-xl border p-3 text-left text-neutral-900 transition-[border-color,background-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-50",
         selected
@@ -258,7 +258,7 @@ export function CurveLab() {
   // The detail graph dot and the position track share one clock: the track
   // reads the same sampled progress the curve plots.
   const { dot: detailDot, play: playDetailRunner } = useRunner(selectedSamples, reduce, setTrackX);
-  const playDetail = () => playDetailRunner(false);
+  const playDetail = () => playDetailRunner();
 
   const selectTier = (tier: TierInfo) => {
     setSelectedKey(tier.key);
@@ -272,14 +272,14 @@ export function CurveLab() {
       firstSelectionRef.current = false;
       return;
     }
-    playDetailRunner(false);
+    playDetailRunner();
   }, [selectedKey, playDetailRunner]);
 
   return (
     <LabFrame>
       <LabToolbar>
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
-          Spring curves · hover or focus to travel
+          Spring curves · hover, focus or click plays once to the end
         </span>
         <span className="font-mono text-[11px] text-neutral-400">{TIERS.length} tiers</span>
       </LabToolbar>
@@ -318,10 +318,7 @@ export function CurveLab() {
           <div>
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Position preview</span>
-              <Button size="compact" variant="tertiary" onClick={playDetail}>
-                <span aria-hidden className="inline-flex">
-                  <PlayIcon size={12} />
-                </span>
+              <Button size="compact" variant="tertiary" leadingIcon={PlayIcon} onClick={playDetail}>
                 Play
               </Button>
             </div>

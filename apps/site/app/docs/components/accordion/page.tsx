@@ -83,7 +83,7 @@ export default function AccordionPage() {
       slug="accordion"
       title="Accordion"
       previewLabel="Single · collapsible"
-      lede="Short questions, one answer open at a time — or many. Animated height, fluid hover, and a panel that keeps its provenance attached."
+      lede="Short questions, one answer open at a time, or many. Animated height, fluid hover, and a panel that keeps its provenance attached."
     >
       <AccordionDemo />
 
@@ -92,7 +92,7 @@ export default function AccordionPage() {
         code={`<div className="mx-auto w-80 max-w-full">
   <Accordion type="single" defaultValue="a" className="w-full">
     <AccordionItem value="a">
-      <AccordionTrigger>Single — opening closes the rest</AccordionTrigger>
+      <AccordionTrigger>Single, opening closes the rest</AccordionTrigger>
       <AccordionContent>Policy text most readers need once, start to finish.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="b">
@@ -108,7 +108,7 @@ export default function AccordionPage() {
         code={`<div className="mx-auto w-80 max-w-full">
   <Accordion type="multiple" defaultValue={["a", "b"]} className="w-full">
     <AccordionItem value="a">
-      <AccordionTrigger>Multiple — items stay open</AccordionTrigger>
+      <AccordionTrigger>Multiple, items stay open</AccordionTrigger>
       <AccordionContent>Compare two requirements side by side without re-opening.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="b">
@@ -121,7 +121,7 @@ export default function AccordionPage() {
         <AccordionMultipleModeDemo />
       </ComponentSpecimen>
       <p>
-        <code>single</code> keeps one panel open — the default for FAQs and charged paragraphs most
+        <code>single</code> keeps one panel open, the default for FAQs and charged paragraphs most
         readers need once. <code>multiple</code> lets readers compare requirements side by side.
         Values are a string in single mode, <code>string[]</code> in multiple.
       </p>
@@ -142,7 +142,7 @@ export default function AccordionPage() {
       <AccordionTrigger leadingIcon={icons.file}>
         Ano ang daladala ko?
       </AccordionTrigger>
-      <AccordionContent>Any government-issued ID — UMID, PhilHealth, driver's license or passport — plus one copy of the project brief.</AccordionContent>
+      <AccordionContent>Any government-issued ID. UMID, PhilHealth, driver's license or passport, plus one copy of the project brief.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="forms">
       <AccordionTrigger leadingIcon={icons.users}>
@@ -159,7 +159,7 @@ export default function AccordionPage() {
         <code>variant="filled"</code> separates each item into a surface block with an 8px gap
         between blocks: <code>--surface-3</code> with a hairline at rest, stepping to{" "}
         <code>--surface-4</code> plus <code>--shadow-2</code> when open. The fills come from the{" "}
-        <a href="/docs/foundations/colors">Colors</a> surface ladder — in dark mode the surface
+        <a href="/docs/foundations/colors">Colors</a> surface ladder. In dark mode the surface
         step reads, in light mode the shadow ring does. Reach for it when items are destinations;
         the plain variant stays for text lists that read as lines.
       </p>
@@ -204,7 +204,7 @@ export default function AccordionPage() {
   <Accordion type="single" defaultValue="a" className="w-full">
     <AccordionItem value="a">
       <AccordionTrigger indicatorPosition="left">Indicator on the left</AccordionTrigger>
-      <AccordionContent>For lists that scan like a tree — chevron first, then the label.</AccordionContent>
+      <AccordionContent>For lists that scan like a tree. Chevron first, then the label.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="b">
       <AccordionTrigger indicatorPosition="left">Second section</AccordionTrigger>
@@ -217,8 +217,8 @@ export default function AccordionPage() {
       </ComponentSpecimen>
       <p>
         <code>leadingIcon</code> takes an icon from the slot map; it strengthens with the label on
-        hover and open, exactly like the indicator. The right edge is reserved for the toggle —
-        chevron rotates, <code>plus-minus</code> swaps glyph. Move the indicator with{" "}
+        hover and open, exactly like the indicator. The right edge is reserved for the toggle.
+        The chevron rotates, <code>plus-minus</code> swaps glyph. Move the indicator with{" "}
         <code>indicatorPosition="left"</code> only when the leading slot is unused.
       </p>
 
@@ -227,7 +227,7 @@ export default function AccordionPage() {
         code={`<div className="mx-auto w-80 max-w-full">
   <Accordion type="single" defaultValue="a" className="w-full">
     <AccordionItem value="a" highlight="item">
-      <AccordionTrigger>Item — tints row and panel</AccordionTrigger>
+      <AccordionTrigger>Item, tints row and panel</AccordionTrigger>
       <AccordionContent>The open block reads as one surface.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="b" highlight="item">
@@ -243,7 +243,7 @@ export default function AccordionPage() {
         code={`<div className="mx-auto w-80 max-w-full">
   <Accordion type="single" defaultValue="a" className="w-full">
     <AccordionItem value="a" highlight="trigger">
-      <AccordionTrigger>Trigger — tints the row only</AccordionTrigger>
+      <AccordionTrigger>Trigger, tints the row only</AccordionTrigger>
       <AccordionContent>The panel keeps the page surface, like a sidebar sub-tree.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="b" highlight="trigger">
@@ -257,7 +257,7 @@ export default function AccordionPage() {
       </ComponentSpecimen>
       <p>
         <code>highlight="item"</code> (default) paints the open row and its panel as one block.{" "}
-        <code>"trigger"</code> scopes the tint to the row — the way a sidebar row highlights
+        <code>"trigger"</code> scopes the tint to the row, the way a sidebar row highlights
         without colouring its sub-tree. Inside <code>AccordionGroup</code> the group decides for
         every row.
       </p>
@@ -368,8 +368,8 @@ export default function AccordionPage() {
       <AccordionItem value="copy">
         <AccordionTrigger>Where is the signed copy?</AccordionTrigger>
         <AccordionContent>
-          Each issuance keeps its type, number, signed date, issuing office and PDF together —
-          summaries are labelled, nothing is invented.
+          Each issuance keeps its type, number, signed date, issuing office and PDF together.
+          Summaries are labelled, nothing is invented.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="source">
@@ -383,7 +383,7 @@ export default function AccordionPage() {
         <AccordionSystemDemo />
       </ComponentSpecimen>
       <p>
-        A System dresses the same accordion — type voices, spacing and the oxide marker come from
+        A System dresses the same accordion. Type voices, spacing and the oxide marker come from
         the theme scope, while height motion and keyboard behaviour stay inherited. No fork, no
         reskin. See the{" "}
         <a href="/systems/op-ph">OP PH inheritance table</a>.
@@ -396,15 +396,15 @@ export default function AccordionPage() {
 <div className="mx-auto w-full max-w-md">
   <Accordion type="single" defaultValue="open" className="w-full">
     <AccordionItem value="open">
-      <AccordionTrigger leadingIcon={icons["circle-alert"]}>Open — answer in view</AccordionTrigger>
+      <AccordionTrigger leadingIcon={icons["circle-alert"]}>Open, answer in view</AccordionTrigger>
       <AccordionContent>The open item carries the semibold label and the tint.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="closed">
-      <AccordionTrigger leadingIcon={icons.clock}>Closed — question only</AccordionTrigger>
+      <AccordionTrigger leadingIcon={icons.clock}>Closed, question only</AccordionTrigger>
       <AccordionContent>Height springs; content dissolves ahead of the clip edge.</AccordionContent>
     </AccordionItem>
     <AccordionItem value="locked" disabled>
-      <AccordionTrigger leadingIcon={icons.lock}>Disabled — period closed</AccordionTrigger>
+      <AccordionTrigger leadingIcon={icons.lock}>Disabled, period closed</AccordionTrigger>
       <AccordionContent>Not activatable.</AccordionContent>
     </AccordionItem>
   </Accordion>
@@ -423,9 +423,9 @@ export default function AccordionPage() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         Triggers are native buttons with <code>aria-expanded</code>; each panel is a region named
-        by its trigger, and the indicator glyph is decorative — state lives on the button. Enter
+        by its trigger, and the indicator glyph is decorative. State lives on the button. Enter
         and Space toggle. Height motion collapses to an instant snap under
-        reduced motion. Keep triggers as short questions or noun phrases — and never hide a
+        reduced motion. Keep triggers as short questions or noun phrases, and never hide a
         required step or a download behind one.
       </p>
 

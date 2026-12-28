@@ -1,6 +1,6 @@
 import { Children, type ReactNode } from "react";
 import { DocsArticle } from "@/components/docs-article";
-import { CopyBlock, InstallCommand } from "@/components/copy-button";
+import { InstallCommand } from "@/components/copy-button";
 import { PageContextCopy } from "@/components/page-context-copy";
 import { CodeBlock } from "@/components/ui/code-block";
 import { COMPONENT_DOCS } from "@/lib/component-catalog";
@@ -144,16 +144,16 @@ export function ComponentArticle({
               </div>
             </div>
           ) : null}
-          <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
-            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
+          <div className="rounded-xl border border-neutral-200 bg-[var(--surface-2)] p-3.5 dark:border-neutral-800">
+            <p className="m-0 text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
               For your coding agent
             </p>
-            <p className="mt-1.5 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
-              Copy page or component context for a builder agent.
+            <p className="mb-0 mt-1.5 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
+              One paste with everything an agent needs: this page outline, the install command,
+              usage rules, the customization boundary, and project conventions.
             </p>
-            <div className="mt-2 flex flex-col gap-2">
+            <div className="mt-3">
               <PageContextCopy extra={componentContext} />
-              <CopyBlock text={componentContext} label="Copy component context" className="w-full" />
             </div>
           </div>
         </>

@@ -15,6 +15,7 @@ const DESCRIPTORS: Record<string, string> = {
   "op-ph": "Office of the President of the Philippines",
   "official-gazette": "Official journal · Commonwealth Act No. 638",
   philsys: "PSA · RA 11055",
+  sss: "Social Security System · RA 11199",
   philhealth: "Universal Health Care · RA 11223",
   pagibig: "Home Development Mutual Fund · RA 9679",
   lto: "Land Transportation Office · RA 4136",
@@ -88,6 +89,32 @@ const entries: EntryGridItem[] = SYSTEM_ORDER.map((system) => {
   };
 });
 
+/** Final grid card: the roster is open. Unlike coming-soon system cards this
+ *  one is actionable today. It points at the Systems contribution guide. */
+const MORE_TO_COME_CARD: EntryGridItem = {
+  name: "More to come",
+  descriptor: "Your institution could be next",
+  description:
+    "One person cannot redesign every institution. Research one, write its SystemProfile, and ship a study others can review, the same path OP PH took.",
+  href: "/systems/contribute",
+  status: "planned",
+  background:
+    "linear-gradient(180deg, color-mix(in oklab, var(--foreground) 10%, transparent) 0%, var(--surface-2) 88%)",
+  thumbnail: (
+    <div className="flex size-full items-center justify-center p-6">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-neutral-300 text-center dark:border-neutral-700">
+        <span className="text-[20px] leading-none text-neutral-400" aria-hidden>
+          +
+        </span>
+        <span className="text-[12px] font-medium text-neutral-500 dark:text-neutral-400">
+          Next study goes here
+        </span>
+      </div>
+    </div>
+  ),
+  actions: [{ label: "Create a System study", href: "/systems/contribute" }],
+};
+
 /**
  * Systems gallery, editorial index. One System is active (OP PH); the Official
  * Gazette and remaining entries are proposed coming-soon cards so the roadmap
@@ -121,11 +148,20 @@ export default function SystemsIndexPage() {
       </section>
 
       <div className="py-12">
-        <EntryGrid items={entries} />
+        <EntryGrid items={[...entries, MORE_TO_COME_CARD]} />
       </div>
 
-      <p className="mx-auto max-w-[62ch] text-center text-caption text-muted-foreground">
-        Independent proposals by Pilipinas Interface. No agency affiliation or endorsement implied.
+      <p className="mx-auto max-w-[62ch] text-center text-caption leading-5 text-muted-foreground">
+        Independent proposals by Pilipinas Interface, open to contributions from builders across
+        the Philippines. No agency affiliation or endorsement implied. Want your institution on
+        this roster?{" "}
+        <Link
+          href="/contribute"
+          className="font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+        >
+          How to contribute
+        </Link>
+        .
       </p>
     </div>
   );

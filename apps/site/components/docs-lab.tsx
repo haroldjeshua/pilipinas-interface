@@ -34,7 +34,7 @@ export function LabToolbar({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 p-4 dark:border-neutral-800",
+        "flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 p-4 dark:border-neutral-800 [&>span:first-child]:min-w-0",
         className
       )}
     >

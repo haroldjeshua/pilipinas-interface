@@ -37,6 +37,15 @@ describe("SegmentedControl radiogroup", () => {
     expect(onChange).toHaveBeenLastCalledWith("compact");
   });
 
+  it("never wraps to a second row and lets labels shrink instead", () => {
+    render(<SegmentedControl label="Density" options={OPTIONS} value="default" onChange={() => {}} />);
+    const group = screen.getByRole("radiogroup", { name: "Density" });
+    expect(group.className).not.toContain("flex-wrap");
+    const selected = screen.getByRole("radio", { name: "Default" });
+    expect(selected.className).toContain("min-w-0");
+    expect(selected.querySelector("span")?.className).toContain("truncate");
+  });
+
   it("selects on click", () => {
     const onChange = vi.fn();
     render(<SegmentedControl label="Density" options={OPTIONS} value="default" onChange={onChange} />);

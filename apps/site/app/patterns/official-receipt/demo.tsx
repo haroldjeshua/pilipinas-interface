@@ -241,19 +241,17 @@ export function OfficialReceiptDemo() {
         <Button
           size="compact"
           variant="outline"
+          leadingIcon={copied ? CheckIcon : CopyIcon}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(RECEIPT_TEXT);
               setCopied(true);
               window.setTimeout(() => setCopied(false), 1600);
             } catch {
-              // clipboard unavailable — leave the state untouched
+              // clipboard unavailable - leave the state untouched
             }
           }}
         >
-          <span aria-hidden className="inline-flex">
-            {copied ? <CheckIcon size={13} strokeWidth={2} /> : <CopyIcon size={13} strokeWidth={2} />}
-          </span>
           {copied ? "Copied" : "Copy receipt details"}
         </Button>
       </div>

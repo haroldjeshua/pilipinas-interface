@@ -397,8 +397,8 @@ function SectorStage() {
 
   return (
     <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-[220px_1fr]">
-      <div className="-mx-4 px-4 pb-1 sm:-mx-5 sm:px-5 md:mx-0 md:px-0">
-        <div className="scroll-fade flex snap-x gap-2 overflow-x-auto pb-2 md:max-h-[540px] md:snap-none md:flex-col md:overflow-x-visible md:overflow-y-auto md:pb-0 md:pr-3">
+      <div className="-mx-4 min-w-0 px-4 pb-1 sm:-mx-5 sm:px-5 md:mx-0 md:px-0">
+        <div className="scroll-fade-x flex snap-x gap-2 overflow-x-auto pb-2 md:scroll-fade md:max-h-[540px] md:snap-none md:flex-col md:overflow-x-visible md:overflow-y-auto md:pb-0 md:pr-3 md:[animation-timeline:scroll(self),scroll(self)] md:[mask-image:linear-gradient(to_bottom,rgba(0,0,0,var(--sf-start))_0,#000_var(--scroll-fade-size),#000_calc(100%-var(--scroll-fade-size)),rgba(0,0,0,var(--sf-end))_100%)] md:[-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,var(--sf-start))_0,#000_var(--scroll-fade-size),#000_calc(100%-var(--scroll-fade-size)),rgba(0,0,0,var(--sf-end))_100%)]">
             {SECTORS.map((item, index) => (
               <button
                 key={item.name}
@@ -509,7 +509,7 @@ export function ExpressionGallery() {
 
       {view === "themes" ? (
         <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-[220px_1fr]">
-          <div className="flex flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-2">
             <Input
               aria-label="Filter theme studies"
               value={query}
@@ -519,7 +519,7 @@ export function ExpressionGallery() {
             {/* Selector strip: swipeable on small screens so the preview
                 stays one tap away instead of a long cascade below the list.
                 Vertical scroll column from md up. */}
-            <div className="scroll-fade -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5 md:mx-0 md:max-h-[440px] md:snap-none md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-0 md:pb-0 md:pr-3">
+            <div className="scroll-fade-x -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5 md:scroll-fade md:mx-0 md:max-h-[440px] md:snap-none md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-0 md:pb-0 md:pr-3 md:[animation-timeline:scroll(self),scroll(self)] md:[mask-image:linear-gradient(to_bottom,rgba(0,0,0,var(--sf-start))_0,#000_var(--scroll-fade-size),#000_calc(100%-var(--scroll-fade-size)),rgba(0,0,0,var(--sf-end))_100%)] md:[-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,var(--sf-start))_0,#000_var(--scroll-fade-size),#000_calc(100%-var(--scroll-fade-size)),rgba(0,0,0,var(--sf-end))_100%)]">
               {matches.length === 0 ? (
                 <p className="w-full rounded-xl border border-dashed border-neutral-300 p-4 text-center text-[11px] text-neutral-500 dark:border-neutral-700">
                   No study matches “{query}”.

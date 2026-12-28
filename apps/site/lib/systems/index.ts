@@ -2,6 +2,7 @@ import type { SystemProfile, SystemStatus } from "./types";
 import { opPh } from "./op-ph";
 import { officialGazette } from "./official-gazette";
 import { philsys } from "./philsys";
+import { sss } from "./sss";
 import { philhealth } from "./philhealth";
 import { pagibig } from "./pagibig";
 import { lto } from "./lto";
@@ -17,10 +18,11 @@ export const SYSTEM_ORDER: SystemProfile[] = [
   opPh,
   officialGazette,
   philsys,
+  sss,
   philhealth,
   pagibig,
-  lto,
   dfa,
+  lto,
   dswd,
 ];
 
@@ -43,6 +45,7 @@ export const SYSTEM_STATUS: Record<string, SystemStatus> = {
   "op-ph": "active",
   "official-gazette": "coming-soon",
   philsys: "coming-soon",
+  sss: "coming-soon",
   philhealth: "coming-soon",
   pagibig: "coming-soon",
   lto: "coming-soon",

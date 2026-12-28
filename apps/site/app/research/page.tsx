@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
+import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@/components/ui/alert";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -19,15 +20,28 @@ export default function ResearchIndexPage() {
       title="Research"
       lede="The assumptions behind this registry, written down before they became components. Internal field notes, not community consensus. They just happened to be true of the audience."
     >
+      <div className="not-typeset my-6">
+        <Alert variant="warning">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Still under construction</AlertTitle>
+            <AlertDescription>
+              These notes are drafts. They have not been fully audited, refined, or polished yet,
+              and the figures are planning baselines to re-measure, not final values.
+              Contributions are open through the same pipelines as the rest of the taxonomy.
+            </AlertDescription>
+          </AlertContent>
+        </Alert>
+      </div>
       <p>
         How to read the numbers here: device, connectivity and screen-size figures are planning
         estimates synthesized from public PSA, DICT and DataReportal reporting plus field
-        observation — baselines to design against and re-measure, not census values. Each note
+        observation. Treat them as baselines to design against and re-measure, not census values. Each note
         credits its draft source (`content/research/`) at the foot of the page. Contradictions
         with better data are welcome as issues; that is what the notes are for.
       </p>
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {/* 01 — Filipino Digital Context (spans two columns) */}
+        {/* 01 : Filipino Digital Context (spans two columns) */}
         <Link href="/research/01-context" className={`${tile} sm:col-span-2 lg:col-span-3`} aria-label="Filipino Digital Context">
           <div className="flex h-32 items-center justify-between gap-6 rounded-xl bg-neutral-50 p-5 dark:bg-neutral-900/40">
             <div>
@@ -51,7 +65,7 @@ export default function ResearchIndexPage() {
           </p>
         </Link>
 
-        {/* 02 — Color & Contrast */}
+        {/* 02 : Color & Contrast */}
         <Link href="/research/02-contrast" className={tile} aria-label="Color and Contrast">
           <div className="flex h-28 items-stretch overflow-hidden rounded-xl" aria-hidden>
             <div className="flex flex-1 flex-col justify-between bg-[#0e0f12] p-3">
@@ -69,7 +83,7 @@ export default function ResearchIndexPage() {
           </p>
         </Link>
 
-        {/* 03 — Multilingual Typography */}
+        {/* 03 : Multilingual Typography */}
         <Link href="/research/03-typography" className={tile} aria-label="Multilingual Typography">
           <div className="flex h-28 flex-col justify-center gap-1.5 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40" aria-hidden>
             {[{ w: "58%", label: "fil" }, { w: "38%", label: "en" }].map(({ w, label }) => (
@@ -86,7 +100,7 @@ export default function ResearchIndexPage() {
           </p>
         </Link>
 
-        {/* 04 — PSGC */}
+        {/* 04 : PSGC */}
         <Link href="/research/04-psgc" className={tile} aria-label="Philippine Address Structure">
           <div className="flex h-28 flex-col items-center justify-center gap-1 rounded-xl bg-neutral-50 dark:bg-neutral-900/40" aria-hidden>
             {["Rehiyon", "Lalawigan", "Lungsod/Bayan", "Barangay"].map((label) => (
@@ -101,7 +115,7 @@ export default function ResearchIndexPage() {
           </p>
         </Link>
 
-        {/* 05 — Service Flow UX */}
+        {/* 05 : Service Flow UX */}
         <Link href="/research/05-service-flows" className={tile} aria-label="Service Flow UX">
           <div className="flex h-28 items-center justify-center rounded-xl bg-neutral-50 dark:bg-neutral-900/40" aria-hidden>
             <div className="flex items-center gap-1.5">
@@ -121,7 +135,7 @@ export default function ResearchIndexPage() {
           </p>
         </Link>
 
-        {/* 06 — More to come */}
+        {/* 06 : More to come */}
         <div className="flex flex-col rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900/30" aria-label="More notes coming as the system grows">
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
             More to come

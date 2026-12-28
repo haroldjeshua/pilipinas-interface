@@ -14,14 +14,15 @@ export interface OverviewGroup {
   items: readonly DocsNavItem[];
 }
 
+// Concentric: 24px outer radius, 8px shell padding, 16px specimen canvas.
 const cardClass =
-  "group flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition-[border-color,transform] duration-150 ease-out hover:border-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] active:scale-[0.995] dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-600";
+  "group flex h-full flex-col gap-2 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-2 transition-[border-color,transform] duration-150 ease-out hover:border-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] active:scale-[0.995] dark:border-neutral-800 dark:bg-[var(--surface-2)] dark:hover:border-neutral-600";
 
 function ComponentCard({ item }: { item: DocsNavItem }) {
   return (
     <Link href={`/docs/components/${item.slug}`} className={cardClass}>
       <ComponentThumb slug={item.slug} />
-      <span className="flex flex-1 flex-col p-4">
+      <span className="flex flex-1 flex-col px-2.5 pb-2 pt-1">
         <span className="flex items-start justify-between gap-3">
           <span className="text-[14px] font-semibold text-neutral-900 dark:text-neutral-100">{item.label}</span>
           <span
@@ -114,7 +115,7 @@ export function ComponentsOverview({ groups }: { groups: readonly OverviewGroup[
         groups.map((group) => (
           <section key={group.title}>
             <h2 className="mt-12">{group.title}</h2>
-            <div className="not-typeset mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="not-typeset mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((item) => (
                 <ComponentCard key={item.slug} item={item} />
               ))}
@@ -122,7 +123,7 @@ export function ComponentsOverview({ groups }: { groups: readonly OverviewGroup[
           </section>
         ))
       ) : (
-        <div className="not-typeset mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="not-typeset mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
             <ComponentCard key={item.slug} item={item} />
           ))}

@@ -119,9 +119,18 @@ export function LocationSelector({
     () => data.filter((e) => e.level === "province" && e.parentCode === selection.region),
     [data, selection.region],
   );
+  // NCR has no province level: its cities carry the region as parent. When a
+  // region has no provinces but does have direct cities, the province step is
+  // skipped instead of rendering an empty combobox the reader must escape.
+  const provinceOptional = provinces.length === 0;
   const cities = useMemo(
-    () => data.filter((e) => e.level === "city" && e.parentCode === selection.province),
-    [data, selection.province],
+    () =>
+      data.filter(
+        (e) =>
+          e.level === "city" &&
+          e.parentCode === (provinceOptional ? selection.region : selection.province),
+      ),
+    [data, provinceOptional, selection.province, selection.region],
   );
   const barangays = useMemo(
     () => data.filter((e) => e.level === "barangay" && e.parentCode === selection.city),
@@ -142,7 +151,7 @@ export function LocationSelector({
       ? "Address complete"
       : selection.city
         ? "Choose a barangay"
-        : selection.province
+        : selection.province || (selection.region && provinceOptional)
           ? "Choose a city or municipality"
           : selection.region
             ? "Choose a province"
@@ -161,7 +170,7 @@ export function LocationSelector({
         disabled={disabled}
         empty="Walang rehiyon / No regions found."
       />
-      {selection.region ? (
+      {selection.region && !provinceOptional ? (
         <CascadeCombobox
           label={resolvedLabels.province}
           placeholder={placeholders[lang].province}
@@ -173,7 +182,7 @@ export function LocationSelector({
           empty="Walang lalawigan / No provinces found."
         />
       ) : null}
-      {selection.province ? (
+      {selection.province || (selection.region && provinceOptional) ? (
         <CascadeCombobox
           label={resolvedLabels.city}
           placeholder={placeholders[lang].city}

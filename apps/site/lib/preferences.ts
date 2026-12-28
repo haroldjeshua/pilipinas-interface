@@ -7,7 +7,7 @@
 //   shape       -> `ShapeProvider` (existing radius hierarchy)
 //   accent      -> `--fluid-accent` / `--focus-ring`
 //   textSize    -> `--text-scale` (the `--fs-*` / `--lh-*` token ladder)
-//   direction   -> `data-direction` CSS overrides (paper/ink expression)
+//   direction   -> `data-direction` CSS overrides (surface direction: default / paper)
 //   typeSet     -> `data-type-set` CSS overrides (the --font-sans/display/
 //                  serif/mono family tokens; Editorial is the default)
 //

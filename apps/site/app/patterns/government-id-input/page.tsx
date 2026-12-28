@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUTurnLeft } from "@keyline-icons/react";
 import { DocsArticle } from "@/components/docs-article";
 import { InstallCommand } from "@/components/copy-button";
 import { GovernmentIdDemo } from "./demo";
@@ -16,7 +17,15 @@ export const dynamic = "force-dynamic";
 export default function GovernmentIdInputPage() {
   return (
     <DocsArticle
-      kicker="Patterns"
+      kicker={
+        <Link
+          href="/patterns"
+          className="group inline-flex items-center gap-2 text-[13px] text-neutral-500 outline-none transition-colors hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
+        >
+          <ArrowUTurnLeft className="size-3.5" aria-hidden />
+          <span>Back to patterns</span>
+        </Link>
+      }
       title="Government ID Input"
       lede="Filipino government and financial services all ship their own ID picker: usually the 2 to 3 most common types, with unreliable validation and generic error copy. This pattern standardizes the list and the inline behavior."
     >
