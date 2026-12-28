@@ -20,7 +20,7 @@ const SCENE_DETAILS: Record<string, { label: string; demonstrates: string; href?
   advisory: { label: "Public advisory", demonstrates: "A persistent public advisory: severity in words, no auto-dismiss, a reachable dismiss." },
   ledger: { label: "Benefits ledger", demonstrates: "Rows with amounts, status in words, and a total a member can verify." },
   receipt: { label: "Official receipt", demonstrates: "Fees itemized, total clear, and a labelled sample-not-official footer.", href: "/patterns/official-receipt", hrefLabel: "See the receipt pattern" },
-  address: { label: "Address cascade", demonstrates: "The PSGC cascade with consumer-supplied data; NCR has no province step.", href: "/patterns/ph-address-input", hrefLabel: "See the address pattern" },
+  address: { label: "Address cascade", demonstrates: "The PSGC cascade with consumer-supplied data, shown with a real CALABARZON address path.", href: "/patterns/ph-address-input", hrefLabel: "See the address pattern" },
   document: { label: "Document record", demonstrates: "Editorial anatomy: title, DEMO number, labelled summary, source link.", href: "/docs/components/document-meta", hrefLabel: "See Document Meta" },
   tracker: { label: "Application tracker", demonstrates: "A vertical timeline. Submitted, under review, decision pending, all readable at a glance.", href: "/docs/components/status-tracker", hrefLabel: "See Status Tracker" },
   flow: { label: "Scholarship application", demonstrates: "Five stages visible from the start, completed steps checked, room to resume.", href: "/implementation/scholarship-application", hrefLabel: "See the flow in use" },
@@ -430,10 +430,10 @@ export function HomeMarquee() {
           </div>
           <div className="mt-4">
             {[
-              { label: "Rehiyon", value: "National Capital Region", done: true },
-              { label: "Lalawigan", value: "None in NCR", done: true },
-              { label: "Lungsod / Bayan", value: "DEMO-CITY", done: false },
-              { label: "Barangay", value: "DEMO-BARANGAY", done: false },
+              { label: "Rehiyon", value: "Region IV-A (CALABARZON)", done: true },
+              { label: "Lalawigan", value: "Batangas", done: true },
+              { label: "Lungsod / Bayan", value: "Batangas City", done: true },
+              { label: "Barangay", value: "Poblacion 5", done: true },
             ].map((row, index, rows) => (
               <div
                 key={row.label}

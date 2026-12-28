@@ -101,7 +101,7 @@ export function MainMenu({
         className={
           floating
             ? `fixed right-4 top-4 z-40 flex h-10 items-center gap-2 rounded-[var(--radius)] bg-neutral-900 px-4 pr-4 text-[13px] font-medium text-neutral-50 shadow-[var(--shadow-6)] transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white ${buttonClassName ?? ""}`.trim()
-            : `flex h-10 items-center gap-2 rounded-[var(--radius)] bg-neutral-900 px-3 text-[13px] font-medium text-neutral-50 transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white ${buttonClassName ?? ""}`.trim()
+            : `flex h-10 items-center gap-2 rounded-[var(--radius)] px-3 text-[13px] font-medium text-neutral-500 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100 ${buttonClassName ?? ""}`.trim()
         }
       >
         <MenuIcon size={16} strokeWidth={2} aria-hidden />

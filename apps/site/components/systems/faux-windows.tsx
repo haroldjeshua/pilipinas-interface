@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 /**
- * Faux app windows for the systems gallery — built to the Stageshow still-frame
+ * Faux app windows for the systems gallery â€” built to the Stageshow still-frame
  * rules with this codebase's own primitives and slot-map icons (no kit, no hand-drawn
  * glyphs): quiet centered-pill window chrome, real words on the subject,
  * bars where filler is, one accent per sector, one family per scene.
@@ -34,7 +34,7 @@ function Window({
     <div
       aria-hidden
       // Nudged down from center so the tile reads as a ground the panel sits
-      // on, heavier at the foot — the reference's bleed, without cropping
+      // on, heavier at the foot â€” the reference's bleed, without cropping
       // panel content at small tile sizes.
       className={`flex w-[76%] max-w-[340px] translate-y-[6%] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-surface-4 ${className ?? ""}`}
     >
@@ -51,123 +51,15 @@ function Window({
   );
 }
 
-const iconProps = {
-  width: 11,
-  height: 11,
-  viewBox: "0 0 16 16",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.3,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  "aria-hidden": true,
-} as const;
-
-function DocumentIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M4 1.5h5L13 5.5v9H4z" />
-      <path d="M9 1.5V6h4" />
-    </svg>
-  );
-}
-
-function CalendarIcon() {
-  return (
-    <svg {...iconProps}>
-      <rect x="2.5" y="3.5" width="11" height="10" rx="1" />
-      <path d="M2.5 6.5h11M5.5 1.5v3M10.5 1.5v3" />
-    </svg>
-  );
-}
-
-/** Document-workspace window shell: header, filter pills and a tinted ground
- *  holding document cards. Decorative; the card copy carries the facts. */
-function DocumentsWindow({
-  title,
-  tabs,
-  children,
-}: {
-  title: string;
-  tabs: [string, boolean][];
-  children: ReactNode;
-}) {
-  return (
-    <div
-      aria-hidden
-      className="flex w-[76%] min-w-[76%] max-w-[340px] shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-surface-4"
-    >
-      {/* Window chrome: national-color controls + centered title pill. */}
-      <div className="flex h-7 shrink-0 items-center justify-between border-b border-border bg-surface-2 px-3">
-        <WindowDots />
-        <span className="rounded-full bg-active px-2 py-1 text-[10px] font-medium leading-3 text-muted-foreground">
-          {title}
-        </span>
-        <span className="w-9" />
-      </div>
-      {/* The issuance register lives inside its own tinted container:
-          outer 12px radius minus the 6px inset = 6px inner. */}
-      <div className="m-1.5 flex flex-1 flex-col overflow-hidden rounded-md bg-surface-2/70">
-        <div className="flex shrink-0 items-center gap-1 overflow-hidden px-2 pb-1 pt-1.5">
-          {tabs.map(([label, active]) => (
-            <span
-              key={label}
-              className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[8px] leading-3 ${
-                active
-                  ? "border-transparent bg-active font-medium text-foreground"
-                  : "border-border text-muted-foreground"
-              }`}
-            >
-              {label}
-            </span>
-          ))}
-        </div>
-        <div className="flex flex-1 gap-1 overflow-hidden px-1 pb-1">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-/** One white document card on the tinted ground. */
-function DocumentCard({
-  icon,
-  title,
-  meta,
-  children,
-}: {
-  icon: ReactNode;
-  title: string;
-  meta: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xs border border-border/60 bg-card px-2 py-1.5 shadow-surface-1">
-      <span className="text-muted-foreground">{icon}</span>
-      <p className="mt-0.5 line-clamp-1 text-[9px] font-semibold leading-[1.25] text-foreground">{title}</p>
-      <p className="text-[8px] leading-3 text-muted-foreground">{meta}</p>
-      <div className="mt-1 flex flex-col gap-0.5">{children}</div>
-    </div>
-  );
-}
-
-function Bullet({ children }: { children: ReactNode }) {
-  return (
-    <p className="flex gap-1 text-[8px] leading-[1.35] text-muted-foreground">
-      <span aria-hidden className="mt-[3px] size-[2px] shrink-0 rounded-full bg-muted-foreground" />
-      <span className="line-clamp-1">{children}</span>
-    </p>
-  );
-}
-
 const WINDOWS: Record<string, ReactNode> = {
   "pilipinas-gov": (
     <Window title="pilipinas.harv.computer">
       <div className="flex h-6 items-center gap-1.5 rounded-md border border-border bg-surface-2 px-2">
         <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
-        <span className="text-[9px] text-muted-foreground">Search services…</span>
+        <span className="text-[9px] text-muted-foreground">Search servicesâ€¦</span>
       </div>
       {[
-        ["National ID — PhilSys", true],
+        ["National ID â€” PhilSys", true],
         ["Passport appointment", false],
         ["Driver's license renewal", false],
         ["PSA birth certificate", false],
@@ -179,7 +71,7 @@ const WINDOWS: Record<string, ReactNode> = {
           <span className={`text-[10px] leading-tight ${active ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
             {label as string}
           </span>
-          <span className="font-mono text-[8px] text-muted-foreground">↵</span>
+          <span className="font-mono text-[8px] text-muted-foreground">â†µ</span>
         </div>
       ))}
       <p className="mt-auto text-right font-mono text-[8px] text-muted-foreground">4 of 1,240 services</p>
@@ -206,7 +98,7 @@ const WINDOWS: Record<string, ReactNode> = {
   philhealth: (
     <Window title="philhealth.gov.ph">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-semibold">Claims · Nov 2026</span>
+        <span className="text-[10px] font-semibold">Claims Â· Nov 2026</span>
         <span className="font-mono text-[9px] text-muted-foreground">3 rows</span>
       </div>
       {[
@@ -217,7 +109,7 @@ const WINDOWS: Record<string, ReactNode> = {
         <div key={title as string} className="flex items-center justify-between gap-2 border-b border-border pb-1 last:border-b-0">
           <div className="flex flex-col">
             <span className="text-[9px] font-medium leading-tight text-foreground">{title as string}</span>
-            <span className="text-[8px] text-muted-foreground">₱8,200.00</span>
+            <span className="text-[8px] text-muted-foreground">â‚±8,200.00</span>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-active px-1.5 py-0.5 text-[8px] font-semibold text-foreground">
             <span
@@ -228,7 +120,7 @@ const WINDOWS: Record<string, ReactNode> = {
           </span>
         </div>
       ))}
-      <p className="mt-auto text-right font-mono text-[10px] font-medium">₱24,600<span className="text-[8px] text-muted-foreground"> total</span></p>
+      <p className="mt-auto text-right font-mono text-[10px] font-medium">â‚±24,600<span className="text-[8px] text-muted-foreground"> total</span></p>
     </Window>
   ),
   "op-ph": (
@@ -252,34 +144,50 @@ const WINDOWS: Record<string, ReactNode> = {
   /** Centered faux window over the OP PH photograph: the issuance register as
    *  a document workspace, grounded in the OP PH entry's own register. */
   "op-ph-entry": (
-    <DocumentsWindow
-      title="Issuances"
-      tabs={[
-        ["Recent", true],
-        ["Circulars", false],
-        ["Notices", false],
-      ]}
+    <div
+      aria-hidden
+      className="flex w-[76%] min-w-[76%] max-w-[340px] shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-surface-4"
     >
-      <DocumentCard
-        icon={<DocumentIcon />}
-        title="Memorandum Circular No. 141"
-        meta="Signed 23 Nov 2026"
-      >
-        <Bullet>Directing agencies on common-use procurement</Bullet>
-        <Bullet>Summary, not official text</Bullet>
-      </DocumentCard>
-      {/* One card below 340px: two would shrink to slivers. */}
-      <div className="hidden min-w-0 flex-1 @[340px]/faux:flex">
-        <DocumentCard
-          icon={<CalendarIcon />}
-          title="2026 holidays"
-          meta="Reference"
-        >
-          <Bullet>Nationwide and regional dates</Bullet>
-          <Bullet>Office of the President</Bullet>
-        </DocumentCard>
+      <div className="flex h-7 shrink-0 items-center justify-between border-b border-border bg-surface-2 px-3">
+        <WindowDots />
+        <span className="rounded-full bg-active px-2 py-1 text-[10px] font-medium leading-3 text-muted-foreground">
+          op-proper.gov.ph
+        </span>
+        <span className="w-9" />
       </div>
-    </DocumentsWindow>
+      <div className="m-1.5 flex flex-1 flex-col gap-2 overflow-hidden rounded-md bg-surface-2/70 p-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            {(["Issuances", "Notices"] as const).map((label, i) => (
+              <span
+                key={label}
+                className={i === 0
+                  ? "rounded-full bg-active px-2 py-0.5 text-[8px] font-medium leading-3 text-foreground"
+                  : "rounded-full px-2 py-0.5 text-[8px] leading-3 text-muted-foreground"}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+          <span className="font-mono text-[8px] tabular-nums text-muted-foreground">3 records</span>
+        </div>
+        <div className="flex min-w-0 items-start gap-2.5">
+          <div className="flex w-[72px] shrink-0 flex-col rounded-[2px] border border-border/60 bg-white p-2 shadow-surface-1 dark:bg-[var(--surface-3)]">
+            <span className="h-[3px] w-6 bg-[#8C2F2F]" />
+            <span className="mt-2 font-mono text-[7px] uppercase tracking-[0.08em] text-foreground/80">MC · 2026</span>
+            <span className="mt-2 block h-1 w-4/5 rounded-full bg-neutral-200 dark:bg-neutral-700" />
+            <span className="mt-1 block h-1 w-3/5 rounded-full bg-neutral-200 dark:bg-neutral-700" />
+            <span className="mt-1 block h-1 w-2/3 rounded-full bg-neutral-200 dark:bg-neutral-700" />
+          </div>
+          <div className="min-w-0 flex-1 py-0.5">
+            <p className="font-mono text-[7px] uppercase tracking-[0.12em] text-muted-foreground">Memorandum Circular</p>
+            <p className="mt-1 text-[10px] font-semibold leading-[1.3] text-foreground">Memorandum Circular No. 141</p>
+            <p className="mt-1.5 text-[8px] leading-4 text-muted-foreground">Signed 23 Nov 2026</p>
+            <p className="mt-0.5 text-[8px] leading-4 text-muted-foreground">Office of the President · Official Gazette</p>
+          </div>
+        </div>
+      </div>
+    </div>
   ),
   /** Centered faux window over the Official Gazette photograph: a print
    *  edition slip with the masthead, issue record and layered pages. Its own
@@ -309,7 +217,7 @@ const WINDOWS: Record<string, ReactNode> = {
         </p>
         <div className="mt-1 flex w-full items-baseline justify-between gap-2 border-t border-border pt-1.5">
           <p className="font-display text-[14px] leading-none text-foreground">
-            Vol. 115 <span className="text-muted-foreground">·</span> No. 39
+            Vol. 115 <span className="text-muted-foreground">Â·</span> No. 39
           </p>
           <p className="font-mono text-[8px] tabular-nums text-muted-foreground">30 Sep 2019</p>
         </div>
@@ -332,7 +240,7 @@ const WINDOWS: Record<string, ReactNode> = {
   pagibig: (
     <Window title="pagibigfund.gov.ph">
       <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">Housing loan</p>
-      <p className="font-mono text-[18px] font-medium leading-none tabular-nums">₱8,412<span className="text-[11px] text-muted-foreground">.00/mo</span></p>
+      <p className="font-mono text-[18px] font-medium leading-none tabular-nums">â‚±8,412<span className="text-[11px] text-muted-foreground">.00/mo</span></p>
       <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-active">
         <div className="h-full w-[89%] rounded-full bg-warning" />
       </div>
@@ -352,36 +260,36 @@ const WINDOWS: Record<string, ReactNode> = {
       <p className="font-mono text-[18px] font-medium leading-none tracking-[0.1em]">NBA 2041</p>
       <div className="flex items-baseline justify-between">
         <span className="text-[9px] text-muted-foreground">Due 2026-07-31</span>
-        <span className="text-[9px] text-muted-foreground">₱390.00</span>
+        <span className="text-[9px] text-muted-foreground">â‚±390.00</span>
       </div>
       <div className="mt-1 flex h-6 items-center justify-center rounded-md bg-warning text-[10px] font-semibold text-neutral-950">
         Renew online
       </div>
-      <p className="text-center text-[8px] text-muted-foreground">Surcharge ₱500 applies after deadline</p>
+      <p className="text-center text-[8px] text-muted-foreground">Surcharge â‚±500 applies after deadline</p>
     </Window>
   ),
   dfa: (
     <Window title="passport.gov.ph">
       <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">Passport appointment</p>
-      <p className="font-mono text-[16px] font-medium leading-none">Dec 3 · 09:40<span className="text-[10px] text-muted-foreground"> AM</span></p>
-      <p className="text-[9px] leading-3 text-muted-foreground">ASEANA site · ref 2603-114-7781</p>
+      <p className="font-mono text-[16px] font-medium leading-none">Dec 3 Â· 09:40<span className="text-[10px] text-muted-foreground"> AM</span></p>
+      <p className="text-[9px] leading-3 text-muted-foreground">ASEANA site Â· ref 2603-114-7781</p>
       <p className="text-[9px] leading-3 text-muted-foreground">Bring this confirmation + one valid ID</p>
       <div className="mt-auto flex h-6 items-center justify-center rounded-md border border-border text-[9px] font-medium text-foreground">Add to calendar</div>
     </Window>
   ),
   dswd: (
     <Window title="dswd.gov.ph">
-      <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">4Ps · Health grant</p>
-      <p className="font-mono text-[20px] font-medium leading-none tabular-nums">₱750.00</p>
+      <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">4Ps Â· Health grant</p>
+      <p className="font-mono text-[20px] font-medium leading-none tabular-nums">â‚±750.00</p>
       <p className="text-[9px] leading-3 text-muted-foreground">Release week: Dec 8</p>
-      <p className="text-[9px] leading-3 text-muted-foreground">Barangay Rizal hall · Quezon City</p>
+      <p className="text-[9px] leading-3 text-muted-foreground">Barangay Rizal hall Â· Quezon City</p>
       <div className="mt-auto flex h-6 items-center justify-center rounded-md bg-foreground text-[9px] font-semibold text-background">See full schedule</div>
     </Window>
   ),
 };
 
 /**
- * Faux app window per system — a real, quiet window with the sector's subject
+ * Faux app window per system â€” a real, quiet window with the sector's subject
  * as the one thing that is words; everything else bars, dots or numbers.
  */
 export function FauxWindow({ slug }: { slug: string }) {

@@ -33,9 +33,9 @@ export default function PhAddressInputPage() {
         region; it lags the PSA masterlist and has no Negros Island Region entries yet. A real
         service injects a verified PSA export. Output keeps codes for storage and labels for reading.
       </p>
-      {/* Breakout: wider than the article column, centered on it. Width accounts
-          for the docs sidebar at lg so the demo never pushes past the viewport. */}
-      <div className="not-typeset relative left-1/2 my-6 w-[min(1440px,calc(100vw-2rem))] -translate-x-1/2 lg:w-[min(1440px,calc(100vw-19rem))]">
+      {/* The staged sheet demo, capped to the article column so the
+          typeset container never overflows the viewport. */}
+      <div className="not-typeset my-6 w-full">
         <div className="flex min-h-[75vh] items-stretch px-1 sm:px-0">
           <AddressCompositionDemo />
         </div>

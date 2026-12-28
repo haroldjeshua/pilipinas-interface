@@ -7,7 +7,9 @@ import { DOCS_PAGER } from "@/lib/docs-nav";
 /**
  * Flat sequence for docs pages. Two cards, per the Palermo reference:
  * previous on the left with a leftward arrow, next on the right with a
- * rightward arrow. Each side is omitted when there is nowhere to go.
+ * rightward arrow. Each side is omitted when there is nowhere to go,
+ * but the two-column layout stays: a lone card keeps its half of the
+ * row and the other half stays blank.
  */
 export function DocPager() {
   const pathname = usePathname();
@@ -34,7 +36,9 @@ export function DocPager() {
             {prev.title}
           </span>
         </Link>
-      ) : null}
+      ) : (
+        <div aria-hidden className="flex-1" />
+      )}
       {next ? (
         <Link
           href={next.href}
@@ -47,7 +51,9 @@ export function DocPager() {
             {next.title}
           </span>
         </Link>
-      ) : null}
+      ) : (
+        <div aria-hidden className="flex-1" />
+      )}
     </nav>
   );
 }

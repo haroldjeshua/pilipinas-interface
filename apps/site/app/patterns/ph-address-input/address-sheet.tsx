@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { useIcons } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
 import { PSGC_REGIONS } from "@/lib/psgc-regions";
@@ -46,7 +47,6 @@ export function AddressSheetField({
 }) {
   const icons = useIcons();
   const ChevronRight = icons["chevron-right"];
-  const SearchIcon = icons.search;
 
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<LocationSelection>(EMPTY_SELECTION);
@@ -202,32 +202,29 @@ export function AddressSheetField({
         disabled={disabled}
         onClick={openSheet}
         aria-haspopup="dialog"
-        className="flex w-full items-center justify-between gap-3 rounded-xl border border-neutral-300 bg-white px-4 py-3.5 text-left text-[14px] text-neutral-900 outline-none transition-colors hover:border-neutral-400 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-700 dark:bg-[var(--surface-2)] dark:text-neutral-100 dark:hover:border-neutral-600"
+        className="flex w-full items-center justify-between gap-3 rounded-[var(--radius)] border border-border bg-[var(--surface-2)] px-4 py-3.5 text-left text-[14px] text-foreground outline-none transition-colors duration-80 hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-50"
       >
-        <span className={cn("truncate", !value.barangay && "text-neutral-400 dark:text-neutral-500")}>
+        <span className={cn("truncate", !value.barangay && "text-muted-foreground")}>
           {summary.length > 0 ? summary.join(", ") : "Region, province, city, barangay"}
         </span>
-        <ChevronRight size={18} strokeWidth={2} aria-hidden className="shrink-0 text-neutral-500 dark:text-neutral-400" />
+        <ChevronRight size={18} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent size="xl" position="top" className="flex max-h-[86dvh] flex-col p-0">
-          <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
+        <DialogContent size="xl" position="top" className="flex max-h-[86dvh] flex-col">
+          <DialogHeader>
             <DialogTitle>Select Address</DialogTitle>
-          </div>
+          </DialogHeader>
 
-          <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+          <div className="grid min-h-0 flex-1 overflow-hidden rounded-[var(--radius)] border border-border md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
             {/* Step rail */}
-            <ol className="relative flex flex-col gap-1 border-b border-neutral-200 bg-neutral-50 px-5 py-4 md:border-r md:border-b-0 md:py-6 dark:border-neutral-800 dark:bg-[var(--surface-1)]" aria-label="Address level">
-              {steps.map((key, index) => {
+            <ol className="flex flex-col gap-1 border-b border-border bg-[var(--surface-1)] px-4 py-4 md:border-b-0 md:border-r md:py-5" aria-label="Address level">
+              {steps.map((key) => {
                 const chosen = nameFor(key);
                 const isCurrent = key === effectiveStep;
                 const done = Boolean(chosen) && !isCurrent;
                 return (
-                  <li key={key} className="relative">
-                    {index < steps.length - 1 ? (
-                      <span aria-hidden className="absolute left-[5px] top-5 h-[calc(100%-12px)] w-px bg-neutral-300 dark:bg-neutral-700" />
-                    ) : null}
+                  <li key={key}>
                     <button
                       type="button"
                       disabled={!done && !isCurrent}
@@ -237,27 +234,27 @@ export function AddressSheetField({
                       }}
                       aria-current={isCurrent ? "step" : undefined}
                       className={cn(
-                        "flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+                        "flex w-full items-center gap-3 rounded-[var(--radius)] px-3 py-2.5 text-left text-[14px] outline-none transition-colors duration-80 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] disabled:pointer-events-none",
                         isCurrent
-                          ? "border border-neutral-300 bg-white font-semibold text-neutral-900 dark:border-neutral-700 dark:bg-[var(--surface-3)] dark:text-neutral-50"
-                          : "text-neutral-600 dark:text-neutral-300",
-                        done && "hover:text-neutral-900 dark:hover:text-neutral-50",
+                          ? "bg-[var(--surface-3)] font-semibold text-foreground ring-1 ring-border"
+                          : "text-muted-foreground",
+                        done && "hover:bg-[var(--hover)] hover:text-foreground",
                       )}
                     >
                       <span
                         aria-hidden
                         className={cn(
-                          "size-[11px] shrink-0 rounded-full",
+                          "size-2.5 shrink-0 rounded-full transition-colors duration-80",
                           done
-                            ? "bg-neutral-900 dark:bg-neutral-100"
+                            ? "bg-foreground"
                             : isCurrent
-                              ? "border-2 border-neutral-900 dark:border-neutral-100"
-                              : "border-2 border-neutral-300 dark:border-neutral-600",
+                              ? "border-2 border-foreground bg-transparent"
+                              : "border-2 border-border bg-transparent",
                         )}
                       />
-                      <span className="truncate">{chosen || STEP_LABELS[key]}</span>
+                      <span className="min-w-0 flex-1 truncate">{chosen || STEP_LABELS[key]}</span>
                       {done ? (
-                        <ChevronRight size={16} aria-hidden className="ml-auto shrink-0 text-neutral-300 dark:text-neutral-600" />
+                        <ChevronRight size={16} aria-hidden className="ml-auto shrink-0 text-muted-foreground/60" />
                       ) : null}
                     </button>
                   </li>
@@ -266,26 +263,22 @@ export function AddressSheetField({
             </ol>
 
             {/* Current level list */}
-            <div className="flex min-h-0 flex-col">
-              <div className="px-5 pt-4">
-                <div className="flex items-center gap-2 rounded-lg bg-neutral-100 px-3 py-2.5 dark:bg-[var(--surface-2)]">
-                  <SearchIcon size={16} aria-hidden className="shrink-0 text-neutral-400" />
-                  <input
-                    ref={searchRef}
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder={`Search ${STEP_LABELS[effectiveStep].toLowerCase()}`}
-                    aria-label={`Search ${STEP_LABELS[effectiveStep]}`}
-                    className="w-full bg-transparent text-[14px] text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100"
-                  />
-                </div>
+            <div className="flex min-h-0 flex-col bg-background">
+              <div className="border-b border-border px-4 py-3">
+                <Input
+                  ref={searchRef}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={`Search ${STEP_LABELS[effectiveStep].toLowerCase()}`}
+                  aria-label={`Search ${STEP_LABELS[effectiveStep]}`}
+                />
               </div>
-              <ul className="min-h-0 flex-1 overflow-y-auto px-2 py-2" aria-label={STEP_LABELS[effectiveStep]}>
+              <ul className="min-h-0 flex-1 overflow-y-auto p-1.5" aria-label={STEP_LABELS[effectiveStep]}>
                 {visibleOptions.length === 0 ? (
-                  <li className="px-4 py-8 text-center text-[13px] text-neutral-500 dark:text-neutral-400">
+                  <li className="px-4 py-10 text-center text-[13px] leading-6 text-muted-foreground">
                     {draft.region && effectiveStep !== "region" && regionData.provinces.length === 0 && regionData.cities.length === 0
                       ? "No entries in this dataset release for this region yet."
-                      : `No ${STEP_LABELS[effectiveStep].toLowerCase()} matches “${query}”.`}
+                      : `No ${STEP_LABELS[effectiveStep].toLowerCase()} matches "${query}".`}
                   </li>
                 ) : (
                   visibleOptions.map((row) => (
@@ -293,10 +286,10 @@ export function AddressSheetField({
                       <button
                         type="button"
                         onClick={() => pick(effectiveStep, row[0])}
-                        className="flex w-full items-center justify-between gap-3 border-b border-neutral-100 px-4 py-3.5 text-left text-[14px] text-neutral-700 outline-none transition-colors hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:text-neutral-200 dark:hover:bg-[var(--surface-2)]"
+                        className="flex w-full items-center justify-between gap-3 rounded-[calc(var(--radius)-4px)] px-3 py-3 text-left text-[14px] text-foreground outline-none transition-colors duration-80 hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                       >
-                        <span>{row[1]}</span>
-                        <ChevronRight size={16} aria-hidden className="shrink-0 text-neutral-300 dark:text-neutral-600" />
+                        <span className="min-w-0 truncate">{row[1]}</span>
+                        <ChevronRight size={16} aria-hidden className="shrink-0 text-muted-foreground/50" />
                       </button>
                     </li>
                   ))

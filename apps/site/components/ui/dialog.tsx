@@ -205,7 +205,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
               return (
                 <motion.div
                   {...rest}
-                  className={overlayBackdropClass(backdrop, !!container)}
+                  className={cn(overlayBackdropClass(backdrop, !!container), exiting && "pointer-events-none")}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: exiting ? 0 : 1 }}
                   transition={exiting ? spring.slow.exit : spring.slow}
