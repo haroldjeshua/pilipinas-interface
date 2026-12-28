@@ -58,14 +58,14 @@ function SegmentButton({
         }
       }}
       className={cn(
-        "relative z-10 inline-flex h-8 items-center justify-center rounded-md text-[12px] font-medium transition-[color,transform] duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
-        option.icon ? "w-9 px-0" : "px-3",
+        "relative z-10 inline-flex h-8 min-w-0 items-center justify-center rounded-md text-[12px] font-medium transition-[color,transform] duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]",
+        option.icon ? "w-9 shrink-0 px-0" : "px-3",
         selected
           ? "text-neutral-50 dark:text-neutral-900"
           : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
       )}
     >
-      {option.icon ?? option.label}
+      {option.icon ?? <span className="truncate">{option.label}</span>}
     </button>
   );
 }
@@ -92,7 +92,7 @@ export function SegmentedControl({
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hover = useFluidHover<HTMLDivElement>(containerRef, { axis: "x", nearest: true });
-  const [box, setBox] = useState({ x: 0, width: 0 });
+  const [box, setBox] = useState({ x: 0, y: 0, width: 0, height: 0 });
   const [measured, setMeasured] = useState(false);
 
   const activeIndex = Math.max(0, options.findIndex((option) => option.value === value));
@@ -101,7 +101,10 @@ export function SegmentedControl({
     const parent = containerRef.current;
     const item = itemRefs.current[activeIndex];
     if (!parent || !item) return;
-    setBox({ x: item.offsetLeft, width: item.offsetWidth });
+    // Measure the item's own box, never the container's height: deriving
+    // height from top/bottom insets stretches the fill over every wrapped
+    // row on narrow screens.
+    setBox({ x: item.offsetLeft, y: item.offsetTop, width: item.offsetWidth, height: item.offsetHeight });
     setMeasured(true);
   }, [activeIndex]);
 
@@ -124,17 +127,16 @@ export function SegmentedControl({
       ref={containerRef}
       role="radiogroup"
       aria-label={label}
-      className={cn("relative inline-flex flex-wrap gap-1 rounded-lg border border-neutral-200 p-1 dark:border-neutral-800", className)}
+      className={cn("relative inline-flex max-w-full gap-1 rounded-lg border border-neutral-200 p-1 dark:border-neutral-800", className)}
     >
       <FluidHoverHighlight hover={hover} className="rounded-md" transition={spring.fast} />
       {measured ? (
         <motion.span
           aria-hidden
-          className="absolute bottom-1 top-1 rounded-md bg-neutral-900 dark:bg-neutral-100"
+          className="absolute left-0 top-0 rounded-md bg-neutral-900 dark:bg-neutral-100"
           initial={false}
-          animate={{ x: box.x, width: box.width }}
+          animate={{ x: box.x, y: box.y, width: box.width, height: box.height }}
           transition={spring.moderate}
-          style={{ left: 0 }}
         />
       ) : null}
       {options.map((option, index) => (

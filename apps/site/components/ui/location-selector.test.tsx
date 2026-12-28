@@ -42,6 +42,22 @@ describe("LocationSelector cascade gating", () => {
     expect(screen.queryByText("Barangay")).not.toBeInTheDocument();
   });
 
+  it("skips the province step for a province-less region (NCR shape)", () => {
+    const ncr = PSGC_REGIONS.find((r) => r.code.startsWith("13")) ?? PSGC_REGIONS[0];
+    const ncrData: PsgcEntry[] = [
+      { code: "DEMO-N1", name: "CITY OF MANILA", level: "city", parentCode: ncr.code },
+      { code: "DEMO-NB1", name: "TONDO I", level: "barangay", parentCode: "DEMO-N1" },
+    ];
+    render(
+      <LocationSelector
+        data={ncrData}
+        defaultValue={{ region: ncr.code, province: "", city: "", barangay: "" }}
+      />,
+    );
+    expect(screen.queryByText("Lalawigan")).not.toBeInTheDocument();
+    expect(screen.getByText("Lungsod/Bayan")).toBeInTheDocument();
+  });
+
   it("offers English labels on request", () => {
     render(<LocationSelector data={DEMO_DATA} lang="en" />);
     expect(screen.getByText("Region")).toBeInTheDocument();
