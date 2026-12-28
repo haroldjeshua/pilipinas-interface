@@ -253,30 +253,30 @@ const WINDOWS: Record<string, ReactNode> = {
    *  a document workspace, grounded in the OP PH entry's own register. */
   "op-ph-entry": (
     <DocumentsWindow
-      title="Issuances"
+      title="op-proper.gov.ph"
       tabs={[
-        ["Recent", true],
-        ["Circulars", false],
+        ["Issuances", true],
         ["Notices", false],
+        ["References", false],
       ]}
     >
       <DocumentCard
         icon={<DocumentIcon />}
         title="Memorandum Circular No. 141"
-        meta="Signed 23 Nov 2026"
+        meta="Office of the President ? 23 Nov 2026"
       >
         <Bullet>Directing agencies on common-use procurement</Bullet>
-        <Bullet>Summary, not official text</Bullet>
+        <Bullet>Summary only; read the official source</Bullet>
       </DocumentCard>
       {/* One card below 340px: two would shrink to slivers. */}
       <div className="hidden min-w-0 flex-1 @[340px]/faux:flex">
         <DocumentCard
-          icon={<CalendarIcon />}
-          title="2026 holidays"
-          meta="Reference"
+          icon={<DocumentIcon />}
+          title="Memorandum Circular No. 140"
+          meta="Office of the President ? 05 Nov 2026"
         >
-          <Bullet>Nationwide and regional dates</Bullet>
-          <Bullet>Office of the President</Bullet>
+          <Bullet>Administrative matters for executive offices</Bullet>
+          <Bullet>Official copy on the Gazette</Bullet>
         </DocumentCard>
       </div>
     </DocumentsWindow>
