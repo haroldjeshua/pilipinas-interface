@@ -13,7 +13,7 @@ export function DocsArticle({
   children,
 }: {
   /** Optional eyebrow. Omit on indices where it restates the title. */
-  kicker?: string;
+  kicker?: ReactNode;
   title: string;
   lede?: string;
   /** Opt-in typography override for the h1, e.g. "font-display" for the /docs index. */
@@ -31,7 +31,11 @@ export function DocsArticle({
     >
       <article className="typeset min-w-0 w-full max-w-[880px]">
         {kicker ? (
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
+          typeof kicker === "string" ? (
+            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">{kicker}</p>
+          ) : (
+            <div className="not-typeset mb-3">{kicker}</div>
+          )
         ) : null}
         <h1 className={`font-display ${titleClassName ?? ""}`.trim()}>{title}</h1>
         {lede ? <p>{lede}</p> : null}

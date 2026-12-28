@@ -21,11 +21,11 @@ function ThumbShell({ children, wide }: { children: React.ReactNode; wide?: bool
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none flex h-28 items-center justify-center overflow-hidden bg-[var(--surface-2)] p-4 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:12px_12px]",
+        "pointer-events-none flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-[var(--surface-2)] p-5 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:12px_12px]",
         wide ? "px-6" : ""
       )}
     >
-      {children}
+      <div className="flex w-full min-w-0 items-center justify-center [&>*]:max-w-full">{children}</div>
     </div>
   );
 }
@@ -148,7 +148,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
     case "button":
       return (
         <ThumbShell>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <Button size="compact">Submit</Button>
             <Button size="compact" variant="brand">Brand</Button>
             <Button size="compact" variant="outline">Outline</Button>
@@ -196,7 +196,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
               <ChevronIcon size={12} className="opacity-60" />
             </div>
             <div className="rounded-md border border-neutral-300 bg-white px-2 py-1 text-[11px] font-medium dark:border-neutral-700 dark:bg-neutral-900">
-              National ID — PhilSys
+              National ID, PhilSys
             </div>
           </div>
         </ThumbShell>
@@ -204,7 +204,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
     case "command-menu":
       return (
         <ThumbShell>
-          <div className="w-48 rounded-lg border border-neutral-300 bg-white p-1.5 shadow-[var(--shadow-3)] dark:border-neutral-700 dark:bg-neutral-900">
+          <div className="w-40 rounded-lg border border-neutral-300 bg-white p-1.5 shadow-[var(--shadow-3)] dark:border-neutral-700 dark:bg-neutral-900">
             <p className="m-0 flex items-center gap-1.5 px-1.5 py-1 text-[11px] text-neutral-500">
               <SearchIcon size={12} className="opacity-60" /> Search…
             </p>
@@ -241,7 +241,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
     case "empty-state":
       return (
         <ThumbShell wide>
-          <div className="w-full max-w-56">
+          <div className="w-full max-w-48 origin-center scale-[0.85]">
             <EmptyState size="card" variant="icon" icon="inbox" title="No applications yet" description="Start one and it appears here." />
           </div>
         </ThumbShell>
@@ -327,7 +327,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
         <ThumbShell>
           <div className="relative flex h-full w-full items-center justify-center">
             <Button size="compact" variant="outline">Details</Button>
-            <div className="absolute right-1 top-0 w-36 rounded-lg border border-neutral-300 bg-white p-2 shadow-[var(--shadow-3)] dark:border-neutral-700 dark:bg-neutral-900">
+            <div className="absolute right-2 top-2 w-36 rounded-lg border border-neutral-300 bg-white p-2 shadow-[var(--shadow-3)] dark:border-neutral-700 dark:bg-neutral-900">
               <p className="m-0 text-[11px] font-medium">Reference 2026-0271</p>
               <p className="m-0 mt-0.5 text-[10px] text-neutral-500">Valid for thirty days.</p>
             </div>
@@ -337,7 +337,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
     case "progress":
       return (
         <ThumbShell>
-          <div className="flex w-48 flex-col gap-2.5">
+          <div className="flex w-40 flex-col gap-2.5">
             <Progress label="Upload" value={65} showValue />
             <div className="h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
               <div className="h-full w-1/3 animate-pulse rounded-full bg-neutral-500" />

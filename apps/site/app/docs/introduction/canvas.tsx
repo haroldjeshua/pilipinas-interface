@@ -1,14 +1,20 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { InputOTP } from "@/components/ui/input-otp";
 import { Progress } from "@/components/ui/progress";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsItem, TabsPanel } from "@/components/ui/tabs";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb";
 import { cn } from "@/lib/utils";
 
 function Item({ tag, children, bare = false }: { tag?: string; children: ReactNode; bare?: boolean }) {
@@ -16,7 +22,8 @@ function Item({ tag, children, bare = false }: { tag?: string; children: ReactNo
     <div className="mb-4 break-inside-avoid">
       <div
         className={cn(
-          !bare && "rounded-2xl bg-white p-5 shadow-[var(--shadow-2)] ring-1 ring-black/[0.04] dark:bg-neutral-900 dark:ring-white/[0.06]"
+          !bare &&
+            "rounded-2xl bg-white p-5 shadow-[var(--shadow-2)] ring-1 ring-black/[0.04] dark:bg-neutral-900 dark:ring-white/[0.06]"
         )}
       >
         {children}
@@ -28,13 +35,19 @@ function Item({ tag, children, bare = false }: { tag?: string; children: ReactNo
   );
 }
 
-const CALENDAR_OFFSET = 1; // Dec 1, 2026 is a Tuesday
-const CALENDAR_DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
+const TABS = [
+  { label: "Details", body: "Applicant name, reference number, and submission date." },
+  { label: "Requirements", body: "One valid ID and a proof of address are required." },
+  { label: "Status", body: "Documents are being checked. This usually takes a few days." },
+] as const;
 
-/** Live components canvas: real registry pieces on one ground, plus static faux specimens. */
+/** Live components canvas: real registry pieces on one ground. */
 export function ComponentsCanvas({ registryCount }: { registryCount: number }) {
   const [receipts, setReceipts] = useState(true);
   const [remember, setRemember] = useState(false);
+  const [otp, setOtp] = useState("4817");
+  const [tab, setTab] = useState(0);
+  const [household, setHousehold] = useState(3);
 
   return (
     <div className="columns-1 gap-4 min-[560px]:columns-2 lg:columns-3" aria-label="Canvas of live Pilipinas Interface components">
@@ -67,6 +80,22 @@ export function ComponentsCanvas({ registryCount }: { registryCount: number }) {
         </Field>
       </Item>
 
+      <Item tag="@pilipinas/breadcrumb">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/docs">Records</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/docs">Scholarship grants</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbPage>2026-0271</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </Item>
+
       <Item tag="@pilipinas/badge">
         <div className="flex flex-wrap items-center gap-2">
           <Badge color="emerald" variant="dot">Active</Badge>
@@ -86,24 +115,24 @@ export function ComponentsCanvas({ registryCount }: { registryCount: number }) {
         </div>
       </Item>
 
-      <Item tag="@pilipinas/input-otp — specimen">
-        <div className="flex items-center gap-2" aria-hidden="true">
-          {["4", "8", "1", "7"].map((digit, i) => (
-            <span
-              key={i}
-              className={cn(
-                "flex size-11 items-center justify-center rounded-lg border font-mono text-[15px] tabular-nums",
-                i === 3
-                  ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
-                  : "border-neutral-300 text-neutral-800 dark:border-neutral-600 dark:text-neutral-200"
-              )}
-            >
-              {digit}
-            </span>
-          ))}
-        </div>
-        <p className="sr-only">One-time code, four digits entered.</p>
-        <p className="m-0 mt-3 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">One-time code</p>
+      <Item tag="@pilipinas/alert">
+        <Alert variant="warning">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Bring one valid ID</AlertTitle>
+            <AlertDescription>
+              Your application can be processed faster when the name on the ID matches the form.
+            </AlertDescription>
+          </AlertContent>
+        </Alert>
+      </Item>
+
+      <Item tag="@pilipinas/input-otp">
+        <Field>
+          <FieldLabel>One-time code</FieldLabel>
+          <InputOTP value={otp} onChange={setOtp} length={4} label="One-time code" />
+          <FieldDescription>Enter the 4-digit code sent to your number.</FieldDescription>
+        </Field>
       </Item>
 
       <Item tag="@pilipinas/progress">
@@ -126,57 +155,46 @@ export function ComponentsCanvas({ registryCount }: { registryCount: number }) {
         </p>
       </Item>
 
-      <Item tag="@pilipinas/calendar — specimen">
-        <div aria-hidden="true">
-          <div className="grid grid-cols-7 gap-1 text-center">
-            {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) => (
-              <span key={day} className="pb-1 text-[10px] font-medium text-neutral-400 dark:text-neutral-500">
-                {day}
-              </span>
-            ))}
-            {Array.from({ length: CALENDAR_OFFSET }, (_, i) => (
-              <span key={`blank-${i}`} />
-            ))}
-            {CALENDAR_DAYS.map((day) => (
-              <span
-                key={day}
-                className={cn(
-                  "flex aspect-square items-center justify-center rounded-full text-[11px] tabular-nums",
-                  day === 22
-                    ? "bg-neutral-900 font-semibold text-white dark:bg-neutral-100 dark:text-neutral-900"
-                    : "text-neutral-600 dark:text-neutral-300"
-                )}
-              >
-                {day}
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className="sr-only">December 2026. The 22nd is selected.</p>
-        <p className="m-0 mt-3 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">December 2026</p>
+      <Item tag="@pilipinas/tabs">
+        <Tabs selectedIndex={tab} onSelect={setTab} idPrefix="canvas-tabs">
+          {TABS.map((item, index) => (
+            <TabsItem key={item.label} index={index} label={item.label} />
+          ))}
+        </Tabs>
+        {TABS.map((item, index) => (
+          <TabsPanel key={item.label} index={index} selectedIndex={tab} idPrefix="canvas-tabs">
+            <p className="m-0 pt-3 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">{item.body}</p>
+          </TabsPanel>
+        ))}
       </Item>
 
-      <Item tag="@pilipinas/accordion — specimen">
-        <div className="flex flex-col divide-y divide-neutral-200 dark:divide-neutral-800">
-          <details className="group py-3">
-            <summary className="cursor-pointer text-[13px] font-medium text-neutral-800 marker:hidden dark:text-neutral-200">
-              Can I change a component after installing it?
-            </summary>
-            <p className="m-0 mt-2 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-              Yes. Source lands in your project and stays yours. Variants and tokens are the
-              supported way to change it first.
-            </p>
-          </details>
-          <details className="group py-3">
-            <summary className="cursor-pointer text-[13px] font-medium text-neutral-800 marker:hidden dark:text-neutral-200">
-              What does the registry verify?
-            </summary>
-            <p className="m-0 mt-2 text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-              Every item installs into a fresh project, type-checks, and builds, in CI, before it
-              ships.
-            </p>
-          </details>
-        </div>
+      <Item tag="@pilipinas/accordion">
+        <Accordion type="multiple" defaultValue={["change", "verify"]} className="w-full">
+          <AccordionItem value="change">
+            <AccordionTrigger>Can I change a component after installing it?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Source lands in your project and stays yours. Variants and tokens are the supported way to
+              change it first.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="verify">
+            <AccordionTrigger>What does the registry verify?</AccordionTrigger>
+            <AccordionContent>
+              Every item installs into a fresh project, type-checks, and builds in CI before it ships.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </Item>
+
+      <Item tag="@pilipinas/slider">
+        <Slider
+          label="Household size"
+          value={household}
+          onChange={(value) => setHousehold(value as number)}
+          min={1}
+          max={10}
+          step={1}
+        />
       </Item>
     </div>
   );

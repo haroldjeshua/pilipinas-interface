@@ -17,10 +17,11 @@ import { spring } from "@/lib/springs";
 
 const SECTIONS = [
   { label: "Home", href: "/" },
-  { label: "Docs", href: "/docs" },
+  { label: "Docs", href: "/docs/introduction" },
   { label: "Systems", href: "/systems" },
   { label: "Patterns", href: "/patterns" },
   { label: "Implementation", href: "/implementation" },
+  { label: "Showcase", href: "/showcase" },
   { label: "Research", href: "/research" },
 ] as const;
 
@@ -199,7 +200,7 @@ export function MainMenu({
               </nav>
 
               <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between gap-2">
                   <PreferencesIconButton nested />
                   <a
                     href="https://github.com/haroldjeshua/pilipinas-interface"

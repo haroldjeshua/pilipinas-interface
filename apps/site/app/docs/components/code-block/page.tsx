@@ -44,7 +44,7 @@ export default function CodeBlockPage() {
       slug="code-block"
       title="Code Block"
       previewLabel="With header"
-      lede="Code with a copy affordance and an optional header. The block these docs use for install commands and source examples — highlighting is delegated, not owned."
+      lede="Code with a copy affordance and an optional header. The block these docs use for install commands and source examples. Highlighting is delegated, not owned."
     >
       <CodeBlockDemo />
 
@@ -91,7 +91,7 @@ export default function CodeBlockPage() {
       </ComponentSpecimen>
       <p>
         Attached flush under a shell&apos;s edge, <code>flushTop</code> squares the top corners so
-        only the bottom curve remains — concentric with the shell at zero inset.
+        only the bottom curve remains, concentric with the shell at zero inset.
       </p>
 
       <h2 id="line-numbers">Line numbers</h2>
@@ -102,8 +102,8 @@ export default function CodeBlockPage() {
         <CodeBlockLineNumbersDemo />
       </ComponentSpecimen>
       <p>
-        Numbers align to the tallest line count and stay out of the copied text. Plain code only —
-        custom children own their lines.
+        Numbers align to the tallest line count and stay out of the copied text. Plain code only.
+        Custom children own their lines.
       </p>
 
       <h2 id="wrap">Wrap</h2>
@@ -114,7 +114,7 @@ export default function CodeBlockPage() {
         <CodeBlockWrapDemo />
       </ComponentSpecimen>
       <p>
-        Long lines scroll sideways by default. <code>wrap</code> folds them instead — for prose-like
+        Long lines scroll sideways by default. <code>wrap</code> folds them instead, for prose-like
         output such as commands with long URLs, where sideways scrolling hides the end of the line.
       </p>
 
@@ -170,7 +170,7 @@ export default function CodeBlockPage() {
         <CodeBlockPillDemo />
       </ComponentSpecimen>
       <p>
-        Corners take the <strong>container</strong> role — one step outside item radii — so a block
+        Corners take the <strong>container</strong> role, one step outside item radii, so a block
         nested flush inside a rounded shell shares the shell&apos;s curve exactly instead of
         bulging along the diagonal (<code>R = r + d</code> at zero inset; see{" "}
         <a href="/docs/foundations/radius">Radius</a>). Shells that attach to the top edge set{" "}
@@ -196,7 +196,7 @@ export default function CodeBlockPage() {
       <h2 id="accessibility">Accessibility</h2>
       <p>
         The copy control is a named button (<em>Copy code</em>) and announces its result from a
-        live region beside it — success is never color alone. The scroll viewport takes keyboard
+        live region beside it. Success is never color alone. The scroll viewport takes keyboard
         focus. Keep the language or file label visible when the code is not self-evident. The block
         is selectable preformatted text; it does not announce or describe the code itself.
       </p>

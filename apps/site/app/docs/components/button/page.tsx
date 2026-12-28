@@ -5,6 +5,7 @@ import {
   ButtonDemo,
   ButtonIconOnlyDemo,
   ButtonIconsDemo,
+  ButtonLinkDemo,
   ButtonShapesDemo,
   ButtonSizesDemo,
   ButtonStatesDemo,
@@ -59,7 +60,7 @@ export default function ButtonPage() {
       <ul>
         <li>
           <strong>Expressions and the preference accent.</strong> The interface accent switcher
-          sets <code>--fluid-accent</code> and its ink on the root — neutral, kahel, cobalt
+          sets <code>--fluid-accent</code> and its ink on the root: neutral, kahel, cobalt
           and crimson scopes. See <a href="/docs/foundations/expressions">Expressions</a> for how
           an accent becomes a reusable colour language.
         </li>
@@ -72,7 +73,7 @@ export default function ButtonPage() {
         <li>
           <strong>Custom themes.</strong> A wrapper declares{" "}
           <code>--system-accent</code> and <code>--system-accent-ink</code> together. Any scope
-          that recolours the fill must declare the ink pair — that is the contract that keeps
+          that recolours the fill must declare the ink pair. That is the contract that keeps
           the label readable.
         </li>
         <li>
@@ -127,7 +128,9 @@ const ArrowRightIcon = icons["arrow-right"];
       <p>
         Icons come from the slot map through <code>leadingIcon</code> and{" "}
         <code>trailingIcon</code>. An icon sits closer to its edge than text does, and its stroke
-        strengthens on hover.
+        strengthens on hover. For labeled buttons, pass the icon through these props instead of
+        placing it manually inside children. The Button lays out its icon and label in fixed slots,
+        so a manual icon inside the label breaks alignment.
       </p>
 
       <h2 id="icon-only">Icon only</h2>
@@ -198,6 +201,24 @@ const StarIcon = icons.star;
         <code>active</code> holds the pressed look only while a popup is open. Disabled buttons
         explain why in nearby text rather than relying on the dimmed fill. See{" "}
         <a href="/docs/foundations/states">States &amp; Feedback</a>.
+      </p>
+
+      <h2 id="as-link">Button as a link</h2>
+      <ComponentSpecimen
+        code={`<Button render={<Link href="/docs/introduction" />}>Get started</Button>
+<Button variant="brand" render={<Link href="/systems" />}>View Systems</Button>
+<Button variant="secondary" render={<Link href="/roadmap" />}>See the roadmap</Button>`}
+      >
+        <ButtonLinkDemo />
+      </ComponentSpecimen>
+      <p>
+        When the action navigates, render the contained styling on a real link instead of
+        underlining text. <code>render</code> (or <code>asChild</code> with a single child) keeps
+        the fill, press compression and focus ring, and the element stays a link for assistive
+        tech and open-in-new-tab. Pass a <code>Link</code> component element rather than a plain{" "}
+        <code>&lt;a&gt;</code> when the parent is a Server Component, so hydration cannot flip it
+        back to a <code>&lt;button&gt;</code>. Reserve the underlined <code>link</code> variant
+        for actions inside a sentence.
       </p>
 
       <h2 id="props">Props</h2>

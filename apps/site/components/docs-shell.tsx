@@ -67,7 +67,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
 
   return (
     <DocsSidebarContext.Provider value={{ hidden, toggle: () => setHidden((v) => !v) }}>
-      <div className="flex h-[100svh] overflow-hidden bg-[var(--surface-0)]">
+      <div className="fixed inset-0 flex overflow-hidden overscroll-none bg-[var(--surface-0)]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:h-10 focus:items-center focus:rounded-[var(--radius)] focus:bg-neutral-900 focus:px-4 focus:text-[13px] focus:font-medium focus:text-white focus:shadow-surface-6 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)] dark:focus:bg-neutral-100 dark:focus:text-neutral-900"

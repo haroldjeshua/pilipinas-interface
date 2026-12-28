@@ -129,8 +129,8 @@ export default function AlertPage() {
         <code>warning</code> and <code>destructive</code> announce as <code>role="alert"</code>;{" "}
         <code>default</code> and <code>success</code> as <code>role="status"</code>. Pass{" "}
         <code>role</code> to override. Every variant sits on the <code>--surface-3</code> card step
-        with its status token mixed in. Title and description stay foreground — like{" "}
-        <a href="/docs/components/banner">Banner</a>, muted grey drops under 4.5:1 on tinted fills —
+        with its status token mixed in. Title and description stay foreground, like{" "}
+        <a href="/docs/components/banner">Banner</a>. Muted grey drops under 4.5:1 on tinted fills,
         so the words carry the tone and color only reinforces it.
       </p>
 
@@ -141,7 +141,7 @@ export default function AlertPage() {
   <AlertIcon />
   <AlertContent>
     <AlertTitle>New CLI version available</AlertTitle>
-    <AlertDescription>Brand accent from the surrounding scope — no status token involved.</AlertDescription>
+    <AlertDescription>Brand accent from the surrounding scope. No status token involved.</AlertDescription>
   </AlertContent>
 </Alert>`}
       >
@@ -182,7 +182,7 @@ export default function AlertPage() {
     <AlertIcon />
     <AlertContent>
       <AlertTitle>Sector accent · OP PH</AlertTitle>
-      <AlertDescription>The system scope declares its own accent pair — oxide here.</AlertDescription>
+      <AlertDescription>The system scope declares its own accent pair. Oxide here.</AlertDescription>
     </AlertContent>
   </Alert>
 </SystemTheme>`}
@@ -191,12 +191,12 @@ export default function AlertPage() {
       </ComponentSpecimen>
       <p>
         <code>variant="accent"</code> is the non-semantic option: it tints from whichever accent
-        pair the surrounding scope declares — the preference accent by default, a national{" "}
+        pair the surrounding scope declares. The preference accent by default, a national{" "}
         <code>data-accent</code> scope (cobalt, crimson, kahel), or a sector{" "}
         <code>SystemTheme</code> (OP PH&apos;s oxide above). It announces as{" "}
         <code>status</code>, never <code>alert</code>: brand color is information, not an
         interruption. <a href="/docs/components/badge">Badge</a> carries its own palette for
-        category labels; Alert deliberately does not copy it — meaning stays on the status tokens,
+        category labels; Alert deliberately does not copy it. Meaning stays on the status tokens,
         identity comes from the scope. The scopes themselves are introduced on{" "}
         <a href="/docs/foundations/expressions">Expressions</a>: cultural palettes, sector themes
         and the accent switcher, all reusable here.
@@ -218,7 +218,7 @@ export default function AlertPage() {
         title="bare sentence"
         code={`<Alert variant="default">
   <AlertIcon />
-  Schedules may change with the weather — check the barangay page before travelling.
+  Schedules may change with the weather. Check the barangay page before travelling.
 </Alert>`}
       >
         <AlertBareDemo />
@@ -279,7 +279,7 @@ export default function AlertPage() {
       <p>
         Two placements, both composition: actions under the description inside{" "}
         <code>AlertContent</code>, or pinned at the right edge as a centered sibling. Keep them to
-        the one next step the message implies — and never a destructive action without a
+        the one next step the message implies, and never a destructive action without a
         confirmation elsewhere.
       </p>
 
@@ -353,7 +353,7 @@ const reduceMotion = useReducedMotion();
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Compact size</AlertTitle>
-    <AlertDescription>One step down everywhere — type, leading and the 14px glyph.</AlertDescription>
+    <AlertDescription>One step down everywhere. Type, leading and the 14px glyph.</AlertDescription>
   </AlertContent>
 </Alert>`}
       >
@@ -420,7 +420,7 @@ const reduceMotion = useReducedMotion();
         The role decides how a screen reader announces the message: <code>alert</code> interrupts,{" "}
         <code>status</code> waits. Keep the title to one short sentence and the description
         specific; the icon is decorative (<code>aria-hidden</code>) and color never replaces the
-        words. The alert fills its container and wraps on narrow panels — never truncate it into a
+        words. The alert fills its container and wraps on narrow panels. Never truncate it into a
         tooltip.
       </p>
 

@@ -94,7 +94,7 @@ export function AlertBareDemo() {
     <Frame>
       <Alert variant="default">
         <AlertIcon />
-        Schedules may change with the weather — check the barangay page before travelling.
+        Schedules may change with the weather. Check the barangay page before travelling.
       </Alert>
     </Frame>
   );
@@ -139,7 +139,7 @@ export function AlertCompactSizeDemo() {
         <AlertIcon />
         <AlertContent>
           <AlertTitle>Compact size</AlertTitle>
-          <AlertDescription>One step down everywhere — type, leading and the 14px glyph.</AlertDescription>
+          <AlertDescription>One step down everywhere. Type, leading and the 14px glyph.</AlertDescription>
         </AlertContent>
       </Alert>
     </Frame>
@@ -181,7 +181,7 @@ export function AlertAccentDemo() {
         <AlertIcon />
         <AlertContent>
           <AlertTitle>New CLI version available</AlertTitle>
-          <AlertDescription>Brand accent from the surrounding scope — no status token involved.</AlertDescription>
+          <AlertDescription>Brand accent from the surrounding scope. No status token involved.</AlertDescription>
         </AlertContent>
       </Alert>
     </Frame>
@@ -228,7 +228,7 @@ export function AlertAccentSectorDemo() {
           <AlertIcon />
           <AlertContent>
             <AlertTitle>Sector accent · OP PH</AlertTitle>
-            <AlertDescription>The system scope declares its own accent pair — oxide here.</AlertDescription>
+            <AlertDescription>The system scope declares its own accent pair. Oxide here.</AlertDescription>
           </AlertContent>
         </Alert>
       </SystemTheme>

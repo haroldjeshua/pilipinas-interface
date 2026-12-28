@@ -57,10 +57,10 @@ export function CategoryMap() {
   return (
     <LabFrame>
       <LabToolbar>
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
-          Four kinds of expression · pick one to read its boundary
+        <span className="min-w-0 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">
+          Four kinds of expression. Pick one to read its boundary
         </span>
-        <span className="font-mono text-[11px] text-neutral-400">{current.count}</span>
+        <span className="shrink-0 font-mono text-[11px] text-neutral-400">{current.count}</span>
       </LabToolbar>
       <div className="grid gap-2 p-4 sm:p-5 sm:grid-cols-2 lg:grid-cols-4">
         {CATEGORIES.map((item, index) => (
