@@ -211,23 +211,20 @@ export function AddressSheetField({
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent size="xl" position="top" className="flex max-h-[86dvh] flex-col p-0">
-          <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
+        <DialogContent size="xl" position="top" className="flex max-h-[86dvh] flex-col">
+          <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800">
             <DialogTitle>Select Address</DialogTitle>
           </div>
 
           <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
             {/* Step rail */}
-            <ol className="relative flex flex-col gap-1 border-b border-neutral-200 bg-neutral-50 px-5 py-4 md:border-r md:border-b-0 md:py-6 dark:border-neutral-800 dark:bg-[var(--surface-1)]" aria-label="Address level">
-              {steps.map((key, index) => {
+            <ol className="flex flex-col gap-1 border-b border-neutral-200 bg-neutral-50 px-5 py-4 md:border-r md:border-b-0 md:py-6 dark:border-neutral-800 dark:bg-[var(--surface-1)]" aria-label="Address level">
+              {steps.map((key) => {
                 const chosen = nameFor(key);
                 const isCurrent = key === effectiveStep;
                 const done = Boolean(chosen) && !isCurrent;
                 return (
-                  <li key={key} className="relative">
-                    {index < steps.length - 1 ? (
-                      <span aria-hidden className="absolute left-[5px] top-5 h-[calc(100%-12px)] w-px bg-neutral-300 dark:bg-neutral-700" />
-                    ) : null}
+                  <li key={key}>
                     <button
                       type="button"
                       disabled={!done && !isCurrent}
