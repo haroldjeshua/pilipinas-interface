@@ -11,139 +11,146 @@ import {
 } from "@/components/ui/breadcrumb";
 import { LogoMark } from "@/components/site-header";
 import { useIcons } from "@/lib/icon-context";
+import { motion } from "motion/react";
 
-export function BreadcrumbDemo() {
+const Slash = () => <span className="text-muted-foreground/60">/</span>;
+
+// Basic trail: two links, then the current page.
+export function BreadcrumbDefaultDemo() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Records</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Scholarship grants</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>2026-0271</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+// variant="plain": no fluid hover highlight; underline on hover.
+export function BreadcrumbPlainDemo() {
+  return (
+    <Breadcrumb variant="plain">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Records</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Scholarship grants</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>2026-0271</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+// With icon: the first crumb is a link carrying the home icon.
+export function BreadcrumbWithIconDemo() {
   const icons = useIcons();
   const HomeIcon = icons.home;
-  const Slash = () => <span className="text-muted-foreground/60">/</span>;
-
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">Default</p>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Records</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Scholarship grants</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbPage>2026-0271</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs" aria-label="Home">
+            <HomeIcon size={16} strokeWidth={1.75} aria-hidden />
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
 
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">Plain</p>
-        <Breadcrumb variant="plain">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Records</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Scholarship grants</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbPage>2026-0271</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
+// Custom separator: replaces the default chevron with "/".
+export function BreadcrumbCustomSeparatorDemo() {
+  return (
+    <Breadcrumb separator={<Slash />}>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
 
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">With icon</p>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs" aria-label="Home">
-                <HomeIcon size={14} strokeWidth={1.75} aria-hidden />
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
+// Collapsed middle: BreadcrumbEllipsis inside a BreadcrumbButton stands for hidden steps.
+export function BreadcrumbEllipsisDemo() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbButton>
+            <BreadcrumbEllipsis />
+          </BreadcrumbButton>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
 
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">Custom separator</p>
-        <Breadcrumb separator={<Slash />}>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
+// Compact size: pins crumbs to 24px rows.
+export function BreadcrumbCompactSizeDemo() {
+  return (
+    <Breadcrumb size="compact">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
 
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">Collapsed middle</p>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbButton aria-label="Show hidden steps">
-                <BreadcrumbEllipsis />
-              </BreadcrumbButton>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">Docs shell context</p>
-        <button
-          type="button"
-          className="inline-flex w-fit items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white px-3 py-2 shadow-[var(--shadow-2)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
-          aria-label="Show sidebar (example)"
-        >
-          <LogoMark size={16} />
-          <span className="text-[12px] font-semibold text-neutral-800 dark:text-neutral-100">Docs</span>
-          <span aria-hidden className="text-neutral-300 dark:text-neutral-600">/</span>
-          <span className="text-[12px] text-neutral-500 dark:text-neutral-400">Breadcrumb</span>
-        </button>
-        <p className="max-w-[60ch] text-[12px] leading-5 text-muted-foreground">
-          The docs shell uses this compact location trigger to show the current page and reopen the sidebar on small screens.
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <p className="text-[11px] font-medium text-muted-foreground">Compact size</p>
-        <Breadcrumb size="compact">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-    </div>
+// Docs shell context: the compact location trigger the docs shell shows
+// to reopen the sidebar on small screens.
+export function BreadcrumbDocsShellDemo() {
+  return (
+    <motion.button
+      type="button"
+      aria-label="Show sidebar"
+      className="fixed left-4 top-4 z-50 flex h-10 items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white px-3 shadow-[var(--shadow-3)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+    >
+      <LogoMark size={16} />
+      <span className="text-[12px] font-semibold text-neutral-800 dark:text-neutral-100">Docs</span>
+      <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-600">/</span>
+      <span className="text-[12px] text-neutral-500 dark:text-neutral-400">Breadcrumb</span>
+    </motion.button>
   );
 }
