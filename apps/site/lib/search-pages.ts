@@ -22,10 +22,17 @@ export const pages: readonly SearchPage[] = [
   { value: "/systems", label: "Systems", description: "Sector directions and implementations", group: "Navigate", keywords: ["systems", "themes", "sector"], iconKey: "globe" },
   { value: "/patterns", label: "Patterns", description: "Reusable, documented patterns", group: "Navigate", keywords: ["patterns"], iconKey: "square-library" },
   { value: "/implementation", label: "Implementation", description: "Worked examples built on the registry", group: "Navigate", keywords: ["implementation", "example"], iconKey: "rocket" },
+  { value: "/showcase", label: "Showcase", description: "Project ideas for Filipino-facing products", group: "Navigate", keywords: ["showcase", "project ideas", "concepts", "filipino archive"] },
+  { value: "/contribute", label: "Contribute", description: "Contribution pipelines for every layer of the taxonomy", group: "Resources", keywords: ["contribute", "contribution", "pipelines", "how to contribute"] },
+  { value: "/roadmap", label: "Roadmap", description: "Released, in progress, next and later — one lifeline", group: "Resources", keywords: ["roadmap", "backlog", "coming soon", "planned", "lifeline"] },
+  { value: "/systems/contribute", label: "Create a System Study", description: "How to research and ship your own System, like OP PH", group: "Systems", keywords: ["systems", "contribute", "new system", "study", "create"] },
   { value: "/research", label: "Research", description: "Notes on the Filipino context", group: "Navigate", keywords: ["research", "evidence"], iconKey: "lightbulb" },
   { value: "/docs/resources", label: "Resources", description: "Distribution, upstream, where the project is headed", group: "Resources", keywords: ["resources", "upstream", "roadmap"], iconKey: "folder" },
   { value: "/docs/registry", label: "Registry", description: "shadcn-compatible install", group: "Resources", keywords: ["registry", "shadcn", "install"], iconKey: "file" },
   { value: "/docs/changelog", label: "Changelog", description: "Major updates to the registry and docs, newest first", group: "Resources", keywords: ["changelog", "updates", "releases", "history"] },
+  { value: "/docs/resources/skills", label: "Skills", description: "Agent skills for installing and using Pilipinas Interface", group: "Resources", keywords: ["skills", "agent", "ai", "claude", "openai", "instructions", "skill"] },
+  { value: "/docs/resources/mcp", label: "MCP Server", description: "MCP access to the registry and docs (coming soon)", group: "Resources", keywords: ["mcp", "model context protocol", "server", "agent", "tools"] },
+  { value: "/docs/resources/cli", label: "CLI", description: "Command-line tooling for the registry (coming soon)", group: "Resources", keywords: ["cli", "command line", "tooling", "install"] },
 
   // — Introduction —
   { value: "/docs/introduction", label: "Introduction", description: "What Pilipinas Interface is and who it is for", group: "Introduction", keywords: ["introduction", "overview", "philippines-first", "positioning"] },
@@ -39,6 +46,13 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/foundations/typography", label: "Typography", description: "Display, text and mono roles", group: "Foundation", keywords: ["fonts", "type", "scale"] },
   { value: "/docs/foundations/icons", label: "Icons", description: "Role-based icon slots", group: "Foundation", keywords: ["icons", "glyphs"] },
   { value: "/docs/foundations/expressions", label: "Expressions", description: "Opt-in civic theme layer; never the default", group: "Foundation", keywords: ["theme", "tokens", "civic", "sector", "expression"] },
+  { value: "/docs/foundations/accessibility", label: "Accessibility", description: "Keyboard, focus, contrast and semantics defaults", group: "Foundation", keywords: ["a11y", "accessibility", "keyboard", "focus", "contrast", "screen reader"] },
+  { value: "/docs/foundations/layout", label: "Layout & Spacing", description: "Layout rules and spacing rhythm", group: "Foundation", keywords: ["layout", "spacing", "grid", "gap", "rhythm"] },
+  { value: "/docs/foundations/motion", label: "Motion", description: "Springs, easing and reduced-motion behavior", group: "Foundation", keywords: ["motion", "animation", "spring", "transition", "reduced motion"] },
+  { value: "/docs/foundations/radius", label: "Radius", description: "Corner radius scale and nesting", group: "Foundation", keywords: ["radius", "corners", "rounded", "shape"] },
+  { value: "/docs/foundations/shadows", label: "Shadows", description: "Elevation and shadow tokens", group: "Foundation", keywords: ["shadow", "elevation", "depth"] },
+  { value: "/docs/foundations/spacing", label: "Spacing", description: "Spacing scale and usage", group: "Foundation", keywords: ["spacing", "space", "padding", "margin", "gap"] },
+  { value: "/docs/foundations/states", label: "States & Feedback", description: "Interaction states and feedback vocabulary", group: "Foundation", keywords: ["states", "hover", "focus", "disabled", "feedback", "loading", "error"] },
 
   // — Components —
   { value: "/docs/components", label: "Components Overview", description: "Browse the reusable building blocks", group: "Components", keywords: ["catalog", "components", "index"] },
@@ -65,12 +79,18 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/empty-state", label: "Empty State", description: "Empty region with one next action", group: "Components", keywords: ["empty", "no results", "blank"] },
   { value: "/docs/components/not-found", label: "Not Found", description: "The 404 page and how it is composed", group: "Components", keywords: ["404", "not found", "error page", "missing"] },
   { value: "/docs/components/file-upload", label: "File Upload", description: "Native picker with a named file list", group: "Components", keywords: ["file", "attachment", "upload"] },
+  { value: "/docs/components/input-otp", label: "Input OTP", description: "One-time code entry as discrete boxes", group: "Components", keywords: ["otp", "one-time code", "verification", "pin"] },
+  { value: "/docs/components/navigation-menu", label: "Navigation Menu", description: "Top-level navigation with grouped links", group: "Components", keywords: ["navigation", "menu", "nav", "links"] },
+  { value: "/docs/components/on-this-page", label: "On This Page", description: "In-page section outline and jump links", group: "Components", keywords: ["toc", "table of contents", "on this page", "outline"] },
   { value: "/docs/components/radio-group", label: "Radio Group", description: "Single-select long-label rows", group: "Components", keywords: ["radio", "choice", "select-one"] },
   { value: "/docs/components/scroll-area", label: "Scroll Area", description: "Bespoke shape-system scrollbar; scroll-fade edges", group: "Components", keywords: ["scroll", "scrollbar", "overflow", "fade"] },
+  { value: "/docs/components/segmented-control", label: "Segmented Control", description: "Compact choice between a small set of options", group: "Components", keywords: ["segmented", "toggle", "tabs", "choice"] },
   { value: "/docs/components/select", label: "Select", description: "Closed set of choices with typeahead", group: "Components", keywords: ["dropdown", "choice", "option"] },
   { value: "/docs/components/skeleton", label: "Skeleton", description: "Loading placeholder for known layouts", group: "Components", keywords: ["placeholder", "loading", "shimmer"] },
   { value: "/docs/components/sheet", label: "Sheet", description: "Edge panel with backdrop and inset modes", group: "Components", keywords: ["drawer", "side", "panel"] },
   { value: "/docs/components/slider", label: "Slider", description: "Bounded numeric choice with snap points", group: "Components", keywords: ["range", "scrub", "number"] },
+  { value: "/docs/components/status-tracker", label: "Status Tracker", description: "Step-by-step status for a process", group: "Components", keywords: ["status", "tracker", "steps", "progress", "timeline"] },
+  { value: "/docs/components/stepper", label: "Stepper", description: "Multi-step flow progress indicator", group: "Components", keywords: ["stepper", "steps", "wizard", "progress"] },
   { value: "/docs/components/switch", label: "Switch", description: "Boolean consent and preference toggles", group: "Components", keywords: ["toggle", "consent", "preference"] },
   { value: "/docs/components/table", label: "Table", description: "Applicant ledger, dense by default", group: "Components", keywords: ["ledger", "rows", "sort"] },
   { value: "/docs/components/tabs", label: "Tabs", description: "Section navigation for peer views", group: "Components", keywords: ["tab", "sections", "panels"] },
@@ -82,7 +102,11 @@ export const pages: readonly SearchPage[] = [
   { value: "/implementation/pilipinas-gov", label: "Pilipinas", description: "Independent, conceptual public information experience, in design", group: "Systems", keywords: ["pilipinas", "public information", "concept", "implementation"] },
 
   // — Patterns —
+  { value: "/patterns/bilingual-field-labels", label: "Bilingual Field Labels", description: "Filipino and English labels for the same field", group: "Patterns", keywords: ["bilingual", "filipino", "english", "label", "language"] },
   { value: "/patterns/government-id-input", label: "Government ID Input", description: "PH government ID type select + inline format validation", group: "Patterns", keywords: ["id", "government", "umid", "sss", "philhealth", "validation"] },
+  { value: "/patterns/multi-step-service-flow", label: "Multi-step Service Flow", description: "Step-by-step government/service application flow", group: "Patterns", keywords: ["multi-step", "wizard", "service flow", "application", "steps"] },
+  { value: "/patterns/navigation", label: "Header & Navigation", description: "Header stages, nested sheet nav, gov.ph grid directory", group: "Patterns", keywords: ["header", "navigation", "floating", "sheet", "gov.ph", "government websites", "menu"] },
+  { value: "/patterns/official-receipt", label: "Official Receipt", description: "Receipt layout for payments and confirmations", group: "Patterns", keywords: ["receipt", "official receipt", "payment", "transaction"] },
   { value: "/patterns/ph-address-input", label: "Address & Location", description: "PSGC cascade and local address detail", group: "Patterns", keywords: ["psgc", "address", "barangay", "location", "cascade"] },
 
   // — Implementations —

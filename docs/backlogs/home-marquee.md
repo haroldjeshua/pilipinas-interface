@@ -34,6 +34,9 @@ no official brand), and the existing registry token and component contracts.
 | Typhoon signal | `h-48 w-80` landscape | National cobalt deep | Sample bulletin bars: gusts, rainfall, waves, labelled not a PAGASA bulletin |
 | Citizen's Corner | `h-40 w-120` wide | Deep success green | Street-level report received, status pill, update promise |
 | Cash assistance | `h-64 w-64` square | DSWD skin | Payout amount, release week and place, schedule action |
+| SSS contributions | `h-48 w-80` landscape | SSS blue (proposed system skin) | Posted contributions, loan due date, coverage in one sentence |
+| Voter registration | `h-72 w-56` portrait | National crimson deep | Precinct, barangay and next election in plain words |
+| School enrollment | `h-40 w-120` wide | National sun | Requirements checklist for DepEd enrollment, named before the form |
 
 The four ratio families keep the strip from reading as one repeated card. The
 row centers items instead of stretching them, and each caption names only its
@@ -52,9 +55,16 @@ precisely 50% of the track (measured seam error 0px at fourteen scenes).
   document is implied.
 - All surfaces use existing semantic tokens and the current stroke icon set.
   Status colors come from `Badge` variants, not raw utilities.
-- The strip stays decorative (`aria-hidden`); the real headline and links below
-  carry the page's meaning. Hover pauses travel, and reduced motion renders a
-  static row.
+- Tiles in the first (interactive) set are real buttons opening a small dialog:
+  the scene, what it demonstrates, and a link to the real pattern when one
+  exists. The duplicated loop set is `inert`/`aria-hidden` so tab order never
+  doubles. Hover and focus pause travel; opening a dialog pauses the loop;
+  reduced motion renders a static row. The real headline and links below still
+  carry the page's primary meaning.
+- Scene set grew to seventeen with SSS contributions, voter registration and
+  school enrollment — prevalent first screens a Filipino visitor recognizes
+  before they know what a design system is. Dialog copy lives in
+  `SCENE_DETAILS` in `home-marquee.tsx`.
 - These are studies, not shipped product pages. If one becomes real, it should
   move into `Implementation` or `Patterns` with research, not be presented as a
   finished government interface here.

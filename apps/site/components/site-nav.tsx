@@ -13,10 +13,11 @@ import { spring } from "@/lib/springs";
 
 const ITEMS = [
   { label: "Home", href: "/" },
-  { label: "Docs", href: "/docs" },
+  { label: "Docs", href: "/docs/introduction" },
   { label: "Systems", href: "/systems" },
   { label: "Patterns", href: "/patterns" },
   { label: "Implementation", href: "/implementation" },
+  { label: "Showcase", href: "/showcase" },
   { label: "Research", href: "/research" },
 ] as const;
 
@@ -77,7 +78,11 @@ export function SiteNav() {
         >
           {ITEMS.map((item) => {
             const active =
-              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              item.href === "/"
+                ? pathname === "/"
+                : item.href === "/docs/introduction"
+                  ? pathname.startsWith("/docs")
+                  : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}

@@ -101,7 +101,14 @@ function EntryCard({ item }: { item: EntryGridItem }) {
             {item.mark}
           </div>
         ) : (
-          <div className="size-14 shrink-0" aria-hidden />
+          // No verified mark supplied yet: a quiet silhouette placeholder in
+          // the same slot, so the row never reads as a missing image.
+          <div
+            aria-hidden
+            className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+          >
+            <span className="size-6 rounded-full bg-neutral-300/80 dark:bg-neutral-700" />
+          </div>
         )}
       </div>
 
@@ -162,7 +169,7 @@ function EntryCard({ item }: { item: EntryGridItem }) {
             size="compact"
             color={status.color}
             variant="solid"
-            className="absolute bottom-3 left-3"
+            className="absolute bottom-3 right-3"
           >
             {status.label}
           </Badge>
