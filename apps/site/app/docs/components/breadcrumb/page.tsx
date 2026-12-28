@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function BreadcrumbPage() {
   return (
     <ComponentArticle slug="breadcrumb" title="Breadcrumb"
-      lede="Locator for nested admin surfaces. Hidden crumbs collapse into an ellipsis with the full path available on reveal, and rows stay on one line."
+      lede="A trail of links to the current page. Ancestor crumbs stay navigable, the current page reads as location, and long paths can collapse without losing context."
     >
       <div className="not-typeset my-5">
         <BreadcrumbDemo />
@@ -23,11 +23,24 @@ export default function BreadcrumbPage() {
         <code>BreadcrumbEllipsis</code> for the collapsed segment. Separators are rendered for you.
       </p>
 
+      <h2>Variants and size</h2>
+      <ul>
+        <li><code>variant="default" | "plain"</code>; <code>default</code> glides a fluid hover highlight across crumbs. <code>plain</code> keeps the trail text-only with underline hover.</li>
+        <li><code>size="default" | "compact"</code>; pins crumbs to the default or compact row height. Omit to follow the surrounding size context.</li>
+        <li><code>separator</code>; replaces the default divider node, or pass <code>null</code> to hide separators.</li>
+      </ul>
+
+      <h2>Patterns</h2>
+      <ul>
+        <li><strong>With icon</strong>: use an icon as the first crumb (for example a home link) with an accessible label.</li>
+        <li><strong>Collapsed middle</strong>: use <code>BreadcrumbEllipsis</code> inside a <code>BreadcrumbButton</code>, or <code>useBreadcrumbCollapse</code> for width-based collapse.</li>
+        <li><strong>Docs shell context</strong>: the docs shell uses a compact location trigger (logo, section, current page) to reopen navigation on small screens.</li>
+      </ul>
+
       <h2>Props</h2>
       <ul>
-        <li><code>size="default" | "compact"</code>; pins crumbs to 36px or 28px rows. Omit to follow the surrounding size context.</li>
-        <li><code>separator</code>; replaces the default divider node.</li>
         <li>Links accept <code>render</code> or <code>asChild</code> so the crumb can be a router link.</li>
+        <li><code>useBreadcrumbCollapse</code> hides middle steps when the trail is wider than its container.</li>
       </ul>
 
       <h2>Related</h2>

@@ -194,6 +194,9 @@ interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
   /** Pins the trail to one step of the size ladder (default 28px crumbs,
    *  compact 24px). Omitted, it follows the surrounding SizeProvider. */
   size?: SizeVariant;
+  /** Visual treatment. `default` glides a fluid hover highlight across crumbs.
+   *  `plain` keeps the trail text-only with underline hover (no highlight). */
+  variant?: "default" | "plain";
   /** The trailing glyph of every crumb but the last. Defaults to the icon
    *  set's chevron-right, which turns to point down while a step's menu is
    *  open. `null` drops it. */
@@ -202,12 +205,14 @@ interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
 
 /** The separator a Breadcrumb hands its crumbs; undefined means the chevron. */
 const SeparatorContext = createContext<ReactNode>(undefined);
+const BreadcrumbVariantContext = createContext<"default" | "plain">("default");
 
 const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
   (
     {
       className,
       size,
+      variant = "default",
       separator,
       children,
       onMouseMove,
@@ -275,8 +280,10 @@ const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
           hover.handlers.onClick(e);
         }}
       >
-        <FluidHoverHighlight hover={hover} className={shape.bg} />
-        <SeparatorContext.Provider value={separator}>{children}</SeparatorContext.Provider>
+        {variant === "default" ? <FluidHoverHighlight hover={hover} className={shape.bg} /> : null}
+        <BreadcrumbVariantContext.Provider value={variant}>
+          <SeparatorContext.Provider value={separator}>{children}</SeparatorContext.Provider>
+        </BreadcrumbVariantContext.Provider>
       </nav>
     );
     return size ? <SizeProvider size={size}>{nav}</SizeProvider> : nav;
@@ -411,6 +418,7 @@ function useCrumbClasses() {
  *  page takes whatever room is left. */
 function useTargetClasses() {
   const compact = useSize().variant === "compact";
+  const variant = useContext(BreadcrumbVariantContext);
   return cn(
     useCrumbClasses(),
     compact ? "max-w-40" : "max-w-48",
@@ -420,7 +428,8 @@ function useTargetClasses() {
     // data-popup-open too, and a truncated link's tooltip is not a menu.
     "[&[aria-haspopup][data-state=open]]:text-foreground [&[aria-haspopup][data-popup-open]]:text-foreground",
     "focus-visible:text-foreground focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]",
-    "disabled:pointer-events-none disabled:opacity-50"
+    "disabled:pointer-events-none disabled:opacity-50",
+    variant === "plain" && "underline-offset-4 data-[fluid-hover-active]:underline [&[aria-haspopup][data-state=open]]:underline [&[aria-haspopup][data-popup-open]]:underline"
   );
 }
 
