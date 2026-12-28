@@ -158,7 +158,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image-v2.png",
         width: 1200,
         height: 630,
         alt: "Pilipinas Interface — a Philippines-first design and implementation system for Filipino builders",
@@ -171,7 +171,7 @@ export const metadata: Metadata = {
     title: "Pilipinas Interface",
     description:
       "A Philippines-first design and implementation system for Filipino builders: foundations, components, patterns and systems — installed with the shadcn CLI.",
-    images: ["/og-image.png"],
+    images: ["/og-image-v2.png"],
   },
   icons: {
     icon: [
