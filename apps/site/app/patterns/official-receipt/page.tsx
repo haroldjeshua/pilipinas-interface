@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUTurnLeft } from "@keyline-icons/react";
 import { DocsArticle } from "@/components/docs-article";
 import { AnatomyExplorer, OfficialReceiptDemo } from "./demo";
 
@@ -20,7 +22,15 @@ const CHEATSHEET = [
 export default function OfficialReceiptPage() {
   return (
     <DocsArticle
-      kicker="Patterns"
+      kicker={
+        <Link
+          href="/patterns"
+          className="group inline-flex items-center gap-2 text-[13px] text-neutral-500 outline-none transition-colors hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
+        >
+          <ArrowUTurnLeft className="size-3.5" aria-hidden />
+          <span>Back to patterns</span>
+        </Link>
+      }
       title="Official Receipt & Transaction Record"
       lede="A transparent digital record of payment: who paid, for what, how much, and how the payer can verify it later. The anatomy is the pattern; the card is only its specimen."
     >

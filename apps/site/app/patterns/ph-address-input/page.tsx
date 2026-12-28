@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUTurnLeft } from "@keyline-icons/react";
 import { DocsArticle } from "@/components/docs-article";
 import { InstallCommand } from "@/components/copy-button";
 import { AddressCompositionDemo } from "./composition-demo";
+import { LocationSelectorDemo } from "./demo";
 
 export const metadata: Metadata = {
   title: "Address & Location",
@@ -11,21 +13,40 @@ export const metadata: Metadata = {
 export default function PhAddressInputPage() {
   return (
     <DocsArticle
-      kicker="Patterns"
+      kicker={
+        <Link
+          href="/patterns"
+          className="group inline-flex items-center gap-2 text-[13px] text-neutral-500 outline-none transition-colors hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
+        >
+          <ArrowUTurnLeft className="size-3.5" aria-hidden />
+          <span>Back to patterns</span>
+        </Link>
+      }
       title="Philippine Address & Location"
       lede="A Philippine address is a PSGC decision wrapped in optional local detail. This pattern defines how the cascade, the free-form lines and the stored codes fit together across services."
     >
-      <h2>Live example</h2>
+      <h2>Live example: the staged sheet</h2>
       <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
-        Illustrative data for every region so the cascade can be completed. A real service injects a
-        verified PSA export. The output keeps codes for storage and labels for reading.
+        The form carries one summary field; the cascade happens in a sheet with a step rail and
+        per-level search. This is the shape local e-commerce, fintech and delivery flows already use.
+        Data is the community PSGC mirror (psgc.gitlab.io, synced 2026-12-28), lazy-loaded per
+        region; it lags the PSA masterlist and has no Negros Island Region entries yet. A real
+        service injects a verified PSA export. Output keeps codes for storage and labels for reading.
       </p>
-      <div className="not-typeset relative left-1/2 my-6 w-screen -translate-x-1/2">
-        <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="flex min-h-[75vh] items-stretch">
-            <AddressCompositionDemo />
-          </div>
+      {/* Breakout: wider than the article column, centered on it. Width accounts
+          for the docs sidebar at lg so the demo never pushes past the viewport. */}
+      <div className="not-typeset relative left-1/2 my-6 w-[min(1440px,calc(100vw-2rem))] -translate-x-1/2 lg:w-[min(1440px,calc(100vw-19rem))]">
+        <div className="flex min-h-[75vh] items-stretch px-1 sm:px-0">
+          <AddressCompositionDemo />
         </div>
+      </div>
+      <h2>Live example: the inline cascade</h2>
+      <p className="text-[13px] text-neutral-500 dark:text-neutral-400">
+        The same codes through the registry <code>LocationSelector</code>: every step stays visible,
+        which suits desktop forms. Pick National Capital Region to see the province step skipped. NCR has no province level.
+      </p>
+      <div className="not-typeset my-6">
+        <LocationSelectorDemo />
       </div>
       <div className="not-typeset my-4">
         <InstallCommand command="npx shadcn@latest add @pilipinas/location-selector" />
@@ -41,8 +62,8 @@ export default function PhAddressInputPage() {
 
       <h2>Anatomy</h2>
       <ul>
-        <li><strong>PSGC cascade.</strong> Region → province → city/municipality → barangay. Each step is a labeled combobox, and later steps appear only when their parent is chosen.</li>
-        <li><strong>Local detail.</strong> Street, subdivision, sitio, building, unit and landmark are free-form and optional. They follow the cascade, never replace it.</li>
+        <li><strong>PSGC cascade.</strong> Region → province → city/municipality → barangay. Two sanctioned layouts: the staged sheet (one summary field, step rail, searchable lists, for touch and small screens) and the inline cascade, every step visible, for desktop forms. Later steps unlock only when their parent is chosen; NCR skips province.</li>
+        <li><strong>Local detail.</strong> Address lines 1–2 and ZIP are free-form fields beside the cascade. They follow it, never replace it.</li>
         <li><strong>Data currency.</strong> The export date is visible beside the cascade. Stale geography is a defect, not a tradeoff.</li>
         <li><strong>Output.</strong> Codes for storage and filtering; labels for confirmation and printing.</li>
       </ul>
@@ -53,7 +74,8 @@ export default function PhAddressInputPage() {
         <li>Duplicate names are disambiguated with a level suffix; barangays are filtered by parent so the many Poblacions stay reachable.</li>
         <li>Search-within-list replaces a raw <code>&lt;select&gt;</code> of tens of thousands of entries.</li>
         <li>Filipino labels are the default. English is an opt-in <code>lang</code>, not a rewrite.</li>
-        <li>The component never invents rows below region; data comes from a verified quarterly PSA release.</li>
+        <li>The component never invents rows below region; data comes from a verified quarterly PSA release. Demos on this site use the community mirror dataset and say so. A demo that only shows fake "(illustrative)" rows teaches nothing.</li>
+        <li>Province-less regions (NCR) collapse the cascade instead of showing an empty step.</li>
       </ul>
 
       <h2>Failure and recovery</h2>
@@ -80,7 +102,7 @@ export default function PhAddressInputPage() {
         <li>Use for any Philippine location where region through barangay is meaningful.</li>
         <li>Do not force a barangay when the service genuinely operates at city level; stop the cascade where the decision ends.</li>
         <li>Do not use this pattern for international addresses. Different hierarchies need a different pattern.</li>
-        <li>Do not turn the cascade into a stepper by default. A staged wizard is justified only when the flow itself has distinct stages.</li>
+        <li>Forming the cascade as a staged sheet on touch devices is the sanctioned mobile layout above. Do not stretch it into a multi-page wizard with unrelated fields mixed in.</li>
       </ul>
 
       <h2>Composition</h2>

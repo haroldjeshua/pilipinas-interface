@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsArticle } from "@/components/docs-article";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@/components/ui/alert";
 
 export const metadata: Metadata = {
   title: "Implementations",
@@ -43,8 +44,21 @@ export default function ImplementationsIndexPage() {
   return (
     <DocsArticle
       title="Implementations"
-      lede="Worked examples built from the registry. Clickable cards are real flows; cards marked Soon are planned directions with nothing to open yet."
+      lede="Complete flows assembled end to end from the registry, the way a real product would ship them. A pattern isolates one reusable solution. An implementation shows many components and patterns working together in a single finished flow. Clickable cards are real flows; cards marked Soon are planned directions with nothing to open yet."
     >
+      <div className="not-typeset my-6">
+        <Alert variant="warning">
+          <AlertIcon />
+          <AlertContent>
+            <AlertTitle>Still under construction</AlertTitle>
+            <AlertDescription>
+              These implementations are drafts. They have not been fully audited, refined, or
+              polished yet. Contributions are open through the same pipelines as the rest of the
+              taxonomy.
+            </AlertDescription>
+          </AlertContent>
+        </Alert>
+      </div>
       <div className="not-typeset my-6 grid gap-3 sm:grid-cols-2">
         <Link href="/implementation/scholarship-application" className={tileClass} aria-label="Scholarship Application">
           <div className="flex h-28 flex-col justify-center gap-2 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
@@ -77,28 +91,6 @@ export default function ImplementationsIndexPage() {
           </p>
           <p className="mt-3 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
             11 registry items · read-only walkthrough
-          </p>
-        </Link>
-
-        <Link href="/implementation/pilipinas-gov" className={tileClass} aria-label="Pilipinas, in design">
-          <div className="flex h-28 items-center gap-3 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-900/40">
-            <span className="inline-flex size-12 items-center justify-center rounded-xl bg-neutral-900 text-[18px] font-semibold text-neutral-100 dark:bg-neutral-100 dark:text-neutral-900">
-              PI
-            </span>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
-                Under construction
-              </p>
-              <p className="text-[12px] leading-5 text-neutral-500 dark:text-neutral-400">
-                An independent, conceptual public information experience.
-              </p>
-            </div>
-          </div>
-          <p className="mt-4 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100">
-            Pilipinas
-          </p>
-          <p className="mt-0.5 font-mono text-[10px] text-neutral-400 dark:text-neutral-500">
-            In design · built from the registry
           </p>
         </Link>
 
