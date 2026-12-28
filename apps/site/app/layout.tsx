@@ -154,13 +154,15 @@ export const metadata: Metadata = {
       "A Philippines-first design and implementation system for Filipino builders: foundations, components, patterns and systems — installed with the shadcn CLI.",
     url: "https://pilipinas.harv.computer",
     siteName: "Pilipinas Interface",
+    locale: "en_PH",
     type: "website",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Pilipinas Interface",
+        alt: "Pilipinas Interface — a Philippines-first design and implementation system for Filipino builders",
+        type: "image/png",
       },
     ],
   },
