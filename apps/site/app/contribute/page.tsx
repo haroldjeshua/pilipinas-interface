@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { IsometricStack } from "@/components/isometric-stack";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Contribute",
@@ -51,6 +52,20 @@ export default function ContributePage() {
             Pilipinas Interface grows by admission, not catalog completeness. Every layer, from a token to a full institution study, has a named path in. This page is the map; each
             pipeline below says what to bring and what &ldquo;done&rdquo; looks like.
           </p>
+          <div className="mt-6">
+            <Button
+              variant="secondary"
+              render={
+                <a
+                  href="https://github.com/haroldjeshua/pilipinas-interface"
+                  target="_blank"
+                  rel="noreferrer"
+                />
+              }
+            >
+              View on GitHub
+            </Button>
+          </div>
         </div>
         <IsometricStack />
       </section>
