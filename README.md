@@ -1,4 +1,4 @@
-![Pilipinas Interface](./apps/site/public/og-image.png)
+![Pilipinas Interface](./apps/site/public/og-image-v2.png)
 
 # Pilipinas Interface
 
