@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { LabFrame, LabReadout, LabToolbar } from "@/components/docs-lab";
 
 const CHECKS = [
@@ -37,22 +38,37 @@ export function AdmissionChecks() {
           />
         </div>
         <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
-          {CHECKS.map((check, index) => (
-            <li key={check.text}>
-              <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 p-3 transition-colors hover:bg-[var(--hover)] dark:border-neutral-800">
-                <input
-                  type="checkbox"
-                  checked={checked.includes(index)}
-                  onChange={() => setChecked((prev) => prev.includes(index) ? prev.filter((n) => n !== index) : [...prev, index])}
-                  className="mt-0.5 size-4 shrink-0 accent-[var(--fluid-accent)]"
-                />
-                <span className="min-w-0">
-                  <span className="block text-[12px] leading-5 text-neutral-800 dark:text-neutral-200">{check.text}</span>
-                  <span className="mt-0.5 block text-[11px] leading-4 text-neutral-500">{check.why}</span>
-                </span>
-              </label>
-            </li>
-          ))}
+          {CHECKS.map((check, index) => {
+            const id = `admission-check-${index}`;
+            const isChecked = checked.includes(index);
+            return (
+              <li key={check.text}>
+                <label
+                  htmlFor={id}
+                  className="flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 p-3 transition-colors hover:bg-[var(--hover)] dark:border-neutral-800"
+                >
+                  <Checkbox
+                    id={id}
+                    checked={isChecked}
+                    onCheckedChange={() =>
+                      setChecked((prev) =>
+                        prev.includes(index) ? prev.filter((n) => n !== index) : [...prev, index]
+                      )
+                    }
+                    className="mt-0.5 shrink-0"
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-[12px] leading-5 text-neutral-800 dark:text-neutral-200">
+                      {check.text}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-4 text-neutral-500">
+                      {check.why}
+                    </span>
+                  </span>
+                </label>
+              </li>
+            );
+          })}
         </ul>
         {complete ? (
           <p className="m-0 mt-4 rounded-lg bg-neutral-50 p-3 text-[12px] leading-5 text-neutral-600 dark:bg-neutral-900/40 dark:text-neutral-400">

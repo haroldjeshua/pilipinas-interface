@@ -2,7 +2,7 @@
 
 import { forwardRef, useState } from "react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { omit } from "@/lib/omit";
 import { useSize, type SizeVariant } from "@/lib/size-context";
@@ -42,6 +42,9 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(
     const glyph = indeterminate ? "dash" : isChecked ? "check" : null;
     const compact = useSize(size).variant === "compact";
     const sharp = useShape().variant === "sharp";
+    // Reduced motion: the glyph appears instead of drawing. The root
+    // MotionConfig covers transforms, not pathLength, so this is explicit.
+    const reduceMotion = useReducedMotion();
 
     return (
       <CheckboxPrimitive.Root
@@ -83,6 +86,10 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(
           "data-checked:border-transparent data-indeterminate:border-transparent",
           "hover:data-checked:border-foreground/40 group-hover/field:not-data-disabled:data-checked:border-foreground/40",
           "aria-invalid:not-data-checked:border-destructive/50",
+          // Checked/indeterminate clear the border at rest; invalid brings
+          // the destructive edge back so the error still reads. The stacked
+          // variant out-specifies data-checked:border-transparent.
+          "aria-invalid:data-checked:border-destructive/50 aria-invalid:data-indeterminate:border-destructive/50",
           "focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
           compact ? "size-[14px]" : "size-4",
@@ -125,13 +132,20 @@ const Checkbox = forwardRef<HTMLElement, CheckboxProps>(
                     exit={{ opacity: 1 }}
                   >
                     {/* The check (or dash) draws itself: pathLength 0 → 1 over 0.08s
-                        easeOut, back to 0 over 0.04s easeIn. */}
+                        easeOut, back to 0 over 0.04s easeIn. Reduced motion
+                        shows the finished glyph at once (duration 0). */}
                     <motion.path
                       key={glyph}
                       d={glyph === "dash" ? "M7 12H17" : "M6 12L10 16L18 8"}
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1, transition: { duration: 0.08, ease: "easeOut" } }}
-                      exit={{ pathLength: 0, transition: { duration: 0.04, ease: "easeIn" } }}
+                      initial={{ pathLength: reduceMotion ? 1 : 0 }}
+                      animate={{
+                        pathLength: 1,
+                        transition: { duration: reduceMotion ? 0 : 0.08, ease: "easeOut" },
+                      }}
+                      exit={{
+                        pathLength: reduceMotion ? 1 : 0,
+                        transition: { duration: reduceMotion ? 0 : 0.04, ease: "easeIn" },
+                      }}
                     />
                   </motion.svg>
                 );
