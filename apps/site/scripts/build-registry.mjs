@@ -131,8 +131,20 @@ const ITEMS = [
     files: [
       { path: "registry/default/ui/button.tsx", content: src("components/ui/button.tsx"), type: "registry:ui", target: "components/ui/button.tsx" },
     ],
-    // The button spins up two keyframes for its spinner; re-emit them so the
-    // classes it references resolve for consumers.
+    categories: ["components"],
+  },
+  {
+    name: "spinner",
+    title: "Spinner",
+    description:
+      "PH-INT Spinner. A restrained circular activity indicator for unknown-duration work. Inherits currentColor, supports sm/default/lg sizes, visible label, decorative mode, and reduced motion. Includes fluid-spinner.tsx as the retained Fluid Functionalism alternative.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core")],
+    files: [
+      { path: "registry/default/ui/spinner.tsx", content: src("components/ui/spinner.tsx"), type: "registry:ui", target: "components/ui/spinner.tsx" },
+      { path: "registry/default/ui/fluid-spinner.tsx", content: src("components/ui/fluid-spinner.tsx"), type: "registry:ui", target: "components/ui/fluid-spinner.tsx" },
+    ],
     css: {
       "@keyframes spinner-turn": { to: { transform: "rotate(360deg)" } },
       "@keyframes spinner-breathe": {

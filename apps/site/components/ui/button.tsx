@@ -14,6 +14,7 @@ import type { IconComponent } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
 import { omit } from "@/lib/omit";
 import { useShape } from "@/lib/shape-context";
+import { Spinner } from "@/components/ui/spinner";
 import { useSizeVariant } from "@/lib/size-context";
 
 const buttonVariants = cva(
@@ -37,6 +38,18 @@ const buttonVariants = cva(
         // pair (--fluid-accent-ink) answers. #141310 is the built-in ink for
         // the default accent, which passes AA on --fluid-accent in both themes.
         brand: "text-[color:var(--system-accent-ink,var(--fluid-accent-ink,#141310))]",
+        // Brand Soft inks itself with the accent pulled toward the foreground:
+        // on a 12% accent wash the paired brand ink would be near-invisible
+        // in light mode, while the raw accent fails text contrast. Mixing
+        // toward --foreground darkens in light mode and lightens in dark.
+        "brand-soft":
+          "text-[color:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_72%,var(--foreground))]",
+        // Gradient and Raised fill from the same accent gradient as each
+        // other; they ink with the brand pair, exactly like `brand`.
+        "brand-gradient":
+          "text-[color:var(--system-accent-ink,var(--fluid-accent-ink,#141310))]",
+        "brand-raised":
+          "text-[color:var(--system-accent-ink,var(--fluid-accent-ink,#141310))]",
         secondary: "text-foreground",
         outline: "text-foreground",
         tertiary: "text-foreground",
@@ -128,6 +141,15 @@ interface ButtonProps
    color-mix()es. Secondary's are see-through (--tint), so it takes on the
    surface or tinted banner under it; its fill and spread ring still never
    double up, since an outer shadow renders only outside the surface box. */
+// Accent-derived gradient recipe for the gradient treatments: a top stop
+// lightened toward white, the accent itself mid-way, a bottom stop darkened
+// toward black — all mixes of the one accent the scope declares, so every
+// scope (neutral, national, sector) gets a coherent gradient with no
+// per-theme code. Hover/active deepen each stop the way `brand` deepens its
+// fill. The spread ring cannot paint a gradient, so it reads --btn-ring
+// (a solid mix of the same accent) instead. Class strings are written out
+// in full: Tailwind generates utilities from source text, so assembled
+// template values would never reach the CSS.
 const bgVariants: Record<string, string> = {
   primary:
     "[--btn-bg:var(--foreground)] group-hover:[--btn-bg:color-mix(in_oklab,var(--foreground)_90%,var(--background))] group-active:[--btn-bg:color-mix(in_oklab,var(--foreground)_80%,var(--background))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
@@ -137,14 +159,29 @@ const bgVariants: Record<string, string> = {
   // lightening toward the background would erode that ink's contrast.
   brand:
     "[--btn-bg:var(--system-accent,var(--fluid-accent,#6B97FF))] group-hover:[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))] group-active:[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_85%,oklch(0_0_0))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
+  // Brand Soft: the accent-based secondary. A translucent accent wash (the
+  // destructive/secondary pattern) that strengthens on hover; pressing
+  // returns to the rest wash while the spread ring collapses as usual.
+  "brand-soft":
+    "[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_12%,transparent)] group-hover:[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_20%,transparent)] group-active:[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_12%,transparent)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
+  // Brand Gradient: gradient surface, restrained inset top highlight, flat.
+  // The ring rides --btn-ring because a box-shadow cannot paint a gradient.
+  "brand-gradient":
+    "[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_78%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_88%,oklch(1_0_0))_55%,var(--system-accent,var(--fluid-accent,#6B97FF))_100%)] [--btn-ring:var(--system-accent,var(--fluid-accent,#6B97FF))] group-hover:[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_74%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(1_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_96%,oklch(0_0_0))_100%)] group-hover:[--btn-ring:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_96%,oklch(0_0_0))] group-active:[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_70%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_88%,oklch(1_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))_100%)] group-active:[--btn-ring:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))] bg-[image:var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent)] group-active:shadow-[0_0_0_0px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent)]",
+  // Brand Raised: the gradient plus a defined lower edge and controlled
+  // external elevation in the --shadow-color token. Hover lifts the
+  // elevation; press collapses the ring spread and drops the elevation
+  // back; disabled (and therefore loading) sheds the elevation entirely.
+  "brand-raised":
+    "[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_90%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_100%,oklch(0_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))_100%)] [--btn-ring:var(--system-accent,var(--fluid-accent,#6B97FF))] group-hover:[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_84%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_96%,oklch(0_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_88%,oklch(0_0_0))_100%)] group-hover:[--btn-ring:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_96%,oklch(0_0_0))] group-active:[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_80%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_84%,oklch(0_0_0))_100%)] group-active:[--btn-ring:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))] bg-[image:var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent),inset_0_-1px_0_color-mix(in_oklab,oklch(0_0_0)_14%,transparent),0_1px_2px_var(--shadow-color),0_6px_16px_-6px_var(--shadow-color)] group-hover:shadow-[0_0_0_1px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent),inset_0_-1px_0_color-mix(in_oklab,oklch(0_0_0)_14%,transparent),0_1px_2px_var(--shadow-color),0_10px_24px_-8px_var(--shadow-color)] group-active:shadow-[0_0_0_0px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent),inset_0_-1px_0_color-mix(in_oklab,oklch(0_0_0)_14%,transparent),0_1px_1px_var(--shadow-color)] group-disabled:shadow-[0_0_0_1px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent)]",
   secondary:
     "[--btn-bg:var(--tint)] group-hover:[--btn-bg:var(--tint-hover)] group-active:[--btn-bg:var(--tint)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   // The border ring is an outer 1px shadow at rest that hands off to an
   // inset 1px shadow when pressed, so the ring moves inward with the
-  // surface. The translucent fill only ever reaches the ring's inner edge
-  // (exactly the surface box), so it needs no spread of its own.
+  // surface. Tertiary keeps that ring but fills with --tint so it reads on
+  // busy surfaces; outline stays transparent.
   tertiary:
-    "bg-transparent shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-hover:bg-hover group-active:bg-active group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
+    "bg-[var(--tint)] shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-hover:bg-[var(--tint-hover)] group-active:bg-[var(--tint)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
   outline:
     "bg-transparent shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-hover:bg-hover group-active:bg-active group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
   // A link keeps its text decoration and never paints a surface or ring.
@@ -180,10 +217,16 @@ const activeBgVariants: Record<string, string> = {
     "[--btn-bg:color-mix(in_oklab,var(--foreground)_80%,var(--background))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   brand:
     "[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_85%,oklch(0_0_0))] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
+  "brand-soft":
+    "[--btn-bg:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_12%,transparent)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
+  "brand-gradient":
+    "[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_70%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_88%,oklch(1_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))_100%)] [--btn-ring:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))] bg-[image:var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent)] group-active:shadow-[0_0_0_0px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent)]",
+  "brand-raised":
+    "[--btn-bg:linear-gradient(180deg,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_80%,oklch(1_0_0))_0%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))_55%,color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_84%,oklch(0_0_0))_100%)] [--btn-ring:color-mix(in_oklab,var(--system-accent,var(--fluid-accent,#6B97FF))_92%,oklch(0_0_0))] bg-[image:var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent),inset_0_-1px_0_color-mix(in_oklab,oklch(0_0_0)_14%,transparent),0_1px_1px_var(--shadow-color)] group-active:shadow-[0_0_0_0px_var(--btn-ring),inset_0_1px_0_color-mix(in_oklab,oklch(1_0_0)_16%,transparent),inset_0_-1px_0_color-mix(in_oklab,oklch(0_0_0)_14%,transparent),0_1px_1px_var(--shadow-color)]",
   secondary:
     "[--btn-bg:var(--tint)] bg-[var(--btn-bg)] shadow-[0_0_0_1px_var(--btn-bg)] group-active:shadow-[0_0_0_0px_var(--btn-bg)]",
   tertiary:
-    "bg-active shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
+    "bg-[var(--tint)] shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
   outline:
     "bg-active shadow-[0_0_0_1px_var(--border),inset_0_0_0_0px_var(--border)] group-active:shadow-[0_0_0_0px_var(--border),inset_0_0_0_1px_var(--border)]",
   link: "bg-transparent shadow-[0_0_0_1px_transparent]",
@@ -288,29 +331,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                 )}
               </span>
               <span className="absolute inset-0 flex items-center justify-center">
-                {/* Two arcs on one eased lap per second: they stretch while
-                    turning fast and shrink back into 2 dots as they settle.
-                    The offset moves half the growth so both ends move. The
-                    dashes sit at 25% and 75% of the path so neither crosses
-                    its start: a dash split there gets 2 extra caps and draws
-                    1.5px too long. rotate(-90) puts the dots back at 3 and
-                    9 o'clock. The 0.01 dash (not 0) keeps Safari drawing
-                    the round caps as dots. */}
-                <svg width={iconSize} height={iconSize} viewBox="0 0 16 16" fill="none">
-                  <g className="origin-center [transform-box:fill-box] animate-[spinner-turn_1s_cubic-bezier(0.65,0,0.35,1)_infinite] motion-reduce:[animation-duration:2s]">
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="6.25"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      pathLength="100"
-                      transform="rotate(-90 8 8)"
-                      className="animate-[spinner-breathe_1s_cubic-bezier(0.65,0,0.35,1)_infinite] motion-reduce:[animation-duration:2s]"
-                    />
-                  </g>
-                </svg>
+                <Spinner decorative size={iconSize} />
               </span>
             </>
           ) : isIconOnly ? (

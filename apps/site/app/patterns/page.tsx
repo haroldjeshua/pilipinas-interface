@@ -326,6 +326,43 @@ function NavigationSheet() {
   );
 }
 
+
+function LoadingSheet() {
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Application status</p>
+        </div>
+        <span className="rounded-full bg-neutral-100 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-neutral-600">
+          Checking
+        </span>
+      </header>
+      <div className="flex flex-col gap-5 px-6 py-5">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex size-4 items-center justify-center">
+            <span className="size-3.5 rounded-full border-[1.5px] border-neutral-200 border-t-neutral-700" />
+          </span>
+          <p className="m-0 text-[10px] text-neutral-600">Checking your reference number</p>
+        </div>
+        <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3">
+          <p className="m-0 text-[8px] uppercase tracking-[0.1em] text-neutral-500">Documents reviewed</p>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+            <div className="h-full w-2/5 rounded-full bg-neutral-800" />
+          </div>
+          <p className="m-0 mt-1.5 text-[8px] text-neutral-400">2 of 5</p>
+        </div>
+        <div className="space-y-2">
+          <div className="h-2 w-full rounded bg-neutral-100" />
+          <div className="h-2 w-4/5 rounded bg-neutral-100" />
+          <div className="h-2 w-2/3 rounded bg-neutral-100" />
+        </div>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
 export default function PatternsIndexPage() {
   return (
     <DocsArticle
@@ -480,6 +517,28 @@ export default function PatternsIndexPage() {
           </p>
           <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · NavigationMenu + Sheet + Dialog</p>
         </Link>
+
+        <Link
+          href="/patterns/loading"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Loading"
+        >
+          <Stage tint="bg-[#E7E8EA] dark:bg-[#151515]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <LoadingSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Loading</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">07</span>
+          </div>
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
+            Spinner, progress, and skeleton used in the right place. Show work is happening
+            without making people watch it.
+          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Spinner + Progress + Skeleton</p>
+        </Link>
       </div>
 
       <h2>Next up</h2>
@@ -489,7 +548,7 @@ export default function PatternsIndexPage() {
         ].map(({ title, note }, i) => (
           <div key={title} className="flex gap-4 py-3">
             <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-              {String(i + 6).padStart(2, "0")}
+              {String(i + 8).padStart(2, "0")}
             </span>
             <div className="min-w-0">
               <p className="m-0 text-[12px] font-semibold text-foreground">{title}</p>

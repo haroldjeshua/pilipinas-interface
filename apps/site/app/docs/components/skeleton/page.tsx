@@ -19,6 +19,12 @@ export default function SkeletonPage() {
         short run of lines, with the last line narrower so it reads as prose. Compose them into the
         shape of the real content rather than wrapping a fully built card in a loading state.
       </p>
+      <p>
+        A skeleton screen is a composition of these primitives, not a separate component. Use it
+        when the layout is known. For unknown-duration work with no predictable layout, use{" "}
+        <a href="/docs/components/spinner">Spinner</a>. See the{" "}
+        <a href="/patterns/loading">Loading pattern</a> for the choice guide.
+      </p>
 
       <h2>Props</h2>
       <ul>
@@ -50,8 +56,10 @@ export default function SkeletonPage() {
       <h2>Related</h2>
       <p>
         <a href="/docs/foundations/states">States &amp; Feedback</a> defines loading as a state,{" "}
+        <a href="/docs/components/spinner">Spinner</a> handles unknown-duration work,{" "}
         <a href="/docs/components/progress">Progress</a> reports measurable work, and{" "}
         <a href="/docs/foundations/motion">Motion &amp; Transitions</a> covers reduced motion.
+        See the <a href="/patterns/loading">Loading pattern</a> for the choice guide.
       </p>
     </ComponentArticle>
   );

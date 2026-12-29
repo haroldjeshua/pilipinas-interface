@@ -29,6 +29,11 @@ export default function ProgressPage() {
         so it follows the appearance and accent preferences without a component change. The width
         transition is removed under reduced motion.
       </p>
+      <p>
+        Use Progress when completion is measurable or the wait is long enough to need a sense of
+        scale. For unknown-duration work, use <a href="/docs/components/spinner">Spinner</a>. For
+        unknown content layout, use <a href="/docs/components/skeleton">Skeleton</a>.
+      </p>
 
       <h2>Accessibility</h2>
       <p>
@@ -46,8 +51,10 @@ export default function ProgressPage() {
       <h2>Related</h2>
       <p>
         <a href="/docs/foundations/states">States &amp; Feedback</a> defines the loading vocabulary,{" "}
-        <a href="/docs/components/skeleton">Skeleton</a> handles unknown layout, and{" "}
-        <a href="/docs/components/button">Button</a> owns in-flight actions.
+        <a href="/docs/components/spinner">Spinner</a> handles unknown-duration work,{" "}
+        <a href="/docs/components/skeleton">Skeleton</a> holds unknown layout, and{" "}
+        <a href="/docs/components/button">Button</a> owns in-flight actions. See the{" "}
+        <a href="/patterns/loading">Loading pattern</a> for the choice guide.
       </p>
     </ComponentArticle>
   );

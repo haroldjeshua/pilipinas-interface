@@ -53,6 +53,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/foundations/shadows", label: "Shadows", description: "Elevation and shadow tokens", group: "Foundation", keywords: ["shadow", "elevation", "depth"] },
   { value: "/docs/foundations/spacing", label: "Spacing", description: "Spacing scale and usage", group: "Foundation", keywords: ["spacing", "space", "padding", "margin", "gap"] },
   { value: "/docs/foundations/states", label: "States & Feedback", description: "Interaction states and feedback vocabulary", group: "Foundation", keywords: ["states", "hover", "focus", "disabled", "feedback", "loading", "error"] },
+  { value: "/patterns/loading", label: "Loading", description: "Choose Spinner, Progress, or Skeleton and compose loading states", group: "Patterns", keywords: ["loading", "spinner", "skeleton", "progress", "preloader", "busy", "pattern"] },
 
   // — Components —
   { value: "/docs/components", label: "Components Overview", description: "Browse the reusable building blocks", group: "Components", keywords: ["catalog", "components", "index"] },
@@ -74,6 +75,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/provenance-note", label: "Provenance Note", description: "Labels a summary or sample with its source", group: "Components", keywords: ["provenance", "summary", "illustration", "sample", "source", "official text"] },
   { value: "/docs/components/popover", label: "Popover", description: "Anchored secondary surface", group: "Components", keywords: ["anchor", "panel", "filter"] },
   { value: "/docs/components/pagination", label: "Pagination", description: "Move through a known page count", group: "Components", keywords: ["pages", "archive", "next"] },
+  { value: "/docs/components/spinner", label: "Spinner", description: "Indeterminate loading indicator for unknown-duration work", group: "Components", keywords: ["spinner", "loading", "loader", "busy", "activity"] },
   { value: "/docs/components/progress", label: "Progress", description: "Determinate or indeterminate task progress", group: "Components", keywords: ["loading", "bar", "status"] },
   { value: "/docs/components/field", label: "Text Field", description: "Label, helper, error contract", group: "Components", keywords: ["input", "form", "label"] },
   { value: "/docs/components/empty-state", label: "Empty State", description: "Empty region with one next action", group: "Components", keywords: ["empty", "no results", "blank"] },

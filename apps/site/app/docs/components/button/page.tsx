@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ComponentArticle, ComponentSpecimen } from "@/components/component-article";
 import {
   ButtonBrandDemo,
+  ButtonBrandNationalDemo,
+  ButtonBrandPageAccentDemo,
   ButtonDemo,
   ButtonIconOnlyDemo,
   ButtonIconsDemo,
@@ -19,7 +21,7 @@ export default function ButtonPage() {
       slug="button"
       title="Button"
       previewLabel="Variants"
-      lede="One clear action per region. Modifiers cover containment, brand accent, outline, soft fill, flat, link and alert; utilities cover icons, sizes, shape and state."
+      lede="One clear action per region. Primary actions are Primary, Brand, Brand Gradient, and Brand Raised. Secondary actions are Secondary, Brand Soft, Tertiary, and Outline. Ghost, Link, and Destructive cover the rest. Utilities cover icons, sizes, shape, and state."
     >
       <ButtonDemo />
 
@@ -82,6 +84,46 @@ export default function ButtonPage() {
           registry button without forking it.
         </li>
       </ul>
+
+      <h2 id="brand-treatments">Brand treatments</h2>
+      <p>
+        <code>brand-gradient</code> is a flat primary button with a gradient fill.{" "}
+        <code>brand-raised</code> uses the same gradient and adds a lower edge and a shadow, so
+        it reads as raised. Hover lifts the shadow. Press drops it back. Disabled removes it.{" "}
+        <code>brand-soft</code> is the secondary button in accent color. Use it for a supporting
+        action next to a dominant button, such as Learn more under a Download.
+      </p>
+      <ComponentSpecimen
+        title="Page accent"
+        code={`<Button variant="brand-soft">Learn more</Button>
+<Button variant="brand-gradient">Download now</Button>
+<Button variant="brand-raised">Get started</Button>
+<Button variant="brand-gradient" size="compact">Compact</Button>
+<Button variant="brand-raised" loading>Working</Button>
+<Button variant="brand-soft" disabled>Unavailable</Button>`}
+      >
+        <ButtonBrandPageAccentDemo />
+      </ComponentSpecimen>
+      <p>
+        These follow the page accent. Change the accent in preferences and all six retint
+        together, in light mode and dark mode.
+      </p>
+      <ComponentSpecimen
+        title="National colors"
+        code={`<span data-accent="cobalt" className="inline-flex">
+  <Button variant="brand-gradient">Download now</Button>
+</span>
+<span data-accent="crimson" className="inline-flex">
+  <Button variant="brand-gradient">Download now</Button>
+</span>`}
+      >
+        <ButtonBrandNationalDemo />
+      </ComponentSpecimen>
+      <p>
+        Wrapped in a national color, the same buttons wear that color instead. Cobalt stays blue
+        and Crimson stays red whatever the page accent is set to. The wrapper sets the accent
+        pair. The button only reads it.
+      </p>
 
       <h2 id="sizes">Sizes</h2>
       <ComponentSpecimen
@@ -197,10 +239,11 @@ const StarIcon = icons.star;
       </ComponentSpecimen>
       <p>
         A press compresses the surface by 1px without shifting layout.{" "}
-        <code>loading</code> shows the spinner and blocks repeat activation.{" "}
-        <code>active</code> holds the pressed look only while a popup is open. Disabled buttons
-        explain why in nearby text rather than relying on the dimmed fill. See{" "}
-        <a href="/docs/foundations/states">States &amp; Feedback</a>.
+        <code>loading</code> shows the PH-INT <a href="/docs/components/spinner">Spinner</a>,
+        keeps the label, and blocks repeat activation. <code>active</code> holds the pressed look
+        only while a popup is open. Disabled buttons explain why in nearby text rather than
+        relying on the dimmed fill. See <a href="/docs/foundations/states">States &amp; Feedback</a>{" "}
+        and the <a href="/patterns/loading">Loading pattern</a>.
       </p>
 
       <h2 id="as-link">Button as a link</h2>
@@ -226,11 +269,15 @@ const StarIcon = icons.star;
         <li>
           <code>variant</code>; <code>primary</code> (contained neutral),{" "}
           <code>brand</code> (accent-filled from the scope pair; the dressed primary),{" "}
-          <code>secondary</code> (soft fill), <code>outline</code> (bordered),{" "}
-          <code>tertiary</code> (alias kept for existing code; use{" "}
-          <code>outline</code> in new code), <code>ghost</code> (flat, for toolbars and row
-          actions), <code>link</code> (underlined text for navigation inside a sentence),{" "}
+          <code>brand-gradient</code> (flat accent gradient with inset top highlight),{" "}
+          <code>brand-raised</code> (gradient with defined edge and controlled elevation),{" "}
+          <code>secondary</code> (neutral soft fill), <code>brand-soft</code> (accent wash with
+          accent text; the accent counterpart of secondary), <code>tertiary</code> (soft fill
+          with a border; readable on busy surfaces), <code>outline</code> (bordered,
+          transparent), <code>ghost</code> (flat, for toolbars and row actions),{" "}
+          <code>link</code> (underlined text for navigation inside a sentence),{" "}
           <code>destructive</code> (alert; irreversible actions, paired with a confirmation).
+          All three brand treatments take every size, icon, loading, and link behavior unchanged.
         </li>
         <li><code>size</code>; default, compact, icon or icon-compact.</li>
         <li><code>loading</code>; blocks interaction while work is in flight.</li>

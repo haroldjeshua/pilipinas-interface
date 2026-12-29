@@ -81,6 +81,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/breadcrumb`; overflow-collapsing trail with tooltip on hidden segments.
 - `@pilipinas/card`; surface card with header/body/footer/media slots.
 - `@pilipinas/table`; applicant ledger rhythm; fluid-hover rows; portals for overflow.
+- `@pilipinas/spinner`; indeterminate loading indicator (includes the retained Fluid Functionalism `fluid-spinner` alternative).
 - `@pilipinas/progress`; determinate and indeterminate progress.
 - `@pilipinas/skeleton`; loading placeholder that respects reduced motion.
 - `@pilipinas/stepper`; labelled multi-stage progress for resumable service flows; completed steps navigable, future steps disabled, optional back/continue controls, consumer owns content, validation and resume.
