@@ -205,6 +205,19 @@ const ITEMS = [
     categories: ["components"],
   },
   {
+    name: "input-group",
+    title: "Input Group",
+    description:
+      "Compose inputs with leading or trailing addons, text, icons, and buttons. Extends Input and Textarea without replacing them.",
+    type: "registry:ui",
+    dependencies: [],
+    registryDependencies: [self("core"), self("button"), self("input"), self("textarea")],
+    files: [
+      { path: "registry/default/ui/input-group.tsx", content: src("components/ui/input-group.tsx"), type: "registry:ui", target: "components/ui/input-group.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
     name: "combobox",
     title: "Combobox",
     description:

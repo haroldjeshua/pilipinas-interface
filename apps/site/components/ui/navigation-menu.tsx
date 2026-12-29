@@ -175,7 +175,7 @@ const NavigationMenuContent = forwardRef<
         return (
           <motion.div
             {...(rest as Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">)}
-            className={cn("w-full outline-none", contentClassName as string | undefined)}
+            className={cn("w-max outline-none", contentClassName as string | undefined)}
             initial={{ opacity: 0, x: fromX, y: reduceMotion ? 0 : 4 }}
             animate={
               exiting

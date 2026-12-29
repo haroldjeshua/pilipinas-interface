@@ -114,6 +114,22 @@
       ]
     },
     {
+      "name": "input-group",
+      "title": "Input Group",
+      "description": "Compose inputs with leading or trailing addons, text, icons, and buttons. Extends Input and Textarea without replacing them.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json",
+        "https://pilipinas.harv.computer/r/button.json",
+        "https://pilipinas.harv.computer/r/input.json",
+        "https://pilipinas.harv.computer/r/textarea.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "combobox",
       "title": "Combobox",
       "description": "Type-to-filter field with keyboard highlight, spring open/close and fluid hover. Consumer-injected options.",

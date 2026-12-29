@@ -163,6 +163,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Constrain the outer box and put scroll-fade on the viewport.",
     dont: "Wrap short content or hide scrollable content without an affordance.",
   },
+  "input-group": {
+    usage: "An input extended with icons, prefix/suffix text, or an attached action.",
+    do: "Use it for search, currency, URLs, usernames, or a clear attached action. Keep the control accessible and the addon secondary.",
+    dont: "Use it to decorate every field, hide the label, or turn addons into a complex toolbar.",
+  },
   "input-otp": {
     usage: "A one-time code sent to the reader's phone or email, entered to confirm identity or a transaction.",
     do: "Keep one code per session, ship the error sentence beside the boxes, and let SMS autofill do the typing.",
@@ -212,6 +217,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     usage: "Wide ledgers that need scanning, selection and row actions.",
     do: "Give each row an index and use Badge for status columns.",
     dont: "Use it for tiny two-column layouts or expect a built-in sort API.",
+  },
+  textarea: {
+    usage: "Multiline text entry for messages, notes, or descriptions.",
+    do: "Use with Field for label/description/error. Set rows or limits only when the task needs them.",
+    dont: "Use it for short single-line values or force a tiny fixed box for long answers.",
   },
   tabs: {
     usage: "Two to five peer views of the same record.",
