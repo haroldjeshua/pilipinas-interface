@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/breadcrumb";
 import { LogoMark } from "@/components/site-header";
 import { useIcons } from "@/lib/icon-context";
-import { motion } from "motion/react";
 
 const Slash = () => <span className="text-muted-foreground/60">/</span>;
 
@@ -142,15 +141,15 @@ export function BreadcrumbCompactSizeDemo() {
 // to reopen the sidebar on small screens.
 export function BreadcrumbDocsShellDemo() {
   return (
-    <motion.button
+    <button
       type="button"
-      aria-label="Show sidebar"
-      className="fixed left-4 top-4 z-50 flex h-10 items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white px-3 shadow-[var(--shadow-3)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
+      aria-label="Show sidebar (preview)"
+      className="flex h-10 items-center gap-2 rounded-[var(--radius)] border border-neutral-200 bg-white px-3 shadow-[var(--shadow-3)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:border-neutral-800 dark:bg-[var(--surface-2)]"
     >
       <LogoMark size={16} />
       <span className="text-[12px] font-semibold text-neutral-800 dark:text-neutral-100">Docs</span>
       <span aria-hidden="true" className="text-neutral-300 dark:text-neutral-600">/</span>
       <span className="text-[12px] text-neutral-500 dark:text-neutral-400">Breadcrumb</span>
-    </motion.button>
+    </button>
   );
 }
