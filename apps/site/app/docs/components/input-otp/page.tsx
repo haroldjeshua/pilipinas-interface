@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ComponentArticle, ComponentSpecimen } from "@/components/component-article";
 import { InputOtpDemo } from "./demo";
 
@@ -9,19 +10,30 @@ export default function InputOtpPage() {
     <ComponentArticle
       slug="input-otp"
       title="Input OTP"
-      previewLabel="Interactive"
-      lede="One-time code entry as discrete boxes over one controlled string. Typing advances, paste distributes, and the first box carries the one-time-code autocomplete."
+      previewLabel="Code entry"
+      lede="One-time code entry as discrete boxes over one controlled string. Typing advances, paste distributes, and the first box supports one-time-code autofill."
     >
       <InputOtpDemo />
 
+      <h2 id="when-to-use">When to use</h2>
+      <p>
+        Use Input OTP for short verification codes sent by SMS, email, or an authenticator flow.
+        For plain numeric or text values that are not a one-time code, use{" "}
+        <Link href="/docs/components/field">Text Field</Link>.
+      </p>
+
+      <h2 id="composition">Composition</h2>
+      <p>
+        <code>InputOTP</code> is a controlled group of boxes. Pass <code>value</code> and <code>onChange</code>.
+        Wrap it in <code>Field</code> when it needs a visible label, description, or error message.
+      </p>
+
       <h2 id="behavior">Behavior</h2>
       <p>
-        Each box holds one character. Typing fills the box and moves focus to the next; Backspace
-        clears the current box, and on an empty box it retreats and clears the previous one. Left
-        and right arrows move between boxes. Pasting a full code distributes it from the box you
-        pasted into. Numeric mode (the default) strips anything that is not a digit, which is
-        what SMS codes are; set <code>numeric</code> off for alphanumeric codes. The middle of an
-        even-length code takes a wider gap, the way printed codes group their digits.
+        Each box holds one character. Typing fills the box and moves focus to the next. Backspace clears the
+        current box, or moves back and clears the previous box when empty. Left and right arrows move between boxes.
+        Pasting distributes the code from the focused box. Numeric mode is the default; set <code>numeric</code> to{" "}
+        <code>false</code> for alphanumeric codes.
       </p>
       <ComponentSpecimen
         code={`const [code, setCode] = useState("");
@@ -35,30 +47,17 @@ export default function InputOtpPage() {
 
       <h2 id="accessibility">Accessibility</h2>
       <ul>
-        <li>
-          The group carries the label (&quot;One-time code&quot; by default); each box is named
-          by its place (&quot;Digit 3 of 6&quot;).
-        </li>
-        <li>
-          The first box declares <code>autocomplete=&quot;one-time-code&quot;</code>, so SMS
-          autofill and password managers fill the whole code, not one box.
-        </li>
-        <li>
-          <code>invalid</code> sets <code>aria-invalid</code> on every box. Pair it with error
-          text beside the control; the tint alone never carries the message.
-        </li>
-        <li>
-          Focus shows the shared ring plus the darkened hairline, following the Input treatment.
-          Nothing moves or scales, so reduced motion changes nothing.
-        </li>
+        <li>The group carries a label (<code>label</code>, default &quot;One-time code&quot;). Each box is named by its position.</li>
+        <li>The first box sets <code>autoComplete=&quot;one-time-code&quot;</code> so SMS autofill and password managers can fill the code.</li>
+        <li><code>invalid</code> sets <code>aria-invalid</code> on each box. Pair it with visible error text.</li>
+        <li>Focus uses the shared focus ring and border treatment.</li>
       </ul>
 
-      <h2>Related</h2>
+      <h2 id="related">Related</h2>
       <p>
-        Wrap the control in <a href="/docs/components/field">Field</a> when one visible label and
-        one error line must announce together. Plain numeric entry without boxes belongs to{" "}
-        <a href="/docs/components/input">Input</a>; bounded choice to{" "}
-        <a href="/docs/components/slider">Slider</a>.
+        <Link href="/docs/components/field">Text Field</Link> covers labels, descriptions, and validation.{" "}
+        <Link href="/docs/components/input-group">Input Group</Link> handles prefixes, suffixes, and attached actions.{" "}
+        <Link href="/docs/components/textarea">Textarea</Link> is for multiline text.
       </p>
     </ComponentArticle>
   );
