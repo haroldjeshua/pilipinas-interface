@@ -26,7 +26,7 @@ export default function SheetPage() {
       <ul>
         <li><code>Sheet</code>: <code>side</code>, <code>open</code>, <code>defaultOpen</code>, <code>onOpenChange</code>, <code>modal</code>, <code>dismissible</code>.</li>
         <li><code>snapPoints</code>, <code>snapPoint</code>, <code>onSnapPointChange</code>: bottom-side snap positions passed to Drawer.</li>
-        <li><code>SheetContent</code>: <code>size</code>, <code>backdrop</code>, <code>container</code>, <code>showCloseButton</code>.</li>
+        <li><code>SheetContent</code>: <code>size</code>, <code>presentation="edge" | "inset"</code>, <code>backdrop</code>, <code>container</code>, <code>showCloseButton</code>.</li>
         <li><code>size="sm" | "md" | "lg"</code> or a custom length; presets map to a width or height depending on the side.</li>
         <li><code>backdrop="scrim" | "blur" | "transparent" | "none"</code>; the shared overlay vocabulary, rendered by Sheet.</li>
         <li><code>side="bottom" | "top" | "left" | "right"</code>; sets the swipe direction to match.</li>
@@ -57,10 +57,10 @@ export default function SheetPage() {
 
       <h2>Related</h2>
       <p>
-        <a href="/docs/components/dialog">Dialog</a> is the centered decision surface,{" "}
-        <a href="/docs/foundations/motion">Motion &amp; Transitions</a> defines the easing tiers, and{" "}
-        <a href="/docs/foundations/states">States &amp; Feedback</a> defines when a condition should
-        interrupt.
+        <a href="/docs/components/dialog">Dialog</a> is the centered decision surface.{" "}
+        <a href="/docs/components/alert-dialog">Alert Dialog</a> is for consequential confirmations.{" "}
+        <a href="/patterns/dialogs-modals-sheets">Dialogs, Modals &amp; Sheets</a> explains when to
+        choose each surface.
       </p>
     </ComponentArticle>
   );

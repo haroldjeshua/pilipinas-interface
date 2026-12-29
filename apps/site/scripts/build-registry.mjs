@@ -127,7 +127,7 @@ const ITEMS = [
       "Button with variants (primary, secondary, tertiary, ghost, destructive), sizes, loading state and icon slots. Installed source; not a package dependency.",
     type: "registry:ui",
     dependencies: ["motion", "@base-ui/react", "class-variance-authority"],
-    registryDependencies: [self("core")],
+    registryDependencies: [self("core"), self("spinner")],
     files: [
       { path: "registry/default/ui/button.tsx", content: src("components/ui/button.tsx"), type: "registry:ui", target: "components/ui/button.tsx" },
     ],
@@ -336,6 +336,19 @@ const ITEMS = [
     registryDependencies: [self("core"), self("button")],
     files: [
       { path: "registry/default/ui/dialog.tsx", content: src("components/ui/dialog.tsx"), type: "registry:ui", target: "components/ui/dialog.tsx" },
+    ],
+    categories: ["components"],
+  },
+  {
+    name: "alert-dialog",
+    title: "Alert Dialog",
+    description:
+      "Modal alert dialog for consequential decisions. Requires an explicit action, with alert-dialog semantics and focus management.",
+    type: "registry:ui",
+    dependencies: ["motion", "@base-ui/react"],
+    registryDependencies: [self("core"), self("button")],
+    files: [
+      { path: "registry/default/ui/alert-dialog.tsx", content: src("components/ui/alert-dialog.tsx"), type: "registry:ui", target: "components/ui/alert-dialog.tsx" },
     ],
     categories: ["components"],
   },

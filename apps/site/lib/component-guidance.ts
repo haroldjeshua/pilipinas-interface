@@ -108,6 +108,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     do: "Mount one instance at the root and bind mod+k there.",
     dont: "Use it as a form control or mount two competing palettes.",
   },
+  "alert-dialog": {
+    usage: "A consequential decision that needs an explicit response before the user continues.",
+    do: "Use for destructive or irreversible actions, name the consequence in the title/description, and make Cancel the safe default.",
+    dont: "Use it for routine notices, non-destructive forms, or as a generic modal.",
+  },
   dialog: {
     usage: "A short decision that needs the rest of the page to stop.",
     do: "Give it a title and keep one primary action in the footer.",

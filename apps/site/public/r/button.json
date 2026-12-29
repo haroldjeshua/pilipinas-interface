@@ -9,7 +9,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://pilipinas.harv.computer/r/core.json"
+    "https://pilipinas.harv.computer/r/core.json",
+    "https://pilipinas.harv.computer/r/spinner.json"
   ],
   "files": [
     {

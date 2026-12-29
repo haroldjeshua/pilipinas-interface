@@ -302,6 +302,24 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     brief:
       "Read components/not-found-panel.tsx and app/not-found.tsx and explain the composition, copy rules, accessibility, and the Foundations it depends on. It is site-only, not a registry item. Do not invent variants.",
   },
+  "alert-dialog": {
+    title: "Alert Dialog",
+    install: install("alert-dialog"),
+    code: `<AlertDialog>
+  <AlertDialogTrigger render={<Button variant="destructive">Delete record</Button>} />
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this record?</AlertDialogTitle>
+      <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel render={<Button variant="secondary">Cancel</Button>} />
+      <AlertDialogAction render={<Button variant="destructive">Delete</Button>} />
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
+    brief: brief("alert-dialog"),
+  },
   dialog: {
     title: "Dialog",
     install: install("dialog"),
