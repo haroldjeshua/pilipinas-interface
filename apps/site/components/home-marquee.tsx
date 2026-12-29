@@ -59,16 +59,20 @@ function Tile({
   ink,
   children,
   onSelect,
+  clone = false,
 }: {
   label: string;
   ratio: Ratio;
   ground: string;
   ink: string;
   children: ReactNode;
-  /** When set (first, interactive set only), the tile is a real button that
-   *  opens the scene dialog. Receives the tile's rect so the dialog media can
-   *  FLIP-morph from where the tile sits. The duplicated loop set stays inert. */
+  /** When set, the tile is a real button that opens the scene dialog.
+   *  Receives the tile's rect so the dialog media can FLIP-morph from where the
+   *  tile sits. */
   onSelect?: (rect: DOMRect) => void;
+  /** Clone in the marquee loop: clickable but out of tab order and hidden from
+   *  assistive tech so the duplicated set doesn't double tab stops/labels. */
+  clone?: boolean;
 }) {
   const tileClass = cn(
     "flex shrink-0 flex-col rounded-2xl p-5 text-left",
@@ -78,12 +82,13 @@ function Tile({
   );
   const tileStyle = { background: ground, color: ink };
   return (
-    <div aria-hidden={onSelect ? undefined : true} className="flex w-fit shrink-0 flex-col gap-2">
+    <div aria-hidden={onSelect && !clone ? undefined : true} className="flex w-fit shrink-0 flex-col gap-2">
       {onSelect ? (
         <button
           type="button"
+          tabIndex={clone ? -1 : undefined}
           onClick={(event) => onSelect(event.currentTarget.getBoundingClientRect())}
-          aria-label={`${label}, view details`}
+          aria-label={clone ? undefined : `${label}, view details`}
           className={tileClass}
           style={tileStyle}
         >
@@ -235,11 +240,11 @@ export function HomeMarquee() {
   const CheckIcon = icons.check;
 
   const paper = "var(--ph-paper)";
-  const scenes: { id: string; node: ReactNode }[] = [
+  const scenes: { id: string; render: (clone: boolean) => ReactNode }[] = [
     {
       id: "services",
-      node: (
-        <Tile onSelect={(rect) => openScene('services', rect)} label="Services directory" ratio="landscape" ground="var(--ph-cobalt-600)" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('services', rect)} label="Services directory" ratio="landscape" ground="var(--ph-cobalt-600)" ink={paper}>
           <div className="flex items-center justify-between">
             <span className="font-display text-[20px] font-medium leading-none">Mga Serbisyo</span>
             <Tag>Concept</Tag>
@@ -271,8 +276,8 @@ export function HomeMarquee() {
     },
     {
       id: "id",
-      node: (
-        <Tile onSelect={(rect) => openScene('id', rect)} label="Digital ID" ratio="portrait" ground="#1B3A5F" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('id', rect)} label="Digital ID" ratio="portrait" ground="#1B3A5F" ink={paper}>
           <div className="flex items-center gap-3">
             <Avatar size="lg" name="Juan dela Cruz">
               <AvatarFallback />
@@ -318,8 +323,8 @@ export function HomeMarquee() {
     },
     {
       id: "advisory",
-      node: (
-        <Tile onSelect={(rect) => openScene('advisory', rect)} label="Public advisory" ratio="wide" ground="var(--warning)" ink="#141310">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('advisory', rect)} label="Public advisory" ratio="wide" ground="var(--warning)" ink="#141310">
           <div className="flex items-center justify-between">
             <span className="rounded-full bg-[#141310] px-2 py-0.5 text-[10px] font-semibold leading-4 text-[var(--warning)]">
               Advisory
@@ -342,10 +347,10 @@ export function HomeMarquee() {
     },
     {
       id: "ledger",
-      node: (
-        <Tile onSelect={(rect) => openScene('ledger', rect)} label="Benefits ledger" ratio="landscape" ground="#0E5A72" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('ledger', rect)} label="Benefits ledger" ratio="landscape" ground="#0E5A72" ink={paper}>
           <div className="flex items-baseline justify-between">
-            <span className="font-display text-[?17px] font-medium leading-none">Benefits ledger</span>
+            <span className="font-display text-[17px] font-medium leading-none">Benefits ledger</span>
             <span className="font-mono text-micro" style={muted}>3 sample rows</span>
           </div>
           <div className="mt-3">
@@ -381,8 +386,8 @@ export function HomeMarquee() {
     },
     {
       id: "receipt",
-      node: (
-        <Tile onSelect={(rect) => openScene('receipt', rect)} label="Official receipt" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('receipt', rect)} label="Official receipt" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={faint}>
               Receipt
@@ -422,8 +427,8 @@ export function HomeMarquee() {
     },
     {
       id: "address",
-      node: (
-        <Tile onSelect={(rect) => openScene('address', rect)} label="Address cascade" ratio="square" ground="var(--ph-sun)" ink="var(--ph-ink)">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('address', rect)} label="Address cascade" ratio="square" ground="var(--ph-sun)" ink="var(--ph-ink)">
           <div className="flex items-center justify-between">
             <span className="font-display text-[18px] font-medium leading-none">Address</span>
             <Tag>PSGC</Tag>
@@ -461,8 +466,8 @@ export function HomeMarquee() {
     },
     {
       id: "document",
-      node: (
-        <Tile onSelect={(rect) => openScene('document', rect)} label="Document record" ratio="portrait" ground="#8C2F2F" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('document', rect)} label="Document record" ratio="portrait" ground="#8C2F2F" ink={paper}>
           <p className="font-mono text-micro uppercase tracking-[0.14em]" style={muted}>
             Memorandum Circular
           </p>
@@ -495,10 +500,10 @@ export function HomeMarquee() {
     },
     {
       id: "tracker",
-      node: (
-        <Tile onSelect={(rect) => openScene('tracker', rect)} label="Application tracker" ratio="square" ground="#155E75" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('tracker', rect)} label="Application tracker" ratio="square" ground="#155E75" ink={paper}>
           <div className="flex items-center justify-between">
-            <span className="font-display text-[?17px] font-medium leading-none">Barangay clearance</span>
+            <span className="font-display text-[17px] font-medium leading-none">Barangay clearance</span>
             <Tag>Tracker</Tag>
           </div>
           <div className="relative mt-5 flex flex-col gap-4 pl-6">
@@ -547,10 +552,10 @@ export function HomeMarquee() {
     },
     {
       id: "flow",
-      node: (
-        <Tile onSelect={(rect) => openScene('flow', rect)} label="Scholarship application" ratio="wide" ground="var(--foreground)" ink="var(--background)">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('flow', rect)} label="Scholarship application" ratio="wide" ground="var(--foreground)" ink="var(--background)">
           <div className="flex items-center justify-between">
-            <span className="font-display text-[?17px] font-medium leading-none">Scholarship application</span>
+            <span className="font-display text-[17px] font-medium leading-none">Scholarship application</span>
             <Tag>Demo flow</Tag>
           </div>
           <div className="mt-auto grid grid-cols-5 gap-1.5">
@@ -589,8 +594,8 @@ export function HomeMarquee() {
     },
     {
       id: "renewal",
-      node: (
-        <Tile onSelect={(rect) => openScene('renewal', rect)} label="Vehicle renewal" ratio="landscape" ground="#F2B705" ink="#141310">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('renewal', rect)} label="Vehicle renewal" ratio="landscape" ground="#F2B705" ink="#141310">
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
               Vehicle registration
@@ -615,8 +620,8 @@ export function HomeMarquee() {
     },
     {
       id: "appointment",
-      node: (
-        <Tile onSelect={(rect) => openScene('appointment', rect)} label="Passport appointment" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('appointment', rect)} label="Passport appointment" ratio="portrait" ground="var(--card)" ink="var(--foreground)">
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={faint}>
               Passport appointment
@@ -640,8 +645,8 @@ export function HomeMarquee() {
     },
     {
       id: "typhoon",
-      node: (
-        <Tile onSelect={(rect) => openScene('typhoon', rect)} label="Typhoon signal" ratio="landscape" ground="var(--ph-cobalt-700)" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('typhoon', rect)} label="Typhoon signal" ratio="landscape" ground="var(--ph-cobalt-700)" ink={paper}>
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
               Tropical cyclone, demo
@@ -674,8 +679,9 @@ export function HomeMarquee() {
     },
     {
       id: "corner",
-      node: (
+      render: (clone: boolean) => (
         <Tile
+          clone={clone}
           onSelect={(rect) => openScene('corner', rect)}
           label="Citizen's Corner"
           ratio="wide"
@@ -683,7 +689,7 @@ export function HomeMarquee() {
           ink={paper}
         >
           <div className="flex items-center justify-between">
-            <span className="font-display text-[?17px] font-medium leading-none">Citizen&apos;s Corner</span>
+            <span className="font-display text-[17px] font-medium leading-none">Citizen&apos;s Corner</span>
             <Tag>Received · DEMO-0042</Tag>
           </div>
           <p className="mt-auto max-w-[30ch] font-display text-[20px] font-medium leading-[1.15]">
@@ -702,8 +708,8 @@ export function HomeMarquee() {
     },
     {
       id: "assistance",
-      node: (
-        <Tile onSelect={(rect) => openScene('assistance', rect)} label="Cash assistance" ratio="square" ground="var(--ph-crimson-600)" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('assistance', rect)} label="Cash assistance" ratio="square" ground="var(--ph-crimson-600)" ink={paper}>
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
               4Ps · Health grant
@@ -726,8 +732,8 @@ export function HomeMarquee() {
     },
     {
       id: "sss",
-      node: (
-        <Tile onSelect={(rect) => openScene('sss', rect)} label="SSS contributions" ratio="landscape" ground="#1D4E9E" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('sss', rect)} label="SSS contributions" ratio="landscape" ground="#1D4E9E" ink={paper}>
           <div className="flex items-center justify-between">
             <span className="font-display text-[20px] font-medium leading-none">SSS</span>
             <Tag>DEMO · 12-3456789-0</Tag>
@@ -751,8 +757,8 @@ export function HomeMarquee() {
     },
     {
       id: "voter",
-      node: (
-        <Tile onSelect={(rect) => openScene('voter', rect)} label="Voter registration" ratio="portrait" ground="var(--ph-crimson-700)" ink={paper}>
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('voter', rect)} label="Voter registration" ratio="portrait" ground="var(--ph-crimson-700)" ink={paper}>
           <div className="flex items-center justify-between">
             <span className="font-mono text-micro uppercase tracking-[0.12em]" style={muted}>
               COMELEC · Sample
@@ -777,10 +783,10 @@ export function HomeMarquee() {
     },
     {
       id: "enrollment",
-      node: (
-        <Tile onSelect={(rect) => openScene('enrollment', rect)} label="School enrollment" ratio="wide" ground="var(--ph-sun)" ink="var(--ph-ink)">
+      render: (clone: boolean) => (
+        <Tile clone={clone} onSelect={(rect) => openScene('enrollment', rect)} label="School enrollment" ratio="wide" ground="var(--ph-sun)" ink="var(--ph-ink)">
           <div className="flex items-center justify-between">
-            <span className="font-display text-[?17px] font-medium leading-none">Enrollment</span>
+            <span className="font-display text-[17px] font-medium leading-none">Enrollment</span>
             <Tag>Public school · Sample</Tag>
           </div>
           <div className="mt-auto space-y-1.5">
@@ -817,17 +823,14 @@ export function HomeMarquee() {
         className="marquee flex w-max items-center"
         style={{ animation: "marquee 200s linear infinite" }}
       >
-        {[...scenes, ...scenes].map((scene, index) =>
-          index < scenes.length ? (
-            <div key={`${scene.id}-${index}`} className="pr-5">
-              {scene.node}
+        {[...scenes, ...scenes].map((scene, index) => {
+          const clone = index >= scenes.length;
+          return (
+            <div key={`${scene.id}-${index}`} className="pr-5" aria-hidden={clone ? true : undefined}>
+              {scene.render(clone)}
             </div>
-          ) : (
-            <div key={`${scene.id}-${index}`} className="pr-5" inert aria-hidden="true">
-              {scene.node}
-            </div>
-          ),
-        )}
+          );
+        })}
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[var(--surface-1)] to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[var(--surface-1)] to-transparent" />
@@ -842,7 +845,7 @@ export function HomeMarquee() {
             <div>
               <MorphMedia sourceRect={sourceRect} sharp={isSharpShape}>
                 <div inert aria-hidden="true">
-                  {openSceneData.node}
+                  {openSceneData.render(false)}
                 </div>
               </MorphMedia>
               <div className="flex flex-col gap-2.5 px-3 pb-3 pt-4">
