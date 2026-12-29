@@ -17,6 +17,9 @@ interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange">
   /** Marks every box invalid. Pair with error text; tint never speaks alone. */
   invalid?: boolean;
   disabled?: boolean;
+  readOnly?: boolean;
+  name?: string;
+  id?: string;
   /** Accessible name for the group of boxes. */
   label?: string;
 }
@@ -37,6 +40,9 @@ const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
       numeric = true,
       invalid = false,
       disabled = false,
+      readOnly = false,
+      name,
+      id,
       label = "One-time code",
       className,
       ...props
@@ -74,6 +80,7 @@ const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
     };
 
     const handleChange = (index: number, raw: string) => {
+      if (readOnly) return;
       const clean = sanitize(raw);
       if (!clean) {
         const next = [...chars];
@@ -85,6 +92,7 @@ const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
     };
 
     const handleKeyDown = (index: number, event: KeyboardEvent<HTMLInputElement>) => {
+      if (readOnly && (event.key === "Backspace" || event.key.length === 1)) return;
       if (event.key === "ArrowLeft" && index > 0) {
         event.preventDefault();
         focusBox(index - 1);
@@ -102,11 +110,13 @@ const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
 
     const handlePaste = (index: number, event: ClipboardEvent<HTMLInputElement>) => {
       event.preventDefault();
+      if (readOnly) return;
       distribute(index, event.clipboardData.getData("text"));
     };
 
     return (
       <div ref={ref} role="group" aria-label={label} className={cn("flex items-center gap-1.5", className)} {...props}>
+        {name ? <input type="hidden" name={name} value={value} /> : null}
         {chars.map((char, index) => (
           <input
             key={index}
@@ -114,7 +124,9 @@ const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
               inputRefs.current[index] = el;
             }}
             value={char}
+            id={index === 0 ? id : undefined}
             disabled={disabled}
+            readOnly={readOnly}
             inputMode={numeric ? "numeric" : "text"}
             autoComplete={index === 0 ? "one-time-code" : "off"}
             aria-label={`Digit ${index + 1} of ${length}`}

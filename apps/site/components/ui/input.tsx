@@ -23,9 +23,8 @@ const inputClasses = [
   "aria-invalid:border-destructive/50",
   // Focus wins over the error tint while the value is fixed. Tailwind sorts
   // aria-* after focus, so the invalid case needs its own stacked variant.
-  // The ring is the shared focus indication every other control uses; the
-  // border darkening alone does not clear the 3:1 focus-appearance floor.
-  "focus:border-foreground/40 aria-invalid:focus:border-foreground/40 focus:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)",
+  // Shared double ring: 1px solid edge + soft halo (token-driven).
+  "focus:border-foreground/40 aria-invalid:focus:border-foreground/40 focus:hover:bg-transparent focus-visible:outline-none focus-visible:[box-shadow:var(--focus-ring-shadow)]",
   "disabled:opacity-50 disabled:pointer-events-none",
   "file:mr-2 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:font-[inherit] file:text-[length:inherit] file:text-foreground",
 ];
@@ -34,10 +33,12 @@ interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size">
   /** Pins the field to one step of the size ladder (default 36px, compact
    *  28px). Omitted, it follows the surrounding SizeProvider. */
   size?: SizeVariant;
+  /** `group` removes the control's own chrome so an InputGroup can provide it. */
+  ui?: "default" | "group";
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, size, type = "text", style, onChange, ...props }, ref) => {
+  ({ className, size, ui = "default", type = "text", style, onChange, ...props }, ref) => {
     const shape = useShape();
     const sizeClasses = useSize(size);
     const compact = sizeClasses.variant === "compact";
@@ -86,10 +87,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         type={type}
         data-slot="input"
         className={cn(
-          inputClasses,
-          shape.input,
-          sizeClasses.control,
-          sizeClasses.px,
+          ui === "group"
+            ? [
+                "h-full w-full min-w-0 flex-1 bg-transparent px-0 text-foreground outline-none",
+                "placeholder:text-muted-foreground disabled:pointer-events-none",
+                "file:mr-2 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:font-[inherit] file:text-[length:inherit] file:text-foreground",
+              ]
+            : [inputClasses, shape.input, sizeClasses.control, sizeClasses.px],
           sizeClasses.field,
           isFile && [
             // A file input lays its text out from the top, not centered like

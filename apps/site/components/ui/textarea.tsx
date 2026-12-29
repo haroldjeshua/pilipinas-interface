@@ -17,10 +17,12 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   /** Pins the text and padding to one step of the size ladder. Omitted, it
    *  follows the surrounding SizeProvider. */
   size?: SizeVariant;
+  /** `group` removes the control's own chrome so an InputGroup can provide it. */
+  ui?: "default" | "group";
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, size, style, ...props }, ref) => {
+  ({ className, size, ui = "default", style, ...props }, ref) => {
     const shape = useShape();
     const sizeClasses = useSize(size);
     const compact = sizeClasses.variant === "compact";
@@ -30,27 +32,23 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         data-slot="textarea"
         className={cn(
-          "w-full min-w-0 border border-border bg-transparent text-foreground outline-none",
+          "w-full min-w-0 bg-transparent text-foreground outline-none",
           "field-sizing-content resize-none",
-          "transition-[background-color,border-color] duration-80",
           "placeholder:text-muted-foreground",
-          "hover:bg-hover",
-          "aria-invalid:border-destructive/50",
-          // Focus wins over the error tint while the value is fixed; the
-          // stacked variant outranks aria-invalid, which Tailwind sorts last.
-          "focus:border-foreground/40 aria-invalid:focus:border-foreground/40 focus:hover:bg-transparent",
-          "disabled:opacity-50 disabled:pointer-events-none",
-          // The first line sits where an Input's text does: (36 - 2 - 20) / 2
-          // = 7px of padding, (28 - 2 - 18) / 2 = 4px compact. The minimum is
-          // three body lines plus that padding and the border.
+          ui === "group" ? "disabled:pointer-events-none" : "disabled:opacity-50 disabled:pointer-events-none",
           compact ? "min-h-[64px] py-1" : "min-h-[76px] py-[7px]",
-          // It stops growing at ten lines and scrolls from there, so a long
-          // paste can't push the form off screen; a className max-h overrides.
           compact ? "max-h-[190px]" : "max-h-[216px]",
-          // A full pill radius on a multi-line box reads as a blob, so the
-          // pill shape steps down to its merged radius here.
-          shape.variant === "pill" ? shape.mergedBg : shape.input,
-          sizeClasses.px,
+          ui === "group"
+            ? ["flex-1 px-0"]
+            : [
+                "border border-border",
+                "transition-[background-color,border-color,box-shadow] duration-80",
+                "hover:bg-hover",
+                "aria-invalid:border-destructive/50",
+                "focus:border-foreground/40 aria-invalid:focus:border-foreground/40 focus:hover:bg-transparent focus-visible:outline-none focus-visible:[box-shadow:var(--focus-ring-shadow)]",
+                shape.variant === "pill" ? shape.mergedBg : shape.input,
+                sizeClasses.px,
+              ],
           sizeClasses.field,
           className
         )}

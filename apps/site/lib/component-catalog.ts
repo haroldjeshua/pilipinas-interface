@@ -414,6 +414,17 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 </ScrollArea>`,
     brief: brief("scroll-area"),
   },
+  "input-group": {
+    title: "Input Group",
+    install: install("input-group"),
+    code: `<InputGroup>
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search records" />
+</InputGroup>`,
+    brief: brief("input-group"),
+  },
   "input-otp": {
     title: "Input OTP",
     install: install("input-otp"),
@@ -518,6 +529,16 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   <TableBody><TableRow index={0}><TableCell>Juan Dela Cruz</TableCell></TableRow></TableBody>
 </Table>`,
     brief: brief("table"),
+  },
+  textarea: {
+    title: "Textarea",
+    install: install("textarea"),
+    code: `<Field>
+  <FieldLabel htmlFor="message">Message</FieldLabel>
+  <Textarea id="message" placeholder="Tell us what you need" />
+  <FieldDescription>Keep it short and specific.</FieldDescription>
+</Field>`,
+    brief: brief("textarea"),
   },
   tabs: {
     title: "Tabs",

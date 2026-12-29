@@ -13,11 +13,16 @@ import {
 } from "react";
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { cn } from "@/lib/utils";
+import { fontWeights } from "@/lib/font-weight";
 import { overlayBackdropClass, type OverlayBackdrop } from "@/lib/overlay-backdrop";
 import { useIcons } from "@/lib/icon-context";
+import { useShape } from "@/lib/shape-context";
+import { useSizeVariant, typeClass } from "@/lib/size-context";
+import { SurfaceProvider, useSurface } from "@/lib/surface-context";
+import { surfaceClasses } from "@/lib/surface-classes";
+import { Button } from "@/components/ui/button";
 
 type SheetSide = "bottom" | "top" | "left" | "right";
-
 type SheetSize = "sm" | "md" | "lg" | number | string;
 
 interface SheetProps {
@@ -44,8 +49,8 @@ const SWIPE: Record<SheetSide, "up" | "down" | "left" | "right"> = {
   right: "right",
 };
 
+const SHEET_OFFSET = 4;
 const SheetSideContext = createContext<SheetSide>("bottom");
-
 
 interface SheetContentProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** Preset or custom length. @default "md" */
@@ -68,6 +73,13 @@ interface SheetSlotProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 function slotRender(render: ReactElement | undefined, asChild: boolean | undefined, children: ReactNode) {
   if (render) return render;
   return asChild && isValidElement(children) ? (children as ReactElement) : undefined;
+}
+
+function sizeValue(size: SheetSize) {
+  if (typeof size === "number") return `${size}px`;
+  if (size === "sm") return "320px";
+  if (size === "lg") return "640px";
+  return "480px";
 }
 
 function Sheet({
@@ -126,14 +138,14 @@ const SheetClose = forwardRef<HTMLButtonElement, SheetSlotProps>(
 );
 SheetClose.displayName = "SheetClose";
 
-const sizeValue = (size: SheetSize) =>
-  typeof size === "number" ? `${size}px` : size === "sm" ? "320px" : size === "lg" ? "640px" : "480px";
-
 const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
   ({ className, children, size = "md", presentation = "edge", backdrop = "scrim", container, showCloseButton = true, style, ...props }, ref) => {
     const icons = useIcons();
     const XIcon = icons.x;
     const side = useContext(SheetSideContext);
+    const shape = useShape();
+    const substrate = useSurface();
+    const sheetLevel = Math.min(substrate + SHEET_OFFSET, 8);
 
     const vars = { ...style, "--sheet-size": sizeValue(size) } as CSSProperties;
 
@@ -144,26 +156,37 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
             className={cn("sheet-backdrop", overlayBackdropClass(backdrop, !!container))}
           />
         ) : null}
-        <DrawerPrimitive.Viewport className={cn(container ? "absolute inset-0" : "fixed inset-0", "z-[var(--z-modal,50)]")}>
+        <DrawerPrimitive.Viewport
+          className={cn(container ? "absolute inset-0" : "fixed inset-0", "z-[var(--z-modal,50)]")}
+        >
           <DrawerPrimitive.Popup
             ref={ref}
             data-side={side}
-            data-inset={container ? "" : undefined}
+            data-contained={container ? "" : undefined}
             data-presentation={presentation === "inset" ? "inset" : undefined}
-            className={cn("sheet-popup", className)}
+            className={cn(
+              "sheet-popup",
+              surfaceClasses(sheetLevel),
+              shape.container,
+              className
+            )}
             style={vars}
             {...props}
           >
-            <DrawerPrimitive.Content className="flex h-full max-h-full flex-col p-5">
-              {showCloseButton ? (
-                <DrawerPrimitive.Close
-                  aria-label="Close panel"
-                  className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] hover:bg-[var(--hover)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-                >
-                  <XIcon size={16} strokeWidth={2} aria-hidden />
-                </DrawerPrimitive.Close>
-              ) : null}
-              {children}
+            <DrawerPrimitive.Content className="flex h-full max-h-full flex-col p-6">
+              <SurfaceProvider value={sheetLevel}>
+                {showCloseButton ? (
+                  <DrawerPrimitive.Close
+                    render={
+                      <Button variant="ghost" size="icon-sm" className="absolute right-4 top-4">
+                        <XIcon />
+                        <span className="sr-only">Close</span>
+                      </Button>
+                    }
+                  />
+                ) : null}
+                {children}
+              </SurfaceProvider>
             </DrawerPrimitive.Content>
           </DrawerPrimitive.Popup>
         </DrawerPrimitive.Viewport>
@@ -174,21 +197,40 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
 SheetContent.displayName = "SheetContent";
 
 function SheetHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn("mb-3 flex flex-col gap-1 pr-8", className)} />;
+  return <div className={cn("mb-4 flex flex-col gap-1.5 pr-8", className)} {...props} />;
 }
 
-const SheetTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>((props, ref) => (
-  <DrawerPrimitive.Title ref={ref} {...props} className={cn("font-display text-[18px] leading-6 text-foreground", props.className)} />
-));
+const SheetTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
+  ({ className, ...props }, ref) => {
+    const compact = useSizeVariant() === "compact";
+    return (
+      <DrawerPrimitive.Title
+        ref={ref}
+        className={cn(typeClass("title", compact ? "compact" : "default"), "text-foreground", className)}
+        style={{ fontVariationSettings: fontWeights.semibold }}
+        {...props}
+      />
+    );
+  }
+);
 SheetTitle.displayName = "SheetTitle";
 
-const SheetDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>((props, ref) => (
-  <DrawerPrimitive.Description ref={ref} {...props} className={cn("text-[13px] leading-5 text-muted-foreground", props.className)} />
-));
+const SheetDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
+  ({ className, ...props }, ref) => {
+    const compact = useSizeVariant() === "compact";
+    return (
+      <DrawerPrimitive.Description
+        ref={ref}
+        className={cn(typeClass("body", compact ? "compact" : "default"), "text-muted-foreground", className)}
+        {...props}
+      />
+    );
+  }
+);
 SheetDescription.displayName = "SheetDescription";
 
 function SheetFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn("mt-auto flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800", className)} />;
+  return <div className={cn("mt-auto flex flex-wrap justify-end gap-2 pt-4", className)} {...props} />;
 }
 
 export {
