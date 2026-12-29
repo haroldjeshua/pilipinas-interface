@@ -41,7 +41,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://pilipinas.harv.computer/r/core.json"
+        "https://pilipinas.harv.computer/r/core.json",
+        "https://pilipinas.harv.computer/r/spinner.json"
       ],
       "categories": [
         "components"
@@ -215,6 +216,23 @@
       "name": "dialog",
       "title": "Dialog",
       "description": "Modal dialog with spring scale-in/out, esc and outside-press close, focus trap and a close button. Composes the Button primitive.",
+      "type": "registry:ui",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json",
+        "https://pilipinas.harv.computer/r/button.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "Modal alert dialog for consequential decisions. Requires an explicit action, with alert-dialog semantics and focus management.",
       "type": "registry:ui",
       "dependencies": [
         "motion",

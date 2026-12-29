@@ -59,6 +59,7 @@ A component is not done when it renders on your machine. It is done when a clean
 - `@pilipinas/radio-group`; three selection APIs (`value`, `selectedIndex`, per-item `selected`).
 - `@pilipinas/switch`; boolean toggles for consent/preference.
 - `@pilipinas/slider`; bounded numeric choice with pips, compact scrubber, discrete steps and range mode.
+- `@pilipinas/alert-dialog`; consequential confirmation with alert-dialog semantics; explicit cancel/action.
 - `@pilipinas/dialog`; modal on a proven primitive; spring scale-in; focus management; composes `button`.
 - `@pilipinas/popover`; anchored surface for small contextual content.
 - `@pilipinas/tabs`; sliding pill tabs.

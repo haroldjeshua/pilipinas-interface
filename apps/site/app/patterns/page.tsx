@@ -327,6 +327,31 @@ function NavigationSheet() {
 }
 
 
+
+function DialogSheet() {
+  return (
+    <>
+      <header className="flex items-start justify-between border-b border-neutral-200 px-6 pb-4 pt-6">
+        <div>
+          <p className="m-0 font-mono text-[8px] uppercase tracking-[0.16em] text-neutral-500">Pilipinas Interface</p>
+          <p className="m-0 mt-1 font-display text-[17px] leading-none text-neutral-900">Confirm action</p>
+        </div>
+        <span className="rounded-full bg-neutral-900 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.12em] text-white">Dialog</span>
+      </header>
+      <div className="px-6 py-5">
+        <div className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
+          <p className="m-0 text-[11px] font-semibold text-neutral-900">Delete this record?</p>
+          <p className="m-0 mt-1 text-[9px] leading-4 text-neutral-500">The application record will be removed permanently.</p>
+          <div className="mt-4 flex justify-end gap-2">
+            <span className="rounded border border-neutral-200 px-2 py-1 text-[8px] text-neutral-700">Cancel</span>
+            <span className="rounded bg-neutral-900 px-2 py-1 text-[8px] text-white">Delete</span>
+          </div>
+        </div>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+    </>
+  );
+}
 function LoadingSheet() {
   return (
     <>
@@ -518,6 +543,27 @@ export default function PatternsIndexPage() {
           <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · NavigationMenu + Sheet + Dialog</p>
         </Link>
 
+
+        <Link
+          href="/patterns/dialogs-modals-sheets"
+          className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
+          aria-label="Dialogs, Modals and Sheets"
+        >
+          <Stage tint="bg-[#ECEAE6] dark:bg-[#171716]">
+            <FloorShadow />
+            <div className={SHEET}>
+              <DialogSheet />
+            </div>
+          </Stage>
+          <div className="mt-4 flex items-baseline justify-between gap-4">
+            <p className="m-0 text-[15px] font-semibold text-foreground">Dialogs, Modals &amp; Sheets</p>
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">08</span>
+          </div>
+          <p className="m-0 mt-0.5 text-[13px] leading-5 text-muted-foreground">
+            Pick the right surface: dialog, alert dialog, sheet, or a full page when the work needs room.
+          </p>
+          <p className="m-0 mt-3 font-mono text-[10px] text-muted-foreground">pattern · Dialog + AlertDialog + Sheet</p>
+        </Link>
         <Link
           href="/patterns/loading"
           className="group block rounded-xl outline-none transition-transform duration-150 active:scale-[0.995]"
@@ -548,7 +594,7 @@ export default function PatternsIndexPage() {
         ].map(({ title, note }, i) => (
           <div key={title} className="flex gap-4 py-3">
             <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-              {String(i + 8).padStart(2, "0")}
+              {String(i + 9).padStart(2, "0")}
             </span>
             <div className="min-w-0">
               <p className="m-0 text-[12px] font-semibold text-foreground">{title}</p>

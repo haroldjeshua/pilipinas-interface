@@ -50,6 +50,8 @@ const SheetSideContext = createContext<SheetSide>("bottom");
 interface SheetContentProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** Preset or custom length. @default "md" */
   size?: SheetSize;
+  /** Visual presentation. `inset` floats the panel with margin from edges. @default "edge" */
+  presentation?: "edge" | "inset";
   /** Treatment behind the panel. @default "scrim" */
   backdrop?: OverlayBackdrop;
   /** Scope the panel to a bounded region instead of the viewport. */
@@ -128,7 +130,7 @@ const sizeValue = (size: SheetSize) =>
   typeof size === "number" ? `${size}px` : size === "sm" ? "320px" : size === "lg" ? "640px" : "480px";
 
 const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
-  ({ className, children, size = "md", backdrop = "scrim", container, showCloseButton = true, style, ...props }, ref) => {
+  ({ className, children, size = "md", presentation = "edge", backdrop = "scrim", container, showCloseButton = true, style, ...props }, ref) => {
     const icons = useIcons();
     const XIcon = icons.x;
     const side = useContext(SheetSideContext);
@@ -147,6 +149,7 @@ const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(
             ref={ref}
             data-side={side}
             data-inset={container ? "" : undefined}
+            data-presentation={presentation === "inset" ? "inset" : undefined}
             className={cn("sheet-popup", className)}
             style={vars}
             {...props}

@@ -53,6 +53,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/foundations/shadows", label: "Shadows", description: "Elevation and shadow tokens", group: "Foundation", keywords: ["shadow", "elevation", "depth"] },
   { value: "/docs/foundations/spacing", label: "Spacing", description: "Spacing scale and usage", group: "Foundation", keywords: ["spacing", "space", "padding", "margin", "gap"] },
   { value: "/docs/foundations/states", label: "States & Feedback", description: "Interaction states and feedback vocabulary", group: "Foundation", keywords: ["states", "hover", "focus", "disabled", "feedback", "loading", "error"] },
+  { value: "/patterns/dialogs-modals-sheets", label: "Dialogs, Modals & Sheets", description: "Choose the right overlay surface: dialog, alert dialog, sheet, or full page", group: "Patterns", keywords: ["dialog", "modal", "sheet", "alert dialog", "bottom sheet", "side sheet", "overlay"] },
   { value: "/patterns/loading", label: "Loading", description: "Choose Spinner, Progress, or Skeleton and compose loading states", group: "Patterns", keywords: ["loading", "spinner", "skeleton", "progress", "preloader", "busy", "pattern"] },
 
   // — Components —
@@ -69,6 +70,7 @@ export const pages: readonly SearchPage[] = [
   { value: "/docs/components/code-block", label: "Code Block", description: "Copyable source and command snippets", group: "Components", keywords: ["code", "snippet", "copy"] },
   { value: "/docs/components/combobox", label: "Combobox", description: "Type to filter, keyboard highlight", group: "Components", keywords: ["filter", "select", "search"] },
   { value: "/docs/components/command-menu", label: "Command Menu", description: "Search-driven action palette", group: "Components", keywords: ["command", "palette", "shortcut"] },
+  { value: "/docs/components/alert-dialog", label: "Alert Dialog", description: "Confirmation for destructive or consequential actions", group: "Components", keywords: ["alert", "confirm", "destructive", "modal", "dialog"] },
   { value: "/docs/components/dialog", label: "Dialog", description: "Focused interruption for a decision", group: "Components", keywords: ["modal", "confirm", "overlay"] },
   { value: "/docs/components/date-picker", label: "Date Picker", description: "One calendar date with a named locale", group: "Components", keywords: ["calendar", "date", "petsa"] },
   { value: "/docs/components/document-meta", label: "Document Meta", description: "Document identity block with provenance fields", group: "Components", keywords: ["document", "metadata", "provenance", "issuance", "type", "number", "signed"] },

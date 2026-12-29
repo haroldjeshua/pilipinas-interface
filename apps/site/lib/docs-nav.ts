@@ -66,6 +66,7 @@ export const COMPONENT_ITEMS = [
   { label: "Date Picker", slug: "date-picker", category: "Forms", note: "Chooses one calendar date with a named locale." },
   { label: "Document Meta", slug: "document-meta", category: "Content and navigation", note: "A document identity block: type, number, date, office, source." },
   { label: "Provenance Note", slug: "provenance-note", category: "Content and navigation", note: "Labels a summary or sample and keeps its source attached." },
+  { label: "Alert Dialog", slug: "alert-dialog", category: "Actions and feedback", note: "A consequential confirmation that requires an explicit response." },
   { label: "Dialog", slug: "dialog", category: "Actions and feedback", note: "A focused interruption for one decision." },
   { label: "Empty State", slug: "empty-state", category: "Actions and feedback", note: "An empty region with a reason and one next action." },
   { label: "Navigation Menu", slug: "navigation-menu", category: "Content and navigation", note: "Grouped menus in one shared viewport, without switching flicker." },

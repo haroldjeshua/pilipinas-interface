@@ -1025,6 +1025,35 @@ html[data-type-set="document"] {
 .sheet-popup[data-side="right"][data-open] {
   transform: translateX(var(--drawer-swipe-movement-x, 0px));
 }
+.sheet-popup[data-presentation="inset"] {
+  --sheet-gap: 0.75rem;
+  border-radius: var(--radius-container, 16px);
+  overflow: hidden;
+}
+.sheet-popup[data-presentation="inset"][data-side="bottom"] {
+  left: var(--sheet-gap);
+  right: var(--sheet-gap);
+  bottom: var(--sheet-gap);
+  height: min(var(--sheet-size), calc(100% - (var(--sheet-gap) * 2)));
+}
+.sheet-popup[data-presentation="inset"][data-side="top"] {
+  left: var(--sheet-gap);
+  right: var(--sheet-gap);
+  top: var(--sheet-gap);
+  height: min(var(--sheet-size), calc(100% - (var(--sheet-gap) * 2)));
+}
+.sheet-popup[data-presentation="inset"][data-side="left"] {
+  top: var(--sheet-gap);
+  bottom: var(--sheet-gap);
+  left: var(--sheet-gap);
+  width: min(var(--sheet-size), calc(100% - (var(--sheet-gap) * 2)));
+}
+.sheet-popup[data-presentation="inset"][data-side="right"] {
+  top: var(--sheet-gap);
+  bottom: var(--sheet-gap);
+  right: var(--sheet-gap);
+  width: min(var(--sheet-size), calc(100% - (var(--sheet-gap) * 2)));
+}
 @media (prefers-reduced-motion: reduce) {
   .sheet-popup,
   .sheet-backdrop {

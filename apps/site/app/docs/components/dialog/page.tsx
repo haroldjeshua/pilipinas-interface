@@ -24,7 +24,7 @@ export default function DialogPage() {
       <h2>Props</h2>
       <ul>
         <li><code>Dialog</code>: <code>open</code>, <code>defaultOpen</code>, <code>onOpenChange</code>, <code>modal</code>.</li>
-        <li><code>DialogContent</code>: <code>size="sm" | "lg" | "xl"</code>, <code>position="center" | "top"</code>, <code>container</code>, <code>showCloseButton</code>.</li>
+        <li><code>DialogContent</code>: <code>size="sm" | "lg" | "xl"</code>, <code>presentation="default" | "fullscreen"</code>, <code>position="center" | "top"</code>, <code>container</code>, <code>showCloseButton</code>.</li>
         <li><code>backdrop="scrim" | "blur" | "transparent" | "none"</code>: the treatment behind the panel.</li>
         <li><code>DialogTrigger</code> / <code>DialogClose</code>: <code>render</code>, <code>asChild</code>.</li>
       </ul>
@@ -72,9 +72,11 @@ export default function DialogPage() {
 
       <h2>Related</h2>
       <p>
-        <a href="/docs/foundations/states">States &amp; Feedback</a> defines when a condition should
-        interrupt, and <a href="/docs/foundations/motion">Motion &amp; Transitions</a> explains the
-        open and close timing.
+        <a href="/docs/components/alert-dialog">Alert Dialog</a> is for consequential confirmations.{" "}
+        <a href="/docs/components/sheet">Sheet</a> is for edge-anchored contextual work.{" "}
+        <a href="/patterns/dialogs-modals-sheets">Dialogs, Modals &amp; Sheets</a> explains when to
+        choose each surface. <a href="/docs/foundations/states">States &amp; Feedback</a> defines
+        when a condition should interrupt.
       </p>
     </ComponentArticle>
   );

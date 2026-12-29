@@ -131,33 +131,23 @@ DialogClose.displayName = "DialogClose";
 
 interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {
   /** Width: sm 400, lg 540, xl 880 (each one notch narrower in compact
-   *  regions). `xl` is the canvas for composed layouts — a sidebar beside
-   *  a panel — which usually pair it with `className="p-0"` and a fixed
-   *  height. */
+   *  regions). `xl` is the canvas for composed layouts. */
   size?: "sm" | "lg" | "xl";
+  /** Presentation. `fullscreen` occupies the available viewport (or container). */
+  presentation?: "default" | "fullscreen";
   /** Portal target. When set, the overlay and panel render inside this element
-   *  (positioned `absolute`) instead of covering the viewport (`fixed`). Pair
-   *  with a `position: relative; overflow: hidden` container — and usually
-   *  `<Dialog modal={false}>` — to scope a dialog to a bounded region, e.g. a
-   *  docs preview. Defaults to the document body / full-viewport behaviour. */
+   *  (positioned `absolute`) instead of covering the viewport (`fixed`). */
   container?: HTMLElement | null;
-  /** The ✕ in the top-right corner. Drop it when the content has its own
-   *  way out, e.g. a command menu that closes on Escape and on a pick.
-   *  @default true */
+  /** The ✕ in the top-right corner. @default true */
   showCloseButton?: boolean;
-  /** Where the panel sits: centered, or anchored 12dvh from the top so a
-   *  panel whose height follows its content (a command menu) keeps its top
-   *  edge still. @default "center" */
+  /** Where the panel sits. Ignored for fullscreen presentation. @default "center" */
   position?: "center" | "top";
-  /** Backdrop treatment. `scrim` is the default and keeps the page legible
-   *  but secondary. `blur` adds a small blur. `transparent` keeps the click
-   *  catcher with no visible tint. `none` removes the backdrop element, so
-   *  dismissal relies on the close button and Escape. @default "scrim" */
+  /** Backdrop treatment. @default "scrim" */
   backdrop?: OverlayBackdrop;
 }
 
 const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
-  ({ className, children, size = "sm", container, showCloseButton = true, position = "center", backdrop = "scrim", ...props }, ref) => {
+  ({ className, children, size = "sm", presentation = "default", container, showCloseButton = true, position = "center", backdrop = "scrim", ...props }, ref) => {
     const icons = useIcons();
     const XIcon = icons.x;
     const shape = useShape();
@@ -228,12 +218,12 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
               "onAnimationEnd",
               "onAnimationIteration",
             ]);
+            const fullscreen = presentation === "fullscreen";
             return (
               <motion.div
                 // Base UI's props first (data attrs, refs, role, etc.)…
                 {...rest}
-                // …then the consumer's `<DialogContent>` props (className,
-                // event handlers, data-*, etc.) land on the visible motion.div.
+                // …then the consumer's `<DialogContent>` props land on the visible motion.div.
                 {...(props as Omit<
                   React.HTMLAttributes<HTMLDivElement>,
                   | "onDrag"
@@ -245,13 +235,18 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
                 >)}
                 className={cn(
                   container ? "absolute" : "fixed",
-                  "left-1/2 z-[var(--z-modal,50)] w-[calc(100%-2rem)]",
-                  position === "top" ? "top-[12dvh]" : "top-1/2",
+                  "z-[var(--z-modal,50)] focus:outline-none",
+                  fullscreen
+                    ? "inset-0 flex max-h-full w-full flex-col overflow-auto p-6"
+                    : cn(
+                        "left-1/2 w-[calc(100%-2rem)]",
+                        position === "top" ? "top-[12dvh]" : "top-1/2",
+                        "p-6",
+                        size === "sm" && (compact ? "max-w-[360px]" : "max-w-[400px]"),
+                        size === "lg" && (compact ? "max-w-[480px]" : "max-w-[540px]"),
+                        size === "xl" && (compact ? "max-w-[800px]" : "max-w-[880px]")
+                      ),
                   surfaceClasses(dialogLevel),
-                  "p-6 focus:outline-none",
-                  size === "sm" && (compact ? "max-w-[360px]" : "max-w-[400px]"),
-                  size === "lg" && (compact ? "max-w-[480px]" : "max-w-[540px]"),
-                  size === "xl" && (compact ? "max-w-[800px]" : "max-w-[880px]"),
                   shape.container,
                   className
                 )}
@@ -259,13 +254,12 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
                   ...(baseStyle as React.CSSProperties | undefined),
                   ...(props.style as React.CSSProperties | undefined),
                 }}
-                initial={{ opacity: 0, scale: 0.97, x: "-50%", y: position === "top" ? 0 : "-50%" }}
-                animate={{
-                  opacity: exiting ? 0 : 1,
-                  scale: exiting ? 0.97 : 1,
-                  x: "-50%",
-                  y: position === "top" ? 0 : "-50%",
-                }}
+                initial={fullscreen
+                  ? { opacity: 0, scale: 0.985 }
+                  : { opacity: 0, scale: 0.97, x: "-50%", y: position === "top" ? 0 : "-50%" }}
+                animate={fullscreen
+                  ? { opacity: exiting ? 0 : 1, scale: exiting ? 0.985 : 1 }
+                  : { opacity: exiting ? 0 : 1, scale: exiting ? 0.97 : 1, x: "-50%", y: position === "top" ? 0 : "-50%" }}
                 transition={exiting ? spring.slow.exit : spring.slow}
                 onAnimationComplete={() => {
                   if (exiting) exitActionsRef?.current?.unmount();
