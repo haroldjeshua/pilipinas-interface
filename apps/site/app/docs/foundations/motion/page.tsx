@@ -109,12 +109,22 @@ export default function MotionPage() {
       </p>
       <MotionLab />
 
+      <h2 id="loading">Loading motion</h2>
+      <p>
+        Loading indicators are functional motion. Keep them restrained: a spinner rotates at a
+        steady pace, progress fills with a short width transition, and skeletons pulse only when
+        motion is allowed. Under reduced motion the indicator stays visible but static, and the
+        meaning comes from the label and the busy state, not the movement. See the{" "}
+        <a href="/patterns/loading">Loading pattern</a>.
+      </p>
+
       <h2 id="related">Related</h2>
       <p>
         See <a href="/docs/components/accordion">Accordion</a>,{" "}
         <a href="/docs/components/banner">Banner</a>,{" "}
         <a href="/docs/components/progress">Progress</a>,{" "}
-        <a href="/docs/components/skeleton">Skeleton</a> and{" "}
+        <a href="/docs/components/skeleton">Skeleton</a>,{" "}
+        <a href="/docs/components/spinner">Spinner</a> and{" "}
         <a href="/docs/components/scroll-area">Scroll Area</a> for motion in components,{" "}
         <a href="/docs/foundations/states">States &amp; Feedback</a> for when a state should simply
         appear, and the OP PH <a href="/systems/op-ph/foundations/motion">motion delta</a> for a

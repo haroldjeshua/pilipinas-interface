@@ -47,10 +47,16 @@ export default function StatesPage() {
 
       <h2 id="processing">Loading and pending</h2>
       <p>
-        Use loading only while the result is genuinely unknown. <code>Button</code> has a{" "}
-        <code>loading</code> state that blocks repeat submission; keep the label rather than
-        replacing the screen with a spinner. Pending is different: the request was accepted, so
-        show the reference, what happens next and where to check back.
+        Loading means the outcome is not ready yet. Use a <a href="/docs/components/spinner">Spinner</a>{" "}
+        when duration is unknown, <a href="/docs/components/progress">Progress</a> when completion
+        is measurable, and a <a href="/docs/components/skeleton">Skeleton</a> when the layout is
+        known. <code>Button</code> has a <code>loading</code> state that blocks repeat submission
+        and keeps the label.
+      </p>
+      <p>
+        Pending is different: the request was accepted, so show the reference, what happens next,
+        and where to check back. Do not show a spinner for a pending decision. See the{" "}
+        <a href="/patterns/loading">Loading pattern</a> for choosing the right treatment.
       </p>
       <PendingTimeline />
 

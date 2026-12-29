@@ -12,12 +12,78 @@ export function ButtonDemo() {
     <>
       <Button variant="primary">Primary</Button>
       <Button variant="brand">Brand</Button>
+      <Button variant="brand-gradient">Brand Gradient</Button>
+      <Button variant="brand-raised">Brand Raised</Button>
       <Button variant="secondary">Secondary</Button>
+      <Button variant="brand-soft">Brand Soft</Button>
       <Button variant="outline">Outline</Button>
       <Button variant="tertiary">Tertiary</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="link">Link</Button>
       <Button variant="destructive">Destructive</Button>
+    </>
+  );
+}
+
+/**
+ * The three brand treatments in the page accent, with their compact,
+ * loading, and disabled forms. All six follow the accent switcher live.
+ */
+export function ButtonBrandPageAccentDemo() {
+  return (
+    <>
+      <Button variant="brand-soft">Learn more</Button>
+      <Button variant="brand-gradient">Download now</Button>
+      <Button variant="brand-raised">Get started</Button>
+      <Button variant="brand-gradient" size="compact">
+        Compact
+      </Button>
+      <Button variant="brand-raised" loading>
+        Working
+      </Button>
+      <Button variant="brand-soft" disabled>
+        Unavailable
+      </Button>
+    </>
+  );
+}
+
+/**
+ * The same three treatments inside national color wrappers. Each wrapper
+ * sets its own accent pair, so cobalt stays blue and crimson stays red
+ * whatever the page accent is set to.
+ */
+export function ButtonBrandNationalDemo() {
+  return (
+    <>
+      <span className="flex flex-col items-center gap-1">
+        <span className="flex flex-wrap items-center justify-center gap-2">
+          <span data-accent="cobalt" className="inline-flex">
+            <Button variant="brand-soft">Learn more</Button>
+          </span>
+          <span data-accent="cobalt" className="inline-flex">
+            <Button variant="brand-gradient">Download now</Button>
+          </span>
+          <span data-accent="cobalt" className="inline-flex">
+            <Button variant="brand-raised">Get started</Button>
+          </span>
+        </span>
+        <span className="text-micro text-muted-foreground">Cobalt</span>
+      </span>
+      <span className="flex flex-col items-center gap-1">
+        <span className="flex flex-wrap items-center justify-center gap-2">
+          <span data-accent="crimson" className="inline-flex">
+            <Button variant="brand-soft">Learn more</Button>
+          </span>
+          <span data-accent="crimson" className="inline-flex">
+            <Button variant="brand-gradient">Download now</Button>
+          </span>
+          <span data-accent="crimson" className="inline-flex">
+            <Button variant="brand-raised">Get started</Button>
+          </span>
+        </span>
+        <span className="text-micro text-muted-foreground">Crimson</span>
+      </span>
     </>
   );
 }

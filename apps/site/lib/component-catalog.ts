@@ -186,6 +186,9 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     install: install("button"),
     code: `<Button variant="primary">Primary</Button>
 <Button variant="brand">Brand</Button>
+<Button variant="brand-gradient">Brand Gradient</Button>
+<Button variant="brand-raised">Brand Raised</Button>
+<Button variant="brand-soft">Brand Soft</Button>
 <Button variant="secondary">Secondary</Button>
 <Button variant="outline">Outline</Button>
 <Button variant="tertiary">Tertiary</Button>
@@ -209,9 +212,12 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
   checkbox: {
     title: "Checkbox",
     install: install("checkbox"),
-    code: `<Field>
-  <FieldLabel htmlFor="valid-id">Valid ID submitted</FieldLabel>
+    code: `<Field orientation="horizontal">
   <Checkbox id="valid-id" checked={checked} onCheckedChange={setChecked} />
+  <FieldContent>
+    <FieldLabel htmlFor="valid-id">Valid ID submitted</FieldLabel>
+    <FieldDescription>UMID, PhilHealth, driver's license, or passport.</FieldDescription>
+  </FieldContent>
 </Field>`,
     brief: brief("checkbox"),
   },
@@ -343,6 +349,15 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
 />`,
     brief: brief("pagination"),
   },
+  spinner: {
+    title: "Spinner",
+    install: install("spinner"),
+    code: `<Spinner />
+<Spinner size="sm" />
+<Spinner size="lg" />
+<Spinner label="Checking your application" />`,
+    brief: brief("spinner"),
+  },
   progress: {
     title: "Progress",
     install: install("progress"),
@@ -463,9 +478,17 @@ export const COMPONENT_DOCS: Record<string, ComponentDocEntry> = {
     title: "Switch",
     install: install("switch"),
     code: `<Switch
-  label="Email updates"
+  label="Email notifications"
+  description="Receive updates about important activity and announcements."
   checked={enabled}
   onToggle={() => setEnabled(!enabled)}
+/>
+<Switch
+  aria-label="Dark mode"
+  leadingLabel="Off"
+  trailingLabel="On"
+  checked={dark}
+  onToggle={() => setDark(!dark)}
 />`,
     brief: brief("switch"),
   },

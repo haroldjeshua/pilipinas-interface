@@ -48,6 +48,19 @@
       ]
     },
     {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "PH-INT Spinner. A restrained circular activity indicator for unknown-duration work. Inherits currentColor, supports sm/default/lg sizes, visible label, decorative mode, and reduced motion. Includes fluid-spinner.tsx as the retained Fluid Functionalism alternative.",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://pilipinas.harv.computer/r/core.json"
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "input-otp",
       "title": "Input OTP",
       "description": "One-time code entry as discrete boxes over one controlled string. Typing advances, Backspace retreats, paste distributes, and the first box carries one-time-code autocomplete. The consuming service owns issuance, expiry and resend.",

@@ -80,7 +80,7 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
   },
   button: {
     usage: "The one clear action in a region.",
-    do: "Use a specific label and pick one modifier per role; keep one contained action per region.",
+    do: "Use a specific label and pick one modifier per role; keep one contained action per region. Brand Soft is the accent secondary beside a dominant Brand/Gradient/Raised primary; Gradient is the flat expressive primary, Raised its tactile form.",
     dont: "Put two contained buttons (primary or brand) in one section, recolour a brand button without declaring its ink pair, use active for selection, or pass a plain host element (<a>) as an asChild child from a Server Component — it can fail the element check at hydration and flip to a <button>; pass a component element (next/link Link) instead.",
   },
   card: {
@@ -89,9 +89,9 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     dont: "Nest cards or drop a full ledger inside one.",
   },
   checkbox: {
-    usage: "Independent items in a requirements list or consent row.",
-    do: "Pair it with FieldLabel and use indeterminate for partial select-all.",
-    dont: "Use it for mutually exclusive choices or immediate settings.",
+    usage: "Independent items in a requirements list or consent row, where several options can be on at once and each stays visible.",
+    do: "Pair it with Field (horizontal row, FieldLabel, FieldDescription) and use indeterminate only to report a partial select-all; name groups with FieldSet and FieldLegend.",
+    dont: "Use it for mutually exclusive choices (Radio Group) or settings that apply immediately (Switch), or hide options behind a toggle.",
   },
   "code-block": {
     usage: "Short source or command snippets where the exact string matters.",
@@ -137,6 +137,11 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     usage: "Compact contextual content anchored to one control.",
     do: "Give it a title and keep the content short.",
     dont: "Nest popovers or use one for validation text that must stay visible.",
+  },
+  spinner: {
+    usage: "Work is in progress and the duration is unknown.",
+    do: "Pair it with a label that names what is happening, and use it inside the control or region that is busy.",
+    dont: "Use it for measurable work (use Progress), for content layout (use Skeleton), or as decoration.",
   },
   progress: {
     usage: "A task whose completion can be measured, or whose duration is unknown.",
@@ -194,9 +199,9 @@ export const COMPONENT_GUIDANCE: Record<string, ComponentGuidance> = {
     dont: "Use it for free-form numbers or as a progress indicator; use Text Field and Progress.",
   },
   switch: {
-    usage: "A boolean preference that takes effect as soon as it changes.",
-    do: "Keep the label steady and name the setting, not the action.",
-    dont: "Use it for a form tick that only matters on submit.",
+    usage: "A boolean setting that takes effect as soon as it changes, with optional state words and a description.",
+    do: "Name the setting (label, or aria-label on the bare form), keep the label steady, and use readOnly instead of disabled when the value must stay readable.",
+    dont: "Use it for a form tick that only matters on submit (Checkbox), for mutually exclusive choices (Radio Group), or unnamed. A bare switch still needs aria-label.",
   },
   table: {
     usage: "Wide ledgers that need scanning, selection and row actions.",

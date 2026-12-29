@@ -73,6 +73,7 @@ export const COMPONENT_ITEMS = [
   { label: "On this page", slug: "on-this-page", category: "Content and navigation", note: "A right-rail contents list for long-form pages." },
   { label: "Pagination", slug: "pagination", category: "Content and navigation", note: "Moves through a known number of pages." },
   { label: "Popover", slug: "popover", category: "Actions and feedback", note: "A small anchored surface for secondary content." },
+  { label: "Spinner", slug: "spinner", category: "Actions and feedback", note: "An indeterminate indicator for work with no known duration." },
   { label: "Progress", slug: "progress", category: "Actions and feedback", note: "Determinate and indeterminate task progress." },
   { label: "Radio Group", slug: "radio-group", category: "Forms", note: "Mutually exclusive choices with long labels." },
   { label: "Scroll Area", slug: "scroll-area", category: "Content and navigation", note: "Thin scrollbars and edge fades for nested overflow." },
