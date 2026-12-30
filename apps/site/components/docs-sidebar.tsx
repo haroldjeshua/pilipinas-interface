@@ -43,8 +43,8 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
 
       <CommandMenuTrigger />
 
-      <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-scrollbar]]:hidden" viewportClassName="scroll-fade h-full pr-1">
-        <div className="flex flex-col gap-5">
+      <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-scrollbar]]:hidden" viewportClassName="scroll-fade h-full">
+        <div className="flex flex-col gap-5 px-1">
         {DOCS_GROUPS.map((group) => (
           <div key={group.title}>
             <p className="px-2 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500">
@@ -65,7 +65,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className="relative flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 aria-[current=page]:text-neutral-900 dark:aria-[current=page]:text-neutral-50"
+                      className="relative flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13px] text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100 aria-[current=page]:text-neutral-900 dark:aria-[current=page]:text-neutral-50"
                     >
                       <span>{item.label}</span>
                       {item.status ? (
@@ -89,7 +89,7 @@ export function DocsSidebar({ onHide }: { onHide?: () => void }) {
           href="https://github.com/haroldjeshua/pilipinas-interface"
           rel="noreferrer"
           aria-label="GitHub repository"
-          className="flex size-7 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+          className="flex size-7 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-[var(--hover)] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] dark:text-neutral-400 dark:hover:text-neutral-100"
         >
           <GithubMark size={15} />
         </a>
