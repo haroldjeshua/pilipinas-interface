@@ -1,4 +1,4 @@
-# SKILLS.md
+﻿# SKILLS.md
 
 Use this file to decide which skills an agent should load for a task.
 
@@ -9,6 +9,12 @@ Use this file to decide which skills an agent should load for a task.
 | Pilipinas Interface Integration | Official (Pilipinas Interface) | Any task that installs, selects, composes, or verifies `@pilipinas/*` components | Copy `SKILL.md` from the Pilipinas Interface repo |
 | Design Review | Official (Pilipinas Interface) | Before finalizing UI, or when reviewing visual/interaction quality | Copy `skills/design-review/SKILL.md` from the Pilipinas Interface repo |
 | Documentation Authoring | Official (Pilipinas Interface) | When writing or updating project docs/design-system notes | Copy `skills/documentation-authoring/SKILL.md` from the Pilipinas Interface repo |
+
+## Public context
+
+- Skills manifest (raw Markdown): https://pilipinas.harv.computer/skills.md
+- Skills page (human-readable): https://pilipinas.harv.computer/docs/resources/skills
+- Design context (raw Markdown): https://pilipinas.harv.computer/design.md
 
 ## Project rule
 
