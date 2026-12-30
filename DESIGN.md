@@ -1,4 +1,6 @@
-# Pilipinas Interface Design Authority
+﻿# Pilipinas Interface Design Authority
+
+Public raw context: https://pilipinas.harv.computer/design.md
 
 This document is the agent-readable design authority for Pilipinas Interface. It
 translates the project's design philosophy and foundations into decisions an

@@ -90,6 +90,12 @@ export default function SkillsPage() {
       <h2 id="related-resources">Related resources</h2>
       <ul>
         <li>
+          <a href="/design.md">/design.md</a> — public, raw design-system context (served from the canonical <code>DESIGN.md</code>).
+        </li>
+        <li>
+          <a href="/skills.md">/skills.md</a> — public, raw skills manifest (served from the canonical <code>SKILLS.md</code>).
+        </li>
+        <li>
           <Link href="/docs/registry">Registry</Link> — the source of truth for installable items.
         </li>
         <li>

@@ -1,10 +1,12 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 import { DOCS_GROUPS } from "@/lib/docs-nav";
 
 const BASE = "https://pilipinas.harv.computer";
 
 const TOP_LEVEL = [
   "/",
+  "/design.md",
+  "/skills.md",
   "/docs",
   "/systems",
   "/patterns",
@@ -39,3 +41,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : 0.7,
   }));
 }
+

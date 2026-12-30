@@ -1,4 +1,6 @@
-# Pilipinas Interface Skills
+﻿# Pilipinas Interface Skills
+
+Public raw manifest: https://pilipinas.harv.computer/skills.md
 
 This file is the skill manifest for Pilipinas Interface. It tells an agent which
 skills exist, when to activate them, and where the source instructions live.
