@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 ## Project context
 
@@ -13,6 +13,8 @@ Read these before implementing or changing UI:
 
 - `DESIGN.md` (this project's design authority)
 - `SKILLS.md` (skill activation map)
+- Public design context (raw Markdown): https://pilipinas.harv.computer/design.md
+- Public skills manifest (raw Markdown): https://pilipinas.harv.computer/skills.md
 - Pilipinas Interface docs: https://pilipinas.harv.computer
 - Registry: https://pilipinas.harv.computer/docs/registry
 - Canonical skill (integration): `SKILL.md` from the Pilipinas Interface repo

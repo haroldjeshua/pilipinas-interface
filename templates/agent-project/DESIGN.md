@@ -1,10 +1,11 @@
-# DESIGN.md
+﻿# DESIGN.md
 
 ## Design authority
 
 This project uses Pilipinas Interface as its design-system foundation.
 
 - Pilipinas Interface docs: https://pilipinas.harv.computer
+- Public design context (raw Markdown): https://pilipinas.harv.computer/design.md
 - Foundations: https://pilipinas.harv.computer/docs
 - Components: https://pilipinas.harv.computer/docs/components
 - Patterns: https://pilipinas.harv.computer/patterns
