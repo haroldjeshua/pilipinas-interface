@@ -29,14 +29,14 @@ const MEDIA: Record<string, { image: string; alt: string; imageClassName?: strin
     image: "/systems/op-ph-malacanang.webp",
     alt: "Kalayaan Hall at the Malacañang Palace compound, showing its oxide-red roof",
     mark: "/systems/op-ph-seal.webp",
-    markClass: "size-12 object-contain",
+    markClass: "h-12 w-auto object-contain",
   },
   "official-gazette": {
     image: "/systems/official-gazette-page.webp",
     alt: "First page of the Official Gazette, Volume 115, Number 39, 30 September 2019",
     imageClassName: "object-top",
     mark: "/systems/official-gazette-title.webp",
-    markClass: "max-h-8 w-full object-contain",
+    markClass: "h-8 w-auto max-w-full object-contain",
   },
 };
 
@@ -73,7 +73,7 @@ const entries: EntryGridItem[] = SYSTEM_ORDER.map((system) => {
         alt=""
         width={112}
         height={56}
-        className={media.markClass ?? "max-h-12 w-full object-contain"}
+        className={media.markClass ?? "h-12 w-auto max-w-full object-contain"}
       />
     ) : undefined,
     window:
