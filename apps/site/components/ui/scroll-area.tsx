@@ -58,13 +58,13 @@ const ScrollArea = forwardRef<
             role="group"
             data-slot="scroll-area"
             aria-roledescription="scroll area"
-            className={cn("relative overflow-hidden", className)}
+            className={cn("relative flex flex-col overflow-hidden", className)}
             {...props}
           >
             <div
               data-slot="scroll-area-viewport"
               className={cn(
-                "size-full rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--focus-ring)_40%,transparent)]",
+                "min-h-0 w-full flex-1 rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--focus-ring)_40%,transparent)]",
                 orientation === "vertical" && "overflow-y-auto",
                 orientation === "horizontal" && "overflow-x-auto",
                 orientation === "both" && "overflow-auto",
@@ -79,13 +79,13 @@ const ScrollArea = forwardRef<
           <ScrollAreaPrimitive.Root
             ref={ref}
             data-slot="scroll-area"
-            className={cn("relative overflow-hidden", className)}
+            className={cn("relative flex flex-col overflow-hidden", className)}
             {...props}
           >
             <ScrollAreaPrimitive.Viewport
               data-slot="scroll-area-viewport"
               className={cn(
-                "size-full rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--focus-ring)_40%,transparent)]",
+                "min-h-0 w-full flex-1 rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--focus-ring)_40%,transparent)]",
                 viewportClassName
               )}
             >

@@ -97,7 +97,7 @@ function EntryCard({ item }: { item: EntryGridItem }) {
         </div>
         {/* Fixed 56×56 slot keeps institutional marks aligned regardless of natural ratio. */}
         {item.mark ? (
-          <div className="flex size-14 shrink-0 items-center justify-center">
+          <div className="flex h-14 max-w-[min(12rem,42%)] shrink-0 items-center justify-end">
             {item.mark}
           </div>
         ) : (

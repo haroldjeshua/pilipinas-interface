@@ -89,9 +89,9 @@ export function DocsShell({ children }: { children: ReactNode }) {
           )}
         </AnimatePresence>
 
-        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 outline-none h-full p-2 sm:p-2">
-          <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white shadow-[var(--shadow-6)] dark:border-white/10 dark:bg-[var(--surface-1)]">
-            <ScrollArea className="h-full min-h-0 flex-1" viewportClassName="scroll-fade h-full">
+        <main id="main-content" tabIndex={-1} className="flex min-h-0 min-w-0 flex-1 flex-col p-2 outline-none sm:p-2">
+          <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-black/5 bg-white shadow-[var(--shadow-6)] dark:border-white/10 dark:bg-[var(--surface-1)]">
+            <ScrollArea className="min-h-0 flex-1" viewportClassName="scroll-fade h-full">
               {/* Permanent top clearance so the floating breadcrumb / Menu never cover content */}
               <div aria-hidden className="h-12 shrink-0" />
               {children}
